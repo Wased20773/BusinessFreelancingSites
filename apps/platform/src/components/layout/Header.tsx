@@ -1,64 +1,44 @@
 import Image from "next/image";
 import Link from "next/link";
 import Logo from "../../../public/logo.svg";
-import "./Header.css";
+import { homeLinks } from "@/data/homeLinks";
+import NavDropdown from "./NavDropdown";
+import MobileNav from "./MobileNav";
 
-export default function Home() {
+export default function Header() {
   return (
-    <header className="border-b border-gray-300 shadow-sm px-6">
-      <nav className="mx-auto max-w-[1200px] grid grid-cols-[auto_1fr_auto] gap-10">
-        <Link
-          className="flex justify-start items-center gap-2 py-2"
-          href="/"
-          aria-label="Business Platform home"
-        >
-          <Image src={Logo} alt="Business Platform" width={50} height={50} />
-          Business Platform
+    <header className="sticky top-0 z-50 mx-auto w-full max-w-[1200px] pt-3 pb-8 px-5">
+      <nav
+        aria-label="Main"
+        className="relative w-full min-h-[45px] flex items-center justify-between gap-3 shadow-lg bg-white/50 backdrop-blur rounded-full px-3 py-2"
+      >
+        {/* Logo */}
+        <Link href="/" className="shrink-0">
+          <Image src={Logo} alt="Business Platform home" width={50} />
         </Link>
 
-        <ul className="desktop-nav-links flex justify-start items-center text-gray-600">
-          <li className="nav-link">
-            <Link href="/" aria-label="Home">
-              Home
-            </Link>
-          </li>
-          <li className="nav-link">
-            <Link href="/#features" aria-label="Features">
-              Features
-            </Link>
-          </li>
-          <li className="nav-link">
-            <Link href="/#contact" aria-label="Contact">
-              Contact
-            </Link>
-          </li>
-        </ul>
-
-        <div className="flex justify-end items-center py-2">
-          <Link
-            className="bg-blue-500 rounded-md text-gray-50 px-4 py-1"
-            href="/login"
-            aria-label="Login"
-          >
-            Login
-          </Link>
-          <ul className="mobile-nav-links">
-            <li className="nav-link">
-              <Link href="/" aria-label="Home">
-                Home
-              </Link>
-            </li>
-            <li className="nav-link">
-              <Link href="/#features" aria-label="Features">
-                Features
-              </Link>
-            </li>
-            <li className="nav-link">
-              <Link href="/#contact" aria-label="Contact">
-                Contact
-              </Link>
-            </li>
+        <div className="self-stretch flex items-center gap-5">
+          {/* Navigation Links */}
+          <ul className="hidden md:flex gap-3">
+            {homeLinks.map((group) => (
+              <li key={group.label}>
+                <NavDropdown group={group} />
+              </li>
+            ))}
           </ul>
+
+          {/* Login Button */}
+          <Link
+            href="/login"
+            className="transition ease-out self-stretch font-semibold text-teal-950 flex items-center bg-teal-400 group hover:bg-teal-500 hover:shadow rounded-full px-5"
+          >
+            <span className="transition ease-out inline-block group-hover:scale-[1.2]">
+              Login
+            </span>
+          </Link>
+
+          {/* Burger menu (below md) */}
+          <MobileNav groups={homeLinks} />
         </div>
       </nav>
     </header>

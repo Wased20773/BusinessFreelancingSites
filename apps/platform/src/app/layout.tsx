@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   title: "Business Platform",
   description: "Manage your business website content from one dashboard.",
   icons: {
-    icon: "logo.svg"
+    icon: "logo.svg",
   },
 };
 
@@ -38,7 +38,7 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} ${courgette.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">
+      <body className="min-h-full flex flex-col bg-white">
         <MotionProvider>{children}</MotionProvider>
       </body>
     </html>
