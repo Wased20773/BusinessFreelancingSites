@@ -22,7 +22,7 @@ export default function HomePage() {
           <div className="border-b-[0.15rem] border-dashed"></div>
         </div>
 
-        {/* <MenuMiniInterface /> */}
+        <MenuMiniInterface />
 
         {/* Workflow cards */}
         <HowItWorks />
