@@ -29,6 +29,12 @@ export const demoCategory: DemoCategory = {
     { name: "Cappuccino", price: "$4.25", order: 2 },
     { name: "Americano", price: "$3.50", order: 3 },
     { name: "Mocha", price: "$4.75 - $6.00", order: 4 },
+    { name: "Flat White", price: "$4.25", order: 5 },
+    { name: "Caramel Macchiato", price: "$4.95 - $6.25", order: 6 },
+    { name: "Espresso", price: "$2.75 - $3.50", order: 7 },
+    { name: "Chai Latte", price: "$4.50 - $5.75", order: 8 },
+    { name: "Hot Chocolate", price: "$3.75", order: 9 },
+    { name: "Drip Coffee", price: "$2.50 - $3.25", order: 10 },
   ],
   // Left empty on purpose: the preview shows the "no subcategories" state.
   subcategories: [],

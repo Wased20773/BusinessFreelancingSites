@@ -1,0 +1,54 @@
+import Link from "next/link";
+import PlanCard from "@/components/ui/billing/PlanCard";
+import { formatPrice } from "@/lib/billing/formatPrice";
+import { LOCATION_SLOTS, PLANS, type PlanKey } from "@/lib/billing/plans";
+import { getCachedPlanPrices } from "@/lib/billing/prices";
+import type { BillingPricesJson } from "@/types/types";
+
+/*
+ *   The homepage's pricing: every plan from PLANS, with prices from Stripe
+ *   (cached for an hour). Server component, so it can read the prices without
+ *   a login. If Stripe can't be reached, the cards still show, without prices.
+ **/
+export async function PricingSection() {
+  let prices: BillingPricesJson | null = null;
+
+  try {
+    prices = await getCachedPlanPrices();
+  } catch (error) {
+    console.error("Failed to load prices for the homepage:", error);
+  }
+
+  return (
+    <section className="max-w-[1200px] mx-auto px-3" id="pricing">
+      <h2 className="w-fit mx-auto">Pricing</h2>
+      <p className="text-center text-gray-600 mb-5">
+        Start for free. Upgrade when your business needs more.
+      </p>
+
+      <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
+        {(Object.keys(PLANS) as PlanKey[]).map((planKey) => (
+          <PlanCard
+            key={planKey}
+            planKey={planKey}
+            price={planKey === "free" ? null : prices?.tiers[planKey]}
+            action={
+              <Link
+                href="/login"
+                className={`opacity-[0.75] hover:opacity-[1] rounded-xl py-3 mt-5 text-center font-semibold outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-gray-900 ${PLANS[planKey].styles.button}`}
+              >
+                {planKey === "free" ? "Start for free" : "Get started"}
+              </Link>
+            }
+          />
+        ))}
+      </div>
+
+      <p className="text-center text-sm text-gray-600 mt-4">
+        Every business includes {LOCATION_SLOTS.included} location.
+        {prices &&
+          ` Extra locations are a one-time ${formatPrice(prices.locationSlot)} each.`}
+      </p>
+    </section>
+  );
+}

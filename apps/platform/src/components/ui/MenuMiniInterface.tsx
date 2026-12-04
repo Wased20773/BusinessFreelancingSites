@@ -44,7 +44,7 @@ export function MenuMiniInterface() {
       aria-label="Demo of the dashboard's menu page. Nothing here is saved."
       className="mx-auto w-fit"
     >
-      <div className="w-[300px] md:w-[550px] bg-slate-600 grid grid-cols-[auto_minmax(0,1fr)] items-center border border-b-[0] rounded-t-lg">
+      <div className="w-[280px] md:w-[550px] bg-slate-600 grid grid-cols-[auto_minmax(0,1fr)] items-center border border-b-[0] rounded-t-lg">
         {/* Browser Actions (minimize, enlarge, close) */}
         <div className="flex gap-1 ml-2">
           <div className="size-3 bg-red-500 rounded-full cursor-pointer"></div>
@@ -77,9 +77,9 @@ export function MenuMiniInterface() {
         </div>
       </div>
 
-      {/* Mobile: 400×560 shrunk to 300×420 */}
-      <div className="md:hidden w-[300px] h-[420px] overflow-hidden rounded-lg border border-gray-300 shadow-lg bg-white">
-        <div className="w-[400px] h-[560px] origin-top-left scale-75 grid grid-rows-[auto_minmax(0,1fr)]">
+      {/* Mobile: 400×560 shrunk to 280×392 (fits a 320px-wide phone) */}
+      <div className="md:hidden w-[280px] h-[392px] overflow-hidden rounded-b-lg border border-t-[0] border-gray-300 shadow-lg bg-white">
+        <div className="w-[400px] h-[560px] origin-top-left scale-[0.7] grid grid-rows-[auto_minmax(0,1fr)]">
           <MockMobileNavBar />
           <div className="relative min-h-0 overflow-y-auto">
             <MockMenuPage layout="mobile" />
