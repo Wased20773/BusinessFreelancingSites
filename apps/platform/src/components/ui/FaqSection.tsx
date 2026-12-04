@@ -11,7 +11,14 @@ export function FaqSection() {
     <section className="max-w-[800px] w-full mx-auto px-3" id="faq">
       <h2 className="w-fit mx-auto text-center">Frequently Asked Questions</h2>
       <p className="text-center text-gray-600 mb-5">
-        Can&apos;t find your answer? Reach out on the contact page.
+        Can&apos;t find your answer?{" "}
+        <a
+          href="#contact"
+          className="font-semibold text-cyan-700 hover:underline"
+        >
+          Send us a message
+        </a>
+        .
       </p>
 
       <div className="flex flex-col gap-3">
