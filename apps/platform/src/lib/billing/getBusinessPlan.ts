@@ -30,7 +30,7 @@ export async function getBusinessPlan(businessId: string) {
 
   return {
     planKey,
-    limits: PLANS[planKey],
+    limits: PLANS[planKey].limits,
     locationSlots:
       LOCATION_SLOTS.included + (business?._count.slotPurchases ?? 0),
   };

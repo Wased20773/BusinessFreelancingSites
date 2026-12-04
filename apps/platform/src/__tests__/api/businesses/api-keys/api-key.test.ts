@@ -149,19 +149,19 @@ describe("/api/businesses/[businessId]/api-keys/[apiKeyId]", () => {
       mockPrisma.businessApiKey.findFirst.mockResolvedValue(existingKey);
 
       const response = await patchApiKey({
-        allowedOrigins: origins(PLANS.free.maxOriginsPerKey + 1),
+        allowedOrigins: origins(PLANS.free.limits.maxOriginsPerKey + 1),
       });
 
       expect(response.status).toBe(403);
       expect(await response.json()).toEqual({
-        error: `This business's plan allows ${PLANS.free.maxOriginsPerKey} allowed origins per API key. Remove origins to get under the limit before adding new ones.`,
+        error: `This business's plan allows ${PLANS.free.limits.maxOriginsPerKey} allowed origins per API key. Remove origins to get under the limit before adding new ones.`,
         code: "PLAN_LIMIT",
       });
       expect(mockPrisma.businessApiKey.update).not.toHaveBeenCalled();
     });
 
     it("lets a key over the limit (after a lapse) remove origins", async () => {
-      const current = origins(PLANS.free.maxOriginsPerKey + 3);
+      const current = origins(PLANS.free.limits.maxOriginsPerKey + 3);
 
       mockSuccessfulAuthentication();
       mockPrisma.businessApiKey.findFirst.mockResolvedValue({
@@ -182,7 +182,7 @@ describe("/api/businesses/[businessId]/api-keys/[apiKeyId]", () => {
     });
 
     it("blocks a key over the limit from swapping in a new origin", async () => {
-      const current = origins(PLANS.free.maxOriginsPerKey + 1);
+      const current = origins(PLANS.free.limits.maxOriginsPerKey + 1);
 
       mockSuccessfulAuthentication();
       mockPrisma.businessApiKey.findFirst.mockResolvedValue({
@@ -206,7 +206,7 @@ describe("/api/businesses/[businessId]/api-keys/[apiKeyId]", () => {
       mockPrisma.businessApiKey.update.mockResolvedValue({ id: "api-key-123" });
 
       const response = await patchApiKey({
-        allowedOrigins: origins(PLANS.growingBusiness.maxOriginsPerKey),
+        allowedOrigins: origins(PLANS.growingBusiness.limits.maxOriginsPerKey),
       });
 
       expect(response.status).toBe(200);

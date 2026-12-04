@@ -2,7 +2,7 @@
 
 import { openBillingPortal } from "@/lib/api/billing";
 import { formatPrice } from "@/lib/billing/formatPrice";
-import { PLANS_NAMES } from "@/lib/billing/plans";
+import { PLANS } from "@/lib/billing/plans";
 import { formatDateTime } from "@/lib/time/formatDateTime";
 import type { BillingJson, BillingPricesJson } from "@/types/types";
 import axios from "axios";
@@ -79,7 +79,7 @@ export default function CurrentPlanCard({
     if (!isPaid) {
       return (
         <p className="mt-1 text-sm text-gray-600">
-          The {PLANS_NAMES[subscription.tier]} plan ended on {periodEnd}. This
+          The {PLANS[subscription.tier].name} plan ended on {periodEnd}. This
           business is on the Free plan.
         </p>
       );
@@ -140,7 +140,7 @@ export default function CurrentPlanCard({
         <div className="flex flex-wrap items-start justify-between gap-4 border-b-[0.15rem] border-dashed border-gray-300 pb-3">
           <div>
             <h3 className="flex flex-col text-gray-900">
-              {PLANS_NAMES[billing.planKey]}
+              {PLANS[billing.planKey].name}
               {isPaid && subscription && (
                 <span className="ml-2 text-base font-normal text-gray-600">
                   {formatPrice(price.tiers[subscription.tier])}/month

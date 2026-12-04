@@ -238,7 +238,7 @@ describe("/api/businesses/[businessId]/users", () => {
 
     it("returns 403 PLAN_LIMIT when the plan's member limit is reached", async () => {
       mockSuccessfulAuthentication();
-      mockPrisma.businessUser.count.mockResolvedValue(PLANS.free.maxMembers);
+      mockPrisma.businessUser.count.mockResolvedValue(PLANS.free.limits.maxMembers);
 
       const response = await postUser({
         email: "john@example.com",
@@ -247,7 +247,7 @@ describe("/api/businesses/[businessId]/users", () => {
 
       expect(response.status).toBe(403);
       expect(await response.json()).toEqual({
-        error: `This business's plan allows ${PLANS.free.maxMembers} members. Upgrade the plan to add more.`,
+        error: `This business's plan allows ${PLANS.free.limits.maxMembers} members. Upgrade the plan to add more.`,
         code: "PLAN_LIMIT",
       });
 
@@ -262,7 +262,7 @@ describe("/api/businesses/[businessId]/users", () => {
     it("uses the paid tier's higher member limit", async () => {
       mockSuccessfulAuthentication();
       mockBusinessPlan("localBusiness");
-      mockPrisma.businessUser.count.mockResolvedValue(PLANS.free.maxMembers);
+      mockPrisma.businessUser.count.mockResolvedValue(PLANS.free.limits.maxMembers);
       mockPrisma.user.findUnique.mockResolvedValue({ id: "user-456" });
       mockPrisma.businessUser.findFirst.mockResolvedValue(null);
       mockPrisma.role.findFirst.mockResolvedValue({ id: "role-admin" });

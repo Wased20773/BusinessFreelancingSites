@@ -76,7 +76,7 @@ describe("GET /api/businesses/[businessId]/billing", () => {
     expect(response.status).toBe(200);
     expect(await response.json()).toEqual({
       planKey: "familyBusiness",
-      limits: PLANS.familyBusiness,
+      limits: PLANS.familyBusiness.limits,
       usage: { locations: 2, locationSlots: 3, members: 4, apiKeys: 1 },
       selfServeSlotCap: LOCATION_SLOTS.selfServeCap,
       subscription: {

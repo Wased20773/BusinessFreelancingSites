@@ -15,7 +15,7 @@ import { PLANS, type PlanKey } from "@/lib/billing/plans";
 export function mockBusinessPlan(planKey: PlanKey = "free", locationSlots = 1) {
   jest.mocked(getBusinessPlan).mockResolvedValue({
     planKey,
-    limits: PLANS[planKey],
+    limits: PLANS[planKey].limits,
     locationSlots,
   });
 }

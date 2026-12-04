@@ -13,7 +13,7 @@ import {
 } from "@/lib/api/billing";
 import { requestError } from "@/lib/api/requestError";
 import { formatPrice } from "@/lib/billing/formatPrice";
-import { PLANS_NAMES } from "@/lib/billing/plans";
+import { PLANS } from "@/lib/billing/plans";
 import { formatDateTime } from "@/lib/time/formatDateTime";
 import type { AccountBillingJson, BillingPricesJson } from "@/types/types";
 import axios from "axios";
@@ -247,7 +247,7 @@ export default function AccountBillingPage() {
                         </span>
                       </p>
                       <p className="text-sm text-gray-600">
-                        {PLANS_NAMES[subscription.tier]} ·{" "}
+                        {PLANS[subscription.tier].name} ·{" "}
                         {formatPrice(prices.tiers[subscription.tier])}/month
                       </p>
                       <p

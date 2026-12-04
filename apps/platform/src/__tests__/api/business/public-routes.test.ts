@@ -33,7 +33,7 @@ jest.mock("@/lib/prisma", () => ({
 jest.mock("@/lib/billing/getBusinessPlan", () => ({
   getBusinessPlan: async () => ({
     planKey: "free",
-    limits: jest.requireActual("@/lib/billing/plans").PLANS.free,
+    limits: jest.requireActual("@/lib/billing/plans").PLANS.free.limits,
     locationSlots: 1,
   }),
 }));

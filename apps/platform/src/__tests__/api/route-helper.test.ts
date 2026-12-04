@@ -998,7 +998,7 @@ describe("rateLimiterRead", () => {
   function mockPlan(planKey: PlanKey) {
     mockedGetBusinessPlan.mockResolvedValue({
       planKey,
-      limits: PLANS[planKey],
+      limits: PLANS[planKey].limits,
       locationSlots: 1,
     });
   }
@@ -1034,8 +1034,8 @@ describe("rateLimiterRead", () => {
       expect(mockedGetBusinessPlan).toHaveBeenCalledWith("business-123");
       expect(mockedConsumeToken).toHaveBeenCalledWith({
         key: "rate:user:business-123:read",
-        capacity: PLANS[planKey].rateLimit.burst,
-        tokensPerMinute: PLANS[planKey].rateLimit.perMinute,
+        capacity: PLANS[planKey].limits.rateLimit.burst,
+        tokensPerMinute: PLANS[planKey].limits.rateLimit.perMinute,
       });
     },
   );

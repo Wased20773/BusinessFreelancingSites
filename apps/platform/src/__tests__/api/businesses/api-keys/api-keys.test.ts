@@ -142,13 +142,13 @@ describe("/api/businesses/[businessId]/api-keys", () => {
 
     it("returns 403 PLAN_LIMIT when the plan's API key limit is reached", async () => {
       mockSuccessfulAuthentication();
-      mockPrisma.businessApiKey.count.mockResolvedValue(PLANS.free.maxApiKeys);
+      mockPrisma.businessApiKey.count.mockResolvedValue(PLANS.free.limits.maxApiKeys);
 
       const response = await postApiKey({ name: "Production Website" });
 
       expect(response.status).toBe(403);
       expect(await response.json()).toEqual({
-        error: `This business's plan allows ${PLANS.free.maxApiKeys} API keys. Upgrade the plan to add more.`,
+        error: `This business's plan allows ${PLANS.free.limits.maxApiKeys} API keys. Upgrade the plan to add more.`,
         code: "PLAN_LIMIT",
       });
 
@@ -164,7 +164,7 @@ describe("/api/businesses/[businessId]/api-keys", () => {
       mockSuccessfulAuthentication();
 
       const allowedOrigins = Array.from(
-        { length: PLANS.free.maxOriginsPerKey + 1 },
+        { length: PLANS.free.limits.maxOriginsPerKey + 1 },
         (_, index) => `https://site${index}.example.com`,
       );
 
@@ -175,7 +175,7 @@ describe("/api/businesses/[businessId]/api-keys", () => {
 
       expect(response.status).toBe(403);
       expect(await response.json()).toEqual({
-        error: `This business's plan allows ${PLANS.free.maxOriginsPerKey} allowed origins per API key.`,
+        error: `This business's plan allows ${PLANS.free.limits.maxOriginsPerKey} allowed origins per API key.`,
         code: "PLAN_LIMIT",
       });
       expect(mockPrisma.businessApiKey.create).not.toHaveBeenCalled();
@@ -184,7 +184,7 @@ describe("/api/businesses/[businessId]/api-keys", () => {
     it("uses the paid tier's higher API key and origin limits", async () => {
       mockSuccessfulAuthentication();
       mockBusinessPlan("growingBusiness");
-      mockPrisma.businessApiKey.count.mockResolvedValue(PLANS.free.maxApiKeys);
+      mockPrisma.businessApiKey.count.mockResolvedValue(PLANS.free.limits.maxApiKeys);
       mockedGenerateBusinessApiKey.mockReturnValue({
         apiKey: "bp_abc1234-secret",
         keyHash: "hashed-key",
@@ -195,7 +195,7 @@ describe("/api/businesses/[businessId]/api-keys", () => {
       const response = await postApiKey({
         name: "Production Website",
         allowedOrigins: Array.from(
-          { length: PLANS.growingBusiness.maxOriginsPerKey },
+          { length: PLANS.growingBusiness.limits.maxOriginsPerKey },
           (_, index) => `https://site${index}.example.com`,
         ),
       });

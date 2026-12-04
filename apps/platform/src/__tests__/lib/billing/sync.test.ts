@@ -56,10 +56,10 @@ describe("allowSync", () => {
   });
 
   it("every paid plan includes sync and Free does not", () => {
-    expect(PLANS.free.sync).toBe(false);
+    expect(PLANS.free.limits.sync).toBe(false);
 
     for (const planKey of PAID_PLANS) {
-      expect(PLANS[planKey].sync).toBe(true);
+      expect(PLANS[planKey].limits.sync).toBe(true);
     }
   });
 });
