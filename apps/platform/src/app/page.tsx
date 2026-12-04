@@ -3,6 +3,8 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { HomeHero } from "@/components/ui/HomeHero";
 import { MenuMiniInterface } from "@/components/ui/MenuMiniInterface";
+import { HowItWorks } from "@/components/ui/HowItWorks";
+import { FeatureShowcase } from "@/components/ui/FeatureShowcase";
 
 export default function HomePage() {
   return (
@@ -11,7 +13,7 @@ export default function HomePage() {
       <Header />
 
       {/* Main content */}
-      <main>
+      <main className="flex flex-col gap-2">
         {/* Hero */}
         <HomeHero />
 
@@ -20,13 +22,13 @@ export default function HomePage() {
           <div className="border-b-[0.15rem] border-dashed"></div>
         </div>
 
-        <MenuMiniInterface />
+        {/* <MenuMiniInterface /> */}
 
         {/* Workflow cards */}
-        <section className="px-3"></section>
+        <HowItWorks />
 
         {/* Feature section */}
-        <section className="px-3" id="features"></section>
+        <FeatureShowcase />
 
         {/* Contact Section */}
         <section id="contact"></section>

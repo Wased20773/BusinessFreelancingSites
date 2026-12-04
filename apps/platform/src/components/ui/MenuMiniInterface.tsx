@@ -9,9 +9,11 @@ import BurgerButton from "@/components/icons/burger-button.svg";
 import ChevronIconSvg from "@/components/icons/chevron.svg";
 import CreateButtonIcon from "@/components/icons/create-button.svg";
 import EditIcon from "@/components/icons/edit.svg";
+import ExitButtonWhite from "@/components/icons/exit-white.svg";
 import Divider from "@/components/layout/Divider";
 import { demoBusinessName, demoCategory, type DemoItem } from "@/data/demoMenu";
 import "@/components/layout/dashboard/SideBar.css";
+import "@/components/layout/dashboard/MobileNavBar.css";
 
 // A demo of the dashboard's menu page for the homepage, not the real thing.
 // It is built at the dashboard's real size with the same classes the
@@ -42,29 +44,31 @@ export function MenuMiniInterface() {
       aria-label="Demo of the dashboard's menu page. Nothing here is saved."
       className="mx-auto w-fit"
     >
-      <div className="bg-slate-600 grid grid-cols-[auto_1fr] items-center border rounded-t-lg">
+      <div className="w-[300px] md:w-[550px] bg-slate-600 grid grid-cols-[auto_minmax(0,1fr)] items-center border border-b-[0] rounded-t-lg">
         {/* Browser Actions (minimize, enlarge, close) */}
-        <div className="flex gap-1">
+        <div className="flex gap-1 ml-2">
           <div className="size-3 bg-red-500 rounded-full cursor-pointer"></div>
           <div className="size-3 bg-amber-500 rounded-full cursor-pointer"></div>
           <div className="size-3 bg-green-500 rounded-full cursor-pointer"></div>
         </div>
 
         {/* Tabs */}
-        <div className="ml-2 w-fit border px-1 py-0.5 rounded-t-sm border-b-[0] border-slate-500">
+        <div className="ml-2 w-fit px-1 py-0.5 rounded-t-sm bg-slate-800 text-slate-200">
           Menu
         </div>
 
         {/* URL Section */}
-        <div className="col-span-2 border-t border-slate-500 bg-slate-800">
-          <span className="text-slate-400">https://</span>
-          <span className="text-slate-200">business-platform.com</span>
-          <span className="text-slate-400">/menu/hot-drinks</span>
+        <div className="col-span-2 min-w-0 border-t border-slate-500 bg-slate-800 px-2">
+          <div className="bg-slate-700 my-0.75 px-2 rounded-full overflow-x-auto whitespace-nowrap">
+            <span className="text-slate-400">https://</span>
+            <span className="text-slate-200">business-platform.com</span>
+            <span className="text-slate-400">/menu/hot-drinks</span>
+          </div>
         </div>
       </div>
 
       {/* Desktop: 1000×560 shrunk to 550×308 */}
-      <div className="hidden md:block w-[550px] h-[308px] overflow-hidden rounded-b-lg border border-gray-300 shadow-lg bg-white">
+      <div className="hidden md:block w-[550px] h-[308px] overflow-hidden rounded-b-lg border border-t-[0] border-gray-300 shadow-lg bg-white">
         <div className="w-[1000px] h-[560px] origin-top-left scale-[0.55] grid grid-cols-[250px_minmax(0,1fr)]">
           <MockSideBar />
           <div className="relative min-w-0 min-h-0 overflow-y-auto">
@@ -134,14 +138,21 @@ function MockSideBar() {
   );
 }
 
-// Copy of MobileNavBar's top bar (dashboard variant).
+// Copy of MobileNavBar (dashboard variant): the top bar plus the panel the
+// burger button slides in. The panel is absolute, so it covers the nearest
+// transformed ancestor (the scaled 400×560 box), and the outer box's
+// overflow-hidden hides it while it sits off to the left.
 function MockMobileNavBar() {
+  const [isOpen, setIsOpen] = useState(false);
+
   return (
     <div className="flex justify-between items-center gap-1 border-b border-gray-300 bg-gray-50 p-2">
       <button
         type="button"
-        aria-label="Menu (demo)"
+        aria-label="Open dashboard navigation (demo)"
+        aria-expanded={isOpen}
         className={`w-[50px] h-[50px] flex justify-center items-center ${PRESS}`}
+        onClick={() => setIsOpen(true)}
       >
         <Image src={BurgerButton} alt="" width={50} height={50} />
       </button>
@@ -151,6 +162,72 @@ function MockMobileNavBar() {
           {demoBusinessName}
         </span>
         <Image src={Logo} alt="" width={50} height={50} />
+      </div>
+
+      {/* Slides in after clicking the burger button. inert keeps its buttons
+          out of the tab order while it's hidden. */}
+      <div
+        className={["mobile-nav-group z-20", isOpen && "open-nav"]
+          .filter(Boolean)
+          .join(" ")}
+        // The real panel is 100dvh tall (the whole screen); here it should
+        // only fill the demo box.
+        style={{ height: "100%" }}
+        inert={!isOpen}
+      >
+        {/* Header */}
+        <div className="flex justify-between items-center p-3 gap-3">
+          <div className="flex flex-row items-center gap-3">
+            <Image src={Logo} alt="" width={50} height={50} />
+            <span className="font-script text-lg text-gray-100">
+              {demoBusinessName}
+            </span>
+          </div>
+
+          <button
+            type="button"
+            aria-label="Close dashboard navigation (demo)"
+            aria-expanded={isOpen}
+            className={PRESS}
+            onClick={() => setIsOpen(false)}
+          >
+            <Image src={ExitButtonWhite} alt="" width={50} height={50} />
+          </button>
+        </div>
+
+        {/* Navigation */}
+        <div className="min-h-0 overflow-y-auto border-b border-gray-500">
+          <ul>
+            {NAV_LINKS.map((name) => (
+              <li key={name} className="border-t border-gray-300">
+                <button
+                  type="button"
+                  className={[
+                    "mobile-nav-link w-full text-left cursor-pointer",
+                    name === SELECTED_LINK && "selected",
+                  ]
+                    .filter(Boolean)
+                    .join(" ")}
+                  onClick={() => setIsOpen(false)}
+                >
+                  {name}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Go Back */}
+        <div className="p-3">
+          <button
+            type="button"
+            className={`w-full flex items-center justify-center gap-2 px-2 py-2 ${PRESS}`}
+            onClick={() => setIsOpen(false)}
+          >
+            <ArrowIcon direction="left" size={20} theme="dark" />
+            <span className="text-gray-300">Go Back to Workspace</span>
+          </button>
+        </div>
       </div>
     </div>
   );
@@ -283,8 +360,13 @@ function MockReorderControls({
   isLast: boolean;
   onMove: (direction: "up" | "down") => void;
 }) {
+  // A <form autoComplete="off"> (not a div) stops Firefox restoring the
+  // buttons' disabled state on reload (e.g. after a reorder), which made the
+  // page differ from what React expected (a hydration mismatch). Buttons
+  // can't take autoComplete themselves. Both are type="button", so the form
+  // never submits.
   return (
-    <div className="w-fit flex flex-col gap-1">
+    <form autoComplete="off" className="w-fit flex flex-col gap-1">
       <button
         type="button"
         aria-label={`Move ${name} up`}
@@ -303,7 +385,7 @@ function MockReorderControls({
       >
         <ChevronIcon direction="down" size={20} />
       </button>
-    </div>
+    </form>
   );
 }
 

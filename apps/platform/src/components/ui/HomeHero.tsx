@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export function HomeHero() {
   return (
-    <section className="max-w-[1200px] mx-auto  w-full px-3">
+    <section className="max-w-[1200px] mx-auto w-full px-3">
       <div className="text-center">
         <h1 className="!text-3xl !font-normal">
           Manage your business in real time
