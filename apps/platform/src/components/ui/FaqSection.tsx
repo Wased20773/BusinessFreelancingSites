@@ -1,10 +1,9 @@
-import { ChevronDown } from "lucide-react";
 import { faq } from "@/data/faq";
+import { FaqItem } from "./FaqItem";
 
 /*
- *   The homepage's FAQ. Each question is a native <details>, so it opens and
- *   closes without any JavaScript, works with the keyboard, and screen readers
- *   announce it as expandable. The text lives in src/data/faq.ts.
+ *   The homepage's FAQ. Each question is a FaqItem that slides its answer
+ *   open and closed. The text lives in src/data/faq.ts.
  **/
 export function FaqSection() {
   return (
@@ -23,20 +22,11 @@ export function FaqSection() {
 
       <div className="flex flex-col gap-3">
         {faq.map((entry) => (
-          <details
+          <FaqItem
             key={entry.question}
-            className="group rounded-xl border border-gray-200 bg-white shadow-sm open:border-cyan-300"
-          >
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 font-semibold text-gray-900 [&::-webkit-details-marker]:hidden">
-              {entry.question}
-              <ChevronDown
-                aria-hidden="true"
-                className="size-5 shrink-0 text-gray-500 transition-transform group-open:rotate-180"
-              />
-            </summary>
-
-            <p className="px-5 pb-4 text-gray-600">{entry.answer}</p>
-          </details>
+            question={entry.question}
+            answer={entry.answer}
+          />
         ))}
       </div>
     </section>

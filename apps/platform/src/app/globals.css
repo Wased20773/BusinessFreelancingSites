@@ -222,6 +222,9 @@ label:has(input) {
   }
   html {
     @apply font-sans;
+    /* Anchor links (#faq, #pricing...) stop 110px lower, so the sticky
+       Header doesn't cover the heading they jump to. */
+    scroll-padding-top: 120px;
   }
 }
 

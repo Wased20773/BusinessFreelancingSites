@@ -7,6 +7,7 @@ import { PricingSection } from "@/components/ui/PricingSection";
 import { ProblemSection } from "@/components/ui/ProblemSection";
 import { FaqSection } from "@/components/ui/FaqSection";
 import { ContactSection } from "@/components/ui/ContactSection";
+import { FadeIn } from "@/components/motion/FadeIn";
 
 export default function HomePage() {
   return (
@@ -41,7 +42,9 @@ export default function HomePage() {
         </div>
 
         {/* Feature section */}
-        <FeatureShowcase />
+        <FadeIn>
+          <FeatureShowcase />
+        </FadeIn>
 
         <div className="flex flex-col gap-2 my-10">
           <div className="border-b-[0.15rem] border-dashed"></div>
@@ -57,7 +60,9 @@ export default function HomePage() {
         </div>
 
         {/* FAQ */}
-        <FaqSection />
+        <FadeIn>
+          <FaqSection />
+        </FadeIn>
 
         <div className="flex flex-col gap-2 my-10">
           <div className="border-b-[0.15rem] border-dashed"></div>
@@ -65,7 +70,9 @@ export default function HomePage() {
         </div>
 
         {/* Contact Section */}
-        <ContactSection />
+        <FadeIn direction="right" offset={100}>
+          <ContactSection />
+        </FadeIn>
 
         {/* Button to a FULL demo (full navigation with mock data) */}
       </main>

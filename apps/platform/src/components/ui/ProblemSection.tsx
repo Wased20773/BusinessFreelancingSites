@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowDown, CodeXml } from "lucide-react";
 import { newWaySteps, standardSteps, problemCosts } from "@/data/problems";
+import { FadeIn } from "../motion/FadeIn";
 
 /*
  *   The homepage's "why": the loop of texting a developer for every small
@@ -19,33 +20,39 @@ export function ProblemSection() {
       </p>
 
       {/* Before / After */}
-      <div className="grid gap-4 md:grid-cols-2">
-        <StepsCard
-          label="The old way"
-          steps={standardSteps}
-          cardClass="border-slate-300 bg-slate-50"
-          labelClass="text-slate-500"
-          stepClass="bg-white text-slate-600"
-          arrowClass="text-slate-400"
-        />
-        <StepsCard
-          label="With Business Platform"
-          steps={newWaySteps}
-          cardClass="border-cyan-300 bg-cyan-50"
-          labelClass="text-cyan-700"
-          stepClass="bg-white text-cyan-950"
-          arrowClass="text-cyan-500"
-        />
-      </div>
+      <FadeIn>
+        <div className="grid gap-4 md:grid-cols-2">
+          <StepsCard
+            label="The old way"
+            steps={standardSteps}
+            cardClass="border-slate-300 bg-slate-50"
+            labelClass="text-slate-500"
+            stepClass="bg-white text-slate-600"
+            arrowClass="text-slate-400"
+          />
+          <StepsCard
+            label="With Business Platform"
+            steps={newWaySteps}
+            cardClass="border-cyan-300 bg-cyan-50"
+            labelClass="text-cyan-700"
+            stepClass="bg-white text-cyan-950"
+            arrowClass="text-cyan-500"
+          />
+        </div>
+      </FadeIn>
 
-      {/* What the old way costs */}
+      {/* What the standard costs */}
       <ul className="grid gap-4 mt-6 md:grid-cols-3">
         {problemCosts.map((cost) => {
           const Icon = cost.icon;
 
           return (
-            <li
+            <FadeIn
               key={cost.title}
+              as="li"
+              direction="right"
+              offset={150}
+              amount={0.5}
               className="flex flex-col gap-2 rounded-xl border border-gray-200 bg-white p-5 shadow-sm"
             >
               <Icon aria-hidden="true" className="size-8 text-red-400" />
@@ -53,21 +60,25 @@ export function ProblemSection() {
                 {cost.title}
               </h3>
               <p className="text-gray-600">{cost.description}</p>
-            </li>
+            </FadeIn>
           );
         })}
       </ul>
 
       {/* The developer's side */}
-      <div className="flex flex-col gap-3 mt-4 rounded-xl bg-slate-600 p-5 text-slate-200 sm:flex-row sm:items-center">
-        <CodeXml aria-hidden="true" className="size-8 shrink-0" />
-        <p>
-          <span className="font-semibold text-white">And for developers:</span>{" "}
-          No more dropping real work to update a phone number. The business
-          handles its own info through the dashboard, and your site reads it
-          through the API, so you can focus on building.
-        </p>
-      </div>
+      <FadeIn direction="left" offset={150}>
+        <div className="flex flex-col gap-3 mt-4 rounded-xl bg-slate-600 p-5 text-slate-200 sm:flex-row sm:items-center">
+          <CodeXml aria-hidden="true" className="size-8 shrink-0" />
+          <p>
+            <span className="font-semibold text-white">
+              And for developers:
+            </span>{" "}
+            No more dropping real work to update a phone number. The business
+            handles its own info through the dashboard, and your site reads it
+            through the API, so you can focus on building.
+          </p>
+        </div>
+      </FadeIn>
     </section>
   );
 }

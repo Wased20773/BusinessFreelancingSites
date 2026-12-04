@@ -13,6 +13,7 @@ import CreateButtonIcon from "@/components/icons/create-button.svg";
 import EditIcon from "@/components/icons/edit.svg";
 import ExitButtonWhite from "@/components/icons/exit-white.svg";
 import Divider from "@/components/layout/Divider";
+import LoadingBar from "@/components/ui/LoadingBar";
 import { demoBusinessName, demoCategory, type DemoItem } from "@/data/demoMenu";
 import "@/components/layout/dashboard/SideBar.css";
 import "@/components/layout/dashboard/MobileNavBar.css";
@@ -41,15 +42,19 @@ const PRESS = "cursor-pointer transition active:scale-[0.97]";
 
 /*
  *   Animation timing.
- *   - The demo fades and rises in when the page loads.
+ *   - The demo's frame (browser bar, sidebar) fades and rises in when the
+ *     page loads. It can't be clicked until it's fully shown.
+ *   - The page area "loads" like the real dashboard: the LoadingBar runs
+ *     for LOADING_MS, then the menu page appears with the demo data.
  *   - Then it shows itself off once: it scrolls to the items, "presses" one
  *     item's up arrow, and the item slides up. It stops the moment the
  *     visitor touches, scrolls, or types in the demo, and never runs with the
- *     system "reduce motion" setting on.
+ *     system "reduce motion" setting on (which also skips the loading).
  **/
-const FADE_IN = { delay: 3, duration: 1 };
+const FADE_IN = { delay: 0.3, duration: 0.6 };
+const LOADING_MS = 3000; // while the heading types out
 const AUTO_DEMO = {
-  startAfterMs: 5500, // after the fade-in, so visitors see the demo first
+  startAfterMs: 2000, // after the menu page appears, so visitors see it first
   scrollPauseMs: 1000, // time for the demo to scroll to the items
   pressPauseMs: 350, // the arrow's "press" before the item moves
   itemIndex: 1, // which item moves up (the second one, Cappuccino)
@@ -58,16 +63,34 @@ const MOVE = { duration: 350, easing: "cubic-bezier(0.4, 0, 0.2, 1)" };
 const HIGHLIGHT = "rgb(207 250 254)"; // Tailwind cyan-100
 
 export function MenuMiniInterface() {
+  const prefersReducedMotion = useReducedMotion();
+  // inert until the fade-in ends: while it's see-through it can't be clicked
+  // or tabbed into.
+  const [isShown, setIsShown] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
+  const showPage = !isLoading || Boolean(prefersReducedMotion);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => setIsLoading(false), LOADING_MS);
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  // What the page area shows: the app's LoadingBar, then the menu page.
+  const page = (layout: Layout) =>
+    showPage ? <MockMenuPage layout={layout} /> : <LoadingBar />;
+
   return (
     <motion.div
       role="group"
       aria-label="Demo of the dashboard's menu page. Nothing here is saved."
       className="mx-auto w-fit"
       data-demo-root
+      inert={!isShown}
       // MotionProvider skips the rise (keeps the fade) for "reduce motion".
       initial={{ opacity: 0, y: 24 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ ...FADE_IN, ease: "easeOut" }}
+      onAnimationComplete={() => setIsShown(true)}
     >
       <div className="w-[280px] md:w-[550px] bg-slate-600 grid grid-cols-[auto_minmax(0,1fr)] items-center border border-b-[0] rounded-t-lg">
         {/* Browser Actions (minimize, enlarge, close) */}
@@ -99,8 +122,9 @@ export function MenuMiniInterface() {
           <div
             className="relative min-w-0 min-h-0 overflow-y-auto"
             data-demo-scroll
+            aria-busy={!showPage}
           >
-            <MockMenuPage layout="desktop" />
+            {page("desktop")}
           </div>
         </div>
       </div>
@@ -109,8 +133,12 @@ export function MenuMiniInterface() {
       <div className="md:hidden w-[280px] h-[392px] overflow-hidden rounded-b-lg border border-t-[0] border-gray-300 shadow-lg bg-white">
         <div className="w-[400px] h-[560px] origin-top-left scale-[0.7] grid grid-rows-[auto_minmax(0,1fr)]">
           <MockMobileNavBar />
-          <div className="relative min-h-0 overflow-y-auto" data-demo-scroll>
-            <MockMenuPage layout="mobile" />
+          <div
+            className="relative min-h-0 overflow-y-auto"
+            data-demo-scroll
+            aria-busy={!showPage}
+          >
+            {page("mobile")}
           </div>
         </div>
       </div>

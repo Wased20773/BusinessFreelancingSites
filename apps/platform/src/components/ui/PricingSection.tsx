@@ -4,6 +4,7 @@ import { formatPrice } from "@/lib/billing/formatPrice";
 import { LOCATION_SLOTS, PLANS, type PlanKey } from "@/lib/billing/plans";
 import { getCachedPlanPrices } from "@/lib/billing/prices";
 import type { BillingPricesJson } from "@/types/types";
+import { FadeIn } from "../motion/FadeIn";
 
 /*
  *   The homepage's pricing: every plan from PLANS, with prices from Stripe
@@ -28,27 +29,31 @@ export async function PricingSection() {
 
       <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
         {(Object.keys(PLANS) as PlanKey[]).map((planKey) => (
-          <PlanCard
-            key={planKey}
-            planKey={planKey}
-            price={planKey === "free" ? null : prices?.tiers[planKey]}
-            action={
-              <Link
-                href="/login"
-                className={`opacity-[0.75] hover:opacity-[1] rounded-xl py-3 mt-5 text-center font-semibold outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-gray-900 ${PLANS[planKey].styles.button}`}
-              >
-                {planKey === "free" ? "Start for free" : "Get started"}
-              </Link>
-            }
-          />
+          // "grid" makes the card inside fill this grid item's full height.
+          <FadeIn key={planKey} className="grid">
+            <PlanCard
+              planKey={planKey}
+              price={planKey === "free" ? null : prices?.tiers[planKey]}
+              action={
+                <Link
+                  href="/login"
+                  className={`opacity-[0.75] hover:opacity-[1] rounded-xl py-3 mt-5 text-center font-semibold outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-gray-900 ${PLANS[planKey].styles.button}`}
+                >
+                  {planKey === "free" ? "Start for free" : "Get started"}
+                </Link>
+              }
+            />
+          </FadeIn>
         ))}
       </div>
 
-      <p className="text-center text-sm text-gray-600 mt-4">
-        Every business includes {LOCATION_SLOTS.included} location.
-        {prices &&
-          ` Extra locations are a one-time ${formatPrice(prices.locationSlot)} each.`}
-      </p>
+      <FadeIn>
+        <p className="text-center text-sm text-gray-600 mt-4">
+          Every business includes {LOCATION_SLOTS.included} location.
+          {prices &&
+            ` Extra locations are a one-time ${formatPrice(prices.locationSlot)} each.`}
+        </p>
+      </FadeIn>
     </section>
   );
 }
