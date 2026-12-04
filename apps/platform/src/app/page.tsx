@@ -1,4 +1,3 @@
-import Logo from "../../public/logo.svg";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { HomeHero } from "@/components/ui/HomeHero";
@@ -7,6 +6,7 @@ import { FeatureShowcase } from "@/components/ui/FeatureShowcase";
 import { PricingSection } from "@/components/ui/PricingSection";
 import { ProblemSection } from "@/components/ui/ProblemSection";
 import { FaqSection } from "@/components/ui/FaqSection";
+import { ContactSection } from "@/components/ui/ContactSection";
 
 export default function HomePage() {
   return (
@@ -59,14 +59,19 @@ export default function HomePage() {
         {/* FAQ */}
         <FaqSection />
 
+        <div className="flex flex-col gap-2 my-10">
+          <div className="border-b-[0.15rem] border-dashed"></div>
+          <div className="border-b-[0.15rem] border-dashed"></div>
+        </div>
+
         {/* Contact Section */}
-        <section id="contact"></section>
+        <ContactSection />
 
         {/* Button to a FULL demo (full navigation with mock data) */}
       </main>
 
       {/* Footer */}
-      {/* <Footer /> */}
+      <Footer />
     </>
   );
 }
