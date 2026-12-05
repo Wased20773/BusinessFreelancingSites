@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { ArrowDown, CodeXml } from "lucide-react";
 import { newWaySteps, standardSteps, problemCosts } from "@/data/problems";
 import { FadeIn } from "../motion/FadeIn";
