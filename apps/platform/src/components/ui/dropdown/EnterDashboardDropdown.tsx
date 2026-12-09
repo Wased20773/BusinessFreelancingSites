@@ -136,7 +136,7 @@ export default function EnterDashboardDropdown({
         <DropdownMenuTrigger asChild>
           <Button
             data-tour="location-selector"
-            variant={"outline"}
+            variant="nav"
             type="button"
             className="md:mx-3 md:my-2"
           >

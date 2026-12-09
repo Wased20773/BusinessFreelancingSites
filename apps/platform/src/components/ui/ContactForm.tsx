@@ -13,7 +13,7 @@ import {
 type Status = "idle" | "sending" | "sent" | "error";
 
 const INPUT_CLASS =
-  "w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-gray-900 outline-none focus-visible:border-cyan-500 focus-visible:ring-2 focus-visible:ring-cyan-200 aria-[invalid=true]:border-red-400";
+  "w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-gray-900 outline-none focus-visible:border-input-focus-border focus-visible:ring-2 focus-visible:ring-input-focus-ring aria-[invalid=true]:border-red-400";
 
 /*
  *   The homepage contact form. Checks the fields with the same rules as
@@ -86,7 +86,7 @@ export default function ContactForm() {
         <p className="text-lg font-semibold text-gray-900">
           Thanks! Your message is on its way.
         </p>
-        <p className="text-gray-600">
+        <p className="text-muted-foreground">
           We&apos;ll reply to the email you gave us.
         </p>
         <button
@@ -191,7 +191,7 @@ export default function ContactForm() {
       <button
         type="submit"
         disabled={isSending}
-        className="w-full cursor-pointer rounded-lg bg-teal-400 px-6 py-3 font-semibold text-teal-950 transition-colors hover:bg-teal-500 disabled:cursor-not-allowed disabled:opacity-60 sm:w-fit sm:self-end"
+        className="w-full cursor-pointer rounded-lg bg-primary px-6 py-3 font-semibold text-primary-foreground transition-colors hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60 sm:w-fit sm:self-end"
       >
         {isSending ? "Sending..." : "Send message"}
       </button>

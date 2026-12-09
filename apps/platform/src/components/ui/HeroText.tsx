@@ -121,7 +121,7 @@ export function HeroText() {
       >
         <Link
           href="/login"
-          className="block w-fit rounded-lg px-6 py-3 bg-teal-400 text-teal-950 font-semibold hover:bg-teal-500 transition-colors"
+          className="block w-fit rounded-lg px-6 py-3 bg-login-button text-login-button-foreground font-semibold hover:bg-login-button-hover transition-colors"
         >
           Get Started
         </Link>

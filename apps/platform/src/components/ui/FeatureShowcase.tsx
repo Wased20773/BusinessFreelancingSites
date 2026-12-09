@@ -17,11 +17,11 @@ export function FeatureShowcase() {
               {/* Icon */}
               <feature.icon
                 aria-hidden="true"
-                className="size-[35px] text-cyan-800"
+                className="size-[35px] text-feature-heading"
               />
 
               {/* Heading */}
-              <h3 className="text-cyan-800">{feature.name}</h3>
+              <h3 className="text-feature-heading">{feature.name}</h3>
 
               {/* Body */}
               <p>{feature.description}</p>

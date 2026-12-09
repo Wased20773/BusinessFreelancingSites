@@ -30,7 +30,7 @@ export default function MobileNavBar({
   if (!setIsOpen) return <p>setIsOpen does not exist.</p>;
 
   return (
-    <header className="md:hidden flex justify-between items-center gap-1 border-b border-gray-300 bg-gray-50 p-2 z-20">
+    <header className="md:hidden flex justify-between items-center gap-1 border-b border-nav-border bg-nav-background p-2 z-20">
       {/* Burger Button */}
       <button
         className="cursor-pointer w-[50px] h-[50px] flex justify-center items-center"

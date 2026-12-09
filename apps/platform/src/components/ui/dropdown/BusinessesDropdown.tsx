@@ -42,6 +42,7 @@ type BusinessesDropdownProps = {
     | "secondary"
     | "ghost"
     | "destructive"
+    | "nav"
     | null
     | undefined;
   onNavigate?: (href: string) => void;
@@ -49,7 +50,7 @@ type BusinessesDropdownProps = {
 
 export default function BusinessesDropdown({
   businesses,
-  variant = "outline",
+  variant = "nav",
   onNavigate,
 }: BusinessesDropdownProps) {
   const [isCreatingBusiness, setIsCreatingBusiness] = useState<boolean>(false);

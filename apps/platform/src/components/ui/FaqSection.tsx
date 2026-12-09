@@ -9,7 +9,7 @@ export function FaqSection() {
   return (
     <section className="max-w-[800px] w-full mx-auto px-3" id="faq">
       <h2 className="w-fit mx-auto text-center">Frequently Asked Questions</h2>
-      <p className="text-center text-gray-600 mb-5">
+      <p className="text-center text-muted-foreground mb-5">
         Can&apos;t find your answer?{" "}
         <a
           href="#contact"

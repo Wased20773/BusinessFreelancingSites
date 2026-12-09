@@ -10,6 +10,9 @@ export type PlanLimits = {
   sync: boolean;
 };
 
+// Theme class names only: the colors live in the Plan Card Sets in
+// app/globals.css. Write each class out in full (no `bg-plan-${key}`), or
+// Tailwind won't create it.
 export type PlanStyles = {
   card: string;
   title: string;
@@ -31,10 +34,10 @@ export const PLANS: Record<PlanKey, Plan> = {
     name: "Free",
     description: "For trying things out and small personal projects.",
     styles: {
-      card: "border-gray-200 bg-white",
-      title: "text-slate-800",
-      current: "ring-2 ring-slate-400",
-      button: "bg-gray-400 text-slate-900",
+      card: "border-plan-free-border bg-plan-free",
+      title: "text-plan-free-title",
+      current: "ring-2 ring-plan-free-ring",
+      button: "bg-plan-free-button text-plan-free-button-foreground",
       tilt: "hover:-rotate-1",
     },
     limits: {
@@ -50,10 +53,11 @@ export const PLANS: Record<PlanKey, Plan> = {
     description:
       "For family-owned businesses with a small team running one website.",
     styles: {
-      card: "border-emerald-300 bg-emerald-200/40",
-      title: "text-emerald-800",
-      current: "ring-2 ring-emerald-500",
-      button: "bg-emerald-400 text-emerald-900",
+      card: "border-plan-family-business-border bg-plan-family-business",
+      title: "text-plan-family-business-title",
+      current: "ring-2 ring-plan-family-business-ring",
+      button:
+        "bg-plan-family-business-button text-plan-family-business-button-foreground",
       tilt: "hover:rotate-1",
     },
     limits: {
@@ -69,10 +73,11 @@ export const PLANS: Record<PlanKey, Plan> = {
     description:
       "For established local businesses with a bigger team and several sites or apps using the API.",
     styles: {
-      card: "border-sky-300 bg-sky-200/40",
-      title: "text-sky-800",
-      current: "ring-2 ring-sky-500",
-      button: "bg-sky-400 text-sky-900",
+      card: "border-plan-local-business-border bg-plan-local-business",
+      title: "text-plan-local-business-title",
+      current: "ring-2 ring-plan-local-business-ring",
+      button:
+        "bg-plan-local-business-button text-plan-local-business-button-foreground",
       tilt: "hover:-rotate-1",
     },
     limits: {
@@ -88,10 +93,11 @@ export const PLANS: Record<PlanKey, Plan> = {
     description:
       "Our highest limits, for businesses that are scaling: large teams, many integrations, heavy traffic.",
     styles: {
-      card: "border-violet-300 bg-violet-200/40",
-      title: "text-violet-800",
-      current: "ring-2 ring-violet-500",
-      button: "bg-violet-400 text-violet-900",
+      card: "border-plan-growing-business-border bg-plan-growing-business",
+      title: "text-plan-growing-business-title",
+      current: "ring-2 ring-plan-growing-business-ring",
+      button:
+        "bg-plan-growing-business-button text-plan-growing-business-button-foreground",
       tilt: "hover:rotate-1",
     },
     limits: {

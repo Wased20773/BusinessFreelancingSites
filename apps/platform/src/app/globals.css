@@ -4,52 +4,444 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* ################################ */
+/* ##### Default Mode (light) ##### */
+/* ################################ */
 :root {
-  --blue-500: oklch(70.7% 0.165 254.624);
+  /* ### Custome Pallet Colors (Tailwind CSS) ### */
   --blue-100: oklch(95.1% 0.026 236.824);
+  --blue-500: oklch(70.7% 0.165 254.624);
   --zinc-100: oklch(96.7% 0.001 286.375);
-  --gray-900: oklch(21% 0.034 264.665);
-  --gray-500: oklch(55.1% 0.027 264.364);
-  --gray-300: oklch(87.2% 0.01 258.338);
-  --gray-100: oklch(92.8% 0.006 264.531);
   --gray-50: oklch(98.5% 0.002 247.839);
+  --gray-100: oklch(92.8% 0.006 264.531);
+  --gray-200: oklch(92.8% 0.006 264.531);
+  --gray-300: oklch(87.2% 0.01 258.338);
+  --gray-400: oklch(70.7% 0.022 261.325);
+  --gray-500: oklch(55.1% 0.027 264.364);
+  --gray-600: oklch(44.6% 0.03 256.802);
+  --gray-800: oklch(27.8% 0.033 256.848);
+  --gray-900: oklch(21% 0.034 264.665);
+  --stone-800: oklch(26.8% 0.007 34.298);
+  --stone-900: oklch(21.6% 0.006 56.043);
+  --cyan-50: oklch(98.4% 0.019 200.873);
+  --cyan-200: oklch(91.7% 0.08 205.041);
+  --cyan-300: oklch(86.5% 0.127 207.078);
+  --cyan-400: oklch(78.9% 0.154 211.53);
+  --cyan-500: oklch(71.5% 0.143 215.221);
+  --cyan-600: oklch(60.9% 0.126 221.723);
+  --cyan-700: oklch(52% 0.105 223.128);
+  --cyan-800: oklch(45% 0.085 224.283);
+  --cyan-950: oklch(30.2% 0.056 229.695);
+  --emerald-200: oklch(90.5% 0.093 164.15);
+  --emerald-300: oklch(84.5% 0.143 164.978);
+  --emerald-400: oklch(76.5% 0.177 163.223);
+  --emerald-500: oklch(69.6% 0.17 162.48);
+  --emerald-800: oklch(43.2% 0.095 166.913);
+  --emerald-900: oklch(37.8% 0.077 168.94);
+  --emerald-950: oklch(26.2% 0.051 172.552);
+  --sky-200: oklch(90.1% 0.058 230.902);
+  --sky-300: oklch(82.8% 0.111 230.318);
+  --sky-400: oklch(74.6% 0.16 232.661);
+  --sky-500: oklch(68.5% 0.169 237.323);
+  --sky-800: oklch(44.3% 0.11 240.79);
+  --sky-900: oklch(39.1% 0.09 240.876);
+  --violet-200: oklch(89.4% 0.057 293.283);
+  --violet-300: oklch(81.1% 0.111 293.571);
+  --violet-400: oklch(70.2% 0.183 293.541);
+  --violet-500: oklch(60.6% 0.25 292.717);
+  --violet-800: oklch(43.2% 0.232 292.759);
+  --violet-900: oklch(38% 0.189 293.745);
+  --white: oklch(100% 0 0);
+  --red-400: oklch(70.4% 0.191 22.216);
+  --red-500: oklch(63.7% 0.237 25.331);
+  --slate-50: oklch(98.4% 0.003 247.858);
+  --slate-100: oklch(96.8% 0.007 247.896);
+  --slate-200: oklch(92.9% 0.013 255.508);
+  --slate-300: oklch(86.9% 0.022 252.894);
+  --slate-400: oklch(70.4% 0.04 256.788);
+  --slate-500: oklch(55.4% 0.046 257.417);
+  --slate-600: oklch(44.6% 0.043 257.281);
+  --slate-700: oklch(37.2% 0.044 257.287);
+  --slate-800: oklch(27.9% 0.041 260.031);
+  --slate-900: oklch(20.8% 0.042 265.755);
+
+  /* ### Background ### */
   --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
+  --muted: oklch(0.97 0 0);
+
+  /* ### Foreground ### */
+  --foreground: var(--gray-900);
+  --muted-foreground: var(--gray-600);
+
+  /* Feature Heading (Homepage) */
+  --feature-heading: var(--cyan-800);
+
+  /* ### Navigation ### */
+  --nav-background: var(--gray-50);
+  --nav-border: var(--gray-300);
+  --nav-item-background: var(--gray-100);
+  --nav-item-background-hover: var(--gray-300);
+
+  /* ### Cards ### */
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
   --accent: oklch(0.97 0 0);
   --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
+
+  /* ### Problem Card Set (Homepage) ### */
+  --problem-card: var(--white);
+  --problem-card-border: var(--gray-200);
+  --problem-card-icon: var(--red-400);
+  --problem-card-foreground: var(--gray-900);
+  --problem-card-muted-foreground: var(--gray-600);
+
+  /* ### Old Way Card Set (Homepage) ### */
+  --old-way-card: var(--slate-50);
+  --old-way-card-border: var(--slate-300);
+  --old-way-label: var(--slate-500);
+  --old-way-step: var(--white);
+  --old-way-step-foreground: var(--slate-600);
+  --old-way-arrow: var(--slate-400);
+
+  /* ### New Way Card Set (Homepage) ### */
+  --new-way-card: var(--cyan-50);
+  --new-way-card-border: var(--cyan-300);
+  --new-way-label: var(--cyan-700);
+  --new-way-step: var(--white);
+  --new-way-step-foreground: var(--cyan-950);
+  --new-way-arrow: var(--cyan-500);
+
+  /* ### Developer Card Set (Homepage) ### */
+  --developer-card: var(--slate-600);
+  --developer-card-title: var(--white);
+  --developer-card-foreground: var(--slate-300);
+
+  /* ### Plan Card Sets (Homepage + Workspace billing) ### */
+  /* Used through PLANS[plan].styles in lib/billing/plans.ts */
+  /* Free */
+  --plan-free: var(--white);
+  --plan-free-border: var(--gray-200);
+  --plan-free-title: var(--slate-800);
+  --plan-free-ring: var(--slate-400);
+  --plan-free-button: var(--gray-400);
+  --plan-free-button-foreground: var(--slate-900);
+
+  /* Family Business */
+  --plan-family-business: color-mix(
+    in oklab,
+    var(--emerald-200) 40%,
+    transparent
+  );
+  --plan-family-business-border: var(--emerald-300);
+  --plan-family-business-title: var(--emerald-800);
+  --plan-family-business-ring: var(--emerald-500);
+  --plan-family-business-button: var(--emerald-400);
+  --plan-family-business-button-foreground: var(--emerald-900);
+
+  /* Local Business */
+  --plan-local-business: color-mix(in oklab, var(--sky-200) 40%, transparent);
+  --plan-local-business-border: var(--sky-300);
+  --plan-local-business-title: var(--sky-800);
+  --plan-local-business-ring: var(--sky-500);
+  --plan-local-business-button: var(--sky-400);
+  --plan-local-business-button-foreground: var(--sky-900);
+
+  /* Growing Business */
+  --plan-growing-business: color-mix(
+    in oklab,
+    var(--violet-200) 40%,
+    transparent
+  );
+  --plan-growing-business-border: var(--violet-300);
+  --plan-growing-business-title: var(--violet-800);
+  --plan-growing-business-ring: var(--violet-500);
+  --plan-growing-business-button: var(--violet-400);
+  --plan-growing-business-button-foreground: var(--violet-900);
+
+  /* ### Check Include Set (CheckInclude.tsx) ### */
+  --check-included: var(--sky-400);
+  --check-included-border: var(--sky-500);
+  --check-not-included: var(--red-400);
+  --check-not-included-border: var(--red-500);
+  --check-unchanged: var(--gray-300);
+  --check-unchanged-border: var(--gray-400);
+  --check-icon: var(--white);
+
+  /* ### FAQ Item Set (Homepage) ### */
+  --faq-item: var(--white);
+  --faq-item-border: var(--gray-200);
+  --faq-item-border-open: var(--cyan-300);
+  --faq-item-icon: var(--gray-500);
+  --faq-item-icon-open: var(--cyan-600);
+
+  /* ### Forms ### */
   --input: oklch(0.922 0 0);
+  --input-focus-border: var(--cyan-500);
+  --input-focus-ring: var(--cyan-200);
   --ring: oklch(0.708 0 0);
+
+  /* ### Footer ### */
+  --footer-background: var(--gray-50);
+  --footer-border: var(--gray-300);
+  --footer-divider: var(--gray-200);
+
+  /* ### Demo Browser ### */
+  --demo-browser-frame: var(--slate-200);
+  --demo-browser-toolbar: var(--white);
+  --demo-browser-border: var(--slate-300);
+  --demo-browser-url: var(--slate-100);
+  --demo-browser-foreground: var(--slate-900);
+  --demo-browser-muted-foreground: var(--slate-500);
+
+  /* ### Buttons ### */
+  --primary: var(--cyan-400);
+  --primary-hover: var(--cyan-500);
+  --primary-foreground: var(--cyan-950);
+
+  /* Login Button Set */
+  --login-button: var(--emerald-400);
+  --login-button-hover: var(--emerald-500);
+  --login-button-foreground: var(--emerald-950);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+
+  /* ### Borders ### */
+  --border: oklch(0.922 0 0);
+  --radius: 0.625rem;
+
+  /* ### Charts ### */
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+}
+
+/* ##################### */
+/* ##### Dark Mode ##### */
+/* ##################### */
+.dark {
+  /* ### Background ### */
+  --background: var(--gray-900);
+  --muted: oklch(0.269 0 0);
+
+  /* ### Foreground ### */
+  --foreground: var(--gray-300);
+  --muted-foreground: var(--gray-500);
+
+  /* ### Navigation ### */
+
+  /* ### Cards ### */
+  --card: oklch(83.75% 0.0022 14.815);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+
+  /* ### Forms ### */
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+
+  /* ### Footer ### */
+
+  /* ### Demo Browser ### */
+  --demo-browser-frame: var(--slate-600);
+  --demo-browser-toolbar: var(--slate-800);
+  --demo-browser-border: var(--slate-500);
+  --demo-browser-url: var(--slate-700);
+  --demo-browser-foreground: var(--slate-200);
+  --demo-browser-muted-foreground: var(--slate-400);
+
+  /* ### Buttons ### */
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+
+  /* ### Borders ### */
+  --border: oklch(1 0 0 / 10%);
+
+  /* ### Charts ### */
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+}
+
+@theme inline {
+  /* Geist and Geist Mono, loaded with next/font in app/layout.tsx */
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+
+  /* Courgette, for the business name in the sidebar and nav bars */
+  --font-script: var(--font-courgette);
+  --font-heading: var(--font-geist-sans);
+
+  /* ### Background ### */
+  --color-background: var(--background);
+  --color-muted: var(--muted);
+
+  /* ### Foreground ### */
+  --color-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-feature-heading: var(--feature-heading);
+
+  /* ### Navigation ### */
+  --color-nav-background: var(--nav-background);
+  --color-nav-border: var(--nav-border);
+  --color-nav-item-background: var(--nav-item-background);
+  --color-nav-item-background-hover: var(--nav-item-background-hover);
+
+  /* ### Cards ### */
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-problem-card: var(--problem-card);
+  --color-problem-card-border: var(--problem-card-border);
+  --color-problem-card-icon: var(--problem-card-icon);
+  --color-problem-card-foreground: var(--problem-card-foreground);
+  --color-problem-card-muted-foreground: var(--problem-card-muted-foreground);
+  --color-old-way-card: var(--old-way-card);
+  --color-old-way-card-border: var(--old-way-card-border);
+  --color-old-way-label: var(--old-way-label);
+  --color-old-way-step: var(--old-way-step);
+  --color-old-way-step-foreground: var(--old-way-step-foreground);
+  --color-old-way-arrow: var(--old-way-arrow);
+  --color-new-way-card: var(--new-way-card);
+  --color-new-way-card-border: var(--new-way-card-border);
+  --color-new-way-label: var(--new-way-label);
+  --color-new-way-step: var(--new-way-step);
+  --color-new-way-step-foreground: var(--new-way-step-foreground);
+  --color-new-way-arrow: var(--new-way-arrow);
+  --color-developer-card: var(--developer-card);
+  --color-developer-card-title: var(--developer-card-title);
+  --color-developer-card-foreground: var(--developer-card-foreground);
+
+  /* Plan Card Sets */
+  --color-plan-free: var(--plan-free);
+  --color-plan-free-border: var(--plan-free-border);
+  --color-plan-free-title: var(--plan-free-title);
+  --color-plan-free-ring: var(--plan-free-ring);
+  --color-plan-free-button: var(--plan-free-button);
+  --color-plan-free-button-foreground: var(--plan-free-button-foreground);
+  --color-plan-family-business: var(--plan-family-business);
+  --color-plan-family-business-border: var(--plan-family-business-border);
+  --color-plan-family-business-title: var(--plan-family-business-title);
+  --color-plan-family-business-ring: var(--plan-family-business-ring);
+  --color-plan-family-business-button: var(--plan-family-business-button);
+  --color-plan-family-business-button-foreground: var(
+    --plan-family-business-button-foreground
+  );
+  --color-plan-local-business: var(--plan-local-business);
+  --color-plan-local-business-border: var(--plan-local-business-border);
+  --color-plan-local-business-title: var(--plan-local-business-title);
+  --color-plan-local-business-ring: var(--plan-local-business-ring);
+  --color-plan-local-business-button: var(--plan-local-business-button);
+  --color-plan-local-business-button-foreground: var(
+    --plan-local-business-button-foreground
+  );
+  --color-plan-growing-business: var(--plan-growing-business);
+  --color-plan-growing-business-border: var(--plan-growing-business-border);
+  --color-plan-growing-business-title: var(--plan-growing-business-title);
+  --color-plan-growing-business-ring: var(--plan-growing-business-ring);
+  --color-plan-growing-business-button: var(--plan-growing-business-button);
+  --color-plan-growing-business-button-foreground: var(
+    --plan-growing-business-button-foreground
+  );
+
+  /* Check Include Set */
+  --color-check-included: var(--check-included);
+  --color-check-included-border: var(--check-included-border);
+  --color-check-not-included: var(--check-not-included);
+  --color-check-not-included-border: var(--check-not-included-border);
+  --color-check-unchanged: var(--check-unchanged);
+  --color-check-unchanged-border: var(--check-unchanged-border);
+  --color-check-icon: var(--check-icon);
+
+  /* FAQ Item Set */
+  --color-faq-item: var(--faq-item);
+  --color-faq-item-border: var(--faq-item-border);
+  --color-faq-item-border-open: var(--faq-item-border-open);
+  --color-faq-item-icon: var(--faq-item-icon);
+  --color-faq-item-icon-open: var(--faq-item-icon-open);
+
+  /* ### Forms ### */
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-input-focus-border: var(--input-focus-border);
+  --color-input-focus-ring: var(--input-focus-ring);
+
+  /* ### Footer ### */
+  --color-footer-background: var(--footer-background);
+  --color-footer-border: var(--footer-border);
+  --color-footer-divider: var(--footer-divider);
+
+  /* ### Demo Browser ### */
+  --color-demo-browser-frame: var(--demo-browser-frame);
+  --color-demo-browser-toolbar: var(--demo-browser-toolbar);
+  --color-demo-browser-border: var(--demo-browser-border);
+  --color-demo-browser-url: var(--demo-browser-url);
+  --color-demo-browser-foreground: var(--demo-browser-foreground);
+  --color-demo-browser-muted-foreground: var(--demo-browser-muted-foreground);
+
+  /* ### Buttons ### */
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-login-button: var(--login-button);
+  --color-login-button-hover: var(--login-button-hover);
+  --color-login-button-foreground: var(--login-button-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-destructive: var(--destructive);
+
+  /* ### Borders ### */
+  --color-border: var(--border);
+
+  /* ### Charts ### */
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  /* Border Radius */
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+    /* Anchor links (#faq, #pricing...) stop 120px lower, so the sticky
+       Header doesn't cover the heading they jump to. */
+    scroll-padding-top: 120px;
+  }
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: var(--zinc-100);
+  background-color: var(--background);
 
   /* Dotted Background */
   /* background-image: radial-gradient(#f2f2f2 2px, transparent 1px); */
@@ -130,102 +522,6 @@ label:not(:has(input)) {
 /* typically a checkbox */
 label:has(input) {
   width: fit-content;
-}
-
-@theme inline {
-  /* Geist and Geist Mono, loaded with next/font in app/layout.tsx */
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-  /* Courgette, for the business name in the sidebars */
-  --font-script: var(--font-courgette);
-  --font-heading: var(--font-geist-sans);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
-  --color-ring: var(--ring);
-  --color-input: var(--input);
-  --color-border: var(--border);
-  --color-destructive: var(--destructive);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-muted: var(--muted);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-primary: var(--primary);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
-  --color-card: var(--card);
-  --color-foreground: var(--foreground);
-  --color-background: var(--background);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
-}
-
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
-}
-
-@layer base {
-  * {
-    @apply border-border outline-ring/50;
-  }
-  body {
-    @apply bg-background text-foreground;
-  }
-  html {
-    @apply font-sans;
-    /* Anchor links (#faq, #pricing...) stop 110px lower, so the sticky
-       Header doesn't cover the heading they jump to. */
-    scroll-padding-top: 120px;
-  }
 }
 
 /* Loading Bar */

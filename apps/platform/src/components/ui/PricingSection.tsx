@@ -23,7 +23,7 @@ export async function PricingSection() {
   return (
     <section className="max-w-[1200px] mx-auto px-3" id="pricing">
       <h2 className="w-fit mx-auto">Pricing</h2>
-      <p className="text-center text-gray-600 mb-5">
+      <p className="text-center text-muted-foreground mb-5">
         Start for free. Upgrade when your business needs more.
       </p>
 
@@ -48,7 +48,7 @@ export async function PricingSection() {
       </div>
 
       <FadeIn>
-        <p className="text-center text-sm text-gray-600 mt-4">
+        <p className="text-center text-sm text-muted-foreground mt-4">
           Every business includes {LOCATION_SLOTS.included} location.
           {prices &&
             ` Extra locations are a one-time ${formatPrice(prices.locationSlot)} each.`}

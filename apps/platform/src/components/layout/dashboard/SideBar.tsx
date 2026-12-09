@@ -22,7 +22,7 @@ export default function SideBar({
   const pathname = usePathname();
 
   return (
-    <aside className="hidden h-screen supports-[height:100dvh]:h-dvh w-[250px] grid-rows-[auto_minmax(0,1fr)_auto] md:grid bg-gray-50 border-r-[0.1rem] border-gray-300">
+    <aside className="hidden h-screen supports-[height:100dvh]:h-dvh w-[250px] grid-rows-[auto_minmax(0,1fr)_auto] md:grid bg-nav-background border-r-[0.1rem] border-nav-border">
       {variant === "workspace" && businesses && (
         <>
           {/* Business Select */}
@@ -32,7 +32,7 @@ export default function SideBar({
       {variant === "dashboard" && (
         <>
           {/* Client Logo + Name */}
-          <div className=" border-gray-300 p-2 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-1">
+          <div className=" border-nav-border p-2 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-1">
             {currentBusiness.imageKey && (
               <Image
                 src={currentBusiness.imageKey}
@@ -53,7 +53,7 @@ export default function SideBar({
       {variant === "settings" && (
         <>
           {/* BP Logo + Name */}
-          <div className=" border-gray-300 p-2 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-1">
+          <div className=" border-nav-border p-2 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-1">
             <Image
               src={Logo}
               alt=""
@@ -71,7 +71,7 @@ export default function SideBar({
 
       {/* Navigation Links */}
       <nav
-        className="border-t-[0.1rem] border-b-[0.1rem] border-gray-300 overflow-y-auto min-h-0 p-2"
+        className="border-t-[0.1rem] border-b-[0.1rem] border-nav-border overflow-y-auto min-h-0 p-2"
         aria-label="Dashboard Navigation"
       >
         <ul className="flex flex-col gap-1">

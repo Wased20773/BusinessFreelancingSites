@@ -40,13 +40,13 @@ export default function PlanCard({
         <h3 className={`flex flex-col ${plan.styles.title}`}>
           {plan.name}
           {priceLabel && (
-            <span className="text-base font-normal text-gray-600">
+            <span className="text-base font-normal text-muted-foreground">
               {priceLabel}
             </span>
           )}
         </h3>
 
-        <p className="text-gray-600">{plan.description}</p>
+        <p className="text-muted-foreground">{plan.description}</p>
       </div>
 
       {/* What it includes */}

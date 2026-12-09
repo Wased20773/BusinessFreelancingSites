@@ -92,7 +92,8 @@ export function MenuMiniInterface() {
       transition={{ ...FADE_IN, ease: "easeOut" }}
       onAnimationComplete={() => setIsShown(true)}
     >
-      <div className="w-[280px] md:w-[550px] bg-slate-600 grid grid-cols-[auto_minmax(0,1fr)] items-center border border-b-[0] rounded-t-lg">
+      {/* Browser bar: colors from the Demo Browser group in globals.css */}
+      <div className="w-[280px] md:w-[550px] bg-demo-browser-frame grid grid-cols-[auto_minmax(0,1fr)] items-center border border-b-[0] rounded-t-lg">
         {/* Browser Actions (minimize, enlarge, close) */}
         <div className="flex gap-1 ml-2">
           <div className="size-3 bg-red-500 rounded-full cursor-pointer"></div>
@@ -101,16 +102,16 @@ export function MenuMiniInterface() {
         </div>
 
         {/* Tabs */}
-        <div className="ml-2 w-fit px-1 py-0.5 rounded-t-sm bg-slate-800 text-slate-200">
+        <div className="ml-2 w-fit px-1 py-0.5 rounded-t-sm bg-demo-browser-toolbar text-demo-browser-foreground">
           Menu
         </div>
 
         {/* URL Section */}
-        <div className="col-span-2 min-w-0 border-t border-slate-500 bg-slate-800 px-2">
-          <div className="bg-slate-700 my-0.75 px-2 rounded-full overflow-x-auto whitespace-nowrap">
-            <span className="text-slate-400">https://</span>
-            <span className="text-slate-200">business-platform.com</span>
-            <span className="text-slate-400">/menu/hot-drinks</span>
+        <div className="col-span-2 min-w-0 border-t border-demo-browser-border bg-demo-browser-toolbar px-2">
+          <div className="bg-demo-browser-url my-0.75 px-2 rounded-full overflow-x-auto whitespace-nowrap">
+            <span className="text-demo-browser-muted-foreground">https://</span>
+            <span className="text-demo-browser-foreground">business-platform.com</span>
+            <span className="text-demo-browser-muted-foreground">/menu/hot-drinks</span>
           </div>
         </div>
       </div>

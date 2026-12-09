@@ -13,29 +13,29 @@ export function ProblemSection() {
       <h2 className="w-fit mx-auto text-center">
         Changing a price shouldn&apos;t take a week
       </h2>
-      <p className="text-center text-gray-600 mb-5">
+      <p className="text-center text-muted-foreground mb-5">
         Your website should show what&apos;s true today. Getting there usually
         looks like this:
       </p>
 
-      {/* Before / After */}
+      {/* Before / After (colors: the Old Way and New Way Card Sets in globals.css) */}
       <FadeIn>
         <div className="grid gap-4 md:grid-cols-2">
           <StepsCard
             label="The old way"
             steps={standardSteps}
-            cardClass="border-slate-300 bg-slate-50"
-            labelClass="text-slate-500"
-            stepClass="bg-white text-slate-600"
-            arrowClass="text-slate-400"
+            cardClass="border-old-way-card-border bg-old-way-card"
+            labelClass="text-old-way-label"
+            stepClass="bg-old-way-step text-old-way-step-foreground"
+            arrowClass="text-old-way-arrow"
           />
           <StepsCard
             label="With Business Platform"
             steps={newWaySteps}
-            cardClass="border-cyan-300 bg-cyan-50"
-            labelClass="text-cyan-700"
-            stepClass="bg-white text-cyan-950"
-            arrowClass="text-cyan-500"
+            cardClass="border-new-way-card-border bg-new-way-card"
+            labelClass="text-new-way-label"
+            stepClass="bg-new-way-step text-new-way-step-foreground"
+            arrowClass="text-new-way-arrow"
           />
         </div>
       </FadeIn>
@@ -52,24 +52,30 @@ export function ProblemSection() {
               direction="right"
               offset={150}
               amount={0.5}
-              className="flex flex-col gap-2 rounded-xl border border-gray-200 bg-white p-5 shadow-sm"
+              // Colors: the Problem Card Set in globals.css
+              className="flex flex-col gap-2 rounded-xl border border-problem-card-border bg-problem-card p-5 shadow-sm"
             >
-              <Icon aria-hidden="true" className="size-8 text-red-400" />
-              <h3 className="text-lg font-semibold text-gray-900">
+              <Icon
+                aria-hidden="true"
+                className="size-8 text-problem-card-icon"
+              />
+              <h3 className="text-lg font-semibold text-problem-card-foreground">
                 {cost.title}
               </h3>
-              <p className="text-gray-600">{cost.description}</p>
+              <p className="text-problem-card-muted-foreground">
+                {cost.description}
+              </p>
             </FadeIn>
           );
         })}
       </ul>
 
-      {/* The developer's side */}
+      {/* The developer's side (colors: the Developer Card Set in globals.css) */}
       <FadeIn direction="left" offset={150}>
-        <div className="flex flex-col gap-3 mt-4 rounded-xl bg-slate-600 p-5 text-slate-200 sm:flex-row sm:items-center">
+        <div className="flex flex-col gap-3 mt-4 rounded-xl bg-developer-card p-5 text-developer-card-foreground sm:flex-row sm:items-center">
           <CodeXml aria-hidden="true" className="size-8 shrink-0" />
           <p>
-            <span className="font-semibold text-white">
+            <span className="font-semibold text-developer-card-title">
               And for developers:
             </span>{" "}
             No more dropping real work to update a phone number. The business

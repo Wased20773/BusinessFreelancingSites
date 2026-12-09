@@ -30,7 +30,8 @@ export function FaqItem({
 
   return (
     <div
-      className={`rounded-xl border bg-white shadow-sm transition-colors ${isOpen ? "border-cyan-300" : "border-gray-200"}`}
+      // Colors: the FAQ Item Set in app/globals.css
+      className={`rounded-xl border bg-faq-item shadow-sm transition-colors ${isOpen ? "border-faq-item-border-open" : "border-faq-item-border"}`}
     >
       <h3>
         <button
@@ -39,12 +40,12 @@ export function FaqItem({
           aria-expanded={isOpen}
           aria-controls={panelId}
           onClick={() => setIsOpen((open) => !open)}
-          className="flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left text-base font-semibold text-gray-900"
+          className="flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left text-base font-semibold text-foreground"
         >
           {question}
           <ChevronDown
             aria-hidden="true"
-            className={`size-5 shrink-0 transition-transform duration-300 motion-reduce:transition-none ${isOpen ? "rotate-180 text-cyan-600" : "text-gray-500"}`}
+            className={`size-5 shrink-0 transition-transform duration-300 motion-reduce:transition-none ${isOpen ? "rotate-180 text-faq-item-icon-open" : "text-faq-item-icon"}`}
           />
         </button>
       </h3>
@@ -58,7 +59,7 @@ export function FaqItem({
       >
         {/* overflow-hidden lets the row shrink below the answer's height */}
         <div className="overflow-hidden">
-          <p className="px-5 pb-4 text-gray-600">{answer}</p>
+          <p className="px-5 pb-4 text-muted-foreground">{answer}</p>
         </div>
       </div>
     </div>

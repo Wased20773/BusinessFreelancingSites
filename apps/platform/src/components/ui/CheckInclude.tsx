@@ -8,12 +8,14 @@ type CheckIncludeProps = {
 };
 
 export default function CheckInclude({ content, variant }: CheckIncludeProps) {
+  // Colors: the Check Include Set in app/globals.css
   const variantStyle =
     variant === "included"
-      ? "border-sky-500 bg-sky-400"
+      ? "border-check-included-border bg-check-included"
       : variant === "not-included"
-        ? "border-red-500 bg-red-400"
-        : variant === "unchanged" && "border-gray-400 bg-gray-300";
+        ? "border-check-not-included-border bg-check-not-included"
+        : variant === "unchanged" &&
+          "border-check-unchanged-border bg-check-unchanged";
 
   return (
     <div className={`inline-flex gap-2`}>
@@ -22,11 +24,11 @@ export default function CheckInclude({ content, variant }: CheckIncludeProps) {
         className={`w-fit h-fit border border-[0.15rem] rounded-full p-0.5 ${variantStyle}`}
       >
         {variant === "included" ? (
-          <Check className="text-white w-4 h-4" />
+          <Check className="text-check-icon w-4 h-4" />
         ) : variant === "not-included" ? (
-          <X className="text-white w-4 h-4" />
+          <X className="text-check-icon w-4 h-4" />
         ) : (
-          variant === "unchanged" && <div className="text-white w-4 h-4"></div>
+          variant === "unchanged" && <div className="text-check-icon w-4 h-4"></div>
         )}
       </div>
 

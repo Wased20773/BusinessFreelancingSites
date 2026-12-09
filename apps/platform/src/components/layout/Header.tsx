@@ -10,7 +10,7 @@ export default function Header() {
     <header className="sticky top-0 z-50 mx-auto w-full max-w-[1200px] pt-3 pb-8 px-5">
       <nav
         aria-label="Main"
-        className="relative w-full min-h-[45px] flex items-center justify-between gap-3 shadow-lg bg-white/50 backdrop-blur rounded-full px-3 py-2"
+        className="relative w-full min-h-[45px] flex items-center justify-between gap-3 shadow-lg bg-nav-background/50 backdrop-blur rounded-full px-3 py-2"
       >
         {/* Logo */}
         <Link href="/" className="shrink-0">
@@ -30,7 +30,7 @@ export default function Header() {
           {/* Login Button */}
           <Link
             href="/login"
-            className="transition ease-out self-stretch font-semibold text-teal-950 flex items-center bg-teal-400 group hover:bg-teal-500 hover:shadow rounded-full px-5"
+            className="transition ease-out self-stretch font-semibold text-login-button-foreground flex items-center bg-login-button group hover:bg-login-button-hover hover:shadow rounded-full px-5"
           >
             <span className="transition ease-out inline-block group-hover:scale-[1.2]">
               Login
