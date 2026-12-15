@@ -245,8 +245,11 @@
   --destructive: oklch(0.577 0.245 27.325);
 
   /* ### Borders ### */
-  --border: oklch(0.922 0 0);
+  --border: var(--gray-100);
   --radius: 0.625rem;
+
+  /* Homepage: the double dashed lines between sections */
+  --section-divider: var(--gray-200);
 
   /* ### Charts ### */
   --chart-1: oklch(0.87 0 0);
@@ -427,7 +430,10 @@
   /* --destructive: ; */
 
   /* ### Borders ### */
-  /* --border: ; */
+  --border: var(--slate-700);
+
+  /* Homepage: the double dashed lines between sections */
+  --section-divider: var(--slate-800);
 
   /* ### Charts ### */
   --chart-1: oklch(0.87 0 0);
@@ -595,6 +601,7 @@
 
   /* ### Borders ### */
   --color-border: var(--border);
+  --color-section-divider: var(--section-divider);
 
   /* ### Charts ### */
   --color-chart-1: var(--chart-1);
