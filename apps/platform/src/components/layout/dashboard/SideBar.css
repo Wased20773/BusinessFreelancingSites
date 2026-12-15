@@ -1,25 +1,25 @@
 .sidebar-nav-links {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    width: 100%;
-    padding: 5px 12px;
-    border: 1px solid transparent;
-    border-radius: 6px;
-    color: var(--gray-500);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  width: 100%;
+  padding: 5px 12px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  color: var(--nav-link);
 
-    transition: 0.3s;
+  transition: 0.3s;
 }
 
 .sidebar-nav-links:hover,
 .sidebar-nav-links:focus {
-    transition: 0.3s;
-    background-color: var(--gray-100);
+  transition: 0.3s;
+  background-color: var(--nav-link-hover);
 }
 
 .sidebar-nav-links.selected {
-    color: var(--blue-500);
-    transition: 0.3s;
-    border: 1px solid var(--blue-500);
-    background-color: var(--blue-100);
+  color: var(--nav-link-selected);
+  transition: 0.3s;
+  border: 1px solid var(--nav-link-selected);
+  background-color: var(--nav-link-selected-background);
 }

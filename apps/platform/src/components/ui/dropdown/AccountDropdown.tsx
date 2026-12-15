@@ -52,11 +52,12 @@ export default function AccountDropdown({
             layout === "compact-mobile"
               ? "w-full justify-center min-[400px]:justify-start"
               : "w-full justify-start",
-            "text-gray-200",
+            // No background on hover or while open. These replace the ghost
+            // style's gray (hover:bg-muted, aria-expanded:bg-muted, and
+            // dark:hover:bg-muted/50 in dark mode).
             "hover:bg-transparent",
-            "hover:text-white",
-            "data-[state=open]:bg-transparent",
-            "data-[state=open]:text-white",
+            "aria-expanded:bg-transparent",
+            "dark:hover:bg-transparent",
           ].join(" ")}
         >
           <Image
@@ -78,7 +79,7 @@ export default function AccountDropdown({
             <p
               className={[
                 "truncate",
-                theme === "dark" ? "text-gray-300" : "text-black",
+                theme === "dark" ? "text-mobile-nav-link" : "text-foreground",
               ].join(" ")}
             >
               {currentAccount.name}
@@ -88,7 +89,9 @@ export default function AccountDropdown({
               <p
                 className={[
                   "text-xs capitalize truncate",
-                  theme === "dark" ? "text-gray-500" : "text-gray-500",
+                  theme === "dark"
+                    ? "text-mobile-nav-muted-foreground"
+                    : "text-muted-foreground",
                 ].join(" ")}
               >
                 {currentAccount.accessLevel}

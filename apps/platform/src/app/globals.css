@@ -10,10 +10,12 @@
 :root {
   /* ### Custome Pallet Colors (Tailwind CSS) ### */
   --blue-100: oklch(95.1% 0.026 236.824);
-  --blue-500: oklch(70.7% 0.165 254.624);
+  --blue-400: oklch(70.7% 0.165 254.624);
+  --blue-500: oklch(62.3% 0.214 259.815);
+  --blue-800: oklch(42.4% 0.199 265.638);
   --zinc-100: oklch(96.7% 0.001 286.375);
   --gray-50: oklch(98.5% 0.002 247.839);
-  --gray-100: oklch(92.8% 0.006 264.531);
+  --gray-100: oklch(96.7% 0.003 264.542);
   --gray-200: oklch(92.8% 0.006 264.531);
   --gray-300: oklch(87.2% 0.01 258.338);
   --gray-400: oklch(70.7% 0.022 261.325);
@@ -27,6 +29,7 @@
   --stone-700: oklch(37.4% 0.01 67.558);
   --stone-800: oklch(26.8% 0.007 34.298);
   --cyan-50: oklch(98.4% 0.019 200.873);
+  --cyan-100: oklch(95.6% 0.045 203.388);
   --cyan-200: oklch(91.7% 0.08 205.041);
   --cyan-300: oklch(86.5% 0.127 207.078);
   --cyan-400: oklch(78.9% 0.154 211.53);
@@ -63,6 +66,14 @@
   --violet-900: oklch(38% 0.189 293.745);
   --teal-900: oklch(38.6% 0.063 188.416);
   --white: oklch(100% 0 0);
+  --amber-50: oklch(98.7% 0.022 95.277);
+  --amber-100: oklch(96.2% 0.059 95.617);
+  --amber-200: oklch(92.4% 0.12 95.746);
+  --amber-300: oklch(87.9% 0.169 91.605);
+  --amber-400: oklch(82.8% 0.189 84.429);
+  --amber-500: oklch(76.9% 0.188 70.08);
+  --amber-900: oklch(41.4% 0.112 45.904);
+  --amber-950: oklch(27.9% 0.077 45.635);
   --red-400: oklch(70.4% 0.191 22.216);
   --red-500: oklch(63.7% 0.237 25.331);
   --slate-50: oklch(98.4% 0.003 247.858);
@@ -91,16 +102,35 @@
   /* ### Navigation ### */
   --nav-background: var(--gray-50);
   --nav-border: var(--gray-300);
-  --nav-item-background: var(--gray-100);
+
   /* Homepage nav: the panel of links that opens (desktop dropdowns + mobile menu) */
   --home-nav-menu: var(--white);
   --home-nav-menu-title: color-mix(in oklab, var(--teal-900) 60%, transparent);
+
+  /* Sidebar links (SideBar.css .sidebar-nav-links) */
+  --nav-link: var(--gray-500);
+  --nav-link-hover: var(--gray-100);
+  --nav-link-selected: var(--blue-500);
+  --nav-link-selected-background: var(--blue-100);
+
+  /* Mobile slide-out menu (MobileNavBar.css) */
+  --mobile-nav-menu: var(--gray-900);
+  --mobile-nav-link: var(--gray-300);
+  --mobile-nav-link-hover: var(--gray-100);
+  --mobile-nav-link-hover-foreground: var(--gray-900);
+  --mobile-nav-link-selected: var(--gray-900);
+  --mobile-nav-link-selected-background: var(--gray-100);
+  --mobile-nav-title: var(--gray-100);
+  --mobile-nav-muted-foreground: var(--gray-500);
+  --mobile-nav-border: var(--gray-500);
+  --mobile-nav-divider: var(--gray-300);
 
   /* ### Cards (not used currently) ### */
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
 
   /* Dropdown Menu & Toast Popups */
+  --nav-item-background: var(--gray-100);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
   --accent: oklch(0.97 0 0);
@@ -204,6 +234,17 @@
   --faq-item-icon: var(--gray-500);
   --faq-item-icon-open: var(--cyan-600);
 
+  /* ### Status (banners, loading) ### */
+  /* Warning Banner Set: e.g. the payer-left banner in the workspace */
+  --warning-banner: var(--amber-50);
+  --warning-banner-border: var(--amber-300);
+  --warning-banner-foreground: var(--amber-900);
+  --warning-banner-icon: var(--amber-500);
+  --warning-banner-button: var(--amber-500);
+  --warning-banner-button-foreground: var(--white);
+  /* The thin bar that slides while a page loads */
+  --loading-bar: var(--blue-400);
+
   /* ### Forms ### */
   --input: oklch(0.922 0 0);
   --input-focus-border: var(--cyan-500);
@@ -280,18 +321,33 @@
   --home-nav-menu: var(--slate-700);
   --home-nav-menu-title: var(--slate-900);
 
-  /* NOTE: FOR DROPDOWNS (values for testing) */
-  /* --nav-item-background: var(--red-500); */
+  /* Sidebar links */
+  --nav-link: var(--slate-300);
+  --nav-link-hover: var(--slate-700);
+  --nav-link-selected: var(--sky-500);
+  --nav-link-selected-background: var(--sky-900);
+
+  /* Mobile slide-out menu */
+  /* Uses the light values on purpose: already dark */
+  /* --mobile-nav-menu: ;
+  --mobile-nav-link: ;
+  --mobile-nav-link-hover: ;
+  --mobile-nav-link-hover-foreground: ;
+  --mobile-nav-link-selected: ;
+  --mobile-nav-link-selected-background: ; */
+  /* Also on the light values: --mobile-nav-title, --mobile-nav-muted-foreground,
+     --mobile-nav-border, --mobile-nav-divider */
 
   /* ### Cards (not used currently) ### */
   /* --card: ; */
   /* --card-foreground: ; */
 
   /* Dropdown Menu & Toast Popups */
-  /* --popover: ; */
-  /* --popover-foreground: ; */
-  /* --accent: ; */
-  /* --accent-foreground: ; */
+  --nav-item-background: var(--gray-900);
+  --popover: var(--slate-900);
+  --popover-foreground: var(--slate-300);
+  --accent: var(--slate-200);
+  --accent-foreground: var(--slate-900);
 
   /* ### Problem Card Set (Homepage) ### */
   --problem-card: var(--slate-700);
@@ -389,6 +445,16 @@
   --faq-item-icon: var(--gray-400);
   --faq-item-icon-open: var(--cyan-600);
 
+  /* ### Status (banners, loading) ### */
+  /* Warning Banner Set */
+  --warning-banner: color-mix(in oklab, var(--amber-950) 80%, transparent);
+  --warning-banner-border: var(--amber-900);
+  --warning-banner-foreground: var(--amber-100);
+  --warning-banner-icon: var(--amber-400);
+  --warning-banner-button: var(--amber-500);
+  --warning-banner-button-foreground: var(--amber-950);
+  --loading-bar: oklch(42.4% 0.199 265.638);
+
   /* ### Forms ### */
   /* --input: var(--red-500); */
   /* --input-focus-border: var(--red-500); */
@@ -464,6 +530,12 @@
   /* ### Navigation ### */
   --color-nav-background: var(--nav-background);
   --color-nav-border: var(--nav-border);
+  /* Mobile slide-out menu text and lines */
+  --color-mobile-nav-link: var(--mobile-nav-link);
+  --color-mobile-nav-title: var(--mobile-nav-title);
+  --color-mobile-nav-muted-foreground: var(--mobile-nav-muted-foreground);
+  --color-mobile-nav-border: var(--mobile-nav-border);
+  --color-mobile-nav-divider: var(--mobile-nav-divider);
   --color-nav-item-background: var(--nav-item-background);
   --color-home-nav-menu: var(--home-nav-menu);
   --color-home-nav-menu-title: var(--home-nav-menu-title);
@@ -562,6 +634,16 @@
   --color-faq-item-border-open: var(--faq-item-border-open);
   --color-faq-item-icon: var(--faq-item-icon);
   --color-faq-item-icon-open: var(--faq-item-icon-open);
+
+  /* ### Status (banners, loading) ### */
+  --color-warning-banner: var(--warning-banner);
+  --color-warning-banner-border: var(--warning-banner-border);
+  --color-warning-banner-foreground: var(--warning-banner-foreground);
+  --color-warning-banner-icon: var(--warning-banner-icon);
+  --color-warning-banner-button: var(--warning-banner-button);
+  --color-warning-banner-button-foreground: var(
+    --warning-banner-button-foreground
+  );
 
   /* ### Forms ### */
   --color-input: var(--input);
@@ -737,7 +819,7 @@ label:has(input) {
   width: 35%;
   height: 100%;
 
-  background-color: #60a5fa;
+  background-color: var(--loading-bar);
 
   animation: loading-bar 1.2s ease-in-out infinite;
 }

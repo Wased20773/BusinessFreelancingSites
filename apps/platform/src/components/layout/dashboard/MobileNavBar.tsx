@@ -61,7 +61,7 @@ export default function MobileNavBar({
         <>
           {/* Client Logo + Name */}
           <div className="flex flex-row items-center gap-3">
-            <span className="font-script text-lg text-gray-900">
+            <span className="font-script text-lg">
               {currentBusiness.name}
             </span>
             {currentBusiness.imageKey && (
@@ -81,7 +81,7 @@ export default function MobileNavBar({
         <>
           {/* BP Logo */}
           <div className="flex flex-row items-center gap-3">
-            <span className="text-gray-900 font-semibold">
+            <span className="font-semibold">
               Business Platform
             </span>
             <Image
@@ -126,7 +126,7 @@ export default function MobileNavBar({
                 />
               )}
 
-              <span className="font-script text-lg text-gray-100">
+              <span className="font-script text-lg text-mobile-nav-title">
                 {currentBusiness.name}
               </span>
             </div>
@@ -141,7 +141,7 @@ export default function MobileNavBar({
                 height={50}
                 loading="eager"
               />
-              <span className="font-semibold text-gray-100">
+              <span className="font-semibold text-mobile-nav-title">
                 Business Platform
               </span>
             </div>
@@ -165,7 +165,7 @@ export default function MobileNavBar({
         </div>
 
         {/* Navigation */}
-        <nav className="min-h-0 overflow-y-auto border-b border-gray-500">
+        <nav className="min-h-0 overflow-y-auto border-b border-mobile-nav-border">
           <ul>
             {navLinks.map((link) => {
               const isSelected = pathname === link.href;
@@ -174,7 +174,7 @@ export default function MobileNavBar({
                 <li
                   key={link.href}
                   data-tour={`${link.name.toLowerCase().replaceAll(" ", "-")}-nav`}
-                  className="border-t border-gray-300"
+                  className="border-t border-mobile-nav-divider"
                 >
                   <Link
                     href={link.href}
@@ -227,7 +227,7 @@ export default function MobileNavBar({
               }}
             >
               <ArrowIcon direction="left" size={20} theme="dark" />
-              <span className="text-gray-300">
+              <span className="text-mobile-nav-link">
                 {businessId ? "Go Back to Workspace" : "Go Back to Businesses"}
               </span>
             </Link>
@@ -244,7 +244,7 @@ export default function MobileNavBar({
               }}
             >
               <ArrowIcon direction="left" size={20} theme="dark" />
-              <span className="text-gray-300">Go Back to Workspace</span>
+              <span className="text-mobile-nav-link">Go Back to Workspace</span>
             </Link>
           </div>
         )}
