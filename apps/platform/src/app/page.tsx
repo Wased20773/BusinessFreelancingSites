@@ -21,24 +21,24 @@ export default function HomePage() {
         <HomeHero />
 
         <div className="flex flex-col gap-2 my-10">
-          <div className="border-b-[0.15rem] border-dashed"></div>
-          <div className="border-b-[0.15rem] border-dashed"></div>
+          <div className="border-b-[0.15rem] border-dashed border-section-divider"></div>
+          <div className="border-b-[0.15rem] border-dashed border-section-divider"></div>
         </div>
 
         {/* What problem I am solving */}
         <ProblemSection />
 
         <div className="flex flex-col gap-2 my-10">
-          <div className="border-b-[0.15rem] border-dashed"></div>
-          <div className="border-b-[0.15rem] border-dashed"></div>
+          <div className="border-b-[0.15rem] border-dashed border-section-divider"></div>
+          <div className="border-b-[0.15rem] border-dashed border-section-divider"></div>
         </div>
 
         {/* Workflow cards */}
         <HowItWorks />
 
         <div className="flex flex-col gap-2 my-10">
-          <div className="border-b-[0.15rem] border-dashed"></div>
-          <div className="border-b-[0.15rem] border-dashed"></div>
+          <div className="border-b-[0.15rem] border-dashed border-section-divider"></div>
+          <div className="border-b-[0.15rem] border-dashed border-section-divider"></div>
         </div>
 
         {/* Feature section */}
@@ -47,16 +47,16 @@ export default function HomePage() {
         </FadeIn>
 
         <div className="flex flex-col gap-2 my-10">
-          <div className="border-b-[0.15rem] border-dashed"></div>
-          <div className="border-b-[0.15rem] border-dashed"></div>
+          <div className="border-b-[0.15rem] border-dashed border-section-divider"></div>
+          <div className="border-b-[0.15rem] border-dashed border-section-divider"></div>
         </div>
 
         {/* Billing Plan */}
         <PricingSection />
 
         <div className="flex flex-col gap-2 my-10">
-          <div className="border-b-[0.15rem] border-dashed"></div>
-          <div className="border-b-[0.15rem] border-dashed"></div>
+          <div className="border-b-[0.15rem] border-dashed border-section-divider"></div>
+          <div className="border-b-[0.15rem] border-dashed border-section-divider"></div>
         </div>
 
         {/* FAQ */}
@@ -65,8 +65,8 @@ export default function HomePage() {
         </FadeIn>
 
         <div className="flex flex-col gap-2 my-10">
-          <div className="border-b-[0.15rem] border-dashed"></div>
-          <div className="border-b-[0.15rem] border-dashed"></div>
+          <div className="border-b-[0.15rem] border-dashed border-section-divider"></div>
+          <div className="border-b-[0.15rem] border-dashed border-section-divider"></div>
         </div>
 
         {/* Contact Section */}
