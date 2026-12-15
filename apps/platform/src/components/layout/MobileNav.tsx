@@ -96,7 +96,7 @@ export default function MobileNav({ groups }: { groups: NavGroup[] }) {
             transition={{ duration: 0.2, ease: "easeOut" }}
             // Positioned against the nav pill (which is `relative`), so the
             // panel spans the pill's full width.
-            className="absolute inset-x-0 top-full mt-3 max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-2xl bg-white p-4 shadow-lg"
+            className="absolute inset-x-0 top-full mt-3 max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-2xl bg-home-nav-menu p-4 shadow-lg"
           >
             <div className="grid gap-5 sm:grid-cols-3">
               {groups.map((group) => {
@@ -105,11 +105,14 @@ export default function MobileNav({ groups }: { groups: NavGroup[] }) {
                   <div key={group.label}>
                     <p
                       id={headingId}
-                      className="px-3 pb-1 text-xs font-semibold uppercase tracking-wide text-teal-900/60"
+                      className="px-3 pb-1 text-xs font-semibold uppercase tracking-wide text-home-nav-menu-title"
                     >
                       {group.label}
                     </p>
-                    <ul aria-labelledby={headingId}>
+                    <ul
+                      aria-labelledby={headingId}
+                      className="flex flex-col gap-1"
+                    >
                       {group.links.map((link) => (
                         <li key={link.href}>
                           <Link

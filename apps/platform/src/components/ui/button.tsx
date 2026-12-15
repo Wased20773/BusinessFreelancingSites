@@ -21,7 +21,7 @@ const buttonVariants = cva(
         link: "text-primary underline-offset-4 hover:underline",
         // Buttons inside the workspace nav (sidebar, top bar), colored by the
         // Navigation group in globals.css
-        nav: "border-nav-border bg-nav-item-background hover:bg-nav-item-background-hover aria-expanded:bg-nav-item-background-hover",
+        nav: "border-nav-border bg-nav-item-background opacity-75 hover:opacity-100 aria-expanded:opacity-100",
       },
       size: {
         default:

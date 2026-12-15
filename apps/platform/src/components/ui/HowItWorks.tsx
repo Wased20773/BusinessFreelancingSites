@@ -17,18 +17,18 @@ export function HowItWorks() {
               as="li"
               direction={(idx + 1) % 2 === 0 ? "left" : "right"}
               offset={100}
-              className={`overflow-hidden grid grid-rows-[auto_1fr] bg-slate-300 rounded-xl ${isLoneLast ? "md:col-span-2" : ""}`}
+              className={`overflow-hidden grid grid-rows-[auto_1fr] bg-how-it-works-card rounded-xl ${isLoneLast ? "md:col-span-2" : ""}`}
             >
               {/* Heading */}
-              <div className="text-slate-200 flex items-center gap-2 bg-slate-600 px-2 py-3">
-                <div className="size-8 flex items-center justify-center border border-[0.2rem] rounded-full text-lg font-semibold">
+              <div className="text-how-it-works-heading-foreground flex items-center gap-2 bg-how-it-works-heading px-2 py-3">
+                <div className="size-8 flex items-center justify-center border border-how-it-works-circle-border border-[0.2rem] rounded-full text-lg font-semibold">
                   {idx + 1}
                 </div>
                 <h3>{work.heading}</h3>
               </div>
 
               {/* Body */}
-              <div className="text-slate-700 px-5 py-2">
+              <div className="text-how-it-works-foreground px-5 py-2">
                 <p>{work.description}</p>
               </div>
             </FadeIn>

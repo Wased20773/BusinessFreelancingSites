@@ -26,7 +26,7 @@ export default function Footer() {
 
           <Link
             href="/login"
-            className="mt-1 w-fit rounded-lg bg-login-button px-5 py-2 font-semibold text-login-button-foreground transition-colors hover:bg-login-button-hover"
+            className="mt-1 w-fit rounded-lg bg-login-button px-5 py-2 font-semibold text-login-button-foreground opacity-75 transition-opacity hover:opacity-100"
           >
             Get Started
           </Link>

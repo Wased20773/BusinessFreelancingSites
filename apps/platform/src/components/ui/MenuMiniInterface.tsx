@@ -37,8 +37,8 @@ const NAV_LINKS = ["Overview", "Menu", "Location", "Contacts", "Socials"];
 const SELECTED_LINK = "Menu";
 const ACTIONS = ["Create Item", "Create Subcategory"];
 
-// Click feedback for the demo buttons (a small press).
-const PRESS = "cursor-pointer transition active:scale-[0.97]";
+// Shared classes for the demo buttons (just the pointer cursor; no press effect).
+const PRESS = "cursor-pointer";
 
 /*
  *   Animation timing.
@@ -93,7 +93,7 @@ export function MenuMiniInterface() {
       onAnimationComplete={() => setIsShown(true)}
     >
       {/* Browser bar: colors from the Demo Browser group in globals.css */}
-      <div className="w-[280px] md:w-[550px] bg-demo-browser-frame grid grid-cols-[auto_minmax(0,1fr)] items-center border border-b-[0] rounded-t-lg">
+      <div className="w-[280px] md:w-[550px] bg-demo-browser-frame grid grid-cols-[auto_minmax(0,1fr)] items-center border border-b-[0] border-demo-browser-outline rounded-t-lg">
         {/* Browser Actions (minimize, enlarge, close) */}
         <div className="flex gap-1 ml-2">
           <div className="size-3 bg-red-500 rounded-full cursor-pointer"></div>
@@ -110,14 +110,18 @@ export function MenuMiniInterface() {
         <div className="col-span-2 min-w-0 border-t border-demo-browser-border bg-demo-browser-toolbar px-2">
           <div className="bg-demo-browser-url my-0.75 px-2 rounded-full overflow-x-auto whitespace-nowrap">
             <span className="text-demo-browser-muted-foreground">https://</span>
-            <span className="text-demo-browser-foreground">business-platform.com</span>
-            <span className="text-demo-browser-muted-foreground">/menu/hot-drinks</span>
+            <span className="text-demo-browser-foreground">
+              business-platform.com
+            </span>
+            <span className="text-demo-browser-muted-foreground">
+              /menu/hot-drinks
+            </span>
           </div>
         </div>
       </div>
 
       {/* Desktop: 1000×560 shrunk to 550×308 */}
-      <div className="hidden md:block w-[550px] h-[308px] overflow-hidden rounded-b-lg border border-t-[0] border-gray-300 shadow-lg bg-white">
+      <div className="hidden md:block w-[550px] h-[308px] overflow-hidden rounded-b-lg border border-t-[0] border-demo-browser-outline shadow-lg bg-background">
         <div className="w-[1000px] h-[560px] origin-top-left scale-[0.55] grid grid-cols-[250px_minmax(0,1fr)]">
           <MockSideBar />
           <div
@@ -131,7 +135,7 @@ export function MenuMiniInterface() {
       </div>
 
       {/* Mobile: 400×560 shrunk to 280×392 (fits a 320px-wide phone) */}
-      <div className="md:hidden w-[280px] h-[392px] overflow-hidden rounded-b-lg border border-t-[0] border-gray-300 shadow-lg bg-white">
+      <div className="md:hidden w-[280px] h-[392px] overflow-hidden rounded-b-lg border border-t-[0] border-demo-browser-outline shadow-lg bg-background">
         <div className="w-[400px] h-[560px] origin-top-left scale-[0.7] grid grid-rows-[auto_minmax(0,1fr)]">
           <MockMobileNavBar />
           <div
@@ -144,7 +148,7 @@ export function MenuMiniInterface() {
         </div>
       </div>
 
-      <p className="text-sm text-center text-stone-500 mt-3">
+      <p className="text-sm text-center text-muted-foreground mt-3">
         Try it: this demo is interactable!
       </p>
     </motion.div>
@@ -154,17 +158,17 @@ export function MenuMiniInterface() {
 // Copy of SideBar (dashboard variant).
 function MockSideBar() {
   return (
-    <div className="h-full w-[250px] grid grid-rows-[auto_minmax(0,1fr)_auto] bg-gray-50 border-r-[0.1rem] border-gray-300">
+    <div className="h-full w-[250px] grid grid-rows-[auto_minmax(0,1fr)_auto] bg-nav-background border-r-[0.1rem] border-nav-border">
       {/* Client Logo + Name */}
       <div className="p-2 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-1">
         <Image src={Logo} alt="" width={35} height={35} />
-        <span className="min-w-0 font-script text-lg text-gray-900 px-2 truncate">
+        <span className="min-w-0 font-script text-lg px-2 truncate">
           {demoBusinessName}
         </span>
       </div>
 
       {/* Navigation Links */}
-      <div className="border-t-[0.1rem] border-b-[0.1rem] border-gray-300 min-h-0 p-2">
+      <div className="border-t-[0.1rem] border-b-[0.1rem] border-nav-border min-h-0 p-2">
         <ul className="flex flex-col gap-1">
           {NAV_LINKS.map((name) => (
             <li key={name}>
@@ -207,7 +211,7 @@ function MockMobileNavBar() {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <div className="flex justify-between items-center gap-1 border-b border-gray-300 bg-gray-50 p-2">
+    <div className="flex justify-between items-center gap-1 border-b border-nav-border bg-nav-background p-2">
       <button
         type="button"
         aria-label="Open dashboard navigation (demo)"
@@ -219,7 +223,7 @@ function MockMobileNavBar() {
       </button>
 
       <div className="flex flex-row items-center gap-3">
-        <span className="font-script text-lg text-gray-900">
+        <span className="font-script text-lg">
           {demoBusinessName}
         </span>
         <Image src={Logo} alt="" width={50} height={50} />
@@ -301,7 +305,7 @@ function MockMenuPage({ layout }: { layout: Layout }) {
     <div className="relative max-w-[1000px] mx-auto">
       {/* Sticky, like PageHeading, so it stays put while the demo scrolls */}
       <div
-        className="z-10 w-full sticky top-0 bg-white shadow-lg shadow-white px-5 pt-5"
+        className="z-10 w-full sticky top-0 bg-background shadow-lg shadow-background px-5 pt-5"
         data-demo-sticky
       >
         <button type="button" className={`flex items-center gap-3 ${PRESS}`}>
@@ -314,7 +318,7 @@ function MockMenuPage({ layout }: { layout: Layout }) {
       </div>
 
       <div className="mt-6 space-y-5 p-5 pt-0">
-        <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white p-3 shadow-sm">
+        <div className="overflow-hidden rounded-2xl border bg-card p-3 shadow-sm">
           {ACTIONS.map((label, index) => (
             <div key={label}>
               {index > 0 && <Divider />}
@@ -357,9 +361,9 @@ function MockSectionHeader({
 }) {
   return (
     <div
-      className={`flex items-center justify-between gap-3 border-b border-gray-300 py-4 ${sectionPadding(layout)}`}
+      className={`flex items-center justify-between gap-3 border-b py-4 ${sectionPadding(layout)}`}
     >
-      <span className="text-lg font-semibold text-gray-900">{title}</span>
+      <span className="text-lg font-semibold">{title}</span>
       {children}
     </div>
   );
@@ -368,12 +372,12 @@ function MockSectionHeader({
 // Copy of CategoryInfo (with edit access).
 function MockCategoryInfo({ layout }: { layout: Layout }) {
   return (
-    <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
+    <div className="overflow-hidden rounded-2xl border bg-card shadow-sm">
       <MockSectionHeader layout={layout} title="Category Information">
         <button
           type="button"
           aria-label="Edit category information (demo)"
-          className={`flex size-12 shrink-0 items-center justify-center rounded-lg border border-gray-200 transition-colors hover:border-blue-300 hover:bg-blue-50 ${PRESS}`}
+          className={`flex size-12 shrink-0 items-center justify-center rounded-lg border transition-colors hover:border-blue-300 hover:bg-blue-50 ${PRESS}`}
         >
           <Image src={EditIcon} alt="" width={30} height={30} />
         </button>
@@ -383,27 +387,27 @@ function MockCategoryInfo({ layout }: { layout: Layout }) {
         className={`grid gap-x-6 gap-y-4 py-5 text-sm ${sectionPadding(layout)} ${layout === "desktop" ? "grid-cols-2" : ""}`}
       >
         <div>
-          <dt className="font-medium text-gray-600">Name</dt>
-          <dd className="mt-1 break-words text-gray-900">
+          <dt className="font-medium text-muted-foreground">Name</dt>
+          <dd className="mt-1 break-words">
             {demoCategory.name}
           </dd>
         </div>
 
         <div>
-          <dt className="font-medium text-gray-600">Order</dt>
-          <dd className="mt-1 text-gray-900">{demoCategory.order}</dd>
+          <dt className="font-medium text-muted-foreground">Order</dt>
+          <dd className="mt-1">{demoCategory.order}</dd>
         </div>
 
         <div className={layout === "desktop" ? "col-span-2" : ""}>
-          <dt className="font-medium text-gray-600">Description</dt>
-          <dd className="mt-1 whitespace-pre-wrap text-gray-900">
+          <dt className="font-medium text-muted-foreground">Description</dt>
+          <dd className="mt-1 whitespace-pre-wrap">
             {demoCategory.description || "No description"}
           </dd>
         </div>
 
         <div>
-          <dt className="font-medium text-gray-600">Visible</dt>
-          <dd className="mt-1 text-gray-900">
+          <dt className="font-medium text-muted-foreground">Visible</dt>
+          <dd className="mt-1">
             {demoCategory.isVisible ? "Yes" : "No"}
           </dd>
         </div>
@@ -435,7 +439,7 @@ function MockReorderControls({
         type="button"
         aria-label={`Move ${name} up`}
         data-move="up"
-        className="bg-gray-400 px-3 py-1 rounded-t-xl cursor-pointer transition active:scale-95 disabled:cursor-not-allowed disabled:opacity-40 disabled:active:scale-100"
+        className="bg-gray-400 px-3 py-1 rounded-t-xl cursor-pointer disabled:cursor-not-allowed disabled:opacity-40"
         disabled={isFirst}
         onClick={() => onMove("up")}
       >
@@ -445,7 +449,7 @@ function MockReorderControls({
         type="button"
         aria-label={`Move ${name} down`}
         data-move="down"
-        className="bg-gray-300 px-3 py-1 rounded-b-xl cursor-pointer transition active:scale-95 disabled:cursor-not-allowed disabled:opacity-40 disabled:active:scale-100"
+        className="bg-gray-300 px-3 py-1 rounded-b-xl cursor-pointer disabled:cursor-not-allowed disabled:opacity-40"
         disabled={isLast}
         onClick={() => onMove("down")}
       >
@@ -659,16 +663,16 @@ function MockItemsList({ layout }: { layout: Layout }) {
   return (
     <div
       ref={sectionRef}
-      className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm"
+      className="overflow-hidden rounded-2xl border bg-card shadow-sm"
     >
       <MockSectionHeader layout={layout} title="Items" />
 
       {items.length === 0 ? (
-        <p className={`p-5 text-sm text-gray-600 ${sectionPadding(layout)}`}>
+        <p className={`p-5 text-sm text-muted-foreground ${sectionPadding(layout)}`}>
           This category has no items
         </p>
       ) : layout === "mobile" ? (
-        <ul className="divide-y divide-gray-200">
+        <ul className="divide-y divide-border">
           {items.map((item, idx) => (
             <li key={item.name} ref={rowRef(item.name)}>
               <div className="flex min-w-0 items-center gap-3 px-3 py-2">
@@ -685,18 +689,18 @@ function MockItemsList({ layout }: { layout: Layout }) {
                   className={`flex min-w-0 flex-1 items-center gap-2 text-left ${PRESS}`}
                 >
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm font-medium text-gray-900">
+                    <p className="truncate text-sm font-medium">
                       {item.name}
                     </p>
-                    <p className="truncate text-sm text-gray-700">
+                    <p className="truncate text-sm text-muted-foreground">
                       {item.price}
                     </p>
-                    <p className="truncate text-xs text-gray-600">
+                    <p className="truncate text-xs text-muted-foreground">
                       Order: {item.order}
                     </p>
                   </div>
 
-                  <span className="shrink-0 text-gray-600">
+                  <span className="shrink-0 text-muted-foreground">
                     <Image src={EditIcon} alt="" width={30} height={30} />
                   </span>
                 </button>
@@ -707,7 +711,7 @@ function MockItemsList({ layout }: { layout: Layout }) {
       ) : (
         <table className="w-full border-collapse text-left text-sm">
           <thead>
-            <tr className="border-b border-gray-300 bg-gray-50 text-xs font-semibold uppercase tracking-wide text-gray-500">
+            <tr className="border-b bg-muted text-xs font-semibold uppercase tracking-wide text-muted-foreground">
               <th className="px-3 py-2 font-semibold">Item</th>
               <th className="px-3 py-2 font-semibold">Price</th>
               <th className="px-3 py-2 font-semibold">Order</th>
@@ -716,14 +720,14 @@ function MockItemsList({ layout }: { layout: Layout }) {
             </tr>
           </thead>
 
-          <tbody className="divide-y divide-gray-200">
+          <tbody className="divide-y divide-border">
             {items.map((item, idx) => (
               <tr key={item.name} ref={rowRef(item.name)}>
-                <th className="px-3 py-2 font-medium text-gray-900">
+                <th className="px-3 py-2 font-medium">
                   {item.name}
                 </th>
-                <td className="px-3 py-2 text-gray-700">{item.price}</td>
-                <td className="px-3 py-2 text-gray-600">{item.order}</td>
+                <td className="px-3 py-2 text-muted-foreground">{item.price}</td>
+                <td className="px-3 py-2 text-muted-foreground">{item.order}</td>
                 <td className="px-3 py-2">
                   <MockReorderControls
                     name={item.name}
@@ -736,7 +740,7 @@ function MockItemsList({ layout }: { layout: Layout }) {
                   <button
                     type="button"
                     aria-label={`Edit ${item.name} (demo)`}
-                    className={`flex size-10 items-center justify-center rounded-lg text-gray-600 transition-colors hover:bg-blue-50 ${PRESS}`}
+                    className={`flex size-10 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-blue-50 ${PRESS}`}
                   >
                     <Image src={EditIcon} alt="" width={30} height={30} />
                   </button>
@@ -754,12 +758,12 @@ function MockItemsList({ layout }: { layout: Layout }) {
 // demoCategory.subcategories is left empty on purpose.
 function MockSubcategories({ layout }: { layout: Layout }) {
   return (
-    <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
+    <div className="overflow-hidden rounded-2xl border bg-card shadow-sm">
       <MockSectionHeader layout={layout} title="Subcategories" />
 
       <div className={`p-5 ${sectionPadding(layout)}`}>
-        <p className="font-semibold text-gray-900">You have no subcategories</p>
-        <p className="mt-1 text-sm text-gray-600">
+        <p className="font-semibold">You have no subcategories</p>
+        <p className="mt-1 text-sm text-muted-foreground">
           Create a subcategory to start organizing the items shown on your
           website.
         </p>

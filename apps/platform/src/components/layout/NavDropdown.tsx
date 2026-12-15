@@ -88,7 +88,7 @@ export default function NavDropdown({ group }: { group: NavGroup }) {
             // dropdown, so moving the mouse down to the links doesn't close it.
             className="absolute left-0 top-full pt-3"
           >
-            <ul className="min-w-48 rounded-xl bg-white p-2 shadow-lg">
+            <ul className="min-w-48 flex flex-col gap-1 rounded-xl bg-home-nav-menu p-2 shadow-lg">
               {group.links.map((link) => (
                 <li key={link.href}>
                   <Link

@@ -16,6 +16,7 @@ export type PlanLimits = {
 export type PlanStyles = {
   card: string;
   title: string;
+  muted: string;
   current: string;
   button: string;
   tilt: string;
@@ -36,6 +37,7 @@ export const PLANS: Record<PlanKey, Plan> = {
     styles: {
       card: "border-plan-free-border bg-plan-free",
       title: "text-plan-free-title",
+      muted: "text-plan-free-muted-foreground",
       current: "ring-2 ring-plan-free-ring",
       button: "bg-plan-free-button text-plan-free-button-foreground",
       tilt: "hover:-rotate-1",
@@ -55,6 +57,7 @@ export const PLANS: Record<PlanKey, Plan> = {
     styles: {
       card: "border-plan-family-business-border bg-plan-family-business",
       title: "text-plan-family-business-title",
+      muted: "text-plan-family-business-muted-foreground",
       current: "ring-2 ring-plan-family-business-ring",
       button:
         "bg-plan-family-business-button text-plan-family-business-button-foreground",
@@ -75,6 +78,7 @@ export const PLANS: Record<PlanKey, Plan> = {
     styles: {
       card: "border-plan-local-business-border bg-plan-local-business",
       title: "text-plan-local-business-title",
+      muted: "text-plan-local-business-muted-foreground",
       current: "ring-2 ring-plan-local-business-ring",
       button:
         "bg-plan-local-business-button text-plan-local-business-button-foreground",
@@ -95,6 +99,7 @@ export const PLANS: Record<PlanKey, Plan> = {
     styles: {
       card: "border-plan-growing-business-border bg-plan-growing-business",
       title: "text-plan-growing-business-title",
+      muted: "text-plan-growing-business-muted-foreground",
       current: "ring-2 ring-plan-growing-business-ring",
       button:
         "bg-plan-growing-business-button text-plan-growing-business-button-foreground",

@@ -97,7 +97,7 @@ export function HeroText() {
       </h1>
 
       <motion.p
-        className="max-w-[45ch] text-stone-500"
+        className="max-w-[45ch] text-muted-foreground"
         initial={hidden}
         animate={showRest ? shown : hidden}
         transition={{
@@ -121,7 +121,7 @@ export function HeroText() {
       >
         <Link
           href="/login"
-          className="block w-fit rounded-lg px-6 py-3 bg-login-button text-login-button-foreground font-semibold hover:bg-login-button-hover transition-colors"
+          className="block w-fit rounded-lg px-6 py-3 bg-login-button text-login-button-foreground font-semibold opacity-75 hover:opacity-100 transition-opacity"
         >
           Get Started
         </Link>

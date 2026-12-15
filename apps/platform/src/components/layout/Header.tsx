@@ -30,7 +30,7 @@ export default function Header() {
           {/* Login Button */}
           <Link
             href="/login"
-            className="transition ease-out self-stretch font-semibold text-login-button-foreground flex items-center bg-login-button group hover:bg-login-button-hover hover:shadow rounded-full px-5"
+            className="transition ease-out self-stretch font-semibold text-login-button-foreground flex items-center bg-login-button opacity-75 group hover:opacity-100 hover:shadow rounded-full px-5"
           >
             <span className="transition ease-out inline-block group-hover:scale-[1.2]">
               Login

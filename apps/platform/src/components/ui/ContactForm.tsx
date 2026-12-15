@@ -13,7 +13,7 @@ import {
 type Status = "idle" | "sending" | "sent" | "error";
 
 const INPUT_CLASS =
-  "w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-gray-900 outline-none focus-visible:border-input-focus-border focus-visible:ring-2 focus-visible:ring-input-focus-ring aria-[invalid=true]:border-red-400";
+  "w-full rounded-lg border border-form-input-border bg-form-background px-3 py-2 text-form-foreground outline-none focus-visible:border-input-focus-border focus-visible:ring-2 focus-visible:ring-input-focus-ring aria-[invalid=true]:border-red-400";
 
 /*
  *   The homepage contact form. Checks the fields with the same rules as
@@ -106,7 +106,7 @@ export default function ContactForm() {
     <form
       noValidate
       onSubmit={handleSubmit}
-      className="flex flex-col gap-4 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm sm:p-6"
+      className="flex flex-col gap-4 rounded-2xl border border-form-border bg-form-background p-5 shadow-sm sm:p-6"
     >
       <div className="grid gap-4 sm:grid-cols-2">
         <Field id="contact-name" label="Name" error={errors.name}>
@@ -191,7 +191,7 @@ export default function ContactForm() {
       <button
         type="submit"
         disabled={isSending}
-        className="w-full cursor-pointer rounded-lg bg-primary px-6 py-3 font-semibold text-primary-foreground transition-colors hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60 sm:w-fit sm:self-end"
+        className="w-full cursor-pointer rounded-lg bg-form-button px-6 py-3 font-semibold text-form-button-foreground opacity-75 transition-opacity hover:opacity-100 disabled:cursor-not-allowed disabled:opacity-60 sm:w-fit sm:self-end"
       >
         {isSending ? "Sending..." : "Send message"}
       </button>
@@ -212,7 +212,7 @@ function Field({
 }) {
   return (
     <div className="flex flex-col gap-1">
-      <label htmlFor={id} className="font-medium text-gray-700">
+      <label htmlFor={id} className="font-medium">
         {label}
       </label>
       {children}
