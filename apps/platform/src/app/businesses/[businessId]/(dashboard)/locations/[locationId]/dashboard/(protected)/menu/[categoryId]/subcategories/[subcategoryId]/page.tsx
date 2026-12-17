@@ -1,6 +1,6 @@
 "use client";
 
-import CreateButtonIcon from "@/components/icons/create-button.svg";
+import { CirclePlus } from "lucide-react";
 import ActionItem from "@/components/ui/ActionItem";
 import Divider from "@/components/layout/Divider";
 import axios from "axios";
@@ -187,7 +187,7 @@ export default function CategoryPage() {
             >
               <ActionItem
                 href={`/businesses/${businessId}/locations/${locationId}/dashboard/menu/${categoryId}/subcategories/${subcategoryId}/items/create`}
-                icon={CreateButtonIcon}
+                icon={CirclePlus}
                 label="Create Item"
                 setIsLoading={setIsLoading}
               />

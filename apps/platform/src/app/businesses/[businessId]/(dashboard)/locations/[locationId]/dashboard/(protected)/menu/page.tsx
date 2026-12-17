@@ -7,8 +7,7 @@ import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import "../page.css";
 import ActionItem from "@/components/ui/ActionItem";
-import CreateButtonIcon from "@/components/icons/create-button.svg";
-import AddIcon from "@/components/icons/add.svg";
+import { CirclePlus, Plus } from "lucide-react";
 import CategoryList from "@/components/ui/categories/CategoriesList";
 import { useSession } from "next-auth/react";
 import PageState from "@/components/ui/PageState";
@@ -127,7 +126,7 @@ export default function CategoriesPage() {
           {canManageMenu && (
             <ActionItem
               href="menu/create"
-              icon={CreateButtonIcon}
+              icon={CirclePlus}
               label="Create Category"
               setIsLoading={setIsLoading}
             />
@@ -135,7 +134,7 @@ export default function CategoriesPage() {
           {/* Staff can view add-ons too */}
           <ActionItem
             href="menu/add-ons"
-            icon={AddIcon}
+            icon={Plus}
             label="View Add-ons"
             setIsLoading={setIsLoading}
           />

@@ -1,7 +1,7 @@
 import Skeleton from "../Skeleton";
 
 const cardClass =
-  "overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm";
+  "overflow-hidden rounded-2xl border border-panel-border bg-panel shadow-sm";
 
 /*
  *   Placeholder for the Location page while it loads: the address heading,
@@ -18,7 +18,7 @@ export default function LocationPageSkeleton() {
 
       <div className="mt-6 space-y-5">
         <div className={cardClass}>
-          <div className="flex items-center justify-between border-b border-gray-300 px-5 py-4 sm:px-6">
+          <div className="flex items-center justify-between border-b border-panel-divider px-5 py-4 sm:px-6">
             <Skeleton className="h-6 w-48" />
             <Skeleton className="size-12 rounded-lg" />
           </div>
@@ -35,11 +35,11 @@ export default function LocationPageSkeleton() {
         </div>
 
         <div className={cardClass}>
-          <div className="flex items-center justify-between border-b border-gray-300 px-5 py-4 sm:px-6">
+          <div className="flex items-center justify-between border-b border-panel-divider px-5 py-4 sm:px-6">
             <Skeleton className="h-6 w-36" />
             <Skeleton className="size-12 rounded-lg" />
           </div>
-          <ul className="divide-y divide-gray-200">
+          <ul className="divide-y divide-panel-border">
             {Array.from({ length: 7 }, (_, index) => (
               <li key={index} className="flex items-center justify-between px-5 py-3 sm:px-6">
                 <Skeleton className="h-4 w-24" />

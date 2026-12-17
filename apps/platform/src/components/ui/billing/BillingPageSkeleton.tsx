@@ -1,7 +1,7 @@
 import Skeleton from "../Skeleton";
 
 const cardClass =
-  "rounded-2xl border border-gray-200 bg-white p-5 shadow-sm sm:p-6";
+  "rounded-2xl border border-panel-border bg-panel p-5 shadow-sm sm:p-6";
 
 /*
  *   Placeholder for the business Billing page while it loads: the current plan

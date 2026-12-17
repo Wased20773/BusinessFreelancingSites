@@ -1,6 +1,6 @@
 "use client";
 
-import CreateButtonIcon from "@/components/icons/create-button.svg";
+import { CirclePlus } from "lucide-react";
 import ActionItem from "@/components/ui/ActionItem";
 import PageState from "@/components/ui/PageState";
 import SocialsList from "@/components/ui/socials/SocialsList";
@@ -121,7 +121,7 @@ export default function SocialsPage() {
           >
             <ActionItem
               href="socials/create"
-              icon={CreateButtonIcon}
+              icon={CirclePlus}
               label="Create Social"
               setIsLoading={setIsLoading}
             />

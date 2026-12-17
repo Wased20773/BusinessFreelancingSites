@@ -1,11 +1,11 @@
 import Skeleton, { SkeletonRows } from "../Skeleton";
 
 const cardClass =
-  "overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm";
+  "overflow-hidden rounded-2xl border border-panel-border bg-panel shadow-sm";
 
 function CardHeading({ width }: { width: string }) {
   return (
-    <div className="border-b border-gray-300 px-5 py-4 sm:px-6">
+    <div className="border-b border-panel-divider px-5 py-4 sm:px-6">
       <Skeleton className={`h-6 ${width}`} />
     </div>
   );

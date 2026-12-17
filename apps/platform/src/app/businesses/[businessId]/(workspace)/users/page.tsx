@@ -1,14 +1,11 @@
 "use client";
 
 import Image from "next/image";
-import PlaceholderAccountIcon from "@/components/icons/placeholder-account-black.svg";
 import GoogleLogoIcon from "@/components/icons/google-logo.svg";
 import "../page.css";
 import ArrowIcon from "@/components/icons/arrow";
 import Link from "next/link";
 import Divider from "@/components/layout/Divider";
-import KeyIcon from "@/components/icons/key.svg";
-import SearchIcon from "@/components/icons/search.svg";
 import { useEffect, useState } from "react";
 import { type BusinessUserJson } from "@/types/types";
 import axios from "axios";
@@ -23,7 +20,7 @@ import { motion } from "motion/react";
 import { listRowMotion } from "@/components/motion/listMotion";
 
 const MotionLink = motion.create(Link);
-import { Star } from "lucide-react";
+import { CircleUserRound, KeyRound, Search, Star } from "lucide-react";
 
 const USERS_PER_PAGE = 5;
 
@@ -133,7 +130,7 @@ export default function UsersPage() {
           Members
         </h1>
 
-        <p className="mt-1 text-gray-500">
+        <p className="mt-1 text-muted-foreground">
           {canManageMembers
             ? "Manage the people who have access to this business."
             : "View the people who have access to this business."}
@@ -144,11 +141,11 @@ export default function UsersPage() {
         {canManageMembers && (
           <nav
             aria-label="Member actions"
-            className="overflow-hidden rounded-2xl border border-gray-200 bg-white p-3 shadow-sm"
+            className="overflow-hidden rounded-2xl border border-panel-border bg-panel p-3 shadow-sm"
           >
             <ActionItem
               href={`/businesses/${businessId}/users/access-level`}
-              icon={KeyIcon}
+              icon={KeyRound}
               label="Access Levels"
               setIsLoading={setIsLoading}
             />
@@ -157,7 +154,7 @@ export default function UsersPage() {
 
             <ActionItem
               href={`/businesses/${businessId}/users/search`}
-              icon={SearchIcon}
+              icon={Search}
               label="Add Member"
               setIsLoading={setIsLoading}
             />
@@ -166,18 +163,18 @@ export default function UsersPage() {
 
         <section
           aria-labelledby="business-members-heading"
-          className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm"
+          className="overflow-hidden rounded-2xl border border-panel-border bg-panel shadow-sm"
         >
-          <div className="flex flex-wrap items-start justify-between gap-3 border-b border-gray-300 px-5 py-4 sm:px-6">
+          <div className="flex flex-wrap items-start justify-between gap-3 border-b border-panel-divider px-5 py-4 sm:px-6">
             <div>
               <h2
                 id="business-members-heading"
-                className="text-lg font-semibold text-gray-900"
+                className="text-lg font-semibold"
               >
                 Business Members
               </h2>
 
-              <p className="mt-1 text-sm text-gray-600">
+              <p className="mt-1 text-sm text-muted-foreground">
                 {canManageMembers
                   ? "View and manage member access for this business."
                   : "View members and their assigned access levels."}
@@ -187,7 +184,7 @@ export default function UsersPage() {
             {isFetching ? (
               <Skeleton className="h-7 w-24 rounded-lg" />
             ) : (
-              <span className="rounded-lg bg-gray-100 px-2.5 py-1 text-sm tabular-nums text-gray-700">
+              <span className="rounded-lg bg-member-count px-2.5 py-1 text-sm tabular-nums">
                 {businessUserData.length}{" "}
                 {businessUserData.length === 1 ? "member" : "members"}
               </span>
@@ -198,10 +195,10 @@ export default function UsersPage() {
             {isFetching ? (
               <SkeletonRows rows={3} label="Loading members" />
             ) : businessUserData.length === 0 ? (
-              <div className="rounded-lg border border-dashed border-gray-300 bg-gray-50 px-5 py-8 text-center">
-                <p className="font-semibold text-gray-900">No members found</p>
+              <div className="rounded-lg border border-dashed border-panel-divider bg-muted px-5 py-8 text-center">
+                <p className="font-semibold">No members found</p>
 
-                <p className="mt-1 text-sm text-gray-600">
+                <p className="mt-1 text-sm text-muted-foreground">
                   {canManageMembers
                     ? "Add a member by searching for their email address."
                     : "There are no other members attached to this business."}
@@ -214,26 +211,36 @@ export default function UsersPage() {
                   const rowMotion = listRowMotion(index % USERS_PER_PAGE);
                   const memberContent = (
                     <>
-                      <Image
-                        className="shrink-0 rounded-full border border-gray-300"
-                        src={businessUser.user?.image || PlaceholderAccountIcon}
-                        alt="Profile picture"
-                        width={40}
-                        height={40}
-                      />
+                      {/* No photo: a lucide icon that follows the text color */}
+                      {businessUser.user?.image ? (
+                        <Image
+                          className="shrink-0 rounded-full border border-panel-divider"
+                          src={businessUser.user.image}
+                          alt="Profile picture"
+                          width={40}
+                          height={40}
+                        />
+                      ) : (
+                        <CircleUserRound
+                          className="shrink-0"
+                          size={40}
+                          strokeWidth={1.25}
+                          aria-label="Profile picture"
+                        />
+                      )}
 
                       <div className="min-w-0">
                         <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
-                          <p className="truncate text-sm font-medium text-gray-900">
+                          <p className="truncate text-sm font-medium">
                             {businessUser.user?.name || "Missing name"}
                           </p>
 
                           {/* The payer badge: who covers the business's plan. */}
                           {businessUser.isPayer && (
-                            <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-amber-400 bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-900">
+                            <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-payer-badge-border bg-payer-badge px-2 py-0.5 text-xs font-medium text-payer-badge-foreground">
                               <Star
                                 size={12}
-                                className="fill-amber-500 text-amber-500"
+                                className="fill-payer-badge-icon text-payer-badge-icon"
                               />
                               Pays for plan
                             </span>
@@ -248,13 +255,13 @@ export default function UsersPage() {
                             height={14}
                           />
 
-                          <span className="truncate text-sm text-gray-600">
+                          <span className="truncate text-sm text-muted-foreground">
                             {businessUser.user?.email || "Missing email"}
                           </span>
                         </div>
                       </div>
 
-                      <span className="rounded-md border border-gray-200 bg-gray-100 px-2 py-1 text-xs font-medium capitalize text-gray-700">
+                      <span className="rounded-md bg-member-role px-2 py-1 text-xs font-medium capitalize">
                         {businessUser.role?.accessLevel || "Missing role"}
                       </span>
                     </>
@@ -262,8 +269,8 @@ export default function UsersPage() {
 
                   // The pinned payer row gets a soft golden highlight.
                   const rowStyle = businessUser.isPayer
-                    ? "border-amber-300 bg-amber-50/60"
-                    : "border-gray-200";
+                    ? "border-payer-row-border bg-payer-row"
+                    : "border-panel-border";
 
                   if (canManageMembers) {
                     return (
@@ -273,7 +280,7 @@ export default function UsersPage() {
                         href={`/businesses/${businessId}/users/${
                           businessUser.user?.id || "not-found"
                         }`}
-                        className={`grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-lg border px-3 py-2 transition-colors hover:border-gray-300 hover:bg-gray-50 ${rowStyle}`}
+                        className={`grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-lg border px-3 py-2 transition-colors hover:bg-muted ${rowStyle}`}
                         onClick={() => setIsLoading(true)}
                       >
                         {memberContent}
@@ -294,7 +301,7 @@ export default function UsersPage() {
 
                 {visibleUsers < businessUserData.length && (
                   <button
-                    className="mt-2 flex w-full items-center justify-center gap-1 rounded-lg border border-gray-300 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50"
+                    className="mt-2 flex w-full items-center justify-center gap-1 rounded-lg border border-panel-divider py-2 text-sm font-medium opacity-75 transition-opacity hover:opacity-100"
                     type="button"
                     onClick={() =>
                       setVisibleUsers((current) => current + USERS_PER_PAGE)

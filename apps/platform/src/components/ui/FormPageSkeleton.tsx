@@ -40,7 +40,7 @@ function Field({ kind, index }: { kind: SkeletonField; index: number }) {
       );
     case "day":
       return (
-        <div className="space-y-3 rounded-lg border border-gray-200 p-4">
+        <div className="space-y-3 rounded-lg border border-panel-border p-4">
           <div className="flex items-center gap-2">
             <Skeleton className="size-5 rounded" />
             <Skeleton className="h-4 w-24" />
@@ -55,7 +55,7 @@ function Field({ kind, index }: { kind: SkeletonField; index: number }) {
       return (
         <div className="space-y-2">
           <Skeleton className="h-5 w-24" />
-          <div className="overflow-hidden rounded-lg border border-gray-200">
+          <div className="overflow-hidden rounded-lg border border-panel-border">
             <SkeletonRows rows={2} label="Loading options" />
           </div>
         </div>
@@ -99,7 +99,7 @@ export default function FormPageSkeleton({
         <Skeleton className="h-8 w-44" />
       </div>
 
-      <div className="mt-[0.5rem] overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
+      <div className="mt-[0.5rem] overflow-hidden rounded-2xl border border-panel-border bg-panel shadow-sm">
         <div className="space-y-5 p-5 sm:p-6">
           <Skeleton className="h-5 w-36" />
           {fields.map((kind, index) => (
@@ -108,7 +108,7 @@ export default function FormPageSkeleton({
         </div>
 
         <div
-          className={`flex items-center gap-3 border-t border-gray-300 bg-gray-50 px-5 py-4 sm:px-6 ${
+          className={`flex items-center gap-3 border-t border-panel-divider bg-muted px-5 py-4 sm:px-6 ${
             showDelete ? "justify-between" : "justify-end"
           }`}
         >

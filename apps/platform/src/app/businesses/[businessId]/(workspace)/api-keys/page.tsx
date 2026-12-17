@@ -3,7 +3,7 @@
 import ActionItem from "@/components/ui/ActionItem";
 import { useParams } from "next/navigation";
 import KeyIcon from "@/components/icons/key.svg";
-import AddIcon from "@/components/icons/add.svg";
+import { Plus } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -133,7 +133,7 @@ export default function ApiKeysPage() {
           >
             <ActionItem
               href={`/businesses/${businessId}/api-keys/create`}
-              icon={AddIcon}
+              icon={Plus}
               label="Create API Key"
               setIsLoading={setIsLoading}
             />

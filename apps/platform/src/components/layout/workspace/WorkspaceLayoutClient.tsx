@@ -146,7 +146,6 @@ export default function WorkspaceLayoutClient({
         />
       </div>
 
-      {/* TODO: Fix background blend with main content */}
       <div className="hidden md:block border-b-[0.1rem] border-nav-border bg-nav-background">
         {/* Location / Enter Dashboard control */}
         <WorkspaceTour

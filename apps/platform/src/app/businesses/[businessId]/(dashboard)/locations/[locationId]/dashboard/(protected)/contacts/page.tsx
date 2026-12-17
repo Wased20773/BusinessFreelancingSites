@@ -1,6 +1,6 @@
 "use client";
 
-import CreateButtonIcon from "@/components/icons/create-button.svg";
+import { CirclePlus } from "lucide-react";
 import ActionItem from "@/components/ui/ActionItem";
 import ContactsList from "@/components/ui/contacts/ContactsList";
 import PageState from "@/components/ui/PageState";
@@ -121,7 +121,7 @@ export default function ContactsPage() {
           >
             <ActionItem
               href={`/businesses/${businessId}/locations/${locationId}/dashboard/contacts/create`}
-              icon={CreateButtonIcon}
+              icon={CirclePlus}
               label="Create Contact"
               setIsLoading={setIsLoading}
             />

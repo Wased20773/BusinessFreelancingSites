@@ -234,6 +234,18 @@
   --faq-item-icon: var(--gray-500);
   --faq-item-icon-open: var(--cyan-600);
 
+  /* ### Panel Set (Workspace + Dashboard pages) ### */
+  /* The white boxes on workspace + dashboard pages (list sections, action lists) */
+  --panel: var(--white);
+  --panel-border: var(--gray-200);
+  /* Inside a panel: header line, avatar ring, empty box, Load More border */
+  --panel-divider: var(--gray-300);
+
+  /* ### Member Set (Members page) ### */
+  /* The "3 members" count chip and each member's role tag */
+  --member-count: var(--gray-100);
+  --member-role: var(--gray-100);
+
   /* ### Status (banners, loading) ### */
   /* Warning Banner Set: e.g. the payer-left banner in the workspace */
   --warning-banner: var(--amber-50);
@@ -244,6 +256,15 @@
   --warning-banner-button-foreground: var(--white);
   /* The thin bar that slides while a page loads */
   --loading-bar: var(--blue-400);
+  /* The grey pulsing blocks while data loads (Skeleton.tsx) */
+  --skeleton: var(--gray-200);
+  /* Payer Set: the "Pays for plan" badge + its row on the members page */
+  --payer-badge: var(--amber-100);
+  --payer-badge-border: var(--amber-400);
+  --payer-badge-foreground: var(--amber-900);
+  --payer-badge-icon: var(--amber-500);
+  --payer-row: color-mix(in oklab, var(--amber-50) 60%, transparent);
+  --payer-row-border: var(--amber-300);
 
   /* ### Forms ### */
   --input: oklch(0.922 0 0);
@@ -291,6 +312,9 @@
 
   /* Homepage: the double dashed lines between sections */
   --section-divider: var(--gray-200);
+
+  /* The thin line between items (Divider.tsx) */
+  --divider: var(--gray-200);
 
   /* ### Charts ### */
   --chart-1: oklch(0.87 0 0);
@@ -445,6 +469,15 @@
   --faq-item-icon: var(--gray-400);
   --faq-item-icon-open: var(--cyan-600);
 
+  /* ### Panel Set (Workspace + Dashboard pages) ### */
+  --panel: var(--slate-700);
+  --panel-border: var(--slate-600);
+  --panel-divider: var(--slate-500);
+
+  /* ### Member Set (Members page) ### */
+  --member-count: color-mix(in oklab, var(--slate-800) 50%, transparent);
+  --member-role: color-mix(in oklab, var(--slate-800) 50%, transparent);
+
   /* ### Status (banners, loading) ### */
   /* Warning Banner Set */
   --warning-banner: color-mix(in oklab, var(--amber-950) 80%, transparent);
@@ -454,6 +487,15 @@
   --warning-banner-button: var(--amber-500);
   --warning-banner-button-foreground: var(--amber-950);
   --loading-bar: oklch(42.4% 0.199 265.638);
+  --skeleton: var(--slate-500);
+
+  /* Payer Set */
+  --payer-badge: color-mix(in oklab, var(--amber-400) 15%, transparent);
+  --payer-badge-border: var(--amber-500);
+  --payer-badge-foreground: var(--amber-300);
+  --payer-badge-icon: var(--amber-400);
+  --payer-row: color-mix(in oklab, var(--amber-500) 10%, transparent);
+  --payer-row-border: color-mix(in oklab, var(--amber-400) 40%, transparent);
 
   /* ### Forms ### */
   /* --input: var(--red-500); */
@@ -500,6 +542,9 @@
 
   /* Homepage: the double dashed lines between sections */
   --section-divider: var(--slate-800);
+
+  /* The thin line between items (Divider.tsx) */
+  --divider: var(--slate-500);
 
   /* ### Charts ### */
   --chart-1: oklch(0.87 0 0);
@@ -635,6 +680,15 @@
   --color-faq-item-icon: var(--faq-item-icon);
   --color-faq-item-icon-open: var(--faq-item-icon-open);
 
+  /* Panel Set */
+  --color-panel: var(--panel);
+  --color-panel-border: var(--panel-border);
+  --color-panel-divider: var(--panel-divider);
+
+  /* Member Set */
+  --color-member-count: var(--member-count);
+  --color-member-role: var(--member-role);
+
   /* ### Status (banners, loading) ### */
   --color-warning-banner: var(--warning-banner);
   --color-warning-banner-border: var(--warning-banner-border);
@@ -644,6 +698,14 @@
   --color-warning-banner-button-foreground: var(
     --warning-banner-button-foreground
   );
+  --color-skeleton: var(--skeleton);
+  /* Payer Set */
+  --color-payer-badge: var(--payer-badge);
+  --color-payer-badge-border: var(--payer-badge-border);
+  --color-payer-badge-foreground: var(--payer-badge-foreground);
+  --color-payer-badge-icon: var(--payer-badge-icon);
+  --color-payer-row: var(--payer-row);
+  --color-payer-row-border: var(--payer-row-border);
 
   /* ### Forms ### */
   --color-input: var(--input);
@@ -684,6 +746,7 @@
   /* ### Borders ### */
   --color-border: var(--border);
   --color-section-divider: var(--section-divider);
+  --color-divider: var(--divider);
 
   /* ### Charts ### */
   --color-chart-1: var(--chart-1);

@@ -1,6 +1,6 @@
 import Skeleton from "../Skeleton";
 
-const CARD = "rounded-2xl border border-gray-200 bg-white p-5 shadow-sm sm:p-6";
+const CARD = "rounded-2xl border border-panel-border bg-panel p-5 shadow-sm sm:p-6";
 
 /*
  *   Placeholder for Settings → Billing while it loads: total spent, your
@@ -27,7 +27,7 @@ export default function AccountBillingSkeleton() {
         {/* Subscriptions */}
         <div className={CARD}>
           <Skeleton className="h-5 w-40" />
-          <ul className="mt-3 divide-y divide-gray-200">
+          <ul className="mt-3 divide-y divide-panel-border">
             {Array.from({ length: 2 }, (_, index) => (
               <li
                 key={index}
@@ -46,7 +46,7 @@ export default function AccountBillingSkeleton() {
         {/* Payment history */}
         <div className={CARD}>
           <Skeleton className="h-5 w-36" />
-          <div className="mt-3 divide-y divide-gray-100">
+          <div className="mt-3 divide-y divide-panel-border">
             {Array.from({ length: 4 }, (_, index) => (
               <div key={index} className="flex items-center gap-3 py-3">
                 <Skeleton className="h-4 w-20" />

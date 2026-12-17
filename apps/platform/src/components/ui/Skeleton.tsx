@@ -11,7 +11,7 @@ export default function Skeleton({ className = "" }: { className?: string }) {
       aria-hidden="true"
       // cn() lets a className override the defaults (e.g. a red bg in a danger zone).
       className={cn(
-        "animate-pulse rounded-md bg-gray-200 motion-reduce:animate-none",
+        "animate-pulse rounded-md bg-skeleton motion-reduce:animate-none",
         className,
       )}
     />
@@ -36,7 +36,7 @@ export function SkeletonRows({
 
   return (
     <div role="status" aria-label={label}>
-      <ul className="divide-y divide-gray-200">
+      <ul className="divide-y divide-panel-border">
         {Array.from({ length: rows }, (_, index) => (
           <li key={index} className="flex items-center gap-3 px-3 py-3">
             {showReorder && <Skeleton className="h-9 w-16 shrink-0" />}

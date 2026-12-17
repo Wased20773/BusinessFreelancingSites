@@ -42,7 +42,7 @@ export default function DetailPageSkeleton({
 
       <Skeleton className="mt-3 h-4 w-80 max-w-full" />
 
-      <div className="mt-5 divide-y divide-gray-200 rounded-2xl border border-gray-200 bg-white shadow-sm">
+      <div className="mt-5 divide-y divide-panel-border rounded-2xl border border-panel-border bg-panel shadow-sm">
         {showAvatar && (
           <div className="flex items-center gap-4 p-5 sm:p-6">
             <Skeleton className="size-16 shrink-0 rounded-full" />
