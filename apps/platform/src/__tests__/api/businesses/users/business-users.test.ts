@@ -101,17 +101,21 @@ describe("/api/businesses/[businessId]/users", () => {
       expect(mockPrisma.businessUser.findMany).not.toHaveBeenCalled();
     });
 
-    it("returns 400 when requesting your own business user record", async () => {
+    it("returns your own business user record when you request it", async () => {
       mockSuccessfulAuthentication();
+      const self = { ...businessUser, userId: USER_ID };
+      mockPrisma.businessUser.findMany.mockResolvedValue([self]);
 
       const response = await getUsers(`?userId=${USER_ID}`);
 
-      expect(response.status).toBe(400);
-      expect(await response.json()).toEqual({
-        error: "You cannot request your own business user record here.",
-      });
+      expect(response.status).toBe(200);
+      expect(await response.json()).toEqual([{ ...self, isPayer: false }]);
 
-      expect(mockPrisma.businessUser.findMany).not.toHaveBeenCalled();
+      expect(mockPrisma.businessUser.findMany).toHaveBeenCalledWith({
+        where: { businessId: BUSINESS_ID, userId: USER_ID },
+        orderBy: { user: { email: "asc" } },
+        select: businessUserSelect,
+      });
     });
 
     it("returns 500 when fetching the business users fails", async () => {
@@ -128,7 +132,7 @@ describe("/api/businesses/[businessId]/users", () => {
       });
     });
 
-    it("returns an empty array when the business has no other users", async () => {
+    it("returns an empty array when the business has no users", async () => {
       mockSuccessfulAuthentication();
       mockPrisma.businessUser.findMany.mockResolvedValue([]);
 
@@ -138,7 +142,7 @@ describe("/api/businesses/[businessId]/users", () => {
       expect(await response.json()).toEqual([]);
     });
 
-    it("successfully returns every other business user, excluding the requester", async () => {
+    it("successfully returns every business user, including the requester", async () => {
       mockSuccessfulAuthentication();
       mockPrisma.businessUser.findMany.mockResolvedValue([businessUser]);
 
@@ -150,7 +154,7 @@ describe("/api/businesses/[businessId]/users", () => {
       ]);
 
       expect(mockPrisma.businessUser.findMany).toHaveBeenCalledWith({
-        where: { businessId: BUSINESS_ID, userId: { not: USER_ID } },
+        where: { businessId: BUSINESS_ID },
         orderBy: { user: { email: "asc" } },
         select: businessUserSelect,
       });

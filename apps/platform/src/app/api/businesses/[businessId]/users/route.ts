@@ -38,34 +38,17 @@ export async function GET(
     const userId = searchParams.get("userId");
 
     /*
-     * This route is for other users attached to the business.
-     *
-     * The authenticated user's own role is returned from:
-     * GET /api/businesses/[businessId]
-     */
-    if (userId === authResult.userId) {
-      return NextResponse.json(
-        { error: "You cannot request your own business user record here." },
-        { status: 400 },
-      );
-    }
-
-    /*
      * If a userId search parameter is provided:
      *   → return that specific user.
      *
      * If one is not provided:
-     *   → return every business user except the authenticated user.
+     *   → return every business user.
      */
     const [businessUsers, subscription] = await Promise.all([
       prisma.businessUser.findMany({
         where: {
           businessId,
-          userId: userId
-            ? userId
-            : {
-                not: authResult.userId,
-              },
+          ...(userId && { userId }),
         },
         orderBy: {
           user: {

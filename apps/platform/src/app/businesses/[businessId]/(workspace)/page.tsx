@@ -118,12 +118,7 @@ export default function WorkspacePage() {
         }
 
         if (members) {
-          /*
-           * Keeping your existing behavior:
-           * getBusinessUsers() does not include the
-           * authenticated user in this count.
-           */
-          setMemberCount(members.length + 1);
+          setMemberCount(members.length);
         }
 
         if (apiKeys) {
