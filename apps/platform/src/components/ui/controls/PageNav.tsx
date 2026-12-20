@@ -10,7 +10,7 @@ type PageNavProps = {
 };
 
 const pageButtonClass =
-  "flex size-9 items-center justify-center rounded-lg border border-gray-300 text-gray-700 transition-colors hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-40";
+  "flex size-9 items-center justify-center rounded-lg border border-panel-divider opacity-75 transition-opacity hover:opacity-100 disabled:cursor-not-allowed disabled:opacity-40";
 
 /*
  *   Previous / next buttons, centered, with "Page 2 of 5" between them.
@@ -40,7 +40,7 @@ export default function PageNav({
         <ChevronLeft size={18} />
       </button>
 
-      <span className="text-sm tabular-nums text-gray-600" aria-live="polite">
+      <span className="text-sm tabular-nums text-muted-foreground" aria-live="polite">
         Page {page} of {pageCount}
       </span>
 

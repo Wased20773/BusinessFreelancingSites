@@ -1,4 +1,3 @@
-import Image from "next/image";
 import {
   Dispatch,
   SetStateAction,
@@ -6,7 +5,7 @@ import {
   useMemo,
   useState,
 } from "react";
-import ExitIcon from "@/components/icons/exit-black.svg";
+import { X } from "lucide-react";
 import RequiredField from "../RequiredField";
 import { GenericSelect } from "../select/GenericSelect";
 import { Country, State, City } from "country-state-city";
@@ -68,7 +67,7 @@ export default function CreateBusinessModal({
       }}
     >
       <div
-        className="w-full max-w-[600px] bg-white border-[0.1rem] border-gray-300 rounded-lg px-5 py-5"
+        className="w-full max-w-[600px] bg-panel border-[0.1rem] border-panel-divider rounded-lg px-5 py-5"
         onMouseDown={(event) => event.stopPropagation()}
       >
         {/* Modal Heading */}
@@ -76,7 +75,7 @@ export default function CreateBusinessModal({
           <div>
             <h2 className="text-xl font-semibold">Create Business</h2>
 
-            <p className="text-gray-500 mt-1">
+            <p className="text-muted-foreground mt-1">
               Create a business and its first location.
             </p>
           </div>
@@ -88,7 +87,7 @@ export default function CreateBusinessModal({
             disabled={isSubmitting}
             onClick={() => setIsCreatingBusiness(false)}
           >
-            <Image src={ExitIcon} alt="" width={20} height={20} />
+            <X size={20} aria-hidden="true" />
           </button>
         </div>
 
@@ -104,7 +103,7 @@ export default function CreateBusinessModal({
             </label>
 
             <input
-              className="block w-full border-[0.1rem] border-b-[0.2rem] rounded-lg border-blue-400 bg-gray-100 px-3 py-2 mt-1 disabled:opacity-50"
+              className="block w-full border-[0.1rem] border-b-[0.2rem] rounded-lg border-settings-input-border bg-settings-input px-3 py-2 mt-1 disabled:opacity-50"
               id="create-business-name"
               name="name"
               type="text"
@@ -123,7 +122,7 @@ export default function CreateBusinessModal({
             </label>
 
             <input
-              className="block w-full border-[0.1rem] border-b-[0.2rem] rounded-lg border-blue-400 bg-gray-100 px-3 py-2 mt-1 disabled:opacity-50"
+              className="block w-full border-[0.1rem] border-b-[0.2rem] rounded-lg border-settings-input-border bg-settings-input px-3 py-2 mt-1 disabled:opacity-50"
               id="create-location-address"
               name="address"
               type="text"
@@ -193,7 +192,7 @@ export default function CreateBusinessModal({
                 ZIP / Postal Code
               </label>
               <input
-                className="block w-[75px] border-[0.1rem] border-b-[0.2rem] rounded-lg border-blue-400 bg-gray-100 px-3 py-2 disabled:opacity-50"
+                className="block w-[75px] border-[0.1rem] border-b-[0.2rem] rounded-lg border-settings-input-border bg-settings-input px-3 py-2 disabled:opacity-50"
                 id="create-location-zip"
                 name="zip"
                 type="text"
@@ -217,14 +216,14 @@ export default function CreateBusinessModal({
               />
               <span className="font-semibold">Parking Available</span>
             </label>
-            <p className="text-sm text-gray-500 mt-1">
+            <p className="text-sm text-muted-foreground mt-1">
               Select this if customers have access to parking at this location.
             </p>
           </div>
 
           {/* Error */}
           {createErrorMessage && (
-            <p className="text-red-500 bg-red-100 border-[0.1rem] border-red-500 rounded-lg px-2 py-1">
+            <p className="text-error-box-foreground bg-error-box border-[0.1rem] border-error-box-border rounded-lg px-2 py-1">
               {createErrorMessage}
             </p>
           )}
@@ -232,7 +231,7 @@ export default function CreateBusinessModal({
           {/* Actions */}
           <div className="flex justify-end gap-3 mt-3">
             <button
-              className="border-[0.1rem] border-gray-400 rounded-lg px-3 py-1 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="border-[0.1rem] border-panel-divider rounded-lg px-3 py-1 opacity-75 transition-opacity hover:opacity-100 disabled:opacity-50 disabled:cursor-not-allowed"
               type="button"
               disabled={isSubmitting}
               onClick={() => setIsCreatingBusiness(false)}
@@ -241,7 +240,7 @@ export default function CreateBusinessModal({
             </button>
 
             <button
-              className="bg-emerald-300 border-[0.1rem] border-green-500 rounded-lg text-green-900 px-3 py-1 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="bg-save-button border-[0.1rem] border-save-button-border rounded-lg text-save-button-foreground px-3 py-1 disabled:opacity-50 disabled:cursor-not-allowed"
               type="submit"
               disabled={isSubmitting}
             >

@@ -11,7 +11,7 @@ export default function BusinessListSkeleton() {
         {Array.from({ length: 3 }, (_, index) => (
           <li
             key={index}
-            className="space-y-2 rounded-lg border border-gray-100 px-4 py-4 shadow-md"
+            className="space-y-2 rounded-lg border border-panel-border px-4 py-4 shadow-md"
           >
             <Skeleton className="h-6 w-40 max-w-full" />
             <Skeleton className="h-4 w-16" />

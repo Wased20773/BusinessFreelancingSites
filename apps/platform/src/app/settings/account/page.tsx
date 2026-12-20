@@ -1,10 +1,10 @@
 "use client";
 
-import EditIcon from "@/components/icons/edit.svg";
 import RequiredField from "@/components/ui/RequiredField";
 import { formatDateTime } from "@/lib/time/formatDateTime";
 import axios from "axios";
 import Image from "next/image";
+import { Pencil } from "lucide-react";
 import { SubmitEvent, useEffect, useState } from "react";
 import DetailPageSkeleton from "@/components/ui/DetailPageSkeleton";
 import { motion } from "motion/react";
@@ -276,13 +276,13 @@ export default function AccountPage() {
         <h1 id="account-heading" className="text-3xl font-semibold">
           Account
         </h1>
-        <p className="mt-1 text-gray-500">
+        <p className="mt-1 text-muted-foreground">
           Manage your personal account information.
         </p>
       </div>
 
       {/* Profile and account details */}
-      <section className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm sm:p-6">
+      <section className="rounded-2xl border border-panel-border bg-panel p-5 shadow-sm sm:p-6">
         <div className="flex min-w-0 items-center gap-4">
           {accountData.image ? (
             <Image
@@ -290,19 +290,19 @@ export default function AccountPage() {
               alt="Account profile"
               width={64}
               height={64}
-              className="shrink-0 rounded-full border border-gray-300"
+              className="shrink-0 rounded-full border border-panel-divider"
             />
           ) : (
-            <div className="flex size-16 shrink-0 items-center justify-center rounded-full border border-gray-300 bg-gray-100 text-xl font-semibold text-gray-700">
+            <div className="flex size-16 shrink-0 items-center justify-center rounded-full border border-panel-divider bg-muted text-xl font-semibold">
               {(accountData.name ?? accountData.email).charAt(0).toUpperCase()}
             </div>
           )}
 
           <div className="min-w-0">
-            <h2 className="truncate text-lg font-semibold text-gray-900">
+            <h2 className="truncate text-lg font-semibold">
               {accountData.name ?? "Unnamed Account"}
             </h2>
-            <p className="truncate text-sm text-gray-600">
+            <p className="truncate text-sm text-muted-foreground">
               {accountData.email}
             </p>
           </div>
@@ -314,8 +314,8 @@ export default function AccountPage() {
         <div>
           <div className="flex items-start justify-between gap-4">
             <div>
-              <h2 className="text-base font-semibold text-gray-900">Name</h2>
-              <p className="mt-1 text-sm text-gray-600">
+              <h2 className="text-base font-semibold">Name</h2>
+              <p className="mt-1 text-sm text-muted-foreground">
                 This name is displayed throughout the platform as your account
                 identity.
               </p>
@@ -325,10 +325,10 @@ export default function AccountPage() {
               <button
                 type="button"
                 aria-label="Edit account name"
-                className="shrink-0 rounded-lg border border-gray-200 p-2 transition-colors hover:bg-gray-50"
+                className="shrink-0 rounded-lg border border-panel-border p-2 transition-colors hover:bg-muted"
                 onClick={() => setIsEditingName(true)}
               >
-                <Image src={EditIcon} alt="" width={20} height={20} />
+                <Pencil size={20} aria-hidden="true" />
               </button>
             )}
           </div>
@@ -336,7 +336,7 @@ export default function AccountPage() {
           {isEditingName ? (
             <form className="mt-4" onSubmit={handleNameSubmit}>
               <label
-                className="font-medium text-gray-900"
+                className="font-medium"
                 htmlFor="account-name"
               >
                 Name <RequiredField />
@@ -349,13 +349,13 @@ export default function AccountPage() {
                 onChange={(event) => setName(event.target.value)}
                 disabled={isSavingName}
                 required
-                className="mt-1 block w-full rounded-lg border-[0.1rem] border-b-[0.2rem] border-blue-400 bg-gray-100 px-3 py-2 disabled:opacity-50"
+                className="mt-1 block w-full rounded-lg border-[0.1rem] border-b-[0.2rem] border-settings-input-border bg-settings-input px-3 py-2 disabled:opacity-50"
               />
 
               {nameError && (
                 <p
                   role="alert"
-                  className="mt-3 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700"
+                  className="mt-3 rounded-lg border border-error-box-border bg-error-box px-3 py-2 text-sm text-error-box-foreground"
                 >
                   {nameError}
                 </p>
@@ -366,7 +366,7 @@ export default function AccountPage() {
                   type="button"
                   disabled={isSavingName}
                   onClick={cancelNameEdit}
-                  className="rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50 disabled:opacity-50"
+                  className="rounded-lg border border-panel-divider bg-panel px-4 py-2 text-sm font-medium transition-opacity disabled:opacity-50 opacity-75 hover:opacity-100"
                 >
                   Cancel
                 </button>
@@ -377,7 +377,7 @@ export default function AccountPage() {
                     !name.trim() ||
                     name.trim() === (accountData.name ?? "")
                   }
-                  className="rounded-lg border border-emerald-500 bg-emerald-300 px-4 py-2 text-sm font-medium text-emerald-900 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="rounded-lg border border-save-button-border bg-save-button px-4 py-2 text-sm font-medium text-save-button-foreground disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {isSavingName ? "Saving..." : "Save Changes"}
                 </button>
@@ -385,8 +385,8 @@ export default function AccountPage() {
             </form>
           ) : (
             <div className="mt-4">
-              <p className="text-sm text-gray-600">Current Name</p>
-              <p className="mt-1 font-medium text-gray-900">
+              <p className="text-sm text-muted-foreground">Current Name</p>
+              <p className="mt-1 font-medium">
                 {accountData.name ?? "Not set"}
               </p>
             </div>
@@ -399,10 +399,10 @@ export default function AccountPage() {
         <div>
           <div className="flex items-start justify-between gap-4">
             <div>
-              <h2 className="text-base font-semibold text-gray-900">
+              <h2 className="text-base font-semibold">
                 Username
               </h2>
-              <p className="mt-1 text-sm text-gray-600">
+              <p className="mt-1 text-sm text-muted-foreground">
                 Your username provides another way to identify your account
                 within the platform.
               </p>
@@ -412,10 +412,10 @@ export default function AccountPage() {
               <button
                 type="button"
                 aria-label="Edit username"
-                className="shrink-0 rounded-lg border border-gray-200 p-2 transition-colors hover:bg-gray-50"
+                className="shrink-0 rounded-lg border border-panel-border p-2 transition-colors hover:bg-muted"
                 onClick={() => setIsEditingUsername(true)}
               >
-                <Image src={EditIcon} alt="" width={20} height={20} />
+                <Pencil size={20} aria-hidden="true" />
               </button>
             )}
           </div>
@@ -423,7 +423,7 @@ export default function AccountPage() {
           {isEditingUsername ? (
             <form className="mt-4" onSubmit={handleUsernameSubmit}>
               <label
-                className="font-medium text-gray-900"
+                className="font-medium"
                 htmlFor="account-username"
               >
                 Username <RequiredField />
@@ -436,13 +436,13 @@ export default function AccountPage() {
                 onChange={(event) => setUsername(event.target.value)}
                 disabled={isSavingUsername}
                 required
-                className="mt-1 block w-full rounded-lg border-[0.1rem] border-b-[0.2rem] border-blue-400 bg-gray-100 px-3 py-2 disabled:opacity-50"
+                className="mt-1 block w-full rounded-lg border-[0.1rem] border-b-[0.2rem] border-settings-input-border bg-settings-input px-3 py-2 disabled:opacity-50"
               />
 
               {usernameError && (
                 <p
                   role="alert"
-                  className="mt-3 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700"
+                  className="mt-3 rounded-lg border border-error-box-border bg-error-box px-3 py-2 text-sm text-error-box-foreground"
                 >
                   {usernameError}
                 </p>
@@ -453,7 +453,7 @@ export default function AccountPage() {
                   type="button"
                   disabled={isSavingUsername}
                   onClick={cancelUsernameEdit}
-                  className="rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50 disabled:opacity-50"
+                  className="rounded-lg border border-panel-divider bg-panel px-4 py-2 text-sm font-medium transition-opacity disabled:opacity-50 opacity-75 hover:opacity-100"
                 >
                   Cancel
                 </button>
@@ -464,7 +464,7 @@ export default function AccountPage() {
                     !username.trim() ||
                     username.trim() === (accountData.username ?? "")
                   }
-                  className="rounded-lg border border-emerald-500 bg-emerald-300 px-4 py-2 text-sm font-medium text-emerald-900 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="rounded-lg border border-save-button-border bg-save-button px-4 py-2 text-sm font-medium text-save-button-foreground disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {isSavingUsername ? "Saving..." : "Save Changes"}
                 </button>
@@ -472,8 +472,8 @@ export default function AccountPage() {
             </form>
           ) : (
             <div className="mt-4">
-              <p className="text-sm text-gray-600">Current Username</p>
-              <p className="mt-1 font-medium text-gray-900">
+              <p className="text-sm text-muted-foreground">Current Username</p>
+              <p className="mt-1 font-medium">
                 {accountData.username ?? "Not set"}
               </p>
             </div>
@@ -484,28 +484,28 @@ export default function AccountPage() {
 
         {/* Account Information */}
         <div>
-          <h2 className="text-base font-semibold text-gray-900">
+          <h2 className="text-base font-semibold">
             Account Information
           </h2>
 
           <dl className="mt-4 grid gap-x-8 gap-y-4 text-sm sm:grid-cols-2">
             <div>
-              <dt className="font-medium text-gray-600">Email</dt>
-              <dd className="mt-1 break-all text-gray-900">
+              <dt className="font-medium text-muted-foreground">Email</dt>
+              <dd className="mt-1 break-all">
                 {accountData.email}
               </dd>
             </div>
 
             <div>
-              <dt className="font-medium text-gray-600">Account Created</dt>
-              <dd className="mt-1 text-gray-900">
+              <dt className="font-medium text-muted-foreground">Account Created</dt>
+              <dd className="mt-1">
                 {formatDateTime(accountData.createdAt, "date")}
               </dd>
             </div>
 
             <div>
-              <dt className="font-medium text-gray-600">Last Updated</dt>
-              <dd className="mt-1 text-gray-900">
+              <dt className="font-medium text-muted-foreground">Last Updated</dt>
+              <dd className="mt-1">
                 {formatDateTime(accountData.updatedAt, "date")}
               </dd>
             </div>
@@ -514,16 +514,16 @@ export default function AccountPage() {
       </section>
 
       {/* Account deletion */}
-      <section className="mt-5 rounded-2xl border border-red-300 bg-red-50 p-5 shadow-red-400 shadow-sm sm:p-6">
+      <section className="mt-5 rounded-2xl border border-danger-zone-border bg-danger-zone p-5 shadow-danger-zone-border shadow-sm sm:p-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h2 className="text-base font-semibold text-red-800">
+            <h2 className="text-base font-semibold text-danger-zone-title">
               Delete Account
             </h2>
-            <p className="mt-1 text-sm text-red-700">
+            <p className="mt-1 text-sm text-danger-zone-title">
               Permanently delete your account and associated personal data.
             </p>
-            <p className="mt-1 text-sm text-red-600">
+            <p className="mt-1 text-sm text-danger-zone-foreground">
               Account deletion is not available yet.
             </p>
           </div>
@@ -531,7 +531,7 @@ export default function AccountPage() {
           <button
             type="button"
             disabled
-            className="shrink-0 cursor-not-allowed rounded-lg border border-red-300 bg-red-50 px-4 py-2 text-sm font-medium text-red-600 opacity-60"
+            className="shrink-0 cursor-not-allowed rounded-lg border border-danger-zone-border bg-danger-zone-button px-4 py-2 text-sm font-medium text-danger-zone-foreground opacity-60"
           >
             Delete Account
           </button>

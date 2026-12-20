@@ -23,7 +23,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 
-const CARD = "rounded-2xl border border-gray-200 bg-white p-5 shadow-sm sm:p-6";
+const CARD = "rounded-2xl border border-panel-border bg-panel p-5 shadow-sm sm:p-6";
 
 // Stripe sends the user back here after adding a card.
 const CARD_RETURN_TOASTS: Record<
@@ -169,7 +169,7 @@ export default function AccountBillingPage() {
         <h1 id="account-billing-heading" className="text-3xl font-semibold">
           Billing
         </h1>
-        <p className="mt-1 text-gray-500">
+        <p className="mt-1 text-muted-foreground">
           Everything you pay for, across all of your businesses. To change a
           plan or buy a slot, go to that business&apos;s Billing page.
         </p>
@@ -184,21 +184,21 @@ export default function AccountBillingPage() {
         >
           <h2
             id="total-spent-heading"
-            className="text-sm font-medium text-gray-500"
+            className="text-sm font-medium text-muted-foreground"
           >
             Total spent
           </h2>
-          <p className="mt-1 text-3xl font-semibold text-gray-900">
+          <p className="mt-1 text-3xl font-semibold">
             {billing.totals.length === 0
               ? formatPrice({ amount: 0, currency: "usd" })
               : billing.totals.map(formatPrice).join(" + ")}
           </p>
-          <p className="mt-1 text-sm text-gray-500">
+          <p className="mt-1 text-sm text-muted-foreground">
             Charged to your card · {paymentCount}{" "}
             {paymentCount === 1 ? "payment" : "payments"}
           </p>
           {billing.credit && (
-            <p className="mt-1 text-sm font-medium text-emerald-600">
+            <p className="mt-1 text-sm font-medium text-positive-amount">
               Account credit: {formatPrice(billing.credit)}. It&apos;s used
               before your card on your next payments.
             </p>
@@ -213,17 +213,17 @@ export default function AccountBillingPage() {
         >
           <h2
             id="subscriptions-heading"
-            className="text-base font-semibold text-gray-900"
+            className="text-base font-semibold"
           >
             Your subscriptions
           </h2>
 
           {billing.subscriptions.length === 0 ? (
-            <p className="mt-2 text-sm text-gray-600">
+            <p className="mt-2 text-sm text-muted-foreground">
               You don&apos;t pay for any business right now.
             </p>
           ) : (
-            <ul className="mt-3 divide-y divide-gray-200">
+            <ul className="mt-3 divide-y divide-panel-border">
               {billing.subscriptions.map((subscription, index) => {
                 const periodEnd = formatDateTime(
                   subscription.currentPeriodEnd,
@@ -237,26 +237,26 @@ export default function AccountBillingPage() {
                     className="flex flex-wrap items-center justify-between gap-3 py-3"
                   >
                     <div className="min-w-0">
-                      <p className="flex items-center gap-2 font-medium text-gray-900">
+                      <p className="flex items-center gap-2 font-medium">
                         <Star
                           size={14}
-                          className="shrink-0 fill-amber-500 text-amber-500"
+                          className="shrink-0 fill-payer-badge-icon text-payer-badge-icon"
                         />
                         <span className="truncate">
                           {subscription.businessName}
                         </span>
                       </p>
-                      <p className="text-sm text-gray-600">
+                      <p className="text-sm text-muted-foreground">
                         {PLANS[subscription.tier].name} ·{" "}
                         {formatPrice(prices.tiers[subscription.tier])}/month
                       </p>
                       <p
                         className={`text-sm ${
                           subscription.status === "past_due"
-                            ? "text-red-600"
+                            ? "text-payment-failed-foreground"
                             : subscription.cancelAtPeriodEnd
-                              ? "text-orange-500"
-                              : "text-emerald-600"
+                              ? "text-plan-status-cancelled"
+                              : "text-plan-status-renews"
                         }`}
                       >
                         {subscription.status === "past_due"
@@ -270,7 +270,7 @@ export default function AccountBillingPage() {
                           A plan that's ending won't charge again, so no picker. */}
                       {billing.paymentMethods.length > 0 &&
                         !subscription.cancelAtPeriodEnd && (
-                          <label className="mt-2 flex flex-wrap items-center gap-2 text-sm text-gray-600">
+                          <label className="mt-2 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
                             Paid with
                             <select
                               value={subscription.paymentMethodId ?? ""}
@@ -281,7 +281,7 @@ export default function AccountBillingPage() {
                                   event.target.value,
                                 )
                               }
-                              className="max-w-full rounded-lg border border-gray-300 bg-white px-2 py-1 text-sm text-gray-900 disabled:opacity-60"
+                              className="max-w-full rounded-lg border border-panel-divider bg-panel px-2 py-1 text-sm disabled:opacity-60"
                             >
                               {!subscription.paymentMethodId && (
                                 <option value="" disabled>
@@ -307,13 +307,13 @@ export default function AccountBillingPage() {
                     {subscription.isMember ? (
                       <Link
                         href={`/businesses/${subscription.businessId}/billing`}
-                        className="shrink-0 rounded-lg border border-gray-300 bg-white px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-50"
+                        className="shrink-0 rounded-lg border border-panel-divider bg-panel px-3 py-1.5 text-sm font-medium transition-opacity opacity-75 hover:opacity-100"
                       >
                         Manage
                       </Link>
                     ) : (
-                      <div className="flex w-full flex-wrap items-center justify-between gap-3 rounded-lg border border-gray-200 bg-gray-50 px-3 py-2">
-                        <p className="min-w-0 flex-1 text-sm text-gray-600">
+                      <div className="flex w-full flex-wrap items-center justify-between gap-3 rounded-lg border border-panel-border bg-muted px-3 py-2">
+                        <p className="min-w-0 flex-1 text-sm text-muted-foreground">
                           {/* One string, so line breaks can't eat the spaces. */}
                           {`You were removed from this business, so you can't manage it anymore. Your plan ends on ${periodEnd} and won't charge you again.`}
                         </p>
@@ -324,7 +324,7 @@ export default function AccountBillingPage() {
                           type="button"
                           onClick={() => handleHide(subscription.businessId)}
                           disabled={hidingBusinessId !== null}
-                          className="shrink-0 rounded-lg border border-gray-300 bg-white px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-60"
+                          className="shrink-0 rounded-lg border border-panel-divider bg-panel px-3 py-1.5 text-sm font-medium disabled:cursor-not-allowed disabled:opacity-60 transition-opacity opacity-75 hover:opacity-100"
                         >
                           {hidingBusinessId === subscription.businessId
                             ? "Removing..."

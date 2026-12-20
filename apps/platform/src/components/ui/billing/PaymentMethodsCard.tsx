@@ -63,17 +63,17 @@ export default function PaymentMethodsCard({
   return (
     <section
       aria-labelledby="payment-methods-heading"
-      className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm sm:p-6"
+      className="rounded-2xl border border-panel-border bg-panel p-5 shadow-sm sm:p-6"
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h2
             id="payment-methods-heading"
-            className="text-base font-semibold text-gray-900"
+            className="text-base font-semibold"
           >
             Payment methods
           </h2>
-          <p className="mt-1 text-sm text-gray-600">
+          <p className="mt-1 text-sm text-muted-foreground">
             Your saved cards. Pick which one pays each plan under Your
             subscriptions.
           </p>
@@ -83,7 +83,7 @@ export default function PaymentMethodsCard({
           type="button"
           onClick={handleAdd}
           disabled={isAdding}
-          className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-gray-300 bg-white px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-panel-divider bg-panel px-3 py-1.5 text-sm font-medium disabled:cursor-not-allowed disabled:opacity-60 transition-opacity opacity-75 hover:opacity-100"
         >
           <Plus size={14} />
           {isAdding ? "Opening..." : "Add a card"}
@@ -91,9 +91,9 @@ export default function PaymentMethodsCard({
       </div>
 
       {paymentMethods.length === 0 ? (
-        <p className="mt-3 text-sm text-gray-600">No saved cards yet.</p>
+        <p className="mt-3 text-sm text-muted-foreground">No saved cards yet.</p>
       ) : (
-        <ul className="mt-3 divide-y divide-gray-200">
+        <ul className="mt-3 divide-y divide-panel-border">
           {paymentMethods.map((paymentMethod) => {
             const isPayingForPlan = paymentMethod.usedBy.length > 0;
 
@@ -103,16 +103,16 @@ export default function PaymentMethodsCard({
                 className="flex flex-wrap items-center gap-x-3 gap-y-2 py-3"
               >
                 {paymentMethod.type === "link" ? (
-                  <Link2 size={18} className="shrink-0 text-emerald-600" />
+                  <Link2 size={18} className="shrink-0 text-positive-amount" />
                 ) : (
-                  <CreditCard size={18} className="shrink-0 text-gray-500" />
+                  <CreditCard size={18} className="shrink-0 text-muted-foreground" />
                 )}
 
                 <div className="min-w-0 flex-1">
-                  <p className="font-medium break-all text-gray-900">
+                  <p className="font-medium break-all">
                     {paymentMethod.label}
                   </p>
-                  <p className="text-sm text-gray-600">
+                  <p className="text-sm text-muted-foreground">
                     {isPayingForPlan
                       ? `Pays for ${paymentMethod.usedBy.join(", ")}`
                       : "Not used by any plan"}
@@ -132,7 +132,7 @@ export default function PaymentMethodsCard({
                       ? "Switch the plan to another card first."
                       : undefined
                   }
-                  className="shrink-0 rounded-lg border border-gray-300 bg-white px-3 py-1.5 text-sm font-medium text-red-600 hover:bg-red-50 disabled:cursor-not-allowed disabled:text-gray-400 disabled:hover:bg-white"
+                  className="shrink-0 rounded-lg border border-panel-divider bg-panel px-3 py-1.5 text-sm font-medium text-remove-card-foreground opacity-75 transition-opacity hover:opacity-100 disabled:cursor-not-allowed disabled:text-faint-foreground disabled:hover:opacity-75"
                 >
                   {removingId === paymentMethod.id ? "Removing..." : "Remove"}
                 </button>

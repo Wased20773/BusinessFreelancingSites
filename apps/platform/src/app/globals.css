@@ -10,6 +10,7 @@
 :root {
   /* ### Custome Pallet Colors (Tailwind CSS) ### */
   --blue-100: oklch(95.1% 0.026 236.824);
+  --blue-200: oklch(88.2% 0.059 254.128);
   --blue-400: oklch(70.7% 0.165 254.624);
   --blue-500: oklch(62.3% 0.214 259.815);
   --blue-800: oklch(42.4% 0.199 265.638);
@@ -113,6 +114,8 @@
   /* ### Foreground ### */
   --foreground: var(--gray-900);
   --muted-foreground: var(--gray-600);
+  /* Even softer than muted: empty values, small hints, disabled text */
+  --faint-foreground: var(--gray-400);
 
   /* Feature Heading (Homepage) */
   --feature-heading: var(--cyan-800);
@@ -261,6 +264,22 @@
   --slot-button-foreground: var(--white);
   --slot-full-note: var(--amber-600);
 
+  /* ### Account Billing Set (Account billing page) ### */
+  /* Credits and refunds, and the "linked" card icon */
+  --positive-amount: var(--emerald-600);
+  /* Invoice / receipt links */
+  --payment-link: var(--sky-600);
+  /* The red "Remove" text on a saved card */
+  --remove-card-foreground: var(--red-600);
+
+  /* ### Business Select Set (/businesses page) ### */
+  /* The blue "Create Business" button */
+  --create-business-button: var(--blue-200);
+  --create-business-button-border: var(--blue-400);
+  --create-business-button-foreground: var(--blue-800);
+  /* "View locations ->" on each business card */
+  --business-card-link: var(--blue-500);
+
   /* ### Settings Set (Workspace settings page) ### */
   /* The inputs (blue bottom line) and the "https://" box in front of the domain */
   --settings-input: var(--gray-100);
@@ -396,6 +415,7 @@
   /* ### Foreground ### */
   --foreground: var(--slate-300);
   --muted-foreground: var(--slate-400);
+  --faint-foreground: var(--slate-500);
 
   /* Feature Heading (Homepage) */
   --feature-heading: var(--cyan-700);
@@ -528,6 +548,17 @@
   --slot-button-foreground: var(--slate-900);
   --slot-full-note: var(--amber-400);
 
+  /* ### Account Billing Set (Account billing page) ### */
+  --positive-amount: var(--emerald-400);
+  --payment-link: var(--sky-400);
+  --remove-card-foreground: var(--red-400);
+
+  /* ### Business Select Set (/businesses page) ### */
+  --create-business-button: color-mix(in oklab, var(--blue-400) 15%, transparent);
+  --create-business-button-border: var(--blue-400);
+  --create-business-button-foreground: var(--blue-200);
+  --business-card-link: var(--blue-400);
+
   /* ### Settings Set (Workspace settings page) ### */
   --settings-input: var(--slate-800);
   --settings-input-border: var(--blue-400);
@@ -658,6 +689,7 @@
   /* ### Foreground ### */
   --color-foreground: var(--foreground);
   --color-muted-foreground: var(--muted-foreground);
+  --color-faint-foreground: var(--faint-foreground);
   --color-feature-heading: var(--feature-heading);
 
   /* ### Navigation ### */
@@ -767,6 +799,17 @@
   --color-slot-button: var(--slot-button);
   --color-slot-button-foreground: var(--slot-button-foreground);
   --color-slot-full-note: var(--slot-full-note);
+
+  /* Account Billing Set */
+  --color-positive-amount: var(--positive-amount);
+  --color-payment-link: var(--payment-link);
+  --color-remove-card-foreground: var(--remove-card-foreground);
+
+  /* Business Select Set */
+  --color-create-business-button: var(--create-business-button);
+  --color-create-business-button-border: var(--create-business-button-border);
+  --color-create-business-button-foreground: var(--create-business-button-foreground);
+  --color-business-card-link: var(--business-card-link);
 
   /* Settings + Danger Zone Sets */
   --color-settings-input: var(--settings-input);

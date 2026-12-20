@@ -34,7 +34,7 @@ const MONTHS = Array.from({ length: 12 }, (_, month) =>
 );
 
 const selectClass =
-  "mt-1 block rounded-lg border-[0.1rem] border-b-[0.2rem] border-blue-400 bg-gray-100 px-3 py-2 text-sm disabled:opacity-50";
+  "mt-1 block rounded-lg border-[0.1rem] border-b-[0.2rem] border-settings-input-border bg-settings-input px-3 py-2 text-sm disabled:opacity-50";
 
 /*
  *   The heading, filters, table, and page buttons of Settings → Billing's
@@ -84,18 +84,18 @@ export default function PaymentHistory({
     <>
       <h2
         id="payment-history-heading"
-        className="text-base font-semibold text-gray-900"
+        className="text-base font-semibold"
       >
         Payment history
       </h2>
 
       {payments.length === 0 ? (
-        <p className="mt-2 text-sm text-gray-600">No payments yet.</p>
+        <p className="mt-2 text-sm text-muted-foreground">No payments yet.</p>
       ) : (
         <>
           {/* Filters */}
           <div className="mt-3 flex flex-wrap items-end gap-3">
-            <label className="text-sm font-medium text-gray-900">
+            <label className="text-sm font-medium">
               Filter
               <select
                 className={selectClass}
@@ -114,7 +114,7 @@ export default function PaymentHistory({
 
             {show === "date" && (
               <>
-                <label className="text-sm font-medium text-gray-900">
+                <label className="text-sm font-medium">
                   Year
                   <select
                     className={selectClass}
@@ -143,7 +143,7 @@ export default function PaymentHistory({
                   </select>
                 </label>
 
-                <label className="text-sm font-medium text-gray-900">
+                <label className="text-sm font-medium">
                   Month
                   <select
                     className={selectClass}
@@ -175,7 +175,7 @@ export default function PaymentHistory({
                   </select>
                 </label>
 
-                <label className="text-sm font-medium text-gray-900">
+                <label className="text-sm font-medium">
                   Day
                   <select
                     className={selectClass}
@@ -211,26 +211,26 @@ export default function PaymentHistory({
               <button
                 type="button"
                 onClick={clearFilter}
-                className="rounded-lg border border-gray-300 px-3 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-100"
+                className="rounded-lg border border-panel-divider px-3 py-2 text-sm font-medium transition-opacity opacity-75 hover:opacity-100"
               >
                 Clear
               </button>
             )}
           </div>
 
-          <p className="mt-3 text-sm text-gray-500" aria-live="polite">
+          <p className="mt-3 text-sm text-muted-foreground" aria-live="polite">
             {filtered.length} {filtered.length === 1 ? "payment" : "payments"}
           </p>
 
           {filtered.length === 0 ? (
-            <div className="mt-2 rounded-lg border border-dashed border-gray-300 bg-gray-50 px-5 py-6 text-center">
-              <p className="text-sm text-gray-600">
+            <div className="mt-2 rounded-lg border border-dashed border-panel-divider bg-muted px-5 py-6 text-center">
+              <p className="text-sm text-muted-foreground">
                 No payments match this filter.
               </p>
               <button
                 type="button"
                 onClick={clearFilter}
-                className="mt-2 text-sm font-medium text-sky-600 hover:underline"
+                className="mt-2 text-sm font-medium text-payment-link hover:underline"
               >
                 Show all payments
               </button>
@@ -242,7 +242,7 @@ export default function PaymentHistory({
             // sideways into blank space on phones.
             <div className="mt-2 overflow-x-auto [contain:paint]">
               <table className="w-full min-w-[560px] text-left text-sm">
-                <thead className="border-b border-gray-200 text-gray-500">
+                <thead className="border-b border-panel-border text-muted-foreground">
                   <tr>
                     <th scope="col" className="py-2 pr-3 font-medium">
                       Date
@@ -264,28 +264,28 @@ export default function PaymentHistory({
                     </th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-gray-100">
+                <tbody className="divide-y divide-panel-border">
                   {current.items.map((payment, index) => (
                     <motion.tr key={payment.id} {...listRowMotion(index)}>
-                      <td className="py-2 pr-3 whitespace-nowrap text-gray-600">
+                      <td className="py-2 pr-3 whitespace-nowrap text-muted-foreground">
                         {formatDateTime(payment.paidAt, "date")}
                       </td>
-                      <td className="py-2 pr-3 text-gray-900">
+                      <td className="py-2 pr-3">
                         {payment.businessName ?? (
-                          <span className="italic text-gray-400">
+                          <span className="italic text-faint-foreground">
                             Deleted business
                           </span>
                         )}
                       </td>
-                      <td className="py-2 pr-3 text-gray-600">
+                      <td className="py-2 pr-3 text-muted-foreground">
                         {payment.description}
                         {payment.kind === "credit" ? (
-                          <span className="block text-xs text-gray-400">
+                          <span className="block text-xs text-faint-foreground">
                             Unused time from a plan change
                           </span>
                         ) : (
                           payment.paidFromCredit > 0 && (
-                            <span className="block text-xs text-emerald-600">
+                            <span className="block text-xs text-positive-amount">
                               {payment.paidFromCredit >= payment.amount
                                 ? "Paid from credit"
                                 : `${formatPrice({
@@ -299,8 +299,8 @@ export default function PaymentHistory({
                       <td
                         className={`py-2 pr-3 text-right font-medium whitespace-nowrap ${
                           payment.kind === "credit"
-                            ? "text-emerald-600"
-                            : "text-gray-900"
+                            ? "text-positive-amount"
+                            : ""
                         }`}
                       >
                         {formatPrice(payment)}
@@ -311,7 +311,7 @@ export default function PaymentHistory({
                             href={payment.receiptUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 text-sky-600 hover:underline"
+                            className="inline-flex items-center gap-1 text-payment-link hover:underline"
                           >
                             <Receipt size={14} />
                             Receipt

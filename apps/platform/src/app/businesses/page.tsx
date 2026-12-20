@@ -200,7 +200,7 @@ export default function BusinessesPage() {
   if (errorMessage) {
     return (
       <main className="max-w-[1000px] mx-auto px-5 py-10">
-        <p className="text-red-500 bg-red-100 border-[0.1rem] border-red-500 rounded-lg px-3 py-2">
+        <p className="text-error-box-foreground bg-error-box border-[0.1rem] border-error-box-border rounded-lg px-3 py-2">
           {errorMessage}
         </p>
       </main>
@@ -226,12 +226,12 @@ export default function BusinessesPage() {
       {/* ##### Page Heading ###### */}
       {/* ######################### */}
       <h1 className="text-2xl font-semibold">Your Businesses</h1>
-      <p className="text-gray-500 mt-1">Select a business to get started.</p>
-      <div className="border border-gray-100 shadow-lg rounded-lg mt-5">
+      <p className="text-muted-foreground mt-1">Select a business to get started.</p>
+      <div className="border border-panel-border bg-panel shadow-lg rounded-lg mt-5">
         <div className="w-full">
           <div className="flex justify-end p-2">
             <button
-              className="shrink-0 border-[0.1rem] text-blue-800 bg-blue-200 border-blue-400 rounded-lg shadow- px-3 py-2"
+              className="shrink-0 border-[0.1rem] text-create-business-button-foreground bg-create-business-button border-create-business-button-border rounded-lg px-3 py-2 opacity-75 transition-opacity hover:opacity-100"
               type="button"
               onClick={() => {
                 setCreateErrorMessage(null);
