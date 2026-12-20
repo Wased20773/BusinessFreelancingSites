@@ -1,6 +1,5 @@
 "use client";
 
-import ArrowIcon from "@/components/icons/arrow";
 import PageHeading from "@/components/ui/PageHeader";
 import PageState from "@/components/ui/PageState";
 import FormPageSkeleton from "@/components/ui/FormPageSkeleton";
@@ -146,7 +145,7 @@ export default function CreateApiKeyPage() {
             API Key Created
           </h1>
 
-          <p className="text-gray-500 mt-1">
+          <p className="text-muted-foreground mt-1">
             Save this key now. You won&apos;t be able to view it again after
             leaving this page.
           </p>
@@ -155,22 +154,22 @@ export default function CreateApiKeyPage() {
         {/* The new key's card rises in just after the heading. */}
         <motion.section
           {...cardMotion(1)}
-          className="border border-gray-200 rounded-xl shadow-sm p-5"
+          className="border border-panel-border rounded-xl shadow-sm p-5 bg-panel"
         >
           <div>
-            <p className="text-sm text-gray-500">Key Name</p>
+            <p className="text-sm text-muted-foreground">Key Name</p>
 
             <p className="font-semibold mt-1">{createdApiKey.key.name}</p>
           </div>
 
-          <div className="border-t border-gray-200 my-5" />
+          <div className="border-t border-panel-border my-5" />
 
           <div>
             <label className="font-semibold" htmlFor="created-api-key">
               API Key
             </label>
 
-            <p className="text-sm text-gray-500 mt-1 mb-2">
+            <p className="text-sm text-muted-foreground mt-1 mb-2">
               Copy this key and store it somewhere secure.
             </p>
 
@@ -183,8 +182,8 @@ export default function CreateApiKeyPage() {
                 className="
                   min-w-0 flex-1
                   rounded-lg
-                  border border-gray-300
-                  bg-gray-100
+                  border border-settings-input-border
+                  bg-settings-input
                   px-3 py-2
                   font-mono
                 "
@@ -195,11 +194,11 @@ export default function CreateApiKeyPage() {
                 onClick={handleCopy}
                 className="
                   shrink-0
-                  border border-gray-300
+                  border border-panel-divider
                   rounded-lg
                   px-4 py-2
-                  hover:bg-gray-100
-                  transition-colors
+                  transition-opacity
+                  opacity-75 hover:opacity-100
                 "
               >
                 Copy
@@ -207,12 +206,12 @@ export default function CreateApiKeyPage() {
             </div>
           </div>
 
-          <div className="mt-5 rounded-lg border border-amber-300 bg-amber-50 p-4">
-            <p className="font-semibold text-amber-900">
+          <div className="mt-5 rounded-lg border border-warning-banner-border bg-warning-banner p-4">
+            <p className="font-semibold text-warning-banner-foreground">
               This key will only be shown once.
             </p>
 
-            <p className="text-sm text-amber-800 mt-1">
+            <p className="text-sm text-warning-banner-foreground mt-1">
               If you lose it, you&apos;ll need to create a new API key.
             </p>
           </div>
@@ -226,10 +225,10 @@ export default function CreateApiKeyPage() {
               }}
               className="
                 rounded-lg
-                border border-gray-300
+                border border-panel-divider
                 px-4 py-2
-                hover:bg-gray-100
-                transition-colors
+                transition-opacity
+                opacity-75 hover:opacity-100
               "
             >
               Done
@@ -257,20 +256,20 @@ export default function CreateApiKeyPage() {
       />
 
       <div className="p-5 pt-0">
-        <p className="text-gray-500 mt-2">
+        <p className="text-muted-foreground mt-2">
           Generate a new key for accessing this business through the Business
           Platform API.
         </p>
 
         {/* Form */}
-        <section className="border border-gray-200 rounded-xl shadow-sm mt-6 p-5">
+        <section className="border border-panel-border rounded-xl shadow-sm mt-6 p-5 bg-panel">
           <form onSubmit={handleSubmit}>
             <div>
               <label className="font-semibold" htmlFor="api-key-name">
                 Key Name <RequiredField />
               </label>
 
-              <p className="text-sm text-gray-500 mt-1 mb-2">
+              <p className="text-sm text-muted-foreground mt-1 mb-2">
                 Use a name that describes where this key will be used.
               </p>
 
@@ -285,18 +284,18 @@ export default function CreateApiKeyPage() {
                   block w-full
                   rounded-lg
                   border-[0.1rem] border-b-[0.2rem]
-                  border-blue-400
-                  bg-gray-100
+                  border-settings-input-border
+                  bg-settings-input
                   px-3 py-2
                   disabled:opacity-50
                 "
               />
             </div>
 
-            <div className="mt-5 rounded-lg border border-gray-200 bg-gray-50 p-4">
+            <div className="mt-5 rounded-lg border border-panel-border bg-muted p-4">
               <p className="font-semibold">Keep API keys private</p>
 
-              <p className="text-sm text-gray-500 mt-1">
+              <p className="text-sm text-muted-foreground mt-1">
                 API keys provide access to your business data. Do not place them
                 directly in public client-side code or share them with people who
                 should not have access.
@@ -309,10 +308,10 @@ export default function CreateApiKeyPage() {
                 className="
                   mt-4
                   rounded-lg
-                  border border-red-200
-                  bg-red-50
+                  border border-error-box-border
+                  bg-error-box
                   px-3 py-2
-                  text-red-700
+                  text-error-box-foreground
                 "
               >
                 {errorMessage}
@@ -324,10 +323,10 @@ export default function CreateApiKeyPage() {
                 href={`/businesses/${businessId}/api-keys`}
                 className="
                   rounded-lg
-                  border border-gray-300
+                  border border-panel-divider
                   px-4 py-2
-                  hover:bg-gray-100
-                  transition-colors
+                  transition-opacity
+                  opacity-75 hover:opacity-100
                 "
               >
                 Cancel
@@ -338,10 +337,10 @@ export default function CreateApiKeyPage() {
                 disabled={isSubmitting}
                 className="
                   rounded-lg
-                  border border-green-500
-                  bg-emerald-300
+                  border border-save-button-border
+                  bg-save-button
                   px-4 py-2
-                  text-green-900
+                  text-save-button-foreground
                   disabled:cursor-not-allowed
                   disabled:opacity-50
                 "

@@ -183,7 +183,7 @@ export default function BillingPage() {
         <h1 id="billing-heading" className="text-3xl font-semibold">
           Billing
         </h1>
-        <p className="mt-1 text-gray-500">
+        <p className="mt-1 text-muted-foreground">
           Pay for the business&apos;s subscription and location slots. Payers
           are pinned and given a badge on purchase per business.
         </p>
@@ -202,7 +202,7 @@ export default function BillingPage() {
           <motion.div {...cardMotion(1)} className="mt-8">
             <div className="mb-6">
               <h2>Subscription Plans</h2>
-              <p className="mt-1 text-gray-500">
+              <p className="mt-1 text-muted-foreground">
                 Anyone in this business can subscribe. If someone else already
                 pays, you can take over with a higher plan; their subscription
                 is cancelled right away with no refund. Only the current payer
@@ -211,7 +211,7 @@ export default function BillingPage() {
                 they pay or get credit only for the time left in the month.
               </p>
 
-              <p className="mt-3 text-amber-500">
+              <p className="mt-3 text-downgrade-note">
                 If the plan drops to a lower tier, nothing is removed: extra
                 members, API keys, and origins keep working. You must meet the
                 requirements your current plan is under

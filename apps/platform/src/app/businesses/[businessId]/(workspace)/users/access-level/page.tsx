@@ -64,12 +64,12 @@ export default function AccessLevelsPage() {
       />
 
       <div className="p-5 pt-0">
-        <p className="text-gray-500 mt-2">
+        <p className="text-muted-foreground mt-2">
           Understand what each business role is allowed to manage.
         </p>
 
-        <section className="border border-gray-200 rounded-xl shadow-sm mt-6 p-5">
-          <p className="text-gray-600 mb-6 max-w-[750px]">
+        <section className="border border-panel-border rounded-xl shadow-sm mt-6 p-5 bg-panel">
+          <p className="text-muted-foreground mb-6 max-w-[750px]">
             Access levels determine what a member can view or manage within a
             business. Review each role carefully before assigning permissions.
           </p>
@@ -78,11 +78,11 @@ export default function AccessLevelsPage() {
             <article className="pb-5">
               <h2 className="text-lg font-semibold">Developer</h2>
 
-              <p className="text-sm text-gray-500 mt-1 mb-2">
+              <p className="text-sm text-muted-foreground mt-1 mb-2">
                 Technical integration access
               </p>
 
-              <p className="text-gray-700">
+              <p className="">
                 Responsible for the technical integration of the business website.
                 Can create, view, rotate, deactivate, and delete Business API keys
                 used by the website. Can view business information, but cannot
@@ -95,11 +95,11 @@ export default function AccessLevelsPage() {
             <article className="py-5">
               <h2 className="text-lg font-semibold">Owner</h2>
 
-              <p className="text-sm text-gray-500 mt-1 mb-2">
+              <p className="text-sm text-muted-foreground mt-1 mb-2">
                 Full business access
               </p>
 
-              <p className="text-gray-700">
+              <p className="">
                 Full business-level access. Can add, update, and change business
                 content, manage users and roles, and transfer ownership.
               </p>
@@ -110,11 +110,11 @@ export default function AccessLevelsPage() {
             <article className="py-5">
               <h2 className="text-lg font-semibold">Admin</h2>
 
-              <p className="text-sm text-gray-500 mt-1 mb-2">
+              <p className="text-sm text-muted-foreground mt-1 mb-2">
                 Business management access
               </p>
 
-              <p className="text-gray-700">
+              <p className="">
                 Can add, update, and delete business content. Can manage general
                 user information, but cannot remove an owner or transfer
                 ownership.
@@ -126,9 +126,9 @@ export default function AccessLevelsPage() {
             <article className="pt-5">
               <h2 className="text-lg font-semibold">Staff</h2>
 
-              <p className="text-sm text-gray-500 mt-1 mb-2">View-only access</p>
+              <p className="text-sm text-muted-foreground mt-1 mb-2">View-only access</p>
 
-              <p className="text-gray-700">
+              <p className="">
                 Can view business information but cannot add, update, or delete
                 business content. Members can update their own credentials, but
                 not their assigned role.

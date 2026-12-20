@@ -53,26 +53,26 @@ export default function LocationSlotsCard({
     <div>
       <h2
         id="location-slots-heading"
-        className="text-base font-semibold text-gray-900 ml-5"
+        className="text-base font-semibold ml-5"
       >
         Location Slots
       </h2>
 
-      <div className="flex flex-col gap-5 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm sm:p-6">
-        <div className="flex flex-wrap items-start justify-between gap-4 border-b-[0.15rem] border-dashed border-gray-300 pb-3">
+      <div className="flex flex-col gap-5 rounded-2xl border border-panel-border bg-panel p-5 shadow-sm sm:p-6">
+        <div className="flex flex-wrap items-start justify-between gap-4 border-b-[0.15rem] border-dashed border-panel-divider pb-3">
           <div>
-            <p className="flex items-center gap-2 text-2xl font-semibold text-gray-900">
-              <MapPin size={20} className="text-gray-500" />
+            <p className="flex items-center gap-2 text-2xl font-semibold">
+              <MapPin size={20} className="text-muted-foreground" />
               {locations} of {locationSlots} locations used
             </p>
-            <p className="mt-1 text-sm text-gray-600">
+            <p className="mt-1 text-sm text-muted-foreground">
               {LOCATION_SLOTS.included} included
               {purchased > 0 && ` + ${purchased} purchased`}
             </p>
           </div>
 
-          <p className="text-base text-gray-600">
-            <span className="font-semibold text-gray-900">
+          <p className="text-base text-muted-foreground">
+            <span className="font-semibold text-foreground">
               {formatPrice(price.locationSlot)}
             </span>{" "}
             one-time per slot
@@ -86,22 +86,22 @@ export default function LocationSlotsCard({
           aria-valuemin={0}
           aria-valuemax={locationSlots}
           aria-valuenow={locations}
-          className="h-2 w-full overflow-hidden rounded-full bg-gray-200"
+          className="h-2 w-full overflow-hidden rounded-full bg-slot-bar-track"
         >
           <div
-            className={`h-full rounded-full ${isFull ? "bg-amber-500" : "bg-sky-500"}`}
+            className={`h-full rounded-full ${isFull ? "bg-slot-bar-full" : "bg-slot-bar"}`}
             style={{ width: `${percentUsed}%` }}
           />
         </div>
 
-        <p className="text-sm text-gray-600">
+        <p className="text-sm text-muted-foreground">
           Each location needs a slot. Slots belong to the business and stay
           even if the plan ends. One-time payment, non-refundable.
         </p>
 
         {atCap ? (
           // TODO(billing): link to a contact page or support email once one exists.
-          <p className="rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-700">
+          <p className="rounded-lg border border-panel-border bg-muted px-3 py-2 text-sm">
             This business has reached {billing.selfServeSlotCap} location
             slots. Contact us to add more.
           </p>
@@ -111,13 +111,13 @@ export default function LocationSlotsCard({
               type="button"
               onClick={() => void handleBuySlot()}
               disabled={isBuying}
-              className="rounded-xl bg-sky-500 px-5 py-3 font-medium text-white outline-none transition-colors hover:bg-sky-600 focus-visible:ring-2 focus-visible:ring-gray-900 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+              className="rounded-xl bg-slot-button px-5 py-3 font-medium text-slot-button-foreground outline-none opacity-75 transition-opacity hover:opacity-100 focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-50"
             >
               {isBuying ? "Working..." : "Buy a slot"}
             </button>
 
             {isFull && (
-              <p className="text-sm text-amber-600">
+              <p className="text-sm text-slot-full-note">
                 All slots are in use. Buy a slot to add another location.
               </p>
             )}

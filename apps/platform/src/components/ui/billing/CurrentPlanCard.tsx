@@ -67,7 +67,7 @@ export default function CurrentPlanCard({
   function renderStatus() {
     if (!subscription) {
       return (
-        <p className="mt-1 text-sm text-gray-600">
+        <p className="mt-1 text-sm text-muted-foreground">
           This business is on the Free plan.
         </p>
       );
@@ -78,7 +78,7 @@ export default function CurrentPlanCard({
     // Had a subscription, but it ended (cancelled, or the payment failed for good).
     if (!isPaid) {
       return (
-        <p className="mt-1 text-sm text-gray-600">
+        <p className="mt-1 text-sm text-muted-foreground">
           The {PLANS[subscription.tier].name} plan ended on {periodEnd}. This
           business is on the Free plan.
         </p>
@@ -92,7 +92,7 @@ export default function CurrentPlanCard({
       return (
         <p
           role="alert"
-          className="mt-2 rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900"
+          className="mt-2 rounded-lg border border-warning-banner-border bg-warning-banner px-3 py-2 text-sm text-warning-banner-foreground"
         >
           {payerName} left the business, so this plan ends on {periodEnd}.
           Anyone in the business can subscribe to any plan below to keep it.
@@ -104,7 +104,7 @@ export default function CurrentPlanCard({
       return (
         <p
           role="alert"
-          className="mt-2 rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-red-600"
+          className="mt-2 rounded-lg border border-payment-failed-border bg-payment-failed px-3 py-2 text-sm text-payment-failed-foreground"
         >
           The last payment failed. Stripe is retrying the card; update it in
           Manage billing to keep this plan.
@@ -114,7 +114,7 @@ export default function CurrentPlanCard({
 
     if (subscription.cancelAtPeriodEnd) {
       return (
-        <p className="mt-1 text-sm text-orange-400">
+        <p className="mt-1 text-sm text-plan-status-cancelled">
           Cancelled. Ends on {periodEnd}, then this business moves to the Free
           plan. Anyone in the business can subscribe to any plan below to keep
           it.
@@ -123,7 +123,7 @@ export default function CurrentPlanCard({
     }
 
     return (
-      <p className="mt-1 text-sm text-emerald-500">Renews on {periodEnd}</p>
+      <p className="mt-1 text-sm text-plan-status-renews">Renews on {periodEnd}</p>
     );
   }
 
@@ -131,18 +131,18 @@ export default function CurrentPlanCard({
     <div>
       <h2
         id="business-billing-heading"
-        className="text-base font-semibold text-gray-900 ml-5"
+        className="text-base font-semibold ml-5"
       >
         Current Plan
       </h2>
 
-      <div className="flex flex-col gap-5 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm sm:p-6">
-        <div className="flex flex-wrap items-start justify-between gap-4 border-b-[0.15rem] border-dashed border-gray-300 pb-3">
+      <div className="flex flex-col gap-5 rounded-2xl border border-panel-border bg-panel p-5 shadow-sm sm:p-6">
+        <div className="flex flex-wrap items-start justify-between gap-4 border-b-[0.15rem] border-dashed border-panel-divider pb-3">
           <div>
-            <h3 className="flex flex-col text-gray-900">
+            <h3 className="flex flex-col">
               {PLANS[billing.planKey].name}
               {isPaid && subscription && (
-                <span className="ml-2 text-base font-normal text-gray-600">
+                <span className="ml-2 text-base font-normal text-muted-foreground">
                   {formatPrice(price.tiers[subscription.tier])}/month
                 </span>
               )}
@@ -156,7 +156,7 @@ export default function CurrentPlanCard({
               type="button"
               onClick={() => void handleManageBilling()}
               disabled={isOpeningPortal}
-              className="shrink-0 rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50"
+              className="shrink-0 rounded-lg border border-panel-divider bg-panel px-4 py-2 text-sm font-medium opacity-75 transition-opacity hover:opacity-100 disabled:cursor-not-allowed disabled:opacity-50"
             >
               {isOpeningPortal ? "Opening..." : "Manage billing"}
             </button>
@@ -165,8 +165,8 @@ export default function CurrentPlanCard({
 
         {/* The payer badge: everyone can see who is covering the business. */}
         {isPaid && subscription && (
-          <div className="w-fit flex items-center gap-2 rounded-full border border-amber-400 bg-amber-100 px-3 py-1 text-sm text-amber-900">
-            <Star size={14} className="fill-amber-500 text-amber-500" />
+          <div className="w-fit flex items-center gap-2 rounded-full border border-payer-badge-border bg-payer-badge px-3 py-1 text-sm text-payer-badge-foreground">
+            <Star size={14} className="fill-payer-badge-icon text-payer-badge-icon" />
             <span>
               Paid by{" "}
               <span className="font-medium">

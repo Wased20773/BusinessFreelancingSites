@@ -1,7 +1,6 @@
 "use client";
 
-import EditIcon from "@/components/icons/edit.svg";
-import ExitIconBlack from "@/components/icons/exit-black.svg";
+import { Pencil, X } from "lucide-react";
 import RequiredField from "@/components/ui/RequiredField";
 import { formatDateTime } from "@/lib/time/formatDateTime";
 import {
@@ -11,7 +10,6 @@ import {
 } from "@/lib/api/apiKeys";
 import { ACCESS_LEVEL, type BusinessApiKeyJson } from "@/types/types";
 import axios from "axios";
-import Image from "next/image";
 import { useParams, useRouter } from "next/navigation";
 import { SubmitEvent, useEffect, useState } from "react";
 import { toast } from "sonner";
@@ -316,35 +314,35 @@ export default function ApiKeyDetailsPage() {
       />
 
       <div className="p-5 pt-0">
-        <p className="text-gray-500 mt-2">
+        <p className="text-muted-foreground mt-2">
           View and manage this Business Platform API key.
         </p>
 
         {/* Main Information */}
-        <section className="border border-gray-200 rounded-xl shadow-sm mt-6 p-5">
+        <section className="border border-panel-border rounded-xl shadow-sm mt-6 p-5 bg-panel">
           {/* Key Information */}
           <div>
             <h2 className="text-xl font-semibold">API Key Information</h2>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4 mt-4">
               <div>
-                <p className="text-sm text-gray-500">Name</p>
+                <p className="text-sm text-muted-foreground">Name</p>
                 <p className="font-medium mt-1">{apiKeyData.name}</p>
               </div>
 
               <div>
-                <p className="text-sm text-gray-500">Status</p>
+                <p className="text-sm text-muted-foreground">Status</p>
 
                 <span
                   className={`
                     inline-flex mt-1
-                    rounded-md border
+                    rounded-md
                     px-2 py-1
                     text-sm font-medium
                     ${
                       apiKeyData.isActive
-                        ? "border-green-200 bg-green-50 text-green-700"
-                        : "border-gray-200 bg-gray-100 text-gray-500"
+                        ? "bg-api-key-active text-api-key-active-foreground"
+                        : "bg-api-key-inactive text-api-key-inactive-foreground"
                     }
                   `}
                 >
@@ -353,7 +351,7 @@ export default function ApiKeyDetailsPage() {
               </div>
 
               <div>
-                <p className="text-sm text-gray-500">Key Identifier</p>
+                <p className="text-sm text-muted-foreground">Key Identifier</p>
                 <p className="font-mono text-sm mt-1 break-all">
                   {apiKeyData.keyPrefix}••••••••
                 </p>
@@ -361,14 +359,14 @@ export default function ApiKeyDetailsPage() {
             </div>
           </div>
 
-          <div className="border-t border-gray-200 my-6" />
+          <div className="border-t border-panel-border my-6" />
 
           {/* Settings */}
           <div>
             <div className="flex justify-between items-start gap-4">
               <div>
                 <h2 className="text-xl font-semibold">Settings</h2>
-                <p className="text-sm text-gray-500 mt-1">
+                <p className="text-sm text-muted-foreground mt-1">
                   Change the name, availability, or allowed origins of this API
                   key.
                 </p>
@@ -378,10 +376,10 @@ export default function ApiKeyDetailsPage() {
                 <button
                   type="button"
                   aria-label="Edit API key"
-                  className="shrink-0 rounded-lg p-2 hover:bg-gray-100 transition-colors"
+                  className="shrink-0 rounded-lg p-2 hover:bg-muted transition-colors"
                   onClick={() => setIsEdit(true)}
                 >
-                  <Image src={EditIcon} alt="" width={22} height={22} />
+                  <Pencil size={22} aria-hidden="true" />
                 </button>
               )}
             </div>
@@ -406,8 +404,8 @@ export default function ApiKeyDetailsPage() {
                       block w-full mt-1
                       rounded-lg
                       border-[0.1rem] border-b-[0.2rem]
-                      border-blue-400
-                      bg-gray-100
+                      border-settings-input-border
+                      bg-settings-input
                       px-3 py-2
                       disabled:opacity-50
                     "
@@ -421,7 +419,7 @@ export default function ApiKeyDetailsPage() {
                       API Key Active
                     </label>
 
-                    <p className="text-sm text-gray-500 mt-1">
+                    <p className="text-sm text-muted-foreground mt-1">
                       An inactive key can no longer be used to access this
                       business through the API.
                     </p>
@@ -445,7 +443,7 @@ export default function ApiKeyDetailsPage() {
                     Allowed Origins
                   </label>
 
-                  <p className="text-sm text-gray-500 mt-1">
+                  <p className="text-sm text-muted-foreground mt-1">
                     Websites allowed to call the API with this key from the
                     browser. One per line, for example https://example.com,
                     https://*.example.com, or http://localhost:5173. Leave empty
@@ -465,8 +463,8 @@ export default function ApiKeyDetailsPage() {
                       block w-full mt-2
                       rounded-lg
                       border-[0.1rem] border-b-[0.2rem]
-                      border-blue-400
-                      bg-gray-100
+                      border-settings-input-border
+                      bg-settings-input
                       px-3 py-2
                       font-mono text-sm
                       disabled:opacity-50
@@ -481,11 +479,11 @@ export default function ApiKeyDetailsPage() {
                     onClick={cancelEdit}
                     className="
                       rounded-lg
-                      border border-gray-300
+                      border border-panel-divider
                       px-4 py-2
-                      hover:bg-gray-100
-                      transition-colors
+                      transition-opacity
                       disabled:opacity-50
+                      opacity-75 hover:opacity-100
                     "
                   >
                     Cancel
@@ -496,10 +494,10 @@ export default function ApiKeyDetailsPage() {
                     disabled={isSaving}
                     className="
                       rounded-lg
-                      border border-green-500
-                      bg-emerald-300
+                      border border-save-button-border
+                      bg-save-button
                       px-4 py-2
-                      text-green-900
+                      text-save-button-foreground
                       disabled:cursor-not-allowed
                       disabled:opacity-50
                     "
@@ -511,19 +509,19 @@ export default function ApiKeyDetailsPage() {
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4 mt-4">
                 <div>
-                  <p className="text-sm text-gray-500">Key Name</p>
+                  <p className="text-sm text-muted-foreground">Key Name</p>
                   <p className="font-medium mt-1">{apiKeyData.name}</p>
                 </div>
 
                 <div>
-                  <p className="text-sm text-gray-500">Availability</p>
+                  <p className="text-sm text-muted-foreground">Availability</p>
                   <p className="font-medium mt-1">
                     {apiKeyData.isActive ? "Enabled" : "Disabled"}
                   </p>
                 </div>
 
                 <div className="sm:col-span-2">
-                  <p className="text-sm text-gray-500">Allowed Origins</p>
+                  <p className="text-sm text-muted-foreground">Allowed Origins</p>
 
                   {apiKeyData.allowedOrigins.length > 0 ? (
                     <ul className="mt-1 space-y-1">
@@ -543,7 +541,7 @@ export default function ApiKeyDetailsPage() {
             )}
           </div>
 
-          <div className="border-t border-gray-200 my-6" />
+          <div className="border-t border-panel-border my-6" />
 
           {/* Activity */}
           <div>
@@ -551,14 +549,14 @@ export default function ApiKeyDetailsPage() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4 mt-4">
               <div>
-                <p className="text-sm text-gray-500">Created</p>
+                <p className="text-sm text-muted-foreground">Created</p>
                 <p className="mt-1">
                   {formatDateTime(apiKeyData.createdAt, "date")}
                 </p>
               </div>
 
               <div>
-                <p className="text-sm text-gray-500">Last Updated</p>
+                <p className="text-sm text-muted-foreground">Last Updated</p>
                 <p className="mt-1">
                   {formatDateTime(apiKeyData.updatedAt, "date")}
                 </p>
@@ -568,14 +566,14 @@ export default function ApiKeyDetailsPage() {
         </section>
 
         {/* Danger Zone */}
-        <section className="border border-red-400 bg-red-50 rounded-xl shadow-red-400 shadow-sm p-5 mt-5">
+        <section className="border border-danger-zone-border bg-danger-zone rounded-xl shadow-danger-zone-border shadow-sm p-5 mt-5">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
-              <h2 className="text-xl font-semibold text-red-700">
+              <h2 className="text-xl font-semibold text-danger-zone-title">
                 Delete API Key
               </h2>
 
-              <p className="text-sm text-red-400 mt-1">
+              <p className="text-sm text-danger-zone-foreground mt-1">
                 Permanently delete this API key. Any application using it will
                 immediately lose access.
               </p>
@@ -586,12 +584,12 @@ export default function ApiKeyDetailsPage() {
               className="
                 shrink-0
                 rounded-lg
-                border border-red-400
-                bg-red-100
+                border border-danger-zone-border
+                bg-danger-zone-button
                 px-4 py-2
-                font-medium text-red-700
-                hover:bg-red-200
-                transition-colors
+                font-medium text-danger-zone-title
+                transition-opacity
+                opacity-75 hover:opacity-100
               "
               onClick={() => setClickedDelete(true)}
             >
@@ -603,11 +601,11 @@ export default function ApiKeyDetailsPage() {
         {/* Delete Modal */}
         {clickedDelete && (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-5">
-            <div className="w-full max-w-[500px] rounded-xl border border-gray-300 bg-white p-5">
+            <div className="w-full max-w-[500px] rounded-xl border border-panel-divider bg-panel p-5">
               <div className="flex justify-between items-start gap-5">
                 <div>
                   <h2 className="text-xl font-semibold">Delete API Key?</h2>
-                  <p className="text-gray-500 mt-1">
+                  <p className="text-muted-foreground mt-1">
                     This action cannot be undone.
                   </p>
                 </div>
@@ -622,7 +620,7 @@ export default function ApiKeyDetailsPage() {
                     setDeleteVerification("");
                   }}
                 >
-                  <Image src={ExitIconBlack} alt="" width={22} height={22} />
+                  <X size={22} aria-hidden="true" />
                 </button>
               </div>
 
@@ -635,7 +633,7 @@ export default function ApiKeyDetailsPage() {
                   }
                 }}
               >
-                <p className="text-sm text-gray-600">
+                <p className="text-sm text-muted-foreground">
                   To confirm, type the API key name:
                 </p>
 
@@ -653,8 +651,8 @@ export default function ApiKeyDetailsPage() {
                   className="
                     w-full mt-3
                     rounded-lg
-                    border border-gray-300
-                    bg-gray-100
+                    border border-settings-input-border
+                    bg-settings-input
                     px-3 py-2
                     disabled:opacity-50
                   "
@@ -666,9 +664,10 @@ export default function ApiKeyDetailsPage() {
                     disabled={loadingDelete}
                     className="
                       rounded-lg
-                      border border-gray-300
+                      border border-panel-divider
                       px-4 py-2
                       disabled:opacity-50
+                      opacity-75 hover:opacity-100 transition-opacity
                     "
                     onClick={() => {
                       setClickedDelete(false);
@@ -685,10 +684,10 @@ export default function ApiKeyDetailsPage() {
                     }
                     className="
                       rounded-lg
-                      border border-red-400
-                      bg-red-100
+                      border border-danger-zone-border
+                      bg-danger-zone-button
                       px-4 py-2
-                      font-medium text-red-700
+                      font-medium text-danger-zone-title
                       disabled:cursor-not-allowed
                       disabled:opacity-50
                     "
@@ -704,7 +703,7 @@ export default function ApiKeyDetailsPage() {
         {errorMessage && (
           <p
             role="alert"
-            className="mt-4 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-red-700"
+            className="mt-4 rounded-lg border border-error-box-border bg-error-box px-3 py-2 text-error-box-foreground"
           >
             {errorMessage}
           </p>

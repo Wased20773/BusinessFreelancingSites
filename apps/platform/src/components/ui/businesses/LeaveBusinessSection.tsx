@@ -78,18 +78,18 @@ export default function LeaveBusinessSection({
     <>
       <section
         aria-labelledby="leave-business-heading"
-        className="mt-5 rounded-2xl border border-red-400 bg-red-50 p-5 shadow-sm shadow-red-400 sm:p-6"
+        className="mt-5 rounded-2xl border border-danger-zone-border bg-danger-zone p-5 shadow-sm shadow-danger-zone-border sm:p-6"
       >
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h2
               id="leave-business-heading"
-              className="text-base font-semibold text-red-700"
+              className="text-base font-semibold text-danger-zone-title"
             >
               Leave Business
             </h2>
 
-            <p className="mt-1 max-w-[700px] text-sm text-red-500">
+            <p className="mt-1 max-w-[700px] text-sm text-danger-zone-foreground">
               Remove yourself from this business. You&apos;ll lose access until
               someone adds you again.
             </p>
@@ -97,7 +97,7 @@ export default function LeaveBusinessSection({
 
           <button
             type="button"
-            className="shrink-0 rounded-lg border border-red-400 bg-red-100 px-4 py-2 font-medium text-red-700 transition-colors hover:bg-red-200"
+            className="shrink-0 rounded-lg border border-danger-zone-border bg-danger-zone-button px-4 py-2 font-medium text-danger-zone-title opacity-75 transition-opacity hover:opacity-100"
             onClick={() => setIsOpen(true)}
           >
             Leave Business
@@ -111,7 +111,7 @@ export default function LeaveBusinessSection({
             role="dialog"
             aria-modal="true"
             aria-labelledby="leave-business-modal-heading"
-            className="max-h-[90vh] w-full max-w-[520px] overflow-y-auto rounded-xl border border-gray-300 bg-white p-5"
+            className="max-h-[90vh] w-full max-w-[520px] overflow-y-auto rounded-xl border border-panel-divider bg-panel p-5"
           >
             <div className="flex items-start justify-between gap-5">
               <div>
@@ -121,7 +121,7 @@ export default function LeaveBusinessSection({
                 >
                   Leave {businessName}?
                 </h2>
-                <p className="mt-1 text-gray-500">
+                <p className="mt-1 text-muted-foreground">
                   An owner or admin can add you back later.
                 </p>
               </div>
@@ -137,7 +137,7 @@ export default function LeaveBusinessSection({
               </button>
             </div>
 
-            <div className="mt-4 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-800">
+            <div className="mt-4 rounded-lg border border-error-box-border bg-error-box p-3 text-sm text-error-box-foreground">
               <p className="font-medium">When you leave:</p>
 
               <ul className="mt-1 list-disc space-y-0.5 pl-5">
@@ -157,7 +157,7 @@ export default function LeaveBusinessSection({
             {errorMessage && (
               <p
                 role="alert"
-                className="mt-3 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700"
+                className="mt-3 rounded-lg border border-error-box-border bg-error-box px-3 py-2 text-sm text-error-box-foreground"
               >
                 {errorMessage}
               </p>
@@ -167,7 +167,7 @@ export default function LeaveBusinessSection({
               <button
                 type="button"
                 disabled={isLeaving}
-                className="rounded-lg border border-gray-300 px-4 py-2 disabled:opacity-50"
+                className="rounded-lg border border-panel-divider px-4 py-2 opacity-75 transition-opacity hover:opacity-100 disabled:opacity-50"
                 onClick={closeModal}
               >
                 Cancel
@@ -176,7 +176,7 @@ export default function LeaveBusinessSection({
               <button
                 type="button"
                 disabled={isLeaving}
-                className="rounded-lg border border-red-400 bg-red-100 px-4 py-2 font-medium text-red-700 disabled:cursor-not-allowed disabled:opacity-50"
+                className="rounded-lg border border-danger-zone-border bg-danger-zone-button px-4 py-2 font-medium text-danger-zone-title disabled:cursor-not-allowed disabled:opacity-50"
                 onClick={handleLeave}
               >
                 {isLeaving ? "Leaving..." : "Leave Business"}

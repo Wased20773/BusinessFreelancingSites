@@ -45,7 +45,7 @@ export default function WorkspaceOverviewSkeleton() {
             {Array.from({ length: 3 }, (_, index) => (
               <div
                 key={index}
-                className="min-w-[160px] flex-[1_1_160px] space-y-2 rounded-xl border border-panel-border bg-muted p-4"
+                className="min-w-[160px] flex-[1_1_160px] space-y-2 rounded-xl border border-summary-tile-border bg-summary-tile p-4"
               >
                 <Skeleton className="h-4 w-20" />
                 <Skeleton className="h-8 w-10" />

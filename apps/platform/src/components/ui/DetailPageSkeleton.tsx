@@ -69,12 +69,12 @@ export default function DetailPageSkeleton({
       </div>
 
       {showDanger && (
-        <div className="mt-5 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-red-200 bg-red-50 p-5">
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-danger-zone-border bg-danger-zone p-5">
           <div className="space-y-2">
-            <Skeleton className="h-6 w-36 bg-red-100" />
-            <Skeleton className="h-4 w-64 max-w-full bg-red-100" />
+            <Skeleton className="h-6 w-36 bg-danger-zone-button" />
+            <Skeleton className="h-4 w-64 max-w-full bg-danger-zone-button" />
           </div>
-          <Skeleton className="h-9 w-28 rounded-lg bg-red-100" />
+          <Skeleton className="h-9 w-28 rounded-lg bg-danger-zone-button" />
         </div>
       )}
     </section>

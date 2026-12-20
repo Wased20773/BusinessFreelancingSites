@@ -187,7 +187,7 @@ export default function WorkspacePage() {
           Overview
         </h1>
 
-        <p className="mt-2 text-gray-500">
+        <p className="mt-2 text-muted-foreground">
           View your business details and workspace activity.
         </p>
       </div>
@@ -197,19 +197,19 @@ export default function WorkspacePage() {
         <motion.section
           {...cardMotion(0)}
           aria-labelledby="business-identity-heading"
-          className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm"
+          className="overflow-hidden rounded-2xl border border-panel-border bg-panel shadow-sm"
         >
-          <div className="border-b border-gray-300 px-5 py-4 sm:px-6">
+          <div className="border-b border-panel-divider px-5 py-4 sm:px-6">
             <h2
               id="business-identity-heading"
-              className="text-lg font-semibold text-gray-900"
+              className="text-lg font-semibold"
             >
               Business
             </h2>
           </div>
 
           <div className="px-5 py-5 sm:px-6">
-            <p className="text-xl font-semibold text-gray-900">
+            <p className="text-xl font-semibold">
               {businessData.name}
             </p>
 
@@ -218,14 +218,14 @@ export default function WorkspacePage() {
                 href={`https://${businessData.domain}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-2 inline-flex max-w-full items-center gap-2 break-all text-sm text-blue-700 hover:underline"
+                className="mt-2 inline-flex max-w-full items-center gap-2 break-all text-sm text-business-link hover:underline"
               >
                 <ExternalLink size={15} className="shrink-0" />
                 https://{businessData.domain}
               </a>
             )}
 
-            <p className="mt-3 text-sm text-gray-600">
+            <p className="mt-3 text-sm text-muted-foreground">
               Created {formatDateTime(businessData.createdAt, "date")}
             </p>
           </div>
@@ -235,44 +235,44 @@ export default function WorkspacePage() {
         <motion.section
           {...cardMotion(1)}
           aria-labelledby="workspace-summary-heading"
-          className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm"
+          className="overflow-hidden rounded-2xl border border-panel-border bg-panel shadow-sm"
         >
-          <div className="border-b border-gray-300 px-5 py-4 sm:px-6">
+          <div className="border-b border-panel-divider px-5 py-4 sm:px-6">
             <h2
               id="workspace-summary-heading"
-              className="text-lg font-semibold text-gray-900"
+              className="text-lg font-semibold"
             >
               Workspace Summary
             </h2>
 
-            <p className="mt-1 text-sm text-gray-600">
+            <p className="mt-1 text-sm text-muted-foreground">
               Resources available to you within this business.
             </p>
           </div>
 
           <div className="flex flex-wrap gap-3 px-5 py-5 sm:px-6">
             {canViewLocations && (
-              <div className="min-w-[160px] flex-[1_1_160px] rounded-xl border border-gray-200 bg-gray-50 p-4">
-                <p className="text-sm text-gray-600">Locations</p>
-                <p className="mt-1 text-2xl font-semibold tabular-nums text-gray-900">
+              <div className="min-w-[160px] flex-[1_1_160px] rounded-xl border border-summary-tile-border bg-summary-tile p-4">
+                <p className="text-sm text-muted-foreground">Locations</p>
+                <p className="mt-1 text-2xl font-semibold tabular-nums">
                   {locationCount}
                 </p>
               </div>
             )}
 
             {canViewMembers && (
-              <div className="min-w-[160px] flex-[1_1_160px] rounded-xl border border-gray-200 bg-gray-50 p-4">
-                <p className="text-sm text-gray-600">Members</p>
-                <p className="mt-1 text-2xl font-semibold tabular-nums text-gray-900">
+              <div className="min-w-[160px] flex-[1_1_160px] rounded-xl border border-summary-tile-border bg-summary-tile p-4">
+                <p className="text-sm text-muted-foreground">Members</p>
+                <p className="mt-1 text-2xl font-semibold tabular-nums">
                   {memberCount}
                 </p>
               </div>
             )}
 
             {canViewApiKeys && (
-              <div className="min-w-[160px] flex-[1_1_160px] rounded-xl border border-gray-200 bg-gray-50 p-4">
-                <p className="text-sm text-gray-600">API Keys</p>
-                <p className="mt-1 text-2xl font-semibold tabular-nums text-gray-900">
+              <div className="min-w-[160px] flex-[1_1_160px] rounded-xl border border-summary-tile-border bg-summary-tile p-4">
+                <p className="text-sm text-muted-foreground">API Keys</p>
+                <p className="mt-1 text-2xl font-semibold tabular-nums">
                   {apiKeyCount}
                 </p>
               </div>

@@ -1,9 +1,7 @@
 "use client";
 
-import AddIcon from "@/components/icons/add.svg";
 import GoogleLogoIcon from "@/components/icons/google-logo.svg";
-import PlaceholderAccountIcon from "@/components/icons/placeholder-account-black.svg";
-import SearchIcon from "@/components/icons/search.svg";
+import { CircleUserRound, Plus, Search } from "lucide-react";
 import { addUserToBusiness, searchForUser } from "@/lib/api/users";
 import { type BusinessUserJson, type UserJson } from "@/types/types";
 
@@ -227,16 +225,16 @@ export default function SearchPage() {
       />
 
       <div className="p-5 pt-0">
-        <p className="text-gray-500 mt-2">
+        <p className="text-muted-foreground mt-2">
           Search for an existing account and add them to this business.
         </p>
 
         {/* Search */}
-        <section className="border border-gray-200 rounded-xl shadow-sm mt-6 p-5">
+        <section className="border border-panel-border rounded-xl shadow-sm mt-6 p-5 bg-panel">
           <div className="mb-5">
             <h2 className="text-xl font-semibold">Find By Email</h2>
 
-            <p className="text-sm text-gray-500 mt-1">
+            <p className="text-sm text-muted-foreground mt-1">
               Accounts are uniquely identified by their email address.
             </p>
           </div>
@@ -254,8 +252,8 @@ export default function SearchPage() {
                 rounded-lg
                 border-[0.1rem]
                 border-b-[0.2rem]
-                border-blue-400
-                bg-gray-50
+                border-settings-input-border
+                bg-settings-input
                 px-3 py-2
                 disabled:opacity-50
               "
@@ -277,15 +275,15 @@ export default function SearchPage() {
                 justify-center
                 rounded-lg
                 border
-                border-gray-300
+                border-panel-divider
                 px-4
-                hover:bg-gray-100
-                transition-colors
+                transition-opacity
                 disabled:cursor-not-allowed
                 disabled:opacity-50
+                opacity-75 hover:opacity-100
               "
             >
-              <Image src={SearchIcon} alt="" width={20} height={20} />
+              <Search size={20} aria-hidden="true" />
             </button>
           </form>
 
@@ -293,11 +291,11 @@ export default function SearchPage() {
           <motion.div
             key={searchData?.id ?? (hasSearched ? "no-result" : "empty")}
             {...fadeInMotion}
-            className="border-t border-gray-200 mt-5 pt-5"
+            className="border-t border-panel-border mt-5 pt-5"
           >
             {searchData ? (
               <div>
-                <p className="text-sm font-medium text-gray-500 mb-2">
+                <p className="text-sm font-medium text-muted-foreground mb-2">
                   Search Result
                 </p>
 
@@ -308,19 +306,29 @@ export default function SearchPage() {
                     items-center
                     gap-3
                     border
-                    border-gray-200
+                    border-panel-border
                     rounded-lg
                     p-3
                   "
                 >
                   {/* Profile */}
-                  <Image
-                    className="rounded-full border border-gray-300 shrink-0"
-                    src={searchData.image || PlaceholderAccountIcon}
-                    alt="Profile picture"
-                    width={42}
-                    height={42}
-                  />
+                  {/* No photo: a lucide icon that follows the text color */}
+                  {searchData.image ? (
+                    <Image
+                      className="rounded-full border border-panel-divider shrink-0"
+                      src={searchData.image}
+                      alt="Profile picture"
+                      width={42}
+                      height={42}
+                    />
+                  ) : (
+                    <CircleUserRound
+                      className="shrink-0"
+                      size={42}
+                      strokeWidth={1.25}
+                      aria-label="Profile picture"
+                    />
+                  )}
 
                   {/* Account */}
                   <div className="min-w-0">
@@ -336,7 +344,7 @@ export default function SearchPage() {
                         height={14}
                       />
 
-                      <span className="text-sm text-gray-500 truncate">
+                      <span className="text-sm text-muted-foreground truncate">
                         {searchData.email}
                       </span>
                     </div>
@@ -351,22 +359,22 @@ export default function SearchPage() {
                       justify-center
                       rounded-lg
                       border
-                      border-gray-300
+                      border-panel-divider
                       p-2
-                      hover:bg-gray-100
-                      transition-colors
+                      transition-opacity
                       disabled:cursor-not-allowed
                       disabled:opacity-50
+                      opacity-75 hover:opacity-100
                     "
                     aria-label={`Add ${searchData.email}`}
                     disabled={addingUserEmail !== null}
                     onClick={() => void addUser(searchData.email)}
                   >
-                    <Image src={AddIcon} alt="" width={18} height={18} />
+                    <Plus size={18} aria-hidden="true" />
                   </button>
                 </div>
 
-                <p className="text-sm text-gray-500 mt-2">
+                <p className="text-sm text-muted-foreground mt-2">
                   New members are added with Staff access by default.
                 </p>
               </div>
@@ -374,7 +382,7 @@ export default function SearchPage() {
               <div className="py-8 text-center">
                 <p className="font-medium">No account found</p>
 
-                <p className="text-sm text-gray-500 mt-1">
+                <p className="text-sm text-muted-foreground mt-1">
                   {errorMessage ??
                     "Check the email address and try your search again."}
                 </p>
@@ -383,7 +391,7 @@ export default function SearchPage() {
               <div className="py-8 text-center">
                 <p className="font-medium">Search for an account</p>
 
-                <p className="text-sm text-gray-500 mt-1">
+                <p className="text-sm text-muted-foreground mt-1">
                   Enter an email address above to get started.
                 </p>
               </div>

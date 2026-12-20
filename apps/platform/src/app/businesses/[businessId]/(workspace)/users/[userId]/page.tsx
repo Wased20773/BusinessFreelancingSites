@@ -1,8 +1,6 @@
 "use client";
 
 import "../../page.css";
-import Image from "next/image";
-import EditIcon from "@/components/icons/edit.svg";
 import { useEffect, useState } from "react";
 import axios from "axios";
 import {
@@ -12,7 +10,7 @@ import {
 } from "@/types/types";
 import type { SubmitEvent } from "react";
 import { useParams, useRouter } from "next/navigation";
-import ExitIconBlack from "@/components/icons/exit-black.svg";
+import { Pencil, X } from "lucide-react";
 import { toast } from "sonner";
 import RequiredField from "@/components/ui/RequiredField";
 import {
@@ -409,19 +407,19 @@ export default function UserDetailsPage() {
       />
 
       <div className="p-5 pt-0">
-        <p className="text-gray-500 mt-2">
+        <p className="text-muted-foreground mt-2">
           View account information and manage this member&apos;s access.
         </p>
 
         {/* Member Information */}
-        <section className="border border-gray-200 rounded-xl shadow-sm mt-6 p-5">
+        <section className="border border-panel-border rounded-xl shadow-sm mt-6 p-5 bg-panel">
           {/* General */}
           <div>
             <h2 className="text-xl font-semibold">Member Information</h2>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4 mt-4">
               <div>
-                <p className="text-sm text-gray-500">Name</p>
+                <p className="text-sm text-muted-foreground">Name</p>
 
                 <p className="font-medium mt-1">
                   {userData.user?.name ?? "Missing name"}
@@ -429,7 +427,7 @@ export default function UserDetailsPage() {
               </div>
 
               <div>
-                <p className="text-sm text-gray-500">Email</p>
+                <p className="text-sm text-muted-foreground">Email</p>
 
                 <p className="font-medium mt-1 break-all">
                   {userData.user?.email ?? "Missing email"}
@@ -437,7 +435,7 @@ export default function UserDetailsPage() {
               </div>
 
               <div>
-                <p className="text-sm text-gray-500">Username</p>
+                <p className="text-sm text-muted-foreground">Username</p>
 
                 <p className="font-medium mt-1">
                   {userData.user?.username ?? "Not provided"}
@@ -445,16 +443,16 @@ export default function UserDetailsPage() {
               </div>
 
               <div>
-                <p className="text-sm text-gray-500">Access Level</p>
+                <p className="text-sm text-muted-foreground">Access Level</p>
 
-                <span className="inline-flex mt-1 capitalize rounded-md border border-gray-300 bg-gray-100 px-2 py-1 text-sm font-medium">
+                <span className="inline-flex mt-1 capitalize rounded-md bg-member-role px-2 py-1 text-sm font-medium">
                   {userData.role?.accessLevel ?? "Missing role"}
                 </span>
               </div>
             </div>
           </div>
 
-          <div className="border-t border-gray-200 my-6" />
+          <div className="border-t border-panel-border my-6" />
 
           {/* Permissions */}
           <div>
@@ -462,7 +460,7 @@ export default function UserDetailsPage() {
               <div>
                 <h2 className="text-xl font-semibold">Permissions</h2>
 
-                <p className="text-sm text-gray-500 mt-1">
+                <p className="text-sm text-muted-foreground mt-1">
                   Control what this member can access within the business.
                 </p>
               </div>
@@ -471,10 +469,10 @@ export default function UserDetailsPage() {
                 <button
                   type="button"
                   aria-label="Edit user permissions"
-                  className="shrink-0 rounded-lg p-2 hover:bg-gray-100 transition-colors"
+                  className="shrink-0 rounded-lg p-2 hover:bg-muted transition-colors"
                   onClick={() => setIsEdit(true)}
                 >
-                  <Image src={EditIcon} alt="" width={22} height={22} />
+                  <Pencil size={22} aria-hidden="true" />
                 </button>
               )}
             </div>
@@ -487,7 +485,7 @@ export default function UserDetailsPage() {
 
                 <select
                   id="user-access-level"
-                  className="block w-full mt-1 border-[0.1rem] border-b-[0.2rem] rounded-lg border-blue-400 bg-gray-100 px-3 py-2"
+                  className="block w-full mt-1 border-[0.1rem] border-b-[0.2rem] rounded-lg border-settings-input-border bg-settings-input px-3 py-2"
                   name="access-level"
                   value={selectedAccessLevel ?? ""}
                   onChange={(event) =>
@@ -505,12 +503,12 @@ export default function UserDetailsPage() {
                 </select>
 
                 {isOwnershipTransfer && (
-                  <div className="mt-4 rounded-lg border border-amber-300 bg-amber-50 px-3 py-3">
-                    <p className="font-semibold text-amber-900">
+                  <div className="mt-4 rounded-lg border border-warning-banner-border bg-warning-banner px-3 py-3">
+                    <p className="font-semibold text-warning-banner-foreground">
                       Transfer Ownership
                     </p>
 
-                    <p className="text-sm text-amber-800 mt-1">
+                    <p className="text-sm text-warning-banner-foreground mt-1">
                       This member will become the business owner and your access
                       level will change to Admin.
                     </p>
@@ -520,7 +518,7 @@ export default function UserDetailsPage() {
                 <div className="flex justify-end gap-2 mt-4">
                   <button
                     type="button"
-                    className="border border-gray-300 rounded-lg px-3 py-2 hover:bg-gray-100 transition-colors"
+                    className="border border-panel-divider rounded-lg px-3 py-2 transition-opacity opacity-75 hover:opacity-100"
                     disabled={isSaving}
                     onClick={() => {
                       setSelectedAccessLevel(userData.role?.accessLevel ?? null);
@@ -532,7 +530,7 @@ export default function UserDetailsPage() {
                   </button>
 
                   <button
-                    className="bg-emerald-300 border border-green-500 rounded-lg text-green-900 px-3 py-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="bg-save-button border border-save-button-border rounded-lg text-save-button-foreground px-3 py-2 disabled:opacity-50 disabled:cursor-not-allowed"
                     type="submit"
                     disabled={isSaving || !accessLevelChanged}
                   >
@@ -548,21 +546,21 @@ export default function UserDetailsPage() {
               </form>
             ) : (
               <div className="mt-4">
-                <p className="text-sm text-gray-500">Current Access</p>
+                <p className="text-sm text-muted-foreground">Current Access</p>
 
-                <span className="inline-flex mt-1 capitalize rounded-md border border-gray-300 bg-gray-100 px-3 py-1.5 font-medium">
+                <span className="inline-flex mt-1 capitalize rounded-md bg-member-role px-3 py-1.5 font-medium">
                   {userData.role?.accessLevel ?? "Missing role"}
                 </span>
 
                 {isCurrentUser && (
-                  <p className="text-sm text-gray-500 mt-3">
+                  <p className="text-sm text-muted-foreground mt-3">
                     You cannot change your own access level through member
                     management.
                   </p>
                 )}
 
                 {currentAccessLevel === ACCESS_LEVEL.admin && targetIsOwner && (
-                  <p className="text-sm text-amber-400 font-semibold mt-3">
+                  <p className="text-sm text-access-change-note font-semibold mt-3">
                     Only the business owner can manage ownership.
                   </p>
                 )}
@@ -570,7 +568,7 @@ export default function UserDetailsPage() {
             )}
           </div>
 
-          <div className="border-t border-gray-200 my-6" />
+          <div className="border-t border-panel-border my-6" />
 
           {/* Timestamps */}
           <div>
@@ -578,7 +576,7 @@ export default function UserDetailsPage() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4 mt-4">
               <div>
-                <p className="text-sm text-gray-500">Account Created</p>
+                <p className="text-sm text-muted-foreground">Account Created</p>
 
                 <p className="mt-1">
                   {userData.user?.createdAt
@@ -588,7 +586,7 @@ export default function UserDetailsPage() {
               </div>
 
               <div>
-                <p className="text-sm text-gray-500">Account Updated</p>
+                <p className="text-sm text-muted-foreground">Account Updated</p>
 
                 <p className="mt-1">
                   {userData.user?.updatedAt
@@ -598,7 +596,7 @@ export default function UserDetailsPage() {
               </div>
 
               <div>
-                <p className="text-sm text-gray-500">Added to Business</p>
+                <p className="text-sm text-muted-foreground">Added to Business</p>
 
                 <p className="mt-1">
                   {userData.createdAt
@@ -608,7 +606,7 @@ export default function UserDetailsPage() {
               </div>
 
               <div>
-                <p className="text-sm text-gray-500">Membership Updated</p>
+                <p className="text-sm text-muted-foreground">Membership Updated</p>
 
                 <p className="mt-1">
                   {userData.updatedAt
@@ -622,21 +620,21 @@ export default function UserDetailsPage() {
 
         {/* Danger Zone */}
         {canDeleteSelectedUser && (
-          <section className="border border-red-400 bg-red-50 rounded-xl shadow-red-400 shadow-sm p-5 mt-5">
+          <section className="border border-danger-zone-border bg-danger-zone rounded-xl shadow-danger-zone-border shadow-sm p-5 mt-5">
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
               <div>
-                <h2 className="text-xl font-semibold text-red-700">
+                <h2 className="text-xl font-semibold text-danger-zone-title">
                   Remove Member
                 </h2>
 
-                <p className="text-sm text-red-400 mt-1">
+                <p className="text-sm text-danger-zone-foreground mt-1">
                   Remove this member&apos;s access to the business and its
                   content.
                 </p>
               </div>
 
               <button
-                className="shrink-0 border border-red-400 rounded-lg bg-red-100 text-red-700 font-medium px-4 py-2 hover:bg-red-200 transition-colors"
+                className="shrink-0 border border-danger-zone-border rounded-lg bg-danger-zone-button text-danger-zone-title font-medium px-4 py-2 transition-opacity opacity-75 hover:opacity-100"
                 type="button"
                 onClick={() => setClickedDelete(true)}
               >
@@ -649,12 +647,12 @@ export default function UserDetailsPage() {
         {/* Delete Modal */}
         {clickedDelete && canDeleteSelectedUser && (
           <div className="fixed inset-0 z-50 flex justify-center items-center bg-black/40 px-5">
-            <div className="w-full max-w-[500px] bg-white border border-gray-300 rounded-xl p-5">
+            <div className="w-full max-w-[500px] bg-panel border border-panel-divider rounded-xl p-5">
               <div className="flex justify-between items-start gap-5">
                 <div>
                   <h2 className="text-xl font-semibold">Remove Member?</h2>
 
-                  <p className="text-gray-500 mt-1">
+                  <p className="text-muted-foreground mt-1">
                     This member will immediately lose access to this business.
                   </p>
                 </div>
@@ -669,7 +667,7 @@ export default function UserDetailsPage() {
                     setDeleteVerification("");
                   }}
                 >
-                  <Image src={ExitIconBlack} alt="" width={22} height={22} />
+                  <X size={22} aria-hidden="true" />
                 </button>
               </div>
 
@@ -682,7 +680,7 @@ export default function UserDetailsPage() {
                   }
                 }}
               >
-                <p className="text-sm text-gray-600">
+                <p className="text-sm text-muted-foreground">
                   To confirm, type the member&apos;s email address:
                 </p>
 
@@ -699,13 +697,13 @@ export default function UserDetailsPage() {
                   autoComplete="off"
                   spellCheck={false}
                   disabled={loadingDelete}
-                  className="w-full rounded-lg border border-gray-300 bg-gray-100 px-3 py-2 mt-3 disabled:opacity-50"
+                  className="w-full rounded-lg border border-settings-input-border bg-settings-input px-3 py-2 mt-3 disabled:opacity-50"
                 />
 
                 <div className="flex justify-end gap-2 mt-5">
                   <button
                     type="button"
-                    className="border border-gray-300 rounded-lg px-3 py-2"
+                    className="border border-panel-divider rounded-lg px-3 py-2 opacity-75 hover:opacity-100 transition-opacity"
                     disabled={loadingDelete}
                     onClick={() => {
                       setClickedDelete(false);
@@ -716,7 +714,7 @@ export default function UserDetailsPage() {
                   </button>
 
                   <button
-                    className="rounded-lg border border-red-400 bg-red-100 text-red-700 font-medium px-3 py-2 disabled:cursor-not-allowed disabled:opacity-50"
+                    className="rounded-lg border border-danger-zone-border bg-danger-zone-button text-danger-zone-title font-medium px-3 py-2 disabled:cursor-not-allowed disabled:opacity-50"
                     type="submit"
                     disabled={
                       deleteVerification !== userData.user.email || loadingDelete
@@ -733,7 +731,7 @@ export default function UserDetailsPage() {
         {errorMessage && (
           <p
             role="alert"
-            className="text-red-500 bg-red-50 border border-red-200 rounded-lg px-3 py-2 mt-4"
+            className="text-error-box-foreground bg-error-box border border-error-box-border rounded-lg px-3 py-2 mt-4"
           >
             {errorMessage}
           </p>

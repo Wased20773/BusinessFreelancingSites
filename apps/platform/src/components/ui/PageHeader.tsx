@@ -19,7 +19,7 @@ export default function PageHeading({
 }: PageHeadingProps) {
   return (
     <>
-      <header className="z-10 w-full sticky top-0 bg-white shadow-lg shadow-white px-5 md:pt-5">
+      <header className="z-10 w-full sticky top-0 bg-background shadow-lg shadow-background px-5 md:pt-5">
         <Link
           className="flex items-center gap-3"
           href={path}

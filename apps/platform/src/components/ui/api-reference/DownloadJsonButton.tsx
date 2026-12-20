@@ -30,7 +30,7 @@ export default function DownloadJsonButton({
     <button
       type="button"
       onClick={handleDownload}
-      className="shrink-0 rounded-lg border border-gray-300 bg-white px-3 py-1.5 text-sm font-medium text-gray-800 transition-colors hover:bg-gray-100"
+      className="shrink-0 rounded-lg border border-panel-divider bg-panel px-3 py-1.5 text-sm font-medium opacity-75 transition-opacity hover:opacity-100"
     >
       {label}
     </button>

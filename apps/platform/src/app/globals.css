@@ -13,6 +13,7 @@
   --blue-400: oklch(70.7% 0.165 254.624);
   --blue-500: oklch(62.3% 0.214 259.815);
   --blue-800: oklch(42.4% 0.199 265.638);
+  --blue-700: oklch(48.8% 0.243 264.376);
   --zinc-100: oklch(96.7% 0.001 286.375);
   --gray-50: oklch(98.5% 0.002 247.839);
   --gray-100: oklch(96.7% 0.003 264.542);
@@ -76,6 +77,23 @@
   --amber-950: oklch(27.9% 0.077 45.635);
   --red-400: oklch(70.4% 0.191 22.216);
   --red-500: oklch(63.7% 0.237 25.331);
+  --red-50: oklch(97.1% 0.013 17.38);
+  --red-200: oklch(88.5% 0.062 18.334);
+  --red-700: oklch(50.5% 0.213 27.518);
+  --red-600: oklch(57.7% 0.245 27.325);
+  --red-100: oklch(93.6% 0.032 17.717);
+  --red-300: oklch(80.8% 0.114 19.571);
+  --red-800: oklch(44.4% 0.177 26.899);
+  --blue-900: oklch(37.9% 0.146 265.522);
+  --orange-400: oklch(75% 0.183 55.934);
+  --amber-600: oklch(66.6% 0.179 58.318);
+  --green-50: oklch(98.2% 0.018 155.826);
+  --green-200: oklch(92.5% 0.084 155.995);
+  --green-400: oklch(79.2% 0.209 151.711);
+  --green-500: oklch(72.3% 0.219 149.579);
+  --amber-800: oklch(47.3% 0.137 46.201);
+  --green-900: oklch(39.3% 0.095 152.535);
+  --green-700: oklch(52.7% 0.154 150.069);
   --slate-50: oklch(98.4% 0.003 247.858);
   --slate-100: oklch(96.8% 0.007 247.896);
   --slate-200: oklch(92.9% 0.013 255.508);
@@ -205,6 +223,82 @@
   /* The "3 members" count chip and each member's role tag */
   --member-count: var(--gray-100);
   --member-role: var(--gray-100);
+  /* Member detail page: the amber note about changing someone's access */
+  --access-change-note: var(--amber-400);
+
+  /* ### Overview Set (Workspace overview page) ### */
+  /* The Locations / Members / API Keys count tiles */
+  --summary-tile: var(--gray-50);
+  --summary-tile-border: var(--gray-200);
+  /* The business's website link */
+  --business-link: var(--blue-700);
+
+  /* ### API Key Set (Workspace API keys page) ### */
+  /* The "3 keys" count chip and the key icon's square */
+  --api-key-count: var(--gray-100);
+  --api-key-icon: var(--gray-100);
+  /* The Active / Inactive status tag */
+  --api-key-active: var(--green-50);
+  --api-key-active-foreground: var(--green-700);
+  --api-key-inactive: var(--gray-100);
+  --api-key-inactive-foreground: var(--gray-600);
+
+  /* ### Billing Set (Workspace billing page) ### */
+  /* Current plan status lines */
+  --plan-status-renews: var(--emerald-500);
+  --plan-status-cancelled: var(--orange-400);
+  /* "The last payment failed" box */
+  --payment-failed: var(--amber-50);
+  --payment-failed-border: var(--amber-300);
+  --payment-failed-foreground: var(--red-600);
+  /* The amber note under "Subscription Plans" */
+  --downgrade-note: var(--amber-500);
+  /* Location slots: the usage bar, the Buy a slot button, the "all in use" note */
+  --slot-bar-track: var(--gray-200);
+  --slot-bar: var(--sky-500);
+  --slot-bar-full: var(--amber-500);
+  --slot-button: var(--sky-500);
+  --slot-button-foreground: var(--white);
+  --slot-full-note: var(--amber-600);
+
+  /* ### Settings Set (Workspace settings page) ### */
+  /* The inputs (blue bottom line) and the "https://" box in front of the domain */
+  --settings-input: var(--gray-100);
+  --settings-input-border: var(--blue-400);
+  --settings-input-prefix: var(--gray-200);
+  /* Buttons: Save (green), Done after cropping (blue), Delete Image (red outline) */
+  --save-button: var(--emerald-300);
+  --save-button-border: var(--emerald-500);
+  --save-button-foreground: var(--emerald-900);
+  --crop-button: var(--blue-100);
+  --crop-button-border: var(--blue-500);
+  --crop-button-foreground: var(--blue-900);
+  --delete-image-border: var(--red-300);
+  --delete-image-foreground: var(--red-700);
+
+  /* ### Danger Zone Set (Delete / Leave business sections) ### */
+  --danger-zone: var(--red-50);
+  --danger-zone-border: var(--red-400);
+  --danger-zone-title: var(--red-700);
+  --danger-zone-foreground: var(--red-500);
+  --danger-zone-button: var(--red-100);
+
+  /* ### API Reference Set (Workspace API reference page) ### */
+  /* The amber "Location header" tag */
+  --api-ref-header-badge: var(--amber-50);
+  --api-ref-header-badge-foreground: var(--amber-800);
+  /* Links, field types, and the green GET method label + tag */
+  --api-ref-link: var(--blue-700);
+  --api-ref-field-type: var(--blue-700);
+  --api-ref-method: var(--green-700);
+  --api-ref-method-badge: var(--green-50);
+  /* The dark code examples (request example, sample JSON) */
+  --code-block: var(--gray-900);
+  --code-block-foreground: var(--gray-100);
+  /* The green "Download business JSON" button */
+  --download-json-button: var(--emerald-300);
+  --download-json-button-border: var(--green-500);
+  --download-json-button-foreground: var(--green-900);
 
   /* ### Status (banners, loading) ### */
   /* Warning Banner Set: e.g. the payer-left banner in the workspace */
@@ -216,6 +310,10 @@
   --warning-banner-button-foreground: var(--white);
   /* The thin bar that slides while a page loads */
   --loading-bar: var(--blue-400);
+  /* Error Box Set: the red box when a list fails to load */
+  --error-box: var(--red-50);
+  --error-box-border: var(--red-200);
+  --error-box-foreground: var(--red-700);
   /* The grey pulsing blocks while data loads (Skeleton.tsx) */
   --skeleton: var(--gray-200);
   /* Payer Set: the "Pays for plan" badge + its row on the members page */
@@ -230,6 +328,8 @@
   --input: oklch(0.922 0 0);
   --input-focus-border: var(--cyan-500);
   --input-focus-ring: var(--cyan-200);
+  /* The red * after a required field's label (RequiredField.tsx) */
+  --required-mark: var(--red-500);
   --ring: oklch(0.708 0 0);
 
   /* Form Set */
@@ -290,7 +390,8 @@
 .dark {
   /* ### Background ### */
   --background: var(--slate-900);
-  /* --muted: ; */
+  /* Soft fill one step from the panel: empty boxes, row hovers, ghost button hovers */
+  --muted: var(--slate-800);
 
   /* ### Foreground ### */
   --foreground: var(--slate-300);
@@ -398,6 +499,67 @@
   /* ### Member Set (Members page) ### */
   --member-count: color-mix(in oklab, var(--slate-800) 50%, transparent);
   --member-role: color-mix(in oklab, var(--slate-800) 50%, transparent);
+  --access-change-note: var(--amber-400);
+
+  /* ### Overview Set (Workspace overview page) ### */
+  --summary-tile: var(--slate-600);
+  --summary-tile-border: var(--slate-500);
+  --business-link: var(--blue-400);
+
+  /* ### API Key Set (Workspace API keys page) ### */
+  --api-key-count: color-mix(in oklab, var(--slate-800) 50%, transparent);
+  --api-key-icon: color-mix(in oklab, var(--slate-800) 50%, transparent);
+  --api-key-active: color-mix(in oklab, var(--green-500) 15%, transparent);
+  --api-key-active-foreground: var(--green-500);
+  --api-key-inactive: color-mix(in oklab, var(--gray-500) 15%, transparent);
+  --api-key-inactive-foreground: var(--gray-500);
+
+  /* ### Billing Set (Workspace billing page) ### */
+  --plan-status-renews: var(--emerald-400);
+  --plan-status-cancelled: var(--orange-400);
+  --payment-failed: color-mix(in oklab, var(--red-500) 10%, transparent);
+  --payment-failed-border: color-mix(in oklab, var(--red-400) 40%, transparent);
+  --payment-failed-foreground: var(--red-400);
+  --downgrade-note: var(--amber-400);
+  --slot-bar-track: var(--slate-800);
+  --slot-bar: var(--sky-400);
+  --slot-bar-full: var(--amber-400);
+  --slot-button: var(--sky-400);
+  --slot-button-foreground: var(--slate-900);
+  --slot-full-note: var(--amber-400);
+
+  /* ### Settings Set (Workspace settings page) ### */
+  --settings-input: var(--slate-800);
+  --settings-input-border: var(--blue-400);
+  --settings-input-prefix: var(--slate-900);
+  --save-button: color-mix(in oklab, var(--emerald-400) 20%, transparent);
+  --save-button-border: var(--emerald-500);
+  --save-button-foreground: var(--emerald-300);
+  --crop-button: color-mix(in oklab, var(--blue-400) 15%, transparent);
+  --crop-button-border: var(--blue-400);
+  --crop-button-foreground: var(--blue-100);
+  --delete-image-border: color-mix(in oklab, var(--red-400) 50%, transparent);
+  --delete-image-foreground: var(--red-400);
+
+  /* ### Danger Zone Set (Delete / Leave business sections) ### */
+  --danger-zone: color-mix(in oklab, var(--red-500) 10%, transparent);
+  --danger-zone-border: color-mix(in oklab, var(--red-400) 50%, transparent);
+  --danger-zone-title: var(--red-400);
+  --danger-zone-foreground: var(--red-300);
+  --danger-zone-button: color-mix(in oklab, var(--red-500) 20%, transparent);
+
+  /* ### API Reference Set (Workspace API reference page) ### */
+  --api-ref-header-badge: color-mix(in oklab, var(--amber-400) 15%, transparent);
+  --api-ref-header-badge-foreground: var(--amber-300);
+  --api-ref-link: var(--blue-400);
+  --api-ref-field-type: var(--blue-400);
+  --api-ref-method: var(--green-400);
+  --api-ref-method-badge: color-mix(in oklab, var(--green-500) 15%, transparent);
+  --code-block: var(--slate-900);
+  --code-block-foreground: var(--slate-200);
+  --download-json-button: color-mix(in oklab, var(--emerald-400) 20%, transparent);
+  --download-json-button-border: var(--emerald-500);
+  --download-json-button-foreground: var(--emerald-300);
 
   /* ### Status (banners, loading) ### */
   /* Warning Banner Set */
@@ -408,6 +570,10 @@
   --warning-banner-button: var(--amber-500);
   --warning-banner-button-foreground: var(--amber-950);
   --loading-bar: oklch(42.4% 0.199 265.638);
+  /* Error Box Set */
+  --error-box: color-mix(in oklab, var(--red-500) 10%, transparent);
+  --error-box-border: color-mix(in oklab, var(--red-400) 40%, transparent);
+  --error-box-foreground: var(--red-400);
   --skeleton: var(--slate-500);
 
   /* Payer Set */
@@ -422,6 +588,7 @@
   /* --input: var(--red-500); */
   /* --input-focus-border: var(--red-500); */
   /* --input-focus-ring: var(--red-500); */
+  --required-mark: var(--red-400);
   /* --ring: var(--red-500); */
 
   /* Form Set */
@@ -572,6 +739,65 @@
   /* Member Set */
   --color-member-count: var(--member-count);
   --color-member-role: var(--member-role);
+  --color-access-change-note: var(--access-change-note);
+
+  /* Overview Set */
+  --color-summary-tile: var(--summary-tile);
+  --color-summary-tile-border: var(--summary-tile-border);
+  --color-business-link: var(--business-link);
+
+  /* API Key Set */
+  --color-api-key-count: var(--api-key-count);
+  --color-api-key-icon: var(--api-key-icon);
+  --color-api-key-active: var(--api-key-active);
+  --color-api-key-active-foreground: var(--api-key-active-foreground);
+  --color-api-key-inactive: var(--api-key-inactive);
+  --color-api-key-inactive-foreground: var(--api-key-inactive-foreground);
+
+  /* Billing Set */
+  --color-plan-status-renews: var(--plan-status-renews);
+  --color-plan-status-cancelled: var(--plan-status-cancelled);
+  --color-payment-failed: var(--payment-failed);
+  --color-payment-failed-border: var(--payment-failed-border);
+  --color-payment-failed-foreground: var(--payment-failed-foreground);
+  --color-downgrade-note: var(--downgrade-note);
+  --color-slot-bar-track: var(--slot-bar-track);
+  --color-slot-bar: var(--slot-bar);
+  --color-slot-bar-full: var(--slot-bar-full);
+  --color-slot-button: var(--slot-button);
+  --color-slot-button-foreground: var(--slot-button-foreground);
+  --color-slot-full-note: var(--slot-full-note);
+
+  /* Settings + Danger Zone Sets */
+  --color-settings-input: var(--settings-input);
+  --color-settings-input-border: var(--settings-input-border);
+  --color-settings-input-prefix: var(--settings-input-prefix);
+  --color-save-button: var(--save-button);
+  --color-save-button-border: var(--save-button-border);
+  --color-save-button-foreground: var(--save-button-foreground);
+  --color-crop-button: var(--crop-button);
+  --color-crop-button-border: var(--crop-button-border);
+  --color-crop-button-foreground: var(--crop-button-foreground);
+  --color-delete-image-border: var(--delete-image-border);
+  --color-delete-image-foreground: var(--delete-image-foreground);
+  --color-danger-zone: var(--danger-zone);
+  --color-danger-zone-border: var(--danger-zone-border);
+  --color-danger-zone-title: var(--danger-zone-title);
+  --color-danger-zone-foreground: var(--danger-zone-foreground);
+  --color-danger-zone-button: var(--danger-zone-button);
+
+  /* API Reference Set */
+  --color-api-ref-header-badge: var(--api-ref-header-badge);
+  --color-api-ref-header-badge-foreground: var(--api-ref-header-badge-foreground);
+  --color-api-ref-link: var(--api-ref-link);
+  --color-api-ref-field-type: var(--api-ref-field-type);
+  --color-api-ref-method: var(--api-ref-method);
+  --color-api-ref-method-badge: var(--api-ref-method-badge);
+  --color-code-block: var(--code-block);
+  --color-code-block-foreground: var(--code-block-foreground);
+  --color-download-json-button: var(--download-json-button);
+  --color-download-json-button-border: var(--download-json-button-border);
+  --color-download-json-button-foreground: var(--download-json-button-foreground);
 
   /* ### Status (banners, loading) ### */
   --color-warning-banner: var(--warning-banner);
@@ -583,6 +809,10 @@
     --warning-banner-button-foreground
   );
   --color-skeleton: var(--skeleton);
+  /* Error Box Set */
+  --color-error-box: var(--error-box);
+  --color-error-box-border: var(--error-box-border);
+  --color-error-box-foreground: var(--error-box-foreground);
   /* Payer Set */
   --color-payer-badge: var(--payer-badge);
   --color-payer-badge-border: var(--payer-badge-border);
@@ -596,6 +826,7 @@
   --color-ring: var(--ring);
   --color-input-focus-border: var(--input-focus-border);
   --color-input-focus-ring: var(--input-focus-ring);
+  --color-required-mark: var(--required-mark);
   --color-form-background: var(--form-background);
   --color-form-foreground: var(--form-foreground);
   --color-form-border: var(--form-border);

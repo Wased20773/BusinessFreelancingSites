@@ -49,7 +49,7 @@ const menu = await response.json();`;
             API Reference
           </h1>
 
-          <p className="mt-1 text-gray-500">
+          <p className="mt-1 text-muted-foreground">
             The structure of every endpoint your website can call, with sample
             responses to build and test your template against.
           </p>
@@ -62,7 +62,7 @@ const menu = await response.json();`;
         {/* Getting started */}
         <section
           aria-labelledby="getting-started-heading"
-          className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm sm:p-6"
+          className="rounded-2xl border border-panel-border bg-panel p-5 shadow-sm sm:p-6"
         >
           <h2 id="getting-started-heading" className="text-lg font-semibold">
             Getting started
@@ -70,30 +70,30 @@ const menu = await response.json();`;
 
           <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="min-w-0">
-              <p className="text-sm text-gray-500">Base URL</p>
+              <p className="text-sm text-muted-foreground">Base URL</p>
               <code className="mt-1 block font-mono text-sm break-all">
                 {baseUrl}
               </code>
             </div>
 
             <div className="min-w-0">
-              <p className="text-sm text-gray-500">Authentication</p>
+              <p className="text-sm text-muted-foreground">Authentication</p>
               <code className="mt-1 block font-mono text-sm break-all">
                 Authorization: Bearer bp_your_api_key
               </code>
             </div>
 
             <div className="min-w-0 sm:col-span-2">
-              <p className="text-sm text-gray-500">Location header</p>
+              <p className="text-sm text-muted-foreground">Location header</p>
               <p className="mt-1 text-sm">
                 Endpoints marked{" "}
-                <span className="rounded-md bg-amber-50 px-1.5 py-0.5 text-xs font-medium text-amber-800">
+                <span className="rounded-md bg-api-ref-header-badge px-1.5 py-0.5 text-xs font-medium text-api-ref-header-badge-foreground">
                   x-location-id
                 </span>{" "}
                 also need{" "}
                 <code className="font-mono">x-location-id: LOCATION_ID</code>.
                 Get location ids from{" "}
-                <a href="#locations" className="text-blue-700 underline">
+                <a href="#locations" className="text-api-ref-link underline">
                   Locations
                 </a>
                 .
@@ -101,11 +101,11 @@ const menu = await response.json();`;
             </div>
           </div>
 
-          <pre className="mt-5 overflow-x-auto rounded-lg bg-gray-900 p-4 text-sm text-gray-100">
+          <pre className="mt-5 overflow-x-auto rounded-lg bg-code-block p-4 text-sm text-code-block-foreground">
             <code>{fetchSnippet}</code>
           </pre>
 
-          <ul className="mt-5 list-disc space-y-1.5 pl-5 text-sm text-gray-700">
+          <ul className="mt-5 list-disc space-y-1.5 pl-5 text-sm">
             <li>
               The examples on this page are <strong>sample data</strong>, not
               this business&apos;s records. Your API key returns the real data
@@ -127,7 +127,7 @@ const menu = await response.json();`;
               in the key&apos;s allowed origins on the{" "}
               <Link
                 href={`/businesses/${businessId}/api-keys`}
-                className="text-blue-700 underline"
+                className="text-api-ref-link underline"
               >
                 API Keys
               </Link>{" "}
@@ -143,7 +143,7 @@ const menu = await response.json();`;
         {/* Endpoint index */}
         <nav
           aria-label="Endpoints"
-          className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm sm:p-6"
+          className="rounded-2xl border border-panel-border bg-panel p-5 shadow-sm sm:p-6"
         >
           <h2 className="text-lg font-semibold">Endpoints</h2>
 
@@ -152,9 +152,9 @@ const menu = await response.json();`;
               <li key={endpoint.id}>
                 <a
                   href={`#${endpoint.id}`}
-                  className="flex min-w-0 items-baseline gap-2 rounded-md px-2 py-1 hover:bg-gray-50"
+                  className="flex min-w-0 items-baseline gap-2 rounded-md px-2 py-1 hover:bg-muted"
                 >
-                  <span className="text-xs font-semibold text-green-700">
+                  <span className="text-xs font-semibold text-api-ref-method">
                     {endpoint.method}
                   </span>
                   <code className="truncate font-mono text-sm">
@@ -172,26 +172,26 @@ const menu = await response.json();`;
             key={endpoint.id}
             id={endpoint.id}
             aria-labelledby={`${endpoint.id}-heading`}
-            className="scroll-mt-5 rounded-2xl border border-gray-200 bg-white shadow-sm"
+            className="scroll-mt-5 rounded-2xl border border-panel-border bg-panel shadow-sm"
           >
-            <div className="border-b border-gray-300 px-5 py-4 sm:px-6">
+            <div className="border-b border-panel-divider px-5 py-4 sm:px-6">
               <div className="flex flex-wrap items-center gap-2">
                 <h2
                   id={`${endpoint.id}-heading`}
-                  className="text-lg font-semibold text-gray-900"
+                  className="text-lg font-semibold"
                 >
                   {endpoint.title}
                 </h2>
 
                 {endpoint.requiresLocation && (
-                  <span className="rounded-md bg-amber-50 px-1.5 py-0.5 text-xs font-medium text-amber-800">
+                  <span className="rounded-md bg-api-ref-header-badge px-1.5 py-0.5 text-xs font-medium text-api-ref-header-badge-foreground">
                     x-location-id
                   </span>
                 )}
               </div>
 
               <p className="mt-2 flex min-w-0 items-baseline gap-2">
-                <span className="rounded-md bg-green-50 px-1.5 py-0.5 text-xs font-semibold text-green-700">
+                <span className="rounded-md bg-api-ref-method-badge px-1.5 py-0.5 text-xs font-semibold text-api-ref-method">
                   {endpoint.method}
                 </span>
                 <code className="font-mono text-sm break-all">
@@ -199,7 +199,7 @@ const menu = await response.json();`;
                 </code>
               </p>
 
-              <p className="mt-2 text-sm text-gray-600">
+              <p className="mt-2 text-sm text-muted-foreground">
                 {endpoint.description}
               </p>
 
@@ -210,7 +210,7 @@ const menu = await response.json();`;
                       <code className="font-mono font-semibold">
                         {`{${param.name}}`}
                       </code>{" "}
-                      <span className="text-gray-600">
+                      <span className="text-muted-foreground">
                         {param.description}
                       </span>
                     </li>
@@ -220,7 +220,7 @@ const menu = await response.json();`;
             </div>
 
             <div className="px-5 py-5 sm:px-6">
-              <h3 className="mb-3 text-sm font-semibold tracking-wide text-gray-500 uppercase">
+              <h3 className="mb-3 text-sm font-semibold tracking-wide text-muted-foreground uppercase">
                 Response{" "}
                 {endpoint.responseType === "array"
                   ? "(an array of these objects)"
@@ -229,12 +229,12 @@ const menu = await response.json();`;
 
               <FieldTree fields={endpoint.fields} />
 
-              <details className="mt-5 rounded-lg border border-gray-200">
-                <summary className="cursor-pointer px-4 py-2 text-sm font-medium select-none hover:bg-gray-50">
+              <details className="mt-5 rounded-lg border border-panel-border">
+                <summary className="cursor-pointer px-4 py-2 text-sm font-medium select-none hover:bg-muted">
                   Example response
                 </summary>
 
-                <div className="border-t border-gray-200 p-3">
+                <div className="border-t border-panel-border p-3">
                   <div className="mb-3 flex justify-end">
                     <DownloadJsonButton
                       fileName={`${endpoint.id}.example.json`}
@@ -243,7 +243,7 @@ const menu = await response.json();`;
                     />
                   </div>
 
-                  <pre className="max-h-[480px] overflow-auto rounded-lg bg-gray-900 p-4 text-xs text-gray-100">
+                  <pre className="max-h-[480px] overflow-auto rounded-lg bg-code-block p-4 text-xs text-code-block-foreground">
                     <code>{JSON.stringify(endpoint.example, null, 2)}</code>
                   </pre>
                 </div>
@@ -255,13 +255,13 @@ const menu = await response.json();`;
         {/* Errors */}
         <section
           aria-labelledby="errors-heading"
-          className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm sm:p-6"
+          className="rounded-2xl border border-panel-border bg-panel p-5 shadow-sm sm:p-6"
         >
           <h2 id="errors-heading" className="text-lg font-semibold">
             Errors
           </h2>
 
-          <p className="mt-1 text-sm text-gray-600">
+          <p className="mt-1 text-sm text-muted-foreground">
             Errors return a JSON body of{" "}
             <code className="font-mono">{`{ "error": "message" }`}</code>.
           </p>
@@ -272,7 +272,7 @@ const menu = await response.json();`;
                 <code className="w-10 shrink-0 font-mono font-semibold">
                   {error.status}
                 </code>
-                <span className="text-gray-700">{error.when}</span>
+                <span>{error.when}</span>
               </li>
             ))}
           </ul>

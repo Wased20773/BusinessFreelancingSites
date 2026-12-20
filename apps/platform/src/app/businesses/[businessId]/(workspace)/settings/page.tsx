@@ -1,6 +1,5 @@
 "use client";
 
-import EditIcon from "@/components/icons/edit.svg";
 import RequiredField from "@/components/ui/RequiredField";
 import type { BusinessJson } from "@/types/types";
 import axios from "axios";
@@ -11,7 +10,7 @@ import { useSession } from "next-auth/react";
 import { SubmitEvent, useEffect, useState } from "react";
 import { toast } from "sonner";
 import "../page.css";
-import { ExternalLink } from "lucide-react";
+import { ExternalLink, Pencil } from "lucide-react";
 import PageState from "@/components/ui/PageState";
 import DetailPageSkeleton from "@/components/ui/DetailPageSkeleton";
 import { motion } from "motion/react";
@@ -741,22 +740,22 @@ export default function SettingsPage() {
         <h1 id="settings-heading" className="text-3xl font-semibold">
           Settings
         </h1>
-        <p className="mt-1 text-gray-500">
+        <p className="mt-1 text-muted-foreground">
           {canManageSettings
             ? "Manage your business identity and website information."
             : "View your business identity and website information."}
         </p>
       </div>
 
-      <section className="mt-5 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm sm:p-6">
+      <section className="mt-5 rounded-2xl border border-panel-border bg-panel p-5 shadow-sm sm:p-6">
         {/* Business Image */}
         <div>
           <div className="flex items-start justify-between gap-4">
             <div>
-              <h2 className="text-base font-semibold text-gray-900">
+              <h2 className="text-base font-semibold">
                 Business Image
               </h2>
-              <p className="mt-1 max-w-[700px] text-sm text-gray-600">
+              <p className="mt-1 max-w-[700px] text-sm text-muted-foreground">
                 {canManageSettings
                   ? "Your business image is used throughout the platform and may be displayed on your business website."
                   : "A business image is used throughout the platform and may be displayed on your business website"}
@@ -767,10 +766,10 @@ export default function SettingsPage() {
               <button
                 type="button"
                 aria-label="Edit business image"
-                className="shrink-0 rounded-lg border border-gray-200 p-2 transition-colors hover:bg-gray-50"
+                className="shrink-0 rounded-lg border border-panel-border p-2 transition-colors hover:bg-muted"
                 onClick={() => setIsEditingImage(true)}
               >
-                <Image src={EditIcon} alt="" width={20} height={20} />
+                <Pencil size={20} aria-hidden="true" />
               </button>
             )}
           </div>
@@ -778,7 +777,7 @@ export default function SettingsPage() {
           {isEditingImage ? (
             <form className="mt-4" onSubmit={handleImageSubmit}>
               <label
-                className="font-medium text-gray-900"
+                className="font-medium"
                 htmlFor="business-image"
               >
                 Business Image
@@ -790,15 +789,15 @@ export default function SettingsPage() {
                 accept="image/jpeg,image/png,image/webp"
                 onChange={handleImageChange}
                 disabled={isSavingImage}
-                className="mt-1 block w-full rounded-lg border-[0.1rem] border-b-[0.2rem] border-blue-400 bg-gray-100 px-3 py-2 disabled:opacity-50"
+                className="mt-1 block w-full rounded-lg border-[0.1rem] border-b-[0.2rem] border-settings-input-border bg-settings-input px-3 py-2 disabled:opacity-50"
               />
 
               {cropImageSrc && (
                 <div className="mt-4">
-                  <p className="text-sm font-medium text-gray-900">
+                  <p className="text-sm font-medium">
                     Crop Image
                   </p>
-                  <p className="mt-1 text-sm text-gray-600">
+                  <p className="mt-1 text-sm text-muted-foreground">
                     Move and zoom the image to select the area you want to use.
                   </p>
 
@@ -823,7 +822,7 @@ export default function SettingsPage() {
                       type="button"
                       onClick={() => void handleUseCrop()}
                       disabled={!croppedAreaPixels}
-                      className="rounded-lg border border-blue-500 bg-blue-100 px-4 py-2 text-sm font-medium text-blue-900 disabled:cursor-not-allowed disabled:opacity-50"
+                      className="rounded-lg border border-crop-button-border bg-crop-button px-4 py-2 text-sm font-medium text-crop-button-foreground disabled:cursor-not-allowed disabled:opacity-50"
                     >
                       Done
                     </button>
@@ -848,7 +847,7 @@ export default function SettingsPage() {
                         className="rounded-lg object-contain transition-opacity hover:opacity-80"
                       />
                     </button>
-                    <p className="mt-2 text-sm text-gray-600">
+                    <p className="mt-2 text-sm text-muted-foreground">
                       Click the image to adjust the crop.
                     </p>
                   </div>
@@ -860,7 +859,7 @@ export default function SettingsPage() {
                           type="button"
                           disabled={isSavingImage}
                           onClick={() => void handleDeleteImage()}
-                          className="rounded-lg border border-red-300 bg-white px-4 py-2 text-sm font-medium text-red-700 transition-colors hover:bg-red-50 disabled:opacity-50"
+                          className="rounded-lg border border-delete-image-border bg-panel px-4 py-2 text-sm font-medium text-delete-image-foreground opacity-75 transition-opacity hover:opacity-100 disabled:opacity-50"
                         >
                           Delete Image
                         </button>
@@ -872,14 +871,14 @@ export default function SettingsPage() {
                         type="button"
                         disabled={isSavingImage}
                         onClick={cancelImageEdit}
-                        className="rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50 disabled:opacity-50"
+                        className="rounded-lg border border-panel-divider bg-panel px-4 py-2 text-sm font-medium opacity-75 transition-opacity hover:opacity-100 disabled:opacity-50"
                       >
                         Cancel
                       </button>
                       <button
                         type="submit"
                         disabled={isSavingImage || !image}
-                        className="rounded-lg border border-emerald-500 bg-emerald-300 px-4 py-2 text-sm font-medium text-emerald-900 disabled:cursor-not-allowed disabled:opacity-50"
+                        className="rounded-lg border border-save-button-border bg-save-button px-4 py-2 text-sm font-medium text-save-button-foreground disabled:cursor-not-allowed disabled:opacity-50"
                       >
                         {isSavingImage
                           ? "Saving..."
@@ -895,7 +894,7 @@ export default function SettingsPage() {
               {errorMessageImage && (
                 <p
                   role="alert"
-                  className="mt-3 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700"
+                  className="mt-3 rounded-lg border border-error-box-border bg-error-box px-3 py-2 text-sm text-error-box-foreground"
                 >
                   {errorMessageImage}
                 </p>
@@ -903,7 +902,7 @@ export default function SettingsPage() {
             </form>
           ) : (
             <div className="mt-4">
-              <p className="text-sm text-gray-600">Current Image</p>
+              <p className="text-sm text-muted-foreground">Current Image</p>
               {imagePreview ? (
                 <Image
                   src={imagePreview}
@@ -913,7 +912,7 @@ export default function SettingsPage() {
                   className="mt-2 rounded-lg object-contain"
                 />
               ) : (
-                <p className="mt-1 text-sm font-medium text-gray-700">
+                <p className="mt-1 text-sm font-medium">
                   No business image configured
                 </p>
               )}
@@ -927,10 +926,10 @@ export default function SettingsPage() {
         <div>
           <div className="flex items-start justify-between gap-4">
             <div>
-              <h2 className="text-base font-semibold text-gray-900">
+              <h2 className="text-base font-semibold">
                 Business Name
               </h2>
-              <p className="mt-1 max-w-[700px] text-sm text-gray-600">
+              <p className="mt-1 max-w-[700px] text-sm text-muted-foreground">
                 Your business name is used throughout the platform and may be
                 displayed on your business website.
               </p>
@@ -940,10 +939,10 @@ export default function SettingsPage() {
               <button
                 type="button"
                 aria-label="Edit business name"
-                className="shrink-0 rounded-lg border border-gray-200 p-2 transition-colors hover:bg-gray-50"
+                className="shrink-0 rounded-lg border border-panel-border p-2 transition-colors hover:bg-muted"
                 onClick={() => setIsEditingName(true)}
               >
-                <Image src={EditIcon} alt="" width={20} height={20} />
+                <Pencil size={20} aria-hidden="true" />
               </button>
             )}
           </div>
@@ -951,7 +950,7 @@ export default function SettingsPage() {
           {isEditingName ? (
             <form className="mt-4" onSubmit={handleNameSubmit}>
               <label
-                className="font-medium text-gray-900"
+                className="font-medium"
                 htmlFor="business-name"
               >
                 Business Name <RequiredField />
@@ -964,13 +963,13 @@ export default function SettingsPage() {
                 onChange={(event) => setName(event.target.value)}
                 disabled={isSavingName}
                 required
-                className="mt-1 block w-full rounded-lg border-[0.1rem] border-b-[0.2rem] border-blue-400 bg-gray-100 px-3 py-2 disabled:opacity-50"
+                className="mt-1 block w-full rounded-lg border-[0.1rem] border-b-[0.2rem] border-settings-input-border bg-settings-input px-3 py-2 disabled:opacity-50"
               />
 
               {errorMessageName && (
                 <p
                   role="alert"
-                  className="mt-3 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700"
+                  className="mt-3 rounded-lg border border-error-box-border bg-error-box px-3 py-2 text-sm text-error-box-foreground"
                 >
                   {errorMessageName}
                 </p>
@@ -981,7 +980,7 @@ export default function SettingsPage() {
                   type="button"
                   disabled={isSavingName}
                   onClick={cancelNameEdit}
-                  className="rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50 disabled:opacity-50"
+                  className="rounded-lg border border-panel-divider bg-panel px-4 py-2 text-sm font-medium opacity-75 transition-opacity hover:opacity-100 disabled:opacity-50"
                 >
                   Cancel
                 </button>
@@ -992,7 +991,7 @@ export default function SettingsPage() {
                     !name.trim() ||
                     name.trim() === businessData.name
                   }
-                  className="rounded-lg border border-emerald-500 bg-emerald-300 px-4 py-2 text-sm font-medium text-emerald-900 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="rounded-lg border border-save-button-border bg-save-button px-4 py-2 text-sm font-medium text-save-button-foreground disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {isSavingName ? "Saving..." : "Save Changes"}
                 </button>
@@ -1000,8 +999,8 @@ export default function SettingsPage() {
             </form>
           ) : (
             <div className="mt-4">
-              <p className="text-sm text-gray-600">Current Name</p>
-              <p className="mt-1 font-medium text-gray-900">
+              <p className="text-sm text-muted-foreground">Current Name</p>
+              <p className="mt-1 font-medium">
                 {businessData.name}
               </p>
             </div>
@@ -1014,8 +1013,8 @@ export default function SettingsPage() {
         <div>
           <div className="flex items-start justify-between gap-4">
             <div>
-              <h2 className="text-base font-semibold text-gray-900">Domain</h2>
-              <p className="mt-1 max-w-[700px] text-sm text-gray-600">
+              <h2 className="text-base font-semibold">Domain</h2>
+              <p className="mt-1 max-w-[700px] text-sm text-muted-foreground">
                 The domain identifies the website associated with this business.
                 Only change it when the website&apos;s domain changes or the
                 current value is incorrect.
@@ -1026,10 +1025,10 @@ export default function SettingsPage() {
               <button
                 type="button"
                 aria-label="Edit business domain"
-                className="shrink-0 rounded-lg border border-gray-200 p-2 transition-colors hover:bg-gray-50"
+                className="shrink-0 rounded-lg border border-panel-border p-2 transition-colors hover:bg-muted"
                 onClick={() => setIsEditingDomain(true)}
               >
-                <Image src={EditIcon} alt="" width={20} height={20} />
+                <Pencil size={20} aria-hidden="true" />
               </button>
             )}
           </div>
@@ -1037,14 +1036,14 @@ export default function SettingsPage() {
           {isEditingDomain ? (
             <form className="mt-4" onSubmit={handleDomainSubmit}>
               <label
-                className="font-medium text-gray-900"
+                className="font-medium"
                 htmlFor="business-domain"
               >
                 Domain <RequiredField />
               </label>
 
               <div className="mt-1 flex items-center">
-                <span className="shrink-0 rounded-l-lg border-[0.1rem] border-r-0 border-b-[0.2rem] border-blue-400 bg-gray-200 px-3 py-2 text-gray-600">
+                <span className="shrink-0 rounded-l-lg border-[0.1rem] border-r-0 border-b-[0.2rem] border-settings-input-border bg-settings-input-prefix px-3 py-2 text-muted-foreground">
                   https://
                 </span>
                 <input
@@ -1055,14 +1054,14 @@ export default function SettingsPage() {
                   onChange={(event) => handleDomainChange(event.target.value)}
                   disabled={isSavingDomain}
                   required
-                  className="min-w-0 flex-1 rounded-r-lg border-[0.1rem] border-b-[0.2rem] border-blue-400 bg-gray-100 px-3 py-2 disabled:opacity-50"
+                  className="min-w-0 flex-1 rounded-r-lg border-[0.1rem] border-b-[0.2rem] border-settings-input-border bg-settings-input px-3 py-2 disabled:opacity-50"
                 />
               </div>
 
               {errorMessageDomain && (
                 <p
                   role="alert"
-                  className="mt-3 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700"
+                  className="mt-3 rounded-lg border border-error-box-border bg-error-box px-3 py-2 text-sm text-error-box-foreground"
                 >
                   {errorMessageDomain}
                 </p>
@@ -1073,7 +1072,7 @@ export default function SettingsPage() {
                   type="button"
                   disabled={isSavingDomain}
                   onClick={cancelDomainEdit}
-                  className="rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50 disabled:opacity-50"
+                  className="rounded-lg border border-panel-divider bg-panel px-4 py-2 text-sm font-medium opacity-75 transition-opacity hover:opacity-100 disabled:opacity-50"
                 >
                   Cancel
                 </button>
@@ -1084,7 +1083,7 @@ export default function SettingsPage() {
                     !domain.trim() ||
                     domain === (businessData.domain ?? "")
                   }
-                  className="rounded-lg border border-emerald-500 bg-emerald-300 px-4 py-2 text-sm font-medium text-emerald-900 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="rounded-lg border border-save-button-border bg-save-button px-4 py-2 text-sm font-medium text-save-button-foreground disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {isSavingDomain ? "Saving..." : "Save Changes"}
                 </button>
@@ -1092,20 +1091,20 @@ export default function SettingsPage() {
             </form>
           ) : (
             <div className="mt-4">
-              <p className="text-sm text-gray-600">Current Domain</p>
+              <p className="text-sm text-muted-foreground">Current Domain</p>
 
               {businessData.domain ? (
                 <Link
                   href={`https://${businessData.domain}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-1 inline-flex items-center gap-1.5 break-all text-blue-700 hover:underline"
+                  className="mt-1 inline-flex items-center gap-1.5 break-all text-business-link hover:underline"
                 >
                   <ExternalLink size={15} />
                   <span>https://{businessData.domain}</span>
                 </Link>
               ) : (
-                <p className="mt-1 text-sm font-medium text-gray-700">
+                <p className="mt-1 text-sm font-medium">
                   No domain configured
                 </p>
               )}

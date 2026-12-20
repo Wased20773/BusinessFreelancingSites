@@ -59,13 +59,13 @@ export default function DownloadBusinessJsonButton({
         type="button"
         onClick={handleDownload}
         disabled={isDownloading}
-        className="rounded-lg border border-green-500 bg-emerald-300 px-4 py-2 text-sm font-medium text-green-900 transition-colors hover:bg-emerald-400 disabled:cursor-not-allowed disabled:opacity-60"
+        className="rounded-lg border border-download-json-button-border bg-download-json-button px-4 py-2 text-sm font-medium text-download-json-button-foreground opacity-75 transition-opacity hover:opacity-100 disabled:cursor-not-allowed disabled:opacity-60"
       >
         {isDownloading ? "Downloading..." : "Download Business JSON"}
       </button>
 
       {error && (
-        <p role="alert" className="text-sm text-red-700">
+        <p role="alert" className="text-sm text-error-box-foreground">
           {error}
         </p>
       )}

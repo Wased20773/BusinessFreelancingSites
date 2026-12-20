@@ -2,9 +2,7 @@
 
 import ActionItem from "@/components/ui/ActionItem";
 import { useParams } from "next/navigation";
-import KeyIcon from "@/components/icons/key.svg";
-import { Plus } from "lucide-react";
-import Image from "next/image";
+import { KeyRound, Plus } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import axios from "axios";
@@ -118,7 +116,7 @@ export default function ApiKeysPage() {
           API Keys
         </h1>
 
-        <p className="mt-1 text-gray-500">
+        <p className="mt-1 text-muted-foreground">
           {canManageApiKeys
             ? "Connect and manage your business website using generated Business Platform API keys."
             : "View the API keys connected to this business."}
@@ -129,7 +127,7 @@ export default function ApiKeysPage() {
         {canManageApiKeys && (
           <nav
             aria-label="API key actions"
-            className="overflow-hidden rounded-2xl border border-gray-200 bg-white p-3 shadow-sm"
+            className="overflow-hidden rounded-2xl border border-panel-border bg-panel p-3 shadow-sm"
           >
             <ActionItem
               href={`/businesses/${businessId}/api-keys/create`}
@@ -142,18 +140,18 @@ export default function ApiKeysPage() {
 
         <section
           aria-labelledby="business-api-keys-heading"
-          className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm"
+          className="overflow-hidden rounded-2xl border border-panel-border bg-panel shadow-sm"
         >
-          <div className="flex flex-wrap items-start justify-between gap-3 border-b border-gray-300 px-5 py-4 sm:px-6">
+          <div className="flex flex-wrap items-start justify-between gap-3 border-b border-panel-divider px-5 py-4 sm:px-6">
             <div>
               <h2
                 id="business-api-keys-heading"
-                className="text-lg font-semibold text-gray-900"
+                className="text-lg font-semibold"
               >
                 Business API Keys
               </h2>
 
-              <p className="mt-1 text-sm text-gray-600">
+              <p className="mt-1 text-sm text-muted-foreground">
                 {canManageApiKeys
                   ? "Manage the keys used to access your business data."
                   : "View keys currently configured for this business."}
@@ -163,7 +161,7 @@ export default function ApiKeysPage() {
             {isFetching ? (
               <Skeleton className="h-7 w-16 rounded-lg" />
             ) : (
-              <span className="rounded-lg bg-gray-100 px-2.5 py-1 text-sm tabular-nums text-gray-700">
+              <span className="rounded-lg bg-api-key-count px-2.5 py-1 text-sm tabular-nums">
                 {apiKeyData.length} {apiKeyData.length === 1 ? "key" : "keys"}
               </span>
             )}
@@ -173,26 +171,24 @@ export default function ApiKeysPage() {
             {isFetching ? (
               <SkeletonRows rows={3} label="Loading API keys" />
             ) : errorMessage ? (
-              <div className="rounded-lg border border-red-200 bg-red-50 p-4">
-                <p role="alert" className="text-sm text-red-700">
+              <div className="rounded-lg border border-error-box-border bg-error-box p-4">
+                <p role="alert" className="text-sm text-error-box-foreground">
                   {errorMessage}
                 </p>
               </div>
             ) : apiKeyData.length === 0 ? (
-              <div className="rounded-lg border border-dashed border-gray-300 bg-gray-50 px-5 py-8 text-center">
-                <Image
-                  src={KeyIcon}
-                  alt=""
-                  width={28}
-                  height={28}
+              <div className="rounded-lg border border-dashed border-panel-divider bg-muted px-5 py-8 text-center">
+                <KeyRound
+                  size={28}
+                  aria-hidden="true"
                   className="mx-auto mb-3 opacity-60"
                 />
 
-                <p className="font-semibold text-gray-900">
+                <p className="font-semibold">
                   No API keys created
                 </p>
 
-                <p className="mt-1 text-sm text-gray-600">
+                <p className="mt-1 text-sm text-muted-foreground">
                   {canManageApiKeys
                     ? "Create an API key when you're ready to connect a website to this business."
                     : "This business does not currently have any API keys."}
@@ -205,39 +201,34 @@ export default function ApiKeysPage() {
                     <>
                       <div className="flex items-start justify-between gap-3">
                         <div className="flex min-w-0 items-center gap-3">
-                          <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-gray-100">
-                            <Image
-                              src={KeyIcon}
-                              alt=""
-                              width={20}
-                              height={20}
-                            />
+                          <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-api-key-icon">
+                            <KeyRound size={20} aria-hidden="true" />
                           </div>
 
                           <div className="min-w-0">
-                            <p className="truncate text-sm font-medium text-gray-900">
+                            <p className="truncate text-sm font-medium">
                               {apiKey.name}
                             </p>
 
-                            <p className="mt-1 truncate font-mono text-xs text-gray-600">
+                            <p className="mt-1 truncate font-mono text-xs text-muted-foreground">
                               {apiKey.keyPrefix}••••••••
                             </p>
                           </div>
                         </div>
 
                         <span
-                          className={`shrink-0 rounded-md border px-2 py-1 text-xs font-medium ${
+                          className={`shrink-0 rounded-md px-2 py-1 text-xs font-medium ${
                             apiKey.isActive
-                              ? "border-green-200 bg-green-50 text-green-700"
-                              : "border-gray-200 bg-gray-100 text-gray-600"
+                              ? "bg-api-key-active text-api-key-active-foreground"
+                              : "bg-api-key-inactive text-api-key-inactive-foreground"
                           }`}
                         >
                           {apiKey.isActive ? "Active" : "Inactive"}
                         </span>
                       </div>
 
-                      <div className="mt-3 border-t border-gray-200 pt-2">
-                        <p className="text-xs text-gray-600">
+                      <div className="mt-3 border-t border-panel-border pt-2">
+                        <p className="text-xs text-muted-foreground">
                           Created {formatDateTime(apiKey.createdAt, "date")}
                         </p>
                       </div>
@@ -250,7 +241,7 @@ export default function ApiKeysPage() {
                         key={apiKey.id}
                         {...listRowMotion(index)}
                         href={`/businesses/${businessId}/api-keys/${apiKey.id}`}
-                        className="block rounded-lg border border-gray-200 p-3 transition-colors hover:border-gray-300 hover:bg-gray-50"
+                        className="block rounded-lg border border-panel-border p-3 transition-colors hover:bg-muted"
                         onClick={() => setIsLoading(true)}
                       >
                         {keyContent}
@@ -262,7 +253,7 @@ export default function ApiKeysPage() {
                     <motion.div
                       key={apiKey.id}
                       {...listRowMotion(index)}
-                      className="rounded-lg border border-gray-200 p-3"
+                      className="rounded-lg border border-panel-border p-3"
                     >
                       {keyContent}
                     </motion.div>
