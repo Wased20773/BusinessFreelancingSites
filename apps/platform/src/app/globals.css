@@ -172,60 +172,20 @@
   --how-it-works-circle-border: var(--slate-300);
   --how-it-works-foreground: var(--slate-700);
 
-  /* ### Plan Card Sets (Homepage + Workspace billing) ### */
-  /* Used through PLANS[plan].styles in lib/billing/plans.ts */
-  /* Free */
-  --plan-free: var(--white);
-  --plan-free-border: var(--gray-200);
-  --plan-free-title: var(--slate-800);
-  --plan-free-muted-foreground: var(--gray-800);
-  --plan-free-ring: var(--slate-400);
-  --plan-free-button: var(--gray-400);
-  --plan-free-button-foreground: var(--slate-900);
-
-  /* Family Business */
-  --plan-family-business: color-mix(
-    in oklab,
-    var(--emerald-200) 40%,
-    transparent
-  );
-  --plan-family-business-border: var(--emerald-300);
-  --plan-family-business-title: var(--emerald-800);
-  --plan-family-business-muted-foreground: var(--gray-600);
-  --plan-family-business-ring: var(--emerald-500);
-  --plan-family-business-button: var(--emerald-400);
-  --plan-family-business-button-foreground: var(--emerald-900);
-
-  /* Local Business */
-  --plan-local-business: color-mix(in oklab, var(--sky-200) 40%, transparent);
-  --plan-local-business-border: var(--sky-300);
-  --plan-local-business-title: var(--sky-800);
-  --plan-local-business-muted-foreground: var(--gray-600);
-  --plan-local-business-ring: var(--sky-500);
-  --plan-local-business-button: var(--sky-400);
-  --plan-local-business-button-foreground: var(--sky-900);
-
-  /* Growing Business */
-  --plan-growing-business: color-mix(
-    in oklab,
-    var(--violet-200) 40%,
-    transparent
-  );
-  --plan-growing-business-border: var(--violet-300);
-  --plan-growing-business-title: var(--violet-800);
-  --plan-growing-business-muted-foreground: var(--gray-600);
-  --plan-growing-business-ring: var(--violet-500);
-  --plan-growing-business-button: var(--violet-400);
-  --plan-growing-business-button-foreground: var(--violet-900);
+  /* ### Plan Card Set (Homepage + Workspace billing) ### */
+  /* One look for every plan (PlanCard.tsx). Only the hover tilt differs, in lib/billing/plans.ts */
+  --plan-card: var(--white);
+  --plan-card-border: var(--gray-200);
+  --plan-card-title: var(--gray-900);
+  --plan-card-muted-foreground: var(--gray-500);
+  --plan-card-ring: var(--gray-900);
+  --plan-card-button: var(--gray-900);
+  --plan-card-button-foreground: var(--white);
 
   /* ### Check Include Set (CheckInclude.tsx) ### */
-  --check-included: var(--sky-400);
-  --check-included-border: var(--sky-500);
+  --check-icon: var(--sky-500);
+  --check-unchanged: var(--gray-400);
   --check-not-included: var(--red-400);
-  --check-not-included-border: var(--red-500);
-  --check-unchanged: var(--gray-300);
-  --check-unchanged-border: var(--gray-400);
-  --check-icon: var(--white);
 
   /* ### FAQ Item Set (Homepage) ### */
   --faq-item: var(--white);
@@ -408,58 +368,19 @@
   --how-it-works-circle-border: var(--slate-200);
   --how-it-works-foreground: var(--slate-200);
 
-  /* ### Plan Card Sets (Homepage + Workspace billing) ### */
-  /* Free */
-  --plan-free: var(--gray-700);
-  --plan-free-border: var(--gray-500);
-  --plan-free-title: var(--gray-200);
-  --plan-free-muted-foreground: var(--gray-400);
-  --plan-free-ring: var(--gray-200);
-  --plan-free-button: var(--gray-800);
-  --plan-free-button-foreground: var(--gray-200);
-
-  /* Family Business */
-  --plan-family-business: color-mix(
-    in oklab,
-    var(--emerald-700) 40%,
-    transparent
-  );
-  --plan-family-business-border: var(--emerald-800);
-  --plan-family-business-title: var(--emerald-600);
-  --plan-family-business-muted-foreground: var(--emerald-700);
-  --plan-family-business-ring: var(--emerald-500);
-  --plan-family-business-button: var(--emerald-700);
-  --plan-family-business-button-foreground: var(--emerald-200);
-
-  /* Local Business */
-  --plan-local-business: color-mix(in oklab, var(--sky-800) 40%, transparent);
-  --plan-local-business-border: var(--sky-900);
-  --plan-local-business-title: var(--sky-600);
-  --plan-local-business-muted-foreground: var(--sky-700);
-  --plan-local-business-ring: var(--sky-600);
-  --plan-local-business-button: var(--sky-700);
-  --plan-local-business-button-foreground: var(--sky-200);
-
-  /* Growing Business */
-  --plan-growing-business: color-mix(
-    in oklab,
-    var(--violet-900) 40%,
-    transparent
-  );
-  --plan-growing-business-border: var(--violet-800);
-  --plan-growing-business-title: var(--violet-500);
-  --plan-growing-business-muted-foreground: var(--violet-700);
-  --plan-growing-business-ring: var(--violet-600);
-  --plan-growing-business-button: var(--violet-700);
-  --plan-growing-business-button-foreground: var(--violet-200);
+  /* ### Plan Card Set (Homepage + Workspace billing) ### */
+  /* Black & white, flipped: dark cards, white buttons */
+  --plan-card: var(--slate-800);
+  --plan-card-border: var(--slate-700);
+  --plan-card-title: var(--slate-100);
+  --plan-card-muted-foreground: var(--slate-400);
+  --plan-card-ring: var(--slate-100);
+  --plan-card-button: var(--slate-100);
+  --plan-card-button-foreground: var(--slate-900);
 
   /* ### Check Include Set (CheckInclude.tsx) ### */
-  --check-included: var(--sky-700);
-  --check-included-border: var(--sky-600);
   --check-not-included: var(--red-500);
-  --check-not-included-border: var(--red-400);
   --check-unchanged: var(--gray-500);
-  --check-unchanged-border: var(--gray-400);
   --check-icon: var(--white);
 
   /* ### FAQ Item Set (Homepage) ### */
@@ -622,55 +543,18 @@
   --color-how-it-works-circle-border: var(--how-it-works-circle-border);
   --color-how-it-works-foreground: var(--how-it-works-foreground);
 
-  /* Plan Card Sets */
-  --color-plan-free: var(--plan-free);
-  --color-plan-free-border: var(--plan-free-border);
-  --color-plan-free-title: var(--plan-free-title);
-  --color-plan-free-muted-foreground: var(--plan-free-muted-foreground);
-  --color-plan-free-ring: var(--plan-free-ring);
-  --color-plan-free-button: var(--plan-free-button);
-  --color-plan-free-button-foreground: var(--plan-free-button-foreground);
-  --color-plan-family-business: var(--plan-family-business);
-  --color-plan-family-business-border: var(--plan-family-business-border);
-  --color-plan-family-business-title: var(--plan-family-business-title);
-  --color-plan-family-business-muted-foreground: var(
-    --plan-family-business-muted-foreground
-  );
-  --color-plan-family-business-ring: var(--plan-family-business-ring);
-  --color-plan-family-business-button: var(--plan-family-business-button);
-  --color-plan-family-business-button-foreground: var(
-    --plan-family-business-button-foreground
-  );
-  --color-plan-local-business: var(--plan-local-business);
-  --color-plan-local-business-border: var(--plan-local-business-border);
-  --color-plan-local-business-title: var(--plan-local-business-title);
-  --color-plan-local-business-muted-foreground: var(
-    --plan-local-business-muted-foreground
-  );
-  --color-plan-local-business-ring: var(--plan-local-business-ring);
-  --color-plan-local-business-button: var(--plan-local-business-button);
-  --color-plan-local-business-button-foreground: var(
-    --plan-local-business-button-foreground
-  );
-  --color-plan-growing-business: var(--plan-growing-business);
-  --color-plan-growing-business-border: var(--plan-growing-business-border);
-  --color-plan-growing-business-title: var(--plan-growing-business-title);
-  --color-plan-growing-business-muted-foreground: var(
-    --plan-growing-business-muted-foreground
-  );
-  --color-plan-growing-business-ring: var(--plan-growing-business-ring);
-  --color-plan-growing-business-button: var(--plan-growing-business-button);
-  --color-plan-growing-business-button-foreground: var(
-    --plan-growing-business-button-foreground
-  );
+  /* Plan Card Set */
+  --color-plan-card: var(--plan-card);
+  --color-plan-card-border: var(--plan-card-border);
+  --color-plan-card-title: var(--plan-card-title);
+  --color-plan-card-muted-foreground: var(--plan-card-muted-foreground);
+  --color-plan-card-ring: var(--plan-card-ring);
+  --color-plan-card-button: var(--plan-card-button);
+  --color-plan-card-button-foreground: var(--plan-card-button-foreground);
 
   /* Check Include Set */
-  --color-check-included: var(--check-included);
-  --color-check-included-border: var(--check-included-border);
   --color-check-not-included: var(--check-not-included);
-  --color-check-not-included-border: var(--check-not-included-border);
   --color-check-unchanged: var(--check-unchanged);
-  --color-check-unchanged-border: var(--check-unchanged-border);
   --color-check-icon: var(--check-icon);
 
   /* FAQ Item Set */

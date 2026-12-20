@@ -97,40 +97,45 @@ export default function PlansCard({
   }
 
   return (
-    <div className="grid md:grid-cols-[1fr_1fr] gap-3">
-      {(Object.keys(PLANS) as PlanKey[]).map((planKey) => {
-        const plan = PLANS[planKey];
-        const isCurrent = planKey === billing.planKey;
+    // Columns follow this box's own width (container query), not the screen,
+    // so the cards stack one per row when main is narrow next to the sidebar.
+    <div className="@container">
+      <div className="grid gap-3 @2xl:grid-cols-2">
+        {(Object.keys(PLANS) as PlanKey[]).map((planKey) => {
+          const isCurrent = planKey === billing.planKey;
 
-        return (
-          <PlanCard
-            key={planKey}
-            planKey={planKey}
-            price={planKey === "free" ? null : price.tiers[planKey]}
-            isCurrent={isCurrent}
-            action={
-              isCurrent ? (
-                <p
-                  className={`mt-5 rounded-xl py-3 text-center opacity-60 ${
-                    planKey !== "free" ? plan.styles.button : ""
-                  }`}
-                >
-                  Currently Active
-                </p>
-              ) : planKey !== "free" ? (
-                <button
-                  type="button"
-                  className={`opacity-[0.75] hover:opacity-[1] rounded-xl py-3 mt-5 outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-gray-900 ${plan.styles.button}`}
-                  disabled={pendingTier !== null}
-                  onClick={() => void handlePlanClick(planKey)}
-                >
-                  {pendingTier === planKey ? "Working..." : "Subscribe"}
-                </button>
-              ) : null
-            }
-          />
-        );
-      })}
+          return (
+            <PlanCard
+              key={planKey}
+              planKey={planKey}
+              price={planKey === "free" ? null : price.tiers[planKey]}
+              isCurrent={isCurrent}
+              action={
+                isCurrent ? (
+                  <p
+                    className={`mt-5 rounded-xl py-3 text-center opacity-60 ${
+                      planKey !== "free"
+                        ? "bg-plan-card-button text-plan-card-button-foreground"
+                        : ""
+                    }`}
+                  >
+                    Currently Active
+                  </p>
+                ) : planKey !== "free" ? (
+                  <button
+                    type="button"
+                    className={`opacity-[0.75] hover:opacity-[1] rounded-xl py-3 mt-5 outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:ring-foreground bg-plan-card-button text-plan-card-button-foreground`}
+                    disabled={pendingTier !== null}
+                    onClick={() => void handlePlanClick(planKey)}
+                  >
+                    {pendingTier === planKey ? "Working..." : "Subscribe"}
+                  </button>
+                ) : null
+              }
+            />
+          );
+        })}
+      </div>
     </div>
   );
 }

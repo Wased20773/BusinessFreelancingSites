@@ -29,24 +29,26 @@ export default function PlanCard({
 }: PlanCardProps) {
   const plan = PLANS[planKey];
   const priceLabel =
-    planKey === "free" ? "$0" : price ? `${formatPrice(price)}/month` : null;
+    planKey === "free" ? "$0" : price ? `${formatPrice(price)}` : null;
 
   return (
     <div
-      className={`hover:scale-[1.01] ${plan.styles.tilt} transition-transform flex flex-col border p-5 rounded-2xl shadow-sm sm:p-6 ${plan.styles.card} ${isCurrent ? plan.styles.current : ""}`}
+      className={`hover:scale-[1.01] ${plan.tilt} transition-transform flex flex-col border p-5 rounded-2xl shadow-sm sm:p-6 border-plan-card-border bg-plan-card ${isCurrent ? "ring-2 ring-plan-card-ring" : ""}`}
     >
       {/* Heading */}
       <div className="mb-3 text-center sm:text-left">
-        <h3 className={`flex flex-col ${plan.styles.title}`}>
+        <h3 className={"!text-lg flex flex-col text-plan-card-title"}>
           {plan.name}
-          {priceLabel && (
-            <span className={`text-base font-normal ${plan.styles.muted}`}>
-              {priceLabel}
-            </span>
-          )}
         </h3>
 
-        <p className={plan.styles.muted}>{plan.description}</p>
+        <p className="text-plan-card-muted-foreground">{plan.description}</p>
+
+        {priceLabel && (
+          <p className={"text-6xl font-normal my-5 text-plan-card-title"}>
+            {priceLabel}
+            <span className="text-base">/month</span>
+          </p>
+        )}
       </div>
 
       {/* What it includes */}

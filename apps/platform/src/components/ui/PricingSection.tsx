@@ -21,13 +21,18 @@ export async function PricingSection() {
   }
 
   return (
-    <section className="max-w-[1200px] mx-auto px-3" id="pricing">
+    <section
+      className="@container w-full max-w-[1000px] mx-auto px-3"
+      id="pricing"
+    >
       <h2 className="w-fit mx-auto">Pricing</h2>
       <p className="text-center text-muted-foreground mb-5">
         Start for free. Upgrade when your business needs more.
       </p>
 
-      <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
+      {/* Columns follow the section's own width (@container), not the screen:
+          1 card per row, 2 when there's room (@2xl = 42rem). */}
+      <div className="grid gap-3 @2xl:grid-cols-2">
         {(Object.keys(PLANS) as PlanKey[]).map((planKey) => (
           // "grid" makes the card inside fill this grid item's full height.
           <FadeIn key={planKey} className="grid">
@@ -37,7 +42,7 @@ export async function PricingSection() {
               action={
                 <Link
                   href="/login"
-                  className={`opacity-[0.75] hover:opacity-[1] rounded-xl py-3 mt-5 text-center font-semibold outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-gray-900 ${PLANS[planKey].styles.button}`}
+                  className={`opacity-[0.75] hover:opacity-[1] rounded-xl py-3 mt-5 text-center font-semibold outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:ring-foreground bg-plan-card-button text-plan-card-button-foreground`}
                 >
                   {planKey === "free" ? "Start for free" : "Get started"}
                 </Link>
