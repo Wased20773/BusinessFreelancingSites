@@ -14,6 +14,7 @@ export default function DetailPageSkeleton({
   hasBackLink = true,
   showDanger = false,
   showAvatar = false,
+  showPreferences = false,
   maxWidthClass = "max-w-[1000px]",
 }: {
   label: string;
@@ -23,6 +24,8 @@ export default function DetailPageSkeleton({
   showDanger?: boolean;
   // A profile picture, name, and email above the sections (the Account page).
   showAvatar?: boolean;
+  // The Preferences card with three theme choices (the Account page).
+  showPreferences?: boolean;
   maxWidthClass?: string;
 }) {
   return (
@@ -67,6 +70,18 @@ export default function DetailPageSkeleton({
           </div>
         ))}
       </div>
+
+      {showPreferences && (
+        <div className="mt-5 space-y-4 rounded-2xl border border-panel-border bg-panel p-5 shadow-sm sm:p-6">
+          <Skeleton className="h-6 w-32" />
+          <Skeleton className="h-4 w-64 max-w-full" />
+          <div className="flex flex-col gap-3 sm:flex-row">
+            {[0, 1, 2].map((index) => (
+              <Skeleton key={index} className="h-[74px] flex-1 rounded-xl" />
+            ))}
+          </div>
+        </div>
+      )}
 
       {showDanger && (
         <div className="mt-5 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-danger-zone-border bg-danger-zone p-5">

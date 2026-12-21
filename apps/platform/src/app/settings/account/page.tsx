@@ -13,6 +13,7 @@ import { toast } from "sonner";
 import { useSession } from "next-auth/react";
 import { UserJson } from "@/types/types";
 import Divider from "@/components/layout/Divider";
+import ThemePreferences from "@/components/ui/settings/ThemePreferences";
 
 export default function AccountPage() {
   const { update } = useSession();
@@ -253,6 +254,7 @@ export default function AccountPage() {
         sections={[1, 1, 1]}
         hasBackLink={false}
         showAvatar
+        showPreferences
         showDanger
       />
     );
@@ -512,6 +514,9 @@ export default function AccountPage() {
           </dl>
         </div>
       </section>
+
+      {/* Theme (saved on this device) */}
+      <ThemePreferences />
 
       {/* Account deletion */}
       <section className="mt-5 rounded-2xl border border-danger-zone-border bg-danger-zone p-5 shadow-danger-zone-border shadow-sm sm:p-6">

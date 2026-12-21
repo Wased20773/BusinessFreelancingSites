@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Courgette, Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import MotionProvider from "@/components/motion/MotionProvider";
+import ThemeProvider from "@/components/providers/ThemeProvider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -36,10 +37,15 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      // The theme script sets the `dark` class before React loads
+      // (see docs/theme-preferences.md).
+      suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} ${courgette.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <MotionProvider>{children}</MotionProvider>
+        <ThemeProvider>
+          <MotionProvider>{children}</MotionProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

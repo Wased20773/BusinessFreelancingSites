@@ -4,6 +4,7 @@ import Logo from "../../../public/logo.svg";
 import { homeLinks } from "@/data/homeLinks";
 import NavDropdown from "./NavDropdown";
 import MobileNav from "./MobileNav";
+import ThemeMenu from "./ThemeMenu";
 
 export default function Header() {
   return (
@@ -26,6 +27,9 @@ export default function Header() {
               </li>
             ))}
           </ul>
+
+          {/* Theme choice (all sizes) */}
+          <ThemeMenu />
 
           {/* Login Button */}
           <Link
