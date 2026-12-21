@@ -252,7 +252,11 @@ export default function AddOnsPage() {
           </p>
         ) : (
           groups.map((group, index) => (
-            <motion.div key={group.id} layout="position" {...cardMotion(index + 1)}>
+            <motion.div
+              key={group.id}
+              layout="position"
+              {...cardMotion(index + 1)}
+            >
               <AddOnGroupCard
                 businessId={businessId}
                 locationId={locationId}

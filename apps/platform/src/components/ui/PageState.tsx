@@ -34,7 +34,7 @@ export default function PageState({
           <div className="dashboard-card">
             <h2 className="text-xl font-semibold">{pageTitle} unavailable</h2>
 
-            <p className="text-gray-500 mt-1">{reason}</p>
+            <p className="text-muted-foreground mt-1">{reason}</p>
           </div>
         </div>
       </section>

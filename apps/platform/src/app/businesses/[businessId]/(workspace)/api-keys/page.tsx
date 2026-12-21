@@ -219,8 +219,8 @@ export default function ApiKeysPage() {
                         <span
                           className={`shrink-0 rounded-md px-2 py-1 text-xs font-medium ${
                             apiKey.isActive
-                              ? "bg-api-key-active text-api-key-active-foreground"
-                              : "bg-api-key-inactive text-api-key-inactive-foreground"
+                              ? "bg-status-active text-status-active-foreground"
+                              : "bg-status-inactive text-status-inactive-foreground"
                           }`}
                         >
                           {apiKey.isActive ? "Active" : "Inactive"}

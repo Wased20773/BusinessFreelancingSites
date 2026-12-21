@@ -15,10 +15,10 @@ import { useEffect, useState } from "react";
 import { toast } from "sonner";
 
 const cardClass =
-  "overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm";
+  "overflow-hidden rounded-2xl border border-panel-border bg-panel shadow-sm";
 
 const cardLinkClass =
-  "inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-gray-200 text-gray-600 transition-colors hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500";
+  "inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-panel-border text-muted-foreground transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground";
 
 function pluralize(count: number, singular: string, plural = `${singular}s`) {
   return `${count} ${count === 1 ? singular : plural}`;
@@ -117,7 +117,7 @@ export default function OverviewPage() {
 
   if (errorMessage && !overviewData) {
     return (
-      <p role="alert" className="mx-auto max-w-[1000px] p-5 text-red-700">
+      <p role="alert" className="mx-auto max-w-[1000px] p-5 text-error-box-foreground">
         {errorMessage}
       </p>
     );
@@ -125,7 +125,7 @@ export default function OverviewPage() {
 
   if (!overviewData) {
     return (
-      <p className="mx-auto max-w-[1000px] p-5 text-gray-600">
+      <p className="mx-auto max-w-[1000px] p-5 text-muted-foreground">
         Dashboard overview data could not be found.
       </p>
     );
@@ -152,11 +152,11 @@ export default function OverviewPage() {
       <header className="mb-7">
         <h1
           id="overview-heading"
-          className="text-3xl font-bold tracking-tight text-gray-900"
+          className="text-3xl font-bold tracking-tight"
         >
           Overview
         </h1>
-        <p className="mt-2 text-sm text-gray-600">
+        <p className="mt-2 text-sm text-muted-foreground">
           A quick look at this location’s hours, menu, and contact information.
         </p>
       </header>
@@ -168,15 +168,15 @@ export default function OverviewPage() {
           aria-labelledby="location-heading"
           className={cardClass}
         >
-          <div className="flex items-start justify-between gap-4 border-b border-gray-100 px-5 py-4 sm:px-6">
+          <div className="flex items-start justify-between gap-4 border-b border-panel-border px-5 py-4 sm:px-6">
             <div className="min-w-0">
               <h2
                 id="location-heading"
-                className="text-lg font-semibold text-gray-900"
+                className="text-lg font-semibold"
               >
                 Location
               </h2>
-              <p className="mt-1 break-words text-sm text-gray-600">
+              <p className="mt-1 break-words text-sm text-muted-foreground">
                 {address}
               </p>
             </div>
@@ -192,11 +192,11 @@ export default function OverviewPage() {
 
           {days.length === 0 ? (
             <div className="px-5 py-8 sm:px-6">
-              <div className="rounded-xl border border-dashed border-gray-300 bg-gray-50 px-5 py-8 text-center">
-                <p className="font-medium text-gray-900">
+              <div className="rounded-xl border border-dashed border-panel-divider bg-muted px-5 py-8 text-center">
+                <p className="font-medium">
                   No business days set up
                 </p>
-                <p className="mt-1 text-sm text-gray-600">
+                <p className="mt-1 text-sm text-muted-foreground">
                   {canManage
                     ? "Open the location page to set up business days and hours."
                     : "Business days and hours have not been added yet."}
@@ -208,7 +208,7 @@ export default function OverviewPage() {
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[360px] text-sm">
                   <thead>
-                    <tr className="border-b border-gray-300 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">
+                    <tr className="border-b border-panel-divider text-left text-xs font-semibold uppercase tracking-wide text-muted-foreground">
                       <th scope="col" className="py-3 pr-4">
                         Day
                       </th>
@@ -221,12 +221,12 @@ export default function OverviewPage() {
                     </tr>
                   </thead>
 
-                  <tbody className="divide-y divide-gray-200">
+                  <tbody className="divide-y divide-panel-border">
                     {days.map((day) => (
                       <tr key={day.id}>
                         <th
                           scope="row"
-                          className="py-3 pr-4 text-left font-medium text-gray-900"
+                          className="py-3 pr-4 text-left font-medium"
                         >
                           {day.dayOfWeek}
                         </th>
@@ -235,21 +235,19 @@ export default function OverviewPage() {
                           <span
                             className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium ${
                               day.isClosed
-                                ? "bg-gray-100 text-gray-600"
-                                : "bg-emerald-50 text-emerald-700"
+                                ? "bg-status-inactive text-status-inactive-foreground"
+                                : "bg-status-active text-status-active-foreground"
                             }`}
                           >
                             <span
                               aria-hidden="true"
-                              className={`h-1.5 w-1.5 rounded-full ${
-                                day.isClosed ? "bg-gray-400" : "bg-emerald-500"
-                              }`}
+                              className="h-1.5 w-1.5 rounded-full bg-current"
                             />
                             {day.isClosed ? "Closed" : "Open"}
                           </span>
                         </td>
 
-                        <td className="py-3 text-right tabular-nums text-gray-700">
+                        <td className="py-3 text-right tabular-nums">
                           {day.isClosed
                             ? "—"
                             : day.hour?.openTime
@@ -275,7 +273,7 @@ export default function OverviewPage() {
             <div className="flex items-center justify-between gap-3 px-5 pt-5">
               <h2
                 id="menu-heading"
-                className="text-lg font-semibold text-gray-900"
+                className="text-lg font-semibold"
               >
                 Menu
               </h2>
@@ -289,20 +287,20 @@ export default function OverviewPage() {
             </div>
 
             <div className="flex-1 px-5 pb-5 pt-4">
-              <p className="text-xl font-semibold tabular-nums text-gray-900">
+              <p className="text-xl font-semibold tabular-nums">
                 {pluralize(items.length, "item")}
               </p>
 
-              <div className="mt-5 space-y-2 border-t border-gray-200 pt-4 text-sm">
+              <div className="mt-5 space-y-2 border-t border-panel-border pt-4 text-sm">
                 <div className="flex justify-between gap-3">
-                  <span className="text-gray-600">Categories</span>
-                  <span className="font-medium tabular-nums text-gray-900">
+                  <span className="text-muted-foreground">Categories</span>
+                  <span className="font-medium tabular-nums">
                     {categories.length}
                   </span>
                 </div>
                 <div className="flex justify-between gap-3">
-                  <span className="text-gray-600">Add-ons</span>
-                  <span className="font-medium tabular-nums text-gray-900">
+                  <span className="text-muted-foreground">Add-ons</span>
+                  <span className="font-medium tabular-nums">
                     {_count.addOns}
                   </span>
                 </div>
@@ -318,7 +316,7 @@ export default function OverviewPage() {
             <div className="flex items-center justify-between gap-3 px-5 pt-5">
               <h2
                 id="contacts-heading"
-                className="text-lg font-semibold text-gray-900"
+                className="text-lg font-semibold"
               >
                 Contacts
               </h2>
@@ -332,20 +330,20 @@ export default function OverviewPage() {
             </div>
 
             <div className="flex-1 px-5 pb-5 pt-4">
-              <p className="text-xl font-semibold tabular-nums text-gray-900">
+              <p className="text-xl font-semibold tabular-nums">
                 {pluralize(contacts.length, "contact")}
               </p>
 
-              <div className="mt-5 space-y-2 border-t border-gray-200 pt-4 text-sm">
+              <div className="mt-5 space-y-2 border-t border-panel-border pt-4 text-sm">
                 <div className="flex justify-between gap-3">
-                  <span className="text-gray-600">Business</span>
-                  <span className="font-medium tabular-nums text-gray-900">
+                  <span className="text-muted-foreground">Business</span>
+                  <span className="font-medium tabular-nums">
                     {businessContactCount}
                   </span>
                 </div>
                 <div className="flex justify-between gap-3">
-                  <span className="text-gray-600">Personal</span>
-                  <span className="font-medium tabular-nums text-gray-900">
+                  <span className="text-muted-foreground">Personal</span>
+                  <span className="font-medium tabular-nums">
                     {personalContactCount}
                   </span>
                 </div>
@@ -361,7 +359,7 @@ export default function OverviewPage() {
             <div className="flex items-center justify-between gap-3 px-5 pt-5">
               <h2
                 id="socials-heading"
-                className="text-lg font-semibold text-gray-900"
+                className="text-lg font-semibold"
               >
                 Socials
               </h2>
@@ -375,7 +373,7 @@ export default function OverviewPage() {
             </div>
 
             <div className="flex-1 px-5 pb-5 pt-4">
-              <p className="text-xl font-semibold tabular-nums text-gray-900">
+              <p className="text-xl font-semibold tabular-nums">
                 {pluralize(socials.length, "social profile")}
               </p>
             </div>

@@ -240,11 +240,13 @@
   /* The "3 keys" count chip and the key icon's square */
   --api-key-count: var(--gray-100);
   --api-key-icon: var(--gray-100);
-  /* The Active / Inactive status tag */
-  --api-key-active: var(--green-50);
-  --api-key-active-foreground: var(--green-700);
-  --api-key-inactive: var(--gray-100);
-  --api-key-inactive-foreground: var(--gray-600);
+
+  /* ### Status Tag Set (Workspace + Dashboard) ### */
+  /* The small green / gray tag: Active / Inactive, Open / Closed */
+  --status-active: var(--green-50);
+  --status-active-foreground: var(--green-700);
+  --status-inactive: var(--gray-100);
+  --status-inactive-foreground: var(--gray-600);
 
   /* ### Billing Set (Workspace billing page) ### */
   /* Current plan status lines */
@@ -527,10 +529,12 @@
   /* ### API Key Set (Workspace API keys page) ### */
   --api-key-count: color-mix(in oklab, var(--slate-800) 50%, transparent);
   --api-key-icon: color-mix(in oklab, var(--slate-800) 50%, transparent);
-  --api-key-active: color-mix(in oklab, var(--green-500) 15%, transparent);
-  --api-key-active-foreground: var(--green-500);
-  --api-key-inactive: color-mix(in oklab, var(--gray-500) 15%, transparent);
-  --api-key-inactive-foreground: var(--gray-500);
+
+  /* ### Status Tag Set (Workspace + Dashboard) ### */
+  --status-active: color-mix(in oklab, var(--green-500) 15%, transparent);
+  --status-active-foreground: var(--green-500);
+  --status-inactive: color-mix(in oklab, var(--gray-500) 15%, transparent);
+  --status-inactive-foreground: var(--gray-500);
 
   /* ### Billing Set (Workspace billing page) ### */
   --plan-status-renews: var(--emerald-400);
@@ -793,10 +797,12 @@
   /* API Key Set */
   --color-api-key-count: var(--api-key-count);
   --color-api-key-icon: var(--api-key-icon);
-  --color-api-key-active: var(--api-key-active);
-  --color-api-key-active-foreground: var(--api-key-active-foreground);
-  --color-api-key-inactive: var(--api-key-inactive);
-  --color-api-key-inactive-foreground: var(--api-key-inactive-foreground);
+
+  /* Status Tag Set */
+  --color-status-active: var(--status-active);
+  --color-status-active-foreground: var(--status-active-foreground);
+  --color-status-inactive: var(--status-inactive);
+  --color-status-inactive-foreground: var(--status-inactive-foreground);
 
   /* Billing Set */
   --color-plan-status-renews: var(--plan-status-renews);

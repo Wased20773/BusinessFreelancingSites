@@ -341,8 +341,8 @@ export default function ApiKeyDetailsPage() {
                     text-sm font-medium
                     ${
                       apiKeyData.isActive
-                        ? "bg-api-key-active text-api-key-active-foreground"
-                        : "bg-api-key-inactive text-api-key-inactive-foreground"
+                        ? "bg-status-active text-status-active-foreground"
+                        : "bg-status-inactive text-status-inactive-foreground"
                     }
                   `}
                 >
