@@ -1,10 +1,9 @@
 "use client";
 
-import ExitIconBlack from "@/components/icons/exit-black.svg";
 import { deleteBusiness } from "@/lib/api/business";
 import axios from "axios";
 import { useSession } from "next-auth/react";
-import Image from "next/image";
+import { X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { SubmitEvent, useState } from "react";
 import { toast } from "sonner";
@@ -160,7 +159,7 @@ export default function DeleteBusinessSection({
                 className="p-1"
                 onClick={closeModal}
               >
-                <Image src={ExitIconBlack} alt="" width={22} height={22} />
+                <X size={22} aria-hidden="true" />
               </button>
             </div>
 

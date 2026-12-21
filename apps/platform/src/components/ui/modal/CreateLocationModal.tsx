@@ -1,6 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
-import { Sparkles } from "lucide-react";
+import { Sparkles, X } from "lucide-react";
 import {
   Dispatch,
   SetStateAction,
@@ -8,7 +7,6 @@ import {
   useMemo,
   useState,
 } from "react";
-import ExitIcon from "@/components/icons/exit-black.svg";
 import RequiredField from "../RequiredField";
 import { GenericSelect } from "../select/GenericSelect";
 import { Country, State, City } from "country-state-city";
@@ -96,7 +94,7 @@ export default function CreateLocationModal({
             disabled={isSubmitting}
             onClick={() => setIsCreatingLocation(false)}
           >
-            <Image src={ExitIcon} alt="" width={20} height={20} />
+            <X size={20} aria-hidden="true" />
           </button>
         </div>
 
