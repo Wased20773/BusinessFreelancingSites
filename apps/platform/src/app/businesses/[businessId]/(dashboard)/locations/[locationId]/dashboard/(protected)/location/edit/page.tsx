@@ -336,12 +336,11 @@ export default function EditLocationPage() {
     return (
       <FormPageSkeleton
         label="Loading location"
+        surface="form"
         fields={[
           "input",
-          "input",
-          "input",
-          "input",
-          "input",
+          "selects",
+          "short-input",
           "checkbox",
           "checkbox",
           "checkbox",
@@ -399,7 +398,7 @@ export default function EditLocationPage() {
         description={
           <p>
             Are you sure you want to delete{" "}
-            <span className="font-semibold text-gray-900">
+            <span className="font-semibold text-foreground">
               {locationData.address}
             </span>
             ? All data associated with this location will also be removed.

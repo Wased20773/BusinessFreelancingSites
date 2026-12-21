@@ -212,7 +212,7 @@ export default function EditLocationForm({
                 htmlFor="location-parking"
               >
                 <input
-                  className="disabled:opacity-50"
+                  className="accent-form-button disabled:opacity-50"
                   id="location-parking"
                   name="parking"
                   type="checkbox"
@@ -232,7 +232,7 @@ export default function EditLocationForm({
                 htmlFor="location-isActive"
               >
                 <input
-                  className="disabled:opacity-50"
+                  className="accent-form-button disabled:opacity-50"
                   id="location-isActive"
                   name="isActive"
                   type="checkbox"
@@ -252,7 +252,7 @@ export default function EditLocationForm({
                 htmlFor="location-enableHours"
               >
                 <input
-                  className="disabled:opacity-50"
+                  className="accent-form-button disabled:opacity-50"
                   id="location-enableHours"
                   name="enableHours"
                   type="checkbox"

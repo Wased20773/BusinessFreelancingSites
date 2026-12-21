@@ -1,3 +1,4 @@
+import DayStatus from "./DayStatus";
 import type { LocationJson } from "@/types/types";
 import type { Dispatch, SetStateAction, SubmitEvent } from "react";
 
@@ -52,8 +53,9 @@ type BusinessDaysFormProps = {
   removeSpecialHour(day: DayOfWeek, hourIdx: number): Promise<void>;
 };
 
+// dark:scheme-dark turns the browser's own clock icon and time picker dark.
 const inputClass =
-  "mt-1 block w-full rounded-lg form-input px-3 py-2";
+  "mt-1 block w-full rounded-lg form-input px-3 py-2 dark:scheme-dark";
 
 const labelClass = "text-xs font-medium text-muted-foreground";
 
@@ -73,9 +75,15 @@ export default function BusinessDaysForm({
   updateSpecialHour,
   removeSpecialHour,
 }: BusinessDaysFormProps) {
+  // Editing uses the form colors; members who can only view get a panel.
+  const surfaceClass = canManage
+    ? "border-form-border bg-form-background text-form-foreground"
+    : "border-panel-border bg-panel";
+  const lineClass = canManage ? "border-form-border" : "border-panel-border";
+
   return (
     <form
-      className="overflow-hidden rounded-2xl border border-form-border bg-form-background text-form-foreground shadow-sm py-4"
+      className={`overflow-hidden rounded-2xl border shadow-sm ${canManage ? "pt-4" : "py-4"} ${surfaceClass}`}
       onSubmit={handleSubmit}
     >
       <fieldset className="px-5">
@@ -97,7 +105,7 @@ export default function BusinessDaysForm({
             return (
               <div
                 key={currentDay.id}
-                className="overflow-hidden rounded-xl border border-form-border bg-form-background"
+                className={`overflow-hidden rounded-xl border ${lineClass}`}
               >
                 {/* Day heading */}
                 <div className="flex items-center justify-between gap-3 bg-muted px-4 py-3">
@@ -112,6 +120,7 @@ export default function BusinessDaysForm({
                         id={`${day}-isClosed`}
                         name={`${day}-isClosed`}
                         type="checkbox"
+                        className="accent-form-button"
                         checked={currentDay.isClosed}
                         onChange={(event) => {
                           setDays((currentDays) => {
@@ -130,9 +139,7 @@ export default function BusinessDaysForm({
                       Closed
                     </label>
                   ) : (
-                    <span className="text-sm text-muted-foreground">
-                      {currentDay.isClosed ? "Closed" : "Open"}
-                    </span>
+                    <DayStatus isClosed={currentDay.isClosed} />
                   )}
                 </div>
 
@@ -215,7 +222,7 @@ export default function BusinessDaysForm({
                     </div>
 
                     {/* Special hours */}
-                    <div className="border-t border-form-border pt-4">
+                    <div className={`border-t pt-4 ${lineClass}`}>
                       <div className="flex flex-wrap items-start justify-between gap-3">
                         <div>
                           <h3 className="text-sm font-medium">
@@ -245,7 +252,7 @@ export default function BusinessDaysForm({
                             (specialHour, hourIdx) => (
                               <div
                                 key={specialHour.id ?? hourIdx}
-                                className="rounded-lg border border-form-border bg-muted p-3"
+                                className={`rounded-lg border bg-muted p-3 ${lineClass}`}
                               >
                                 {canManage ? (
                                   <>
@@ -409,7 +416,7 @@ export default function BusinessDaysForm({
                 id="apply-to-synced"
                 name="apply-to-synced"
                 type="checkbox"
-                className="mt-1"
+                className="mt-1 accent-form-button"
                 checked={applyToSynced}
                 onChange={(event) => setApplyToSynced(event.target.checked)}
                 disabled={isSaving}

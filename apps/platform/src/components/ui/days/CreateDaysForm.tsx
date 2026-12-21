@@ -1,10 +1,9 @@
 "use client";
 
 import ArrowIcon from "@/components/icons/arrow";
-import CalendarIcon from "@/components/icons/calendar.svg";
-import EditIcon from "@/components/icons/edit.svg";
+import DayStatus from "./DayStatus";
 import type { LocationJson } from "@/types/types";
-import Image from "next/image";
+import { CalendarDays, Pencil } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import type { Dispatch, SetStateAction } from "react";
@@ -36,20 +35,14 @@ export default function CreateDaysForm({
   return (
     <section
       aria-labelledby="business-days-heading"
-      className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm"
+      className="overflow-hidden rounded-2xl border border-panel-border bg-panel shadow-sm"
     >
-      <div className="flex items-center justify-between gap-3 border-b border-gray-100 px-5 py-4 sm:px-6">
+      <div className="flex items-center justify-between gap-3 border-b border-panel-divider px-5 py-4 sm:px-6">
         <div className="flex min-w-0 items-center gap-3">
-          <Image
-            src={CalendarIcon}
-            alt=""
-            aria-hidden="true"
-            width={28}
-            height={28}
-          />
+          <CalendarDays size={28} strokeWidth={1.75} aria-hidden="true" />
           <h2
             id="business-days-heading"
-            className="text-lg font-semibold text-gray-900"
+            className="text-lg font-semibold"
           >
             Business Days
           </h2>
@@ -58,18 +51,12 @@ export default function CreateDaysForm({
         {hasBusinessDays && (
           <Link
             href="location/days/edit"
-            className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-gray-200 transition-colors hover:border-blue-300 hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-blue-500"
+            className="shrink-0 rounded-lg border border-panel-border p-2 transition-colors hover:bg-muted"
             aria-label={canManage ? "Edit business days" : "View business days"}
             onClick={() => setIsLoading(true)}
           >
             {canManage ? (
-              <Image
-                src={EditIcon}
-                alt=""
-                aria-hidden="true"
-                width={20}
-                height={20}
-              />
+              <Pencil size={20} aria-hidden="true" />
             ) : (
               <ArrowIcon direction="right" size={20} />
             )}
@@ -80,7 +67,7 @@ export default function CreateDaysForm({
       <div className="px-5 py-5 sm:px-6">
         {!hasBusinessDays ? (
           <div>
-            <p className="text-sm leading-6 text-gray-600">
+            <p className="text-sm leading-6 text-muted-foreground">
               Business days have not been activated for this location.{" "}
               {canManage &&
                 "Activating business days will allow you to manage which days this location is open or closed."}
@@ -97,7 +84,7 @@ export default function CreateDaysForm({
                       id="sync-business-days"
                       name="sync-business-days"
                       type="checkbox"
-                      className="mt-1"
+                      className="mt-1 accent-form-button"
                       checked={syncBusinessDays}
                       onChange={(event) =>
                         setSyncBusinessDays(event.target.checked)
@@ -106,10 +93,10 @@ export default function CreateDaysForm({
                     />
 
                     <span>
-                      <span className="block font-semibold text-gray-900">
+                      <span className="block font-semibold">
                         Add to all locations
                       </span>
-                      <span className="text-sm text-gray-600">
+                      <span className="text-sm text-muted-foreground">
                         Create these business days for the other locations and
                         keep them synchronized.
                       </span>
@@ -119,7 +106,7 @@ export default function CreateDaysForm({
 
                 <div className="mt-5 flex justify-end">
                   <button
-                    className="rounded-lg border border-emerald-500 bg-emerald-300 px-4 py-2 text-sm font-medium text-emerald-900 transition-colors hover:bg-emerald-400 disabled:cursor-not-allowed disabled:opacity-40"
+                    className="rounded-lg border border-save-button-border bg-save-button px-4 py-2 text-sm font-medium text-save-button-foreground opacity-75 transition-opacity hover:opacity-100 disabled:cursor-not-allowed disabled:opacity-40"
                     type="button"
                     disabled={isActivatingDays}
                     onClick={() => void activateBusinessDays(syncBusinessDays)}
@@ -134,30 +121,28 @@ export default function CreateDaysForm({
           </div>
         ) : (
           <div>
-            <p className="mb-4 text-sm text-gray-600">
+            <p className="mb-4 text-sm text-muted-foreground">
               {canManage
                 ? "Manage days and their hours."
                 : "View days and their hours."}
             </p>
 
-            <div className="divide-y divide-gray-200">
+            <div className="divide-y divide-panel-border">
               {locationData.days.map((day) => (
                 <div
                   key={day.id}
                   className="flex items-center justify-between gap-3 py-2 text-sm"
                 >
-                  <p className="font-medium text-gray-900">{day.dayOfWeek}</p>
-                  <p className="text-gray-600">
-                    {day.isClosed ? "Closed" : "Open"}
-                  </p>
+                  <p className="font-medium">{day.dayOfWeek}</p>
+                  <DayStatus isClosed={day.isClosed} />
                 </div>
               ))}
             </div>
 
             {canManage && (
-              <div className="mt-5 border-t border-gray-100 pt-4">
+              <div className="mt-5 border-t border-panel-border pt-4">
                 <button
-                  className="rounded-lg border border-red-300 bg-white px-4 py-2 text-sm font-medium text-red-700 transition-colors hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-40"
+                  className="rounded-lg border border-danger-zone-border bg-danger-zone-button px-4 py-2 text-sm font-medium text-danger-zone-title opacity-75 transition-opacity hover:opacity-100 disabled:cursor-not-allowed disabled:opacity-40"
                   type="button"
                   disabled={isDeleting}
                   onClick={() => void handleRemoveBusinessDays()}

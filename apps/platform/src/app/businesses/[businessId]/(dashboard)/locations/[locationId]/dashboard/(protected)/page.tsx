@@ -1,6 +1,7 @@
 "use client";
 
 import ArrowIcon from "@/components/icons/arrow";
+import DayStatus from "@/components/ui/days/DayStatus";
 import PageState from "@/components/ui/PageState";
 import OverviewSkeleton from "@/components/ui/overview/OverviewSkeleton";
 import { motion } from "motion/react";
@@ -232,19 +233,7 @@ export default function OverviewPage() {
                         </th>
 
                         <td className="py-3 pr-4">
-                          <span
-                            className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium ${
-                              day.isClosed
-                                ? "bg-status-inactive text-status-inactive-foreground"
-                                : "bg-status-active text-status-active-foreground"
-                            }`}
-                          >
-                            <span
-                              aria-hidden="true"
-                              className="h-1.5 w-1.5 rounded-full bg-current"
-                            />
-                            {day.isClosed ? "Closed" : "Open"}
-                          </span>
+                          <DayStatus isClosed={day.isClosed} />
                         </td>
 
                         <td className="py-3 text-right tabular-nums">

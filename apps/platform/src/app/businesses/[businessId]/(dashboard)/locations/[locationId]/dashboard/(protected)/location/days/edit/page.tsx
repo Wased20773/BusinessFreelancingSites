@@ -792,8 +792,10 @@ export default function EditBusinessDaysPage() {
     return (
       <FormPageSkeleton
         label="Loading business days"
-        fields={["checkbox", "day", "day", "day", "day", "day", "day", "day"]}
+        surface={canManageBusinessDays ? "form" : "panel"}
+        fields={["day", "day", "day", "day", "day", "day", "day"]}
         showDelete={false}
+        showFooter={canManageBusinessDays}
       />
     );
   }

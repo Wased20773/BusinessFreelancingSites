@@ -277,7 +277,7 @@ export default function LocationPage() {
   }
 
   if (isFetching && !locationData) {
-    return <LocationPageSkeleton />;
+    return <LocationPageSkeleton canManage={canManageLocation} />;
   }
 
   if (errorMessage && !locationData) {
@@ -326,7 +326,7 @@ export default function LocationPage() {
         {errorMessage && (
           <p
             role="alert"
-            className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700"
+            className="rounded-lg border border-error-box-border bg-error-box px-3 py-2 text-sm text-error-box-foreground"
           >
             {errorMessage}
           </p>
