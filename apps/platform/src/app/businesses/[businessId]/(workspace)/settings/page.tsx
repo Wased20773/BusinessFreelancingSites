@@ -775,7 +775,7 @@ export default function SettingsPage() {
           </div>
 
           {isEditingImage ? (
-            <form className="mt-4" onSubmit={handleImageSubmit}>
+            <form className="mt-4 rounded-lg border border-form-border bg-form-background p-4 text-form-foreground" onSubmit={handleImageSubmit}>
               <label
                 className="font-medium"
                 htmlFor="business-image"
@@ -789,7 +789,7 @@ export default function SettingsPage() {
                 accept="image/jpeg,image/png,image/webp"
                 onChange={handleImageChange}
                 disabled={isSavingImage}
-                className="mt-1 block w-full rounded-lg border-[0.1rem] border-b-[0.2rem] border-settings-input-border bg-settings-input px-3 py-2 disabled:opacity-50"
+                className="mt-1 block w-full rounded-lg form-input px-3 py-2 disabled:opacity-50"
               />
 
               {cropImageSrc && (
@@ -859,7 +859,7 @@ export default function SettingsPage() {
                           type="button"
                           disabled={isSavingImage}
                           onClick={() => void handleDeleteImage()}
-                          className="rounded-lg border border-delete-image-border bg-panel px-4 py-2 text-sm font-medium text-delete-image-foreground opacity-75 transition-opacity hover:opacity-100 disabled:opacity-50"
+                          className="rounded-lg border border-delete-image-border bg-form-background px-4 py-2 text-sm font-medium text-delete-image-foreground opacity-75 transition-opacity hover:opacity-100 disabled:opacity-50"
                         >
                           Delete Image
                         </button>
@@ -871,7 +871,7 @@ export default function SettingsPage() {
                         type="button"
                         disabled={isSavingImage}
                         onClick={cancelImageEdit}
-                        className="rounded-lg border border-panel-divider bg-panel px-4 py-2 text-sm font-medium opacity-75 transition-opacity hover:opacity-100 disabled:opacity-50"
+                        className="rounded-lg border border-form-border px-4 py-2 text-sm font-medium opacity-75 transition-opacity hover:opacity-100 disabled:opacity-50"
                       >
                         Cancel
                       </button>
@@ -948,7 +948,7 @@ export default function SettingsPage() {
           </div>
 
           {isEditingName ? (
-            <form className="mt-4" onSubmit={handleNameSubmit}>
+            <form className="mt-4 rounded-lg border border-form-border bg-form-background p-4 text-form-foreground" onSubmit={handleNameSubmit}>
               <label
                 className="font-medium"
                 htmlFor="business-name"
@@ -963,7 +963,7 @@ export default function SettingsPage() {
                 onChange={(event) => setName(event.target.value)}
                 disabled={isSavingName}
                 required
-                className="mt-1 block w-full rounded-lg border-[0.1rem] border-b-[0.2rem] border-settings-input-border bg-settings-input px-3 py-2 disabled:opacity-50"
+                className="mt-1 block w-full rounded-lg form-input px-3 py-2 disabled:opacity-50"
               />
 
               {errorMessageName && (
@@ -980,7 +980,7 @@ export default function SettingsPage() {
                   type="button"
                   disabled={isSavingName}
                   onClick={cancelNameEdit}
-                  className="rounded-lg border border-panel-divider bg-panel px-4 py-2 text-sm font-medium opacity-75 transition-opacity hover:opacity-100 disabled:opacity-50"
+                  className="rounded-lg border border-form-border px-4 py-2 text-sm font-medium opacity-75 transition-opacity hover:opacity-100 disabled:opacity-50"
                 >
                   Cancel
                 </button>
@@ -1034,7 +1034,7 @@ export default function SettingsPage() {
           </div>
 
           {isEditingDomain ? (
-            <form className="mt-4" onSubmit={handleDomainSubmit}>
+            <form className="mt-4 rounded-lg border border-form-border bg-form-background p-4 text-form-foreground" onSubmit={handleDomainSubmit}>
               <label
                 className="font-medium"
                 htmlFor="business-domain"
@@ -1043,7 +1043,7 @@ export default function SettingsPage() {
               </label>
 
               <div className="mt-1 flex items-center">
-                <span className="shrink-0 rounded-l-lg border-[0.1rem] border-r-0 border-b-[0.2rem] border-settings-input-border bg-settings-input-prefix px-3 py-2 text-muted-foreground">
+                <span className="shrink-0 rounded-l-lg border border-r-0 border-form-input-border bg-form-input-prefix px-3 py-2 text-muted-foreground">
                   https://
                 </span>
                 <input
@@ -1054,7 +1054,7 @@ export default function SettingsPage() {
                   onChange={(event) => handleDomainChange(event.target.value)}
                   disabled={isSavingDomain}
                   required
-                  className="min-w-0 flex-1 rounded-r-lg border-[0.1rem] border-b-[0.2rem] border-settings-input-border bg-settings-input px-3 py-2 disabled:opacity-50"
+                  className="min-w-0 flex-1 rounded-r-lg form-input px-3 py-2 disabled:opacity-50"
                 />
               </div>
 
@@ -1072,7 +1072,7 @@ export default function SettingsPage() {
                   type="button"
                   disabled={isSavingDomain}
                   onClick={cancelDomainEdit}
-                  className="rounded-lg border border-panel-divider bg-panel px-4 py-2 text-sm font-medium opacity-75 transition-opacity hover:opacity-100 disabled:opacity-50"
+                  className="rounded-lg border border-form-border px-4 py-2 text-sm font-medium opacity-75 transition-opacity hover:opacity-100 disabled:opacity-50"
                 >
                   Cancel
                 </button>

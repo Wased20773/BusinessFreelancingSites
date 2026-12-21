@@ -47,9 +47,9 @@ type EditItemFormParams = {
 };
 
 const inputClass =
-  "mt-1 block w-full rounded-lg border-[0.1rem] border-b-[0.2rem] border-blue-400 bg-gray-100 px-3 py-2 disabled:opacity-50";
+  "mt-1 block w-full rounded-lg form-input px-3 py-2 disabled:opacity-50";
 
-const labelClass = "font-medium text-gray-900";
+const labelClass = "font-medium";
 
 export default function EditItemForm({
   canManage,
@@ -81,19 +81,19 @@ export default function EditItemForm({
 }: EditItemFormParams) {
   if (!canManage) {
     return (
-      <section className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
+      <section className="overflow-hidden rounded-2xl border border-form-border bg-form-background text-form-foreground shadow-sm">
         <div className="p-5 sm:p-6">
-          <h2 className="text-base font-semibold text-gray-900">Item info</h2>
+          <h2 className="text-base font-semibold">Item info</h2>
 
           <dl className="grid sm:grid-cols-2 mt-4 space-y-5 text-sm">
             <div>
-              <dt className="font-medium text-gray-600">Name</dt>
-              <dd className="mt-1 text-gray-900">{itemData.name}</dd>
+              <dt className="font-medium text-muted-foreground">Name</dt>
+              <dd className="mt-1">{itemData.name}</dd>
             </div>
 
             <div>
-              <dt className="font-medium text-gray-600">Price</dt>
-              <dd className="mt-1 font-medium text-gray-900">
+              <dt className="font-medium text-muted-foreground">Price</dt>
+              <dd className="mt-1 font-medium">
                 {Number(itemData.price).toFixed(2) == "0.00"
                   ? "Uses Options"
                   : `$${Number(itemData.price).toFixed(2)}`}
@@ -101,15 +101,15 @@ export default function EditItemForm({
             </div>
 
             <div className="sm:col-span-2">
-              <dt className="font-medium text-gray-600">Description</dt>
-              <dd className="mt-1 whitespace-pre-wrap text-gray-900">
+              <dt className="font-medium text-muted-foreground">Description</dt>
+              <dd className="mt-1 whitespace-pre-wrap">
                 {itemData.description ?? "No description provided."}
               </dd>
             </div>
 
             <div>
-              <dt className="font-medium text-gray-600">Contains</dt>
-              <dd className="mt-1 text-gray-900">
+              <dt className="font-medium text-muted-foreground">Contains</dt>
+              <dd className="mt-1">
                 {itemData.containsList.length > 0
                   ? itemData.containsList.join(", ")
                   : "No ingredients listed."}
@@ -117,8 +117,8 @@ export default function EditItemForm({
             </div>
 
             <div>
-              <dt className="font-medium text-gray-600">Calories (kcal)</dt>
-              <dd className="mt-1 text-gray-900">
+              <dt className="font-medium text-muted-foreground">Calories (kcal)</dt>
+              <dd className="mt-1">
                 {itemData.calories !== null
                   ? `${itemData.calories} kcal`
                   : "Not provided"}
@@ -128,7 +128,7 @@ export default function EditItemForm({
 
           <Divider />
 
-          <h3 className="text-sm font-medium text-gray-900">Image</h3>
+          <h3 className="text-sm font-medium">Image</h3>
           <div className="mt-3">
             {imagePreview ? (
               <Image
@@ -139,18 +139,18 @@ export default function EditItemForm({
                 className="max-h-[300px] w-auto rounded-md object-contain"
               />
             ) : (
-              <p className="text-sm text-gray-600">No image provided.</p>
+              <p className="text-sm text-muted-foreground">No image provided.</p>
             )}
           </div>
 
           <Divider />
 
-          <h3 className="text-sm font-medium text-gray-900">Availability</h3>
-          <p className="mt-1 text-sm text-gray-700">
+          <h3 className="text-sm font-medium">Availability</h3>
+          <p className="mt-1 text-sm">
             {itemData.isAvailable ? "Available" : "Unavailable"}
           </p>
 
-          <p className="mt-4 inline-flex rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-sm font-medium text-gray-700">
+          <p className="mt-4 inline-flex rounded-lg border border-form-border bg-muted px-3 py-2 text-sm font-medium">
             Display Order: {itemData.order}
           </p>
 
@@ -164,13 +164,13 @@ export default function EditItemForm({
 
   return (
     <form
-      className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm"
+      className="overflow-hidden rounded-2xl border border-form-border bg-form-background text-form-foreground shadow-sm"
       onSubmit={handleSubmit}
       onInput={handleFormInput}
     >
       <div className="p-5 sm:p-6">
         <fieldset disabled={isProcessing}>
-          <legend className="text-base font-semibold text-gray-900">
+          <legend className="text-base font-semibold">
             Item info
           </legend>
 
@@ -258,7 +258,7 @@ export default function EditItemForm({
         <Divider />
 
         <fieldset disabled={isProcessing}>
-          <legend className="text-sm font-medium text-gray-900">Image</legend>
+          <legend className="text-sm font-medium">Image</legend>
 
           <div className="mt-3">
             <label htmlFor="item-image" className={labelClass}>
@@ -276,8 +276,8 @@ export default function EditItemForm({
 
           {cropImageSrc && (
             <div className="mt-4">
-              <p className="text-sm font-medium text-gray-900">Crop Image</p>
-              <p className="mt-1 text-sm text-gray-600">
+              <p className="text-sm font-medium">Crop Image</p>
+              <p className="mt-1 text-sm text-muted-foreground">
                 Move and zoom the image to select the area you want to use.
               </p>
 
@@ -302,7 +302,7 @@ export default function EditItemForm({
                   type="button"
                   onClick={() => void handleUseCrop()}
                   disabled={!croppedAreaPixels}
-                  className="rounded-lg border border-blue-500 bg-blue-100 px-4 py-2 text-sm font-medium text-blue-900 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="rounded-lg border border-crop-button-border bg-crop-button px-4 py-2 text-sm font-medium text-crop-button-foreground disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   Done
                 </button>
@@ -327,21 +327,21 @@ export default function EditItemForm({
                 />
               </button>
 
-              <p className="mt-2 text-sm text-gray-600">
+              <p className="mt-2 text-sm text-muted-foreground">
                 Click the image to adjust the crop.
               </p>
             </div>
           )}
 
           {errorMessageImage && (
-            <p role="alert" className="mt-3 text-sm text-red-700">
+            <p role="alert" className="mt-3 text-sm text-danger-zone-title">
               {errorMessageImage}
             </p>
           )}
 
           {itemData.imageKey && (
             <button
-              className="mt-4 rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-40"
+              className="mt-4 rounded-lg border border-form-border px-3 py-2 text-sm font-medium opacity-75 transition-opacity hover:opacity-100 disabled:cursor-not-allowed disabled:opacity-40"
               type="button"
               disabled={isProcessing}
               onClick={handleDeleteImage}
@@ -354,26 +354,26 @@ export default function EditItemForm({
         <Divider />
 
         <fieldset disabled={isProcessing}>
-          <legend className="text-sm font-medium text-gray-900">
+          <legend className="text-sm font-medium">
             Availability
           </legend>
 
           <label
             htmlFor="item-available"
-            className="mt-3 flex cursor-pointer items-center gap-2 text-sm font-medium text-gray-900"
+            className="mt-3 flex cursor-pointer items-center gap-2 text-sm font-medium"
           >
             <input
               id="item-available"
               name="isAvailable"
               type="checkbox"
               defaultChecked={itemData.isAvailable}
-              className="size-4 accent-blue-600"
+              className="size-4 accent-form-button"
             />
             Available?
           </label>
         </fieldset>
 
-        <p className="mt-4 inline-flex rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-sm font-medium text-gray-700">
+        <p className="mt-4 inline-flex rounded-lg border border-form-border bg-muted px-3 py-2 text-sm font-medium">
           Display Order: {itemData.order}
         </p>
 
@@ -397,9 +397,9 @@ export default function EditItemForm({
         )}
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-gray-300 bg-gray-50 px-5 py-4 sm:px-6">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-form-border bg-muted px-5 py-4 sm:px-6">
         <button
-          className="rounded-lg border border-red-300 bg-white px-4 py-2 text-sm font-medium text-red-700 transition-colors hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-40"
+          className="rounded-lg border border-danger-zone-border bg-danger-zone-button px-4 py-2 text-sm font-medium text-danger-zone-title opacity-75 transition-opacity hover:opacity-100 disabled:cursor-not-allowed disabled:opacity-40"
           type="button"
           disabled={isProcessing}
           onClick={handleDelete}
@@ -408,7 +408,7 @@ export default function EditItemForm({
         </button>
 
         <button
-          className="rounded-lg border border-emerald-500 bg-emerald-300 px-4 py-2 text-sm font-medium text-emerald-900 transition-colors hover:bg-emerald-400 disabled:cursor-not-allowed disabled:opacity-40"
+          className="rounded-lg border border-save-button-border bg-save-button px-4 py-2 text-sm font-medium text-save-button-foreground opacity-75 transition-opacity hover:opacity-100 disabled:cursor-not-allowed disabled:opacity-40"
           type="submit"
           disabled={isProcessing || !canSubmit}
         >

@@ -478,14 +478,14 @@ export default function UserDetailsPage() {
             </div>
 
             {isEdit && canModifySelectedUser ? (
-              <form className="mt-4" onSubmit={handleSubmit}>
+              <form className="mt-4 rounded-lg border border-form-border bg-form-background p-4 text-form-foreground" onSubmit={handleSubmit}>
                 <label className="font-semibold" htmlFor="user-access-level">
                   Access Level <RequiredField />
                 </label>
 
                 <select
                   id="user-access-level"
-                  className="block w-full mt-1 border-[0.1rem] border-b-[0.2rem] rounded-lg border-settings-input-border bg-settings-input px-3 py-2"
+                  className="block w-full mt-1 form-input rounded-lg px-3 py-2"
                   name="access-level"
                   value={selectedAccessLevel ?? ""}
                   onChange={(event) =>
@@ -518,7 +518,7 @@ export default function UserDetailsPage() {
                 <div className="flex justify-end gap-2 mt-4">
                   <button
                     type="button"
-                    className="border border-panel-divider rounded-lg px-3 py-2 transition-opacity opacity-75 hover:opacity-100"
+                    className="border border-form-border rounded-lg px-3 py-2 transition-opacity opacity-75 hover:opacity-100"
                     disabled={isSaving}
                     onClick={() => {
                       setSelectedAccessLevel(userData.role?.accessLevel ?? null);
@@ -647,7 +647,7 @@ export default function UserDetailsPage() {
         {/* Delete Modal */}
         {clickedDelete && canDeleteSelectedUser && (
           <div className="fixed inset-0 z-50 flex justify-center items-center bg-black/40 px-5">
-            <div className="w-full max-w-[500px] bg-panel border border-panel-divider rounded-xl p-5">
+            <div className="w-full max-w-[500px] bg-form-background border border-form-border text-form-foreground rounded-xl p-5">
               <div className="flex justify-between items-start gap-5">
                 <div>
                   <h2 className="text-xl font-semibold">Remove Member?</h2>
@@ -697,13 +697,13 @@ export default function UserDetailsPage() {
                   autoComplete="off"
                   spellCheck={false}
                   disabled={loadingDelete}
-                  className="w-full rounded-lg border border-settings-input-border bg-settings-input px-3 py-2 mt-3 disabled:opacity-50"
+                  className="w-full rounded-lg form-input px-3 py-2 mt-3 disabled:opacity-50"
                 />
 
                 <div className="flex justify-end gap-2 mt-5">
                   <button
                     type="button"
-                    className="border border-panel-divider rounded-lg px-3 py-2 opacity-75 hover:opacity-100 transition-opacity"
+                    className="border border-form-border rounded-lg px-3 py-2 opacity-75 hover:opacity-100 transition-opacity"
                     disabled={loadingDelete}
                     onClick={() => {
                       setClickedDelete(false);

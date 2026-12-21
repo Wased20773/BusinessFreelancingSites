@@ -26,7 +26,12 @@ export function GenericSelect({
 }: GenericSelectProps) {
   return (
     <Select defaultValue={defaultValue} onValueChange={setSelected}>
-      <SelectTrigger className="w-full max-w-48 !h-[44px]" disabled={!items}>
+      {/* Same colors as .form-input in globals.css. Written out here because
+          the shadcn trigger's own color classes would beat .form-input. */}
+      <SelectTrigger
+        className="w-full max-w-48 !h-[44px] border-form-input-border bg-form-background text-form-foreground focus-visible:border-input-focus-border focus-visible:ring-2 focus-visible:ring-input-focus-ring dark:bg-form-background dark:hover:bg-form-background"
+        disabled={!items}
+      >
         <SelectValue placeholder={placeholder} />
       </SelectTrigger>
 

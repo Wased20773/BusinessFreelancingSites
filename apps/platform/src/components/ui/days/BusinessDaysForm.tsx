@@ -53,9 +53,9 @@ type BusinessDaysFormProps = {
 };
 
 const inputClass =
-  "mt-1 block w-full rounded-lg border-[0.1rem] border-b-[0.2rem] border-blue-400 bg-gray-100 px-3 py-2";
+  "mt-1 block w-full rounded-lg form-input px-3 py-2";
 
-const labelClass = "text-xs font-medium text-gray-600";
+const labelClass = "text-xs font-medium text-muted-foreground";
 
 export default function BusinessDaysForm({
   locationData,
@@ -75,15 +75,15 @@ export default function BusinessDaysForm({
 }: BusinessDaysFormProps) {
   return (
     <form
-      className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm py-4"
+      className="overflow-hidden rounded-2xl border border-form-border bg-form-background text-form-foreground shadow-sm py-4"
       onSubmit={handleSubmit}
     >
       <fieldset className="px-5">
-        <legend className="text-base font-semibold text-gray-900">
+        <legend className="text-base font-semibold">
           Business Schedule
         </legend>
 
-        <p className="text-sm text-gray-600">
+        <p className="text-sm text-muted-foreground">
           {canManage
             ? "Set the regular opening and closing time for each day. Special hours can be added separately when this location operates outside of its normal schedule."
             : "View the days the business is open as well as their open and close hours."}
@@ -97,16 +97,16 @@ export default function BusinessDaysForm({
             return (
               <div
                 key={currentDay.id}
-                className="overflow-hidden rounded-xl border border-gray-200 bg-white"
+                className="overflow-hidden rounded-xl border border-form-border bg-form-background"
               >
                 {/* Day heading */}
-                <div className="flex items-center justify-between gap-3 bg-gray-50 px-4 py-3">
-                  <span className="font-semibold text-gray-900">{day}</span>
+                <div className="flex items-center justify-between gap-3 bg-muted px-4 py-3">
+                  <span className="font-semibold">{day}</span>
 
                   {canManage ? (
                     <label
                       htmlFor={`${day}-isClosed`}
-                      className="flex cursor-pointer items-center gap-2 text-sm font-medium text-gray-700"
+                      className="flex cursor-pointer items-center gap-2 text-sm font-medium"
                     >
                       <input
                         id={`${day}-isClosed`}
@@ -130,7 +130,7 @@ export default function BusinessDaysForm({
                       Closed
                     </label>
                   ) : (
-                    <span className="text-sm text-gray-600">
+                    <span className="text-sm text-muted-foreground">
                       {currentDay.isClosed ? "Closed" : "Open"}
                     </span>
                   )}
@@ -140,12 +140,12 @@ export default function BusinessDaysForm({
                   <div className="space-y-5 px-4 py-4">
                     {/* Regular hours */}
                     <div>
-                      <h3 className="text-sm font-medium text-gray-700">
+                      <h3 className="text-sm font-medium">
                         Regular Hours
                       </h3>
 
                       {canManage && (
-                        <p className="mt-0.5 text-xs text-gray-500">
+                        <p className="mt-0.5 text-xs text-muted-foreground">
                           Set the normal opening and closing time for this day.
                         </p>
                       )}
@@ -200,13 +200,13 @@ export default function BusinessDaysForm({
                         <div className="mt-3 grid gap-3 text-sm sm:grid-cols-2">
                           <div>
                             <p className={labelClass}>Open</p>
-                            <p className="mt-1 text-gray-700">
+                            <p className="mt-1">
                               {currentDay.hour?.openTime || "Not set"}
                             </p>
                           </div>
                           <div>
                             <p className={labelClass}>Close</p>
-                            <p className="mt-1 text-gray-700">
+                            <p className="mt-1">
                               {currentDay.hour?.closeTime || "Not set"}
                             </p>
                           </div>
@@ -215,14 +215,14 @@ export default function BusinessDaysForm({
                     </div>
 
                     {/* Special hours */}
-                    <div className="border-t border-gray-100 pt-4">
+                    <div className="border-t border-form-border pt-4">
                       <div className="flex flex-wrap items-start justify-between gap-3">
                         <div>
-                          <h3 className="text-sm font-medium text-gray-700">
+                          <h3 className="text-sm font-medium">
                             Special Hours
                           </h3>
                           {canManage && (
-                            <p className="mt-0.5 text-xs text-gray-500">
+                            <p className="mt-0.5 text-xs text-muted-foreground">
                               Add operating hours for this day.
                             </p>
                           )}
@@ -231,7 +231,7 @@ export default function BusinessDaysForm({
                         {canManage && (
                           <button
                             type="button"
-                            className="rounded-lg border border-blue-300 bg-white px-3 py-1.5 text-sm font-medium text-blue-700 transition-colors hover:bg-blue-50"
+                            className="rounded-lg bg-form-button px-3 py-1.5 text-sm font-medium text-form-button-foreground opacity-75 transition-opacity hover:opacity-100"
                             onClick={() => addSpecialHour(day)}
                           >
                             Add Another
@@ -245,7 +245,7 @@ export default function BusinessDaysForm({
                             (specialHour, hourIdx) => (
                               <div
                                 key={specialHour.id ?? hourIdx}
-                                className="rounded-lg border border-gray-200 bg-gray-50 p-3"
+                                className="rounded-lg border border-form-border bg-muted p-3"
                               >
                                 {canManage ? (
                                   <>
@@ -344,7 +344,7 @@ export default function BusinessDaysForm({
 
                                     <button
                                       type="button"
-                                      className="mt-3 rounded-lg px-2 py-1 text-sm font-medium text-red-700 hover:bg-red-50"
+                                      className="mt-3 rounded-lg px-2 py-1 text-sm font-medium text-danger-zone-title opacity-75 transition-opacity hover:opacity-100"
                                       onClick={() =>
                                         void removeSpecialHour(day, hourIdx)
                                       }
@@ -357,13 +357,13 @@ export default function BusinessDaysForm({
                                     <div className="grid gap-3 sm:grid-cols-2">
                                       <div>
                                         <p className={labelClass}>Open</p>
-                                        <p className="mt-1 text-gray-700">
+                                        <p className="mt-1">
                                           {specialHour.openTime || "Not set"}
                                         </p>
                                       </div>
                                       <div>
                                         <p className={labelClass}>Close</p>
-                                        <p className="mt-1 text-gray-700">
+                                        <p className="mt-1">
                                           {specialHour.closeTime || "Not set"}
                                         </p>
                                       </div>
@@ -371,14 +371,14 @@ export default function BusinessDaysForm({
 
                                     <div>
                                       <p className={labelClass}>Title</p>
-                                      <p className="mt-1 text-gray-700">
+                                      <p className="mt-1">
                                         {specialHour.title || "Not provided"}
                                       </p>
                                     </div>
 
                                     <div>
                                       <p className={labelClass}>Note</p>
-                                      <p className="mt-1 whitespace-pre-wrap text-gray-700">
+                                      <p className="mt-1 whitespace-pre-wrap">
                                         {specialHour.note || "Not provided"}
                                       </p>
                                     </div>
@@ -400,7 +400,7 @@ export default function BusinessDaysForm({
 
       {canManage && (
         <>
-          <div className="border-t border-gray-100 px-5 py-4 mt-4 sm:px-6">
+          <div className="border-t border-form-border px-5 py-4 mt-4 sm:px-6">
             <label
               htmlFor="apply-to-synced"
               className="flex cursor-pointer items-start gap-2"
@@ -416,10 +416,10 @@ export default function BusinessDaysForm({
               />
 
               <span>
-                <span className="block font-semibold text-gray-900">
+                <span className="block font-semibold">
                   Apply to synchronized locations
                 </span>
-                <span className="text-sm leading-6 text-gray-600">
+                <span className="text-sm leading-6 text-muted-foreground">
                   Keep synchronized days, regular hours, and special hours
                   updated across their other synchronized locations. Turn this
                   off to change only this location. When saving changes after
@@ -433,15 +433,15 @@ export default function BusinessDaysForm({
           {errorMessage && (
             <p
               role="alert"
-              className="mx-5 mb-4 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700 sm:mx-6"
+              className="mx-5 mb-4 rounded-lg border border-error-box-border bg-error-box px-3 py-2 text-sm text-error-box-foreground sm:mx-6"
             >
               {errorMessage}
             </p>
           )}
 
-          <div className="flex justify-end border-t border-gray-100 bg-gray-50 px-5 py-4 sm:px-6">
+          <div className="flex justify-end border-t border-form-border bg-muted px-5 py-4 sm:px-6">
             <button
-              className="rounded-lg border border-emerald-500 bg-emerald-300 px-4 py-2 text-sm font-medium text-emerald-900 transition-colors hover:bg-emerald-400 disabled:cursor-not-allowed disabled:opacity-40"
+              className="rounded-lg border border-save-button-border bg-save-button px-4 py-2 text-sm font-medium text-save-button-foreground opacity-75 transition-opacity hover:opacity-100 disabled:cursor-not-allowed disabled:opacity-40"
               type="submit"
               disabled={!canSubmit}
             >

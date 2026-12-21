@@ -219,7 +219,7 @@ export default function AddOnGroupCard({
       {/* Header */}
       <div className="flex items-center justify-between gap-3 border-b border-gray-200 px-4 py-3 sm:px-5">
         {isRenaming ? (
-          <form onSubmit={handleRename} className="min-w-0 flex-1 space-y-2">
+          <form onSubmit={handleRename} className="min-w-0 flex-1 rounded-lg border border-form-border bg-form-background p-4 text-form-foreground">
             <fieldset disabled={isSaving} className="space-y-2">
               <label htmlFor={`${panelId}-name`} className="sr-only">
                 Group name
@@ -229,7 +229,7 @@ export default function AddOnGroupCard({
                 type="text"
                 value={newName}
                 onChange={(event) => setNewName(event.target.value)}
-                className="block w-full min-w-0 rounded-lg border-[0.1rem] border-b-[0.2rem] border-blue-400 bg-gray-100 px-3 py-2"
+                className="block w-full min-w-0 rounded-lg form-input px-3 py-2"
                 autoFocus
               />
               <IsSyncedCheckbox
@@ -244,7 +244,7 @@ export default function AddOnGroupCard({
               <div className="flex gap-2">
                 <button
                   type="submit"
-                  className="rounded-lg border border-blue-600 bg-blue-600 px-3 py-1.5 text-sm font-semibold text-white"
+                  className="rounded-lg border border-save-button-border bg-save-button px-3 py-1.5 text-sm font-semibold text-save-button-foreground opacity-75 transition-opacity hover:opacity-100"
                 >
                   Save
                 </button>
@@ -254,7 +254,7 @@ export default function AddOnGroupCard({
                     setIsRenaming(false);
                     setNewName(group.name);
                   }}
-                  className="rounded-lg border border-gray-300 px-3 py-1.5 text-sm"
+                  className="rounded-lg border border-form-border px-3 py-1.5 text-sm opacity-75 transition-opacity hover:opacity-100"
                 >
                   Cancel
                 </button>

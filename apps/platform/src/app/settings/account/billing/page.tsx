@@ -281,7 +281,7 @@ export default function AccountBillingPage() {
                                   event.target.value,
                                 )
                               }
-                              className="max-w-full rounded-lg border border-panel-divider bg-panel px-2 py-1 text-sm disabled:opacity-60"
+                              className="max-w-full rounded-lg form-input px-2 py-1 text-sm disabled:opacity-60"
                             >
                               {!subscription.paymentMethodId && (
                                 <option value="" disabled>

@@ -171,7 +171,7 @@ export default function AddOnsPage() {
         {canManage && (
           <motion.div
             {...cardMotion(0)}
-            className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm"
+            className="rounded-2xl border border-form-border bg-form-background p-4 text-form-foreground shadow-sm"
           >
             {isCreatingGroup ? (
               <form onSubmit={handleCreateGroup}>
@@ -179,7 +179,7 @@ export default function AddOnsPage() {
                   <div>
                     <label
                       htmlFor="new-group-name"
-                      className="text-sm font-medium text-gray-900"
+                      className="text-sm font-medium"
                     >
                       Group name
                       <RequiredField />
@@ -190,7 +190,7 @@ export default function AddOnsPage() {
                       placeholder="Sauces"
                       value={groupName}
                       onChange={(event) => setGroupName(event.target.value)}
-                      className="mt-1 block w-full min-w-0 rounded-lg border-[0.1rem] border-b-[0.2rem] border-blue-400 bg-gray-100 px-3 py-2"
+                      className="mt-1 block w-full min-w-0 rounded-lg form-input px-3 py-2"
                       autoFocus
                     />
                   </div>
@@ -209,14 +209,14 @@ export default function AddOnsPage() {
                     <button
                       type="submit"
                       disabled={!groupName.trim()}
-                      className="rounded-lg border border-blue-600 bg-blue-600 px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
+                      className="rounded-lg border border-save-button-border bg-save-button px-4 py-2 text-sm font-semibold text-save-button-foreground opacity-75 transition-opacity hover:opacity-100 disabled:opacity-50"
                     >
                       {isSavingGroup ? "Creating..." : "Create group"}
                     </button>
                     <button
                       type="button"
                       onClick={() => setIsCreatingGroup(false)}
-                      className="rounded-lg border border-gray-300 px-4 py-2 text-sm"
+                      className="rounded-lg border border-form-border px-4 py-2 text-sm opacity-75 transition-opacity hover:opacity-100"
                     >
                       Cancel
                     </button>
@@ -227,7 +227,7 @@ export default function AddOnsPage() {
               <button
                 type="button"
                 onClick={() => setIsCreatingGroup(true)}
-                className="inline-flex items-center gap-1 rounded-lg border border-blue-400 bg-blue-50 px-3 py-2 text-sm font-medium text-blue-900 hover:bg-blue-100"
+                className="inline-flex items-center gap-1 rounded-lg bg-form-button px-3 py-2 text-sm font-medium text-form-button-foreground opacity-75 transition-opacity hover:opacity-100"
               >
                 <Plus size={14} />
                 Create group

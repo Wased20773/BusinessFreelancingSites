@@ -138,7 +138,7 @@ export default function DeleteBusinessSection({
             role="dialog"
             aria-modal="true"
             aria-labelledby="delete-business-modal-heading"
-            className="max-h-[90vh] w-full max-w-[520px] overflow-y-auto rounded-xl border border-panel-divider bg-panel p-5"
+            className="max-h-[90vh] w-full max-w-[520px] overflow-y-auto rounded-xl border border-form-border bg-form-background text-form-foreground p-5"
           >
             <div className="flex items-start justify-between gap-5">
               <div>
@@ -200,7 +200,7 @@ export default function DeleteBusinessSection({
                 autoComplete="off"
                 spellCheck={false}
                 disabled={isDeleting}
-                className="mt-3 w-full rounded-lg border border-settings-input-border bg-settings-input px-3 py-2 disabled:opacity-50"
+                className="mt-3 w-full rounded-lg form-input px-3 py-2 disabled:opacity-50"
               />
 
               {errorMessage && (
@@ -216,7 +216,7 @@ export default function DeleteBusinessSection({
                 <button
                   type="button"
                   disabled={isDeleting}
-                  className="rounded-lg border border-panel-divider px-4 py-2 opacity-75 transition-opacity hover:opacity-100 disabled:opacity-50"
+                  className="rounded-lg border border-form-border px-4 py-2 opacity-75 transition-opacity hover:opacity-100 disabled:opacity-50"
                   onClick={closeModal}
                 >
                   Cancel

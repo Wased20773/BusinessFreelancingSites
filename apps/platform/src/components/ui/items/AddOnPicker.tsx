@@ -18,7 +18,7 @@ type AddOnPickerProps = {
 // A fixed height (the same as a row), so the border is drawn inside it and
 // can't make the row taller.
 const priceInputClass =
-  "block h-8 w-20 min-w-0 rounded-lg border-[0.1rem] border-b-[0.2rem] border-blue-400 bg-gray-100 px-2 py-0 text-sm disabled:opacity-50";
+  "block h-8 w-20 min-w-0 rounded-lg form-input px-2 py-0 text-sm disabled:opacity-50";
 
 /*
  *   Picks which add-ons an item (or one option) offers, group by group.
@@ -100,7 +100,7 @@ export default function AddOnPicker({
 
   if (visibleGroups.length === 0) {
     return (
-      <p className="text-sm text-gray-600">No add-ons to pick from yet.</p>
+      <p className="text-sm text-muted-foreground">No add-ons to pick from yet.</p>
     );
   }
 
@@ -114,14 +114,14 @@ export default function AddOnPicker({
       .filter((group) => group.addOns.length > 0);
 
     if (pickedGroups.length === 0) {
-      return <p className="text-sm text-gray-600">No add-ons.</p>;
+      return <p className="text-sm text-muted-foreground">No add-ons.</p>;
     }
 
     return (
       <div className="space-y-3">
         {pickedGroups.map((group) => (
           <div key={group.id}>
-            <p className="text-sm font-semibold text-gray-900">{group.name}</p>
+            <p className="text-sm font-semibold">{group.name}</p>
             <ul className="mt-1 space-y-1">
               {group.addOns.map((addOn) => {
                 const ownPrice = picked.get(addOn.id)?.price;
@@ -131,8 +131,8 @@ export default function AddOnPicker({
                     key={addOn.id}
                     className="flex justify-between gap-3 text-sm"
                   >
-                    <span className="truncate text-gray-700">{addOn.name}</span>
-                    <span className="whitespace-nowrap text-gray-900">
+                    <span className="truncate">{addOn.name}</span>
+                    <span className="whitespace-nowrap">
                       +${Number(ownPrice || addOn.price).toFixed(2)}
                     </span>
                   </li>
@@ -148,18 +148,18 @@ export default function AddOnPicker({
   return (
     <div className="space-y-2">
       <div className="flex items-center justify-between gap-3">
-        <p className="text-sm text-gray-600">{visiblePickedCount} picked</p>
+        <p className="text-sm text-muted-foreground">{visiblePickedCount} picked</p>
         <button
           type="button"
           onClick={clearAll}
           disabled={disabled || visiblePickedCount === 0}
-          className="text-sm font-medium text-red-700 hover:underline disabled:cursor-not-allowed disabled:text-gray-400 disabled:no-underline"
+          className="text-sm font-medium text-danger-zone-title hover:underline disabled:cursor-not-allowed disabled:opacity-50 disabled:no-underline"
         >
           Clear all
         </button>
       </div>
 
-      <div className="divide-y divide-gray-200 rounded-lg border border-gray-200">
+      <div className="divide-y divide-form-border rounded-lg border border-form-border">
         {visibleGroups.map((group) => {
           const isOpen = openGroups.has(group.id);
           const panelId = `${idPrefix}-group-${group.id}`;
@@ -182,10 +182,10 @@ export default function AddOnPicker({
                   >
                     <ChevronIcon direction="down" size={16} />
                   </span>
-                  <span className="truncate font-medium text-gray-900">
+                  <span className="truncate font-medium">
                     {group.name}
                   </span>
-                  <span className="shrink-0 text-xs text-gray-600">
+                  <span className="shrink-0 text-xs text-muted-foreground">
                     {pickedCount}/{group.addOns.length}
                   </span>
                 </button>
@@ -197,7 +197,7 @@ export default function AddOnPicker({
                     selectAll(group.addOns.map((addOn) => addOn.id));
                     setOpenGroups((current) => new Set(current).add(group.id));
                   }}
-                  className="shrink-0 text-sm font-medium text-blue-700 hover:underline disabled:cursor-not-allowed disabled:text-gray-400 disabled:no-underline"
+                  className="shrink-0 text-sm font-medium text-business-link hover:underline disabled:cursor-not-allowed disabled:opacity-50 disabled:no-underline"
                 >
                   Select all
                 </button>
@@ -218,12 +218,12 @@ export default function AddOnPicker({
                       >
                         <label
                           htmlFor={checkboxId}
-                          className="flex min-w-0 flex-1 cursor-pointer items-center gap-2 text-sm text-gray-900"
+                          className="flex min-w-0 flex-1 cursor-pointer items-center gap-2 text-sm"
                         >
                           <input
                             id={checkboxId}
                             type="checkbox"
-                            className="size-4 shrink-0 accent-blue-600"
+                            className="size-4 shrink-0 accent-form-button"
                             checked={Boolean(link)}
                             disabled={disabled}
                             onChange={(event) =>
@@ -234,7 +234,7 @@ export default function AddOnPicker({
                         </label>
 
                         {link ? (
-                          <span className="flex w-28 shrink-0 items-center justify-end gap-1 text-sm text-gray-600">
+                          <span className="flex w-28 shrink-0 items-center justify-end gap-1 text-sm text-muted-foreground">
                             <label htmlFor={`${checkboxId}-price`}>+$</label>
                             <input
                               id={`${checkboxId}-price`}
@@ -252,7 +252,7 @@ export default function AddOnPicker({
                             />
                           </span>
                         ) : (
-                          <span className="w-28 shrink-0 text-right text-sm text-gray-500">
+                          <span className="w-28 shrink-0 text-right text-sm text-muted-foreground">
                             +${Number(addOn.price).toFixed(2)}
                           </span>
                         )}

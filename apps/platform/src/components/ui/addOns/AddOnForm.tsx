@@ -20,7 +20,7 @@ type AddOnFormProps = {
 };
 
 const inputClass =
-  "mt-1 block w-full min-w-0 rounded-lg border-[0.1rem] border-b-[0.2rem] border-blue-400 bg-gray-100 px-3 py-2 disabled:opacity-50";
+  "mt-1 block w-full min-w-0 rounded-lg form-input px-3 py-2 disabled:opacity-50";
 
 /*
  *   Create or edit one add-on, right inside its group on the Add-ons page.
@@ -87,13 +87,13 @@ export default function AddOnForm({
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.2, ease: "easeOut" }}
       onSubmit={handleSubmit}
-      className="rounded-lg border border-blue-200 bg-blue-50/40 p-4"
+      className="rounded-lg border border-form-border bg-form-background p-4 text-form-foreground"
       aria-label={addOn ? `Edit ${addOn.name}` : "New add-on"}
     >
       <fieldset disabled={isSaving} className="space-y-3">
         <div className="grid grid-cols-[minmax(0,1fr)_110px] gap-3">
           <div className="min-w-0">
-            <label htmlFor={`add-on-name-${id}`} className="text-sm font-medium text-gray-900">
+            <label htmlFor={`add-on-name-${id}`} className="text-sm font-medium">
               Name
               <RequiredField />
             </label>
@@ -109,7 +109,7 @@ export default function AddOnForm({
           </div>
 
           <div>
-            <label htmlFor={`add-on-price-${id}`} className="text-sm font-medium text-gray-900">
+            <label htmlFor={`add-on-price-${id}`} className="text-sm font-medium">
               Price
               <RequiredField />
             </label>
@@ -126,14 +126,14 @@ export default function AddOnForm({
           </div>
         </div>
 
-        <p className="text-xs text-gray-600">
+        <p className="text-xs text-muted-foreground">
           This is the default price. Each item can set its own price for this
           add-on.
         </p>
 
         <div className="grid grid-cols-[minmax(0,1fr)_110px] gap-3">
           <div className="min-w-0">
-            <label htmlFor={`add-on-description-${id}`} className="text-sm font-medium text-gray-900">
+            <label htmlFor={`add-on-description-${id}`} className="text-sm font-medium">
               Description
             </label>
             <input
@@ -147,7 +147,7 @@ export default function AddOnForm({
           </div>
 
           <div>
-            <label htmlFor={`add-on-calories-${id}`} className="text-sm font-medium text-gray-900">
+            <label htmlFor={`add-on-calories-${id}`} className="text-sm font-medium">
               Calories
             </label>
             <input
@@ -165,12 +165,12 @@ export default function AddOnForm({
 
         <label
           htmlFor={`add-on-available-${id}`}
-          className="flex w-fit cursor-pointer items-center gap-2 text-sm text-gray-900"
+          className="flex w-fit cursor-pointer items-center gap-2 text-sm"
         >
           <input
             id={`add-on-available-${id}`}
             type="checkbox"
-            className="size-4 accent-blue-600"
+            className="size-4 accent-form-button"
             checked={isAvailable}
             onChange={(event) => setIsAvailable(event.target.checked)}
           />
@@ -192,7 +192,7 @@ export default function AddOnForm({
         />
 
         {error && (
-          <p role="alert" className="text-sm text-red-700">
+          <p role="alert" className="text-sm text-danger-zone-title">
             {error}
           </p>
         )}
@@ -201,14 +201,14 @@ export default function AddOnForm({
           <div className="flex gap-2">
             <button
               type="submit"
-              className="rounded-lg border border-blue-600 bg-blue-600 px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
+              className="rounded-lg border border-save-button-border bg-save-button px-4 py-2 text-sm font-semibold text-save-button-foreground opacity-75 transition-opacity hover:opacity-100 disabled:opacity-50"
             >
               {isSaving ? "Saving..." : addOn ? "Save add-on" : "Create add-on"}
             </button>
             <button
               type="button"
               onClick={onCancel}
-              className="rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm"
+              className="rounded-lg border border-form-border px-4 py-2 text-sm opacity-75 transition-opacity hover:opacity-100"
             >
               Cancel
             </button>
@@ -218,7 +218,7 @@ export default function AddOnForm({
             <button
               type="button"
               onClick={onDelete}
-              className="rounded-lg border border-red-300 bg-white px-3 py-2 text-sm font-medium text-red-700 hover:bg-red-50"
+              className="rounded-lg border border-danger-zone-border bg-danger-zone-button px-3 py-2 text-sm font-medium text-danger-zone-title opacity-75 transition-opacity hover:opacity-100"
             >
               Delete add-on
             </button>

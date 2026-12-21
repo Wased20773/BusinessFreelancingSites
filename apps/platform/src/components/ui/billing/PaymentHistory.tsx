@@ -34,7 +34,7 @@ const MONTHS = Array.from({ length: 12 }, (_, month) =>
 );
 
 const selectClass =
-  "mt-1 block rounded-lg border-[0.1rem] border-b-[0.2rem] border-settings-input-border bg-settings-input px-3 py-2 text-sm disabled:opacity-50";
+  "mt-1 block rounded-lg form-input px-3 py-2 text-sm disabled:opacity-50";
 
 /*
  *   The heading, filters, table, and page buttons of Settings → Billing's

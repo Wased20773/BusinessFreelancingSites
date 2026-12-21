@@ -53,9 +53,9 @@ type CreateItemFormProps = {
 };
 
 const inputClass =
-  "mt-1 block w-full rounded-lg border-[0.1rem] border-b-[0.2rem] border-blue-400 bg-gray-100 px-3 py-2 disabled:opacity-50";
+  "mt-1 block w-full rounded-lg form-input px-3 py-2 disabled:opacity-50";
 
-const labelClass = "font-medium text-gray-900";
+const labelClass = "font-medium";
 
 export default function CreateItemForm({
   handleSubmit,
@@ -84,13 +84,13 @@ export default function CreateItemForm({
 }: CreateItemFormProps) {
   return (
     <form
-      className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm"
+      className="overflow-hidden rounded-2xl border border-form-border bg-form-background text-form-foreground shadow-sm"
       onSubmit={handleSubmit}
       onInput={handleFormInput}
     >
       <div className="p-5 sm:p-6">
         <fieldset disabled={isLoading || isCreating}>
-          <legend className="text-base font-semibold text-gray-900">
+          <legend className="text-base font-semibold">
             Item info
           </legend>
 
@@ -183,7 +183,7 @@ export default function CreateItemForm({
 
               {cropImageSrc && (
                 <div className="mt-4">
-                  <p className="text-sm text-gray-600">
+                  <p className="text-sm text-muted-foreground">
                     Adjust the image crop below.
                   </p>
 
@@ -208,7 +208,7 @@ export default function CreateItemForm({
                       type="button"
                       onClick={() => void handleUseCrop()}
                       disabled={!croppedAreaPixels}
-                      className="rounded-lg border border-blue-500 bg-blue-100 px-4 py-2 text-sm font-medium text-blue-900 disabled:cursor-not-allowed disabled:opacity-50"
+                      className="rounded-lg border border-crop-button-border bg-crop-button px-4 py-2 text-sm font-medium text-crop-button-foreground disabled:cursor-not-allowed disabled:opacity-50"
                     >
                       Done
                     </button>
@@ -233,34 +233,34 @@ export default function CreateItemForm({
                     />
                   </button>
 
-                  <p className="mt-2 text-sm text-gray-600">
+                  <p className="mt-2 text-sm text-muted-foreground">
                     Select the image to adjust the crop.
                   </p>
                 </div>
               )}
 
               {errorMessageImage && (
-                <p role="alert" className="mt-2 text-sm text-red-700">
+                <p role="alert" className="mt-2 text-sm text-danger-zone-title">
                   {errorMessageImage}
                 </p>
               )}
             </div>
 
             <fieldset disabled={isLoading || isCreating}>
-              <legend className="text-sm font-medium text-gray-900">
+              <legend className="text-sm font-medium">
                 Availability
               </legend>
 
               <label
                 htmlFor="item-available"
-                className="mt-3 flex cursor-pointer items-center gap-2 text-sm font-medium text-gray-900"
+                className="mt-3 flex cursor-pointer items-center gap-2 text-sm font-medium"
               >
                 <input
                   id="item-available"
                   name="isAvailable"
                   type="checkbox"
                   defaultChecked
-                  className="size-4 accent-blue-600"
+                  className="size-4 accent-form-button"
                 />
                 Available?
               </label>
@@ -275,8 +275,8 @@ export default function CreateItemForm({
         <Divider />
 
         <div>
-          <p className="text-sm font-medium text-gray-900">Display Order</p>
-          <p className="mt-1 text-sm leading-6 text-gray-600">
+          <p className="text-sm font-medium">Display Order</p>
+          <p className="mt-1 text-sm leading-6 text-muted-foreground">
             A lower order appears first on your website. You can reorder items
             in the items list using the{" "}
             <span className="inline-flex items-center align-middle">
@@ -289,7 +289,7 @@ export default function CreateItemForm({
             buttons.
           </p>
 
-          <p className="mt-3 inline-flex rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-sm font-medium text-gray-700">
+          <p className="mt-3 inline-flex rounded-lg border border-form-border bg-muted px-3 py-2 text-sm font-medium">
             Display Order: {latestOrder}
           </p>
         </div>
@@ -312,16 +312,16 @@ export default function CreateItemForm({
         {errorMessage && (
           <p
             role="alert"
-            className="mt-4 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700"
+            className="mt-4 rounded-lg border border-error-box-border bg-error-box px-3 py-2 text-sm text-error-box-foreground"
           >
             {errorMessage}
           </p>
         )}
       </div>
 
-      <div className="flex justify-end border-t border-gray-300 bg-gray-50 px-5 py-4 sm:px-6">
+      <div className="flex justify-end border-t border-form-border bg-muted px-5 py-4 sm:px-6">
         <button
-          className="rounded-lg border border-emerald-500 bg-emerald-300 px-4 py-2 text-sm font-medium text-emerald-900 transition-colors hover:bg-emerald-400 disabled:cursor-not-allowed disabled:opacity-40"
+          className="rounded-lg border border-save-button-border bg-save-button px-4 py-2 text-sm font-medium text-save-button-foreground opacity-75 transition-opacity hover:opacity-100 disabled:cursor-not-allowed disabled:opacity-40"
           type="submit"
           disabled={isCreating || isLoading || !canSubmit}
         >

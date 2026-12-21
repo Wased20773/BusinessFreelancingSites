@@ -18,7 +18,7 @@ type CreateCategoryFormProps = {
 };
 
 const inputClass =
-  "mt-1 block w-full rounded-lg border-[0.1rem] border-b-[0.2rem] border-blue-400 bg-gray-100 px-3 py-2 disabled:opacity-50";
+  "mt-1 block w-full rounded-lg form-input px-3 py-2 disabled:opacity-50";
 
 export default function CreateCategoryForm({
   legend,
@@ -35,13 +35,13 @@ export default function CreateCategoryForm({
 }: CreateCategoryFormProps) {
   return (
     <form
-      className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm"
+      className="overflow-hidden rounded-2xl border border-form-border bg-form-background text-form-foreground shadow-sm"
       onSubmit={handleSubmit}
       onInput={handleFormInput}
     >
       <div className="space-y-6 p-5 sm:p-6">
         <fieldset disabled={isLoading}>
-          <legend className="text-base font-semibold text-gray-900">
+          <legend className="text-base font-semibold">
             {legend}
           </legend>
 
@@ -49,7 +49,7 @@ export default function CreateCategoryForm({
             <div>
               <label
                 htmlFor="category-name"
-                className="font-medium text-gray-900"
+                className="font-medium"
               >
                 Name
                 <RequiredField />
@@ -66,7 +66,7 @@ export default function CreateCategoryForm({
             <div>
               <label
                 htmlFor="category-description"
-                className="font-medium text-gray-900"
+                className="font-medium"
               >
                 Description
               </label>
@@ -80,9 +80,9 @@ export default function CreateCategoryForm({
           </div>
         </fieldset>
 
-        <div className="border-t border-gray-100 pt-5">
-          <p className="text-sm font-medium text-gray-900">Display Order</p>
-          <p className="mt-1 text-sm leading-6 text-gray-600">
+        <div className="border-t border-form-border pt-5">
+          <p className="text-sm font-medium">Display Order</p>
+          <p className="mt-1 text-sm leading-6 text-muted-foreground">
             A lower order appears first on your website. You can reorder{" "}
             {legend === "Category info"
               ? "categories in the categories list"
@@ -100,7 +100,7 @@ export default function CreateCategoryForm({
             buttons.
           </p>
 
-          <p className="mt-3 inline-flex rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-sm font-medium text-gray-700">
+          <p className="mt-3 inline-flex rounded-lg border border-form-border bg-muted px-3 py-2 text-sm font-medium">
             Display Order: {latestOrder}
           </p>
         </div>
@@ -118,16 +118,16 @@ export default function CreateCategoryForm({
         {errorMessage && (
           <p
             role="alert"
-            className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700"
+            className="rounded-lg border border-error-box-border bg-error-box px-3 py-2 text-sm text-error-box-foreground"
           >
             {errorMessage}
           </p>
         )}
       </div>
 
-      <div className="flex justify-end border-t border-gray-100 bg-gray-50 px-5 py-4 sm:px-6">
+      <div className="flex justify-end border-t border-form-border bg-muted px-5 py-4 sm:px-6">
         <button
-          className="rounded-lg border border-emerald-500 bg-emerald-300 px-4 py-2 text-sm font-medium text-emerald-900 transition-colors hover:bg-emerald-400 disabled:cursor-not-allowed disabled:opacity-40"
+          className="rounded-lg border border-save-button-border bg-save-button px-4 py-2 text-sm font-medium text-save-button-foreground opacity-75 transition-opacity hover:opacity-100 disabled:cursor-not-allowed disabled:opacity-40"
           type="submit"
           disabled={isLoading || !canSubmit}
         >

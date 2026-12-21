@@ -230,7 +230,7 @@ export default function SearchPage() {
         </p>
 
         {/* Search */}
-        <section className="border border-panel-border rounded-xl shadow-sm mt-6 p-5 bg-panel">
+        <section className="border border-form-border rounded-xl shadow-sm mt-6 p-5 bg-form-background text-form-foreground">
           <div className="mb-5">
             <h2 className="text-xl font-semibold">Find By Email</h2>
 
@@ -250,10 +250,7 @@ export default function SearchPage() {
               className="
                 min-w-0 flex-1
                 rounded-lg
-                border-[0.1rem]
-                border-b-[0.2rem]
-                border-settings-input-border
-                bg-settings-input
+                form-input
                 px-3 py-2
                 disabled:opacity-50
               "
@@ -275,7 +272,7 @@ export default function SearchPage() {
                 justify-center
                 rounded-lg
                 border
-                border-panel-divider
+                border-form-border
                 px-4
                 transition-opacity
                 disabled:cursor-not-allowed
@@ -291,7 +288,7 @@ export default function SearchPage() {
           <motion.div
             key={searchData?.id ?? (hasSearched ? "no-result" : "empty")}
             {...fadeInMotion}
-            className="border-t border-panel-border mt-5 pt-5"
+            className="border-t border-form-border mt-5 pt-5"
           >
             {searchData ? (
               <div>
@@ -306,7 +303,7 @@ export default function SearchPage() {
                     items-center
                     gap-3
                     border
-                    border-panel-border
+                    border-form-border
                     rounded-lg
                     p-3
                   "
@@ -315,7 +312,7 @@ export default function SearchPage() {
                   {/* No photo: a lucide icon that follows the text color */}
                   {searchData.image ? (
                     <Image
-                      className="rounded-full border border-panel-divider shrink-0"
+                      className="rounded-full border border-form-border shrink-0"
                       src={searchData.image}
                       alt="Profile picture"
                       width={42}
@@ -359,7 +356,7 @@ export default function SearchPage() {
                       justify-center
                       rounded-lg
                       border
-                      border-panel-divider
+                      border-form-border
                       p-2
                       transition-opacity
                       disabled:cursor-not-allowed

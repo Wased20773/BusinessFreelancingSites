@@ -281,10 +281,6 @@
   --business-card-link: var(--blue-500);
 
   /* ### Settings Set (Workspace settings page) ### */
-  /* The inputs (blue bottom line) and the "https://" box in front of the domain */
-  --settings-input: var(--gray-100);
-  --settings-input-border: var(--blue-400);
-  --settings-input-prefix: var(--gray-200);
   /* Buttons: Save (green), Done after cropping (blue), Delete Image (red outline) */
   --save-button: var(--emerald-300);
   --save-button-border: var(--emerald-500);
@@ -344,7 +340,7 @@
   --payer-row-border: var(--amber-300);
 
   /* ### Forms ### */
-  --input: oklch(0.922 0 0);
+  --input: var(--form-input-border);
   --input-focus-border: var(--cyan-500);
   --input-focus-ring: var(--cyan-200);
   /* The red * after a required field's label (RequiredField.tsx) */
@@ -356,6 +352,8 @@
   --form-foreground: var(--gray-900);
   --form-border: var(--gray-200);
   --form-input-border: var(--gray-300);
+  /* The gray box in front of an input ("https://", "instagram.com/") */
+  --form-input-prefix: var(--gray-200);
   --form-label: var(--gray-500);
   --form-button: var(--cyan-400);
   --form-button-foreground: var(--cyan-950);
@@ -554,15 +552,16 @@
   --remove-card-foreground: var(--red-400);
 
   /* ### Business Select Set (/businesses page) ### */
-  --create-business-button: color-mix(in oklab, var(--blue-400) 15%, transparent);
+  --create-business-button: color-mix(
+    in oklab,
+    var(--blue-400) 15%,
+    transparent
+  );
   --create-business-button-border: var(--blue-400);
   --create-business-button-foreground: var(--blue-200);
   --business-card-link: var(--blue-400);
 
   /* ### Settings Set (Workspace settings page) ### */
-  --settings-input: var(--slate-800);
-  --settings-input-border: var(--blue-400);
-  --settings-input-prefix: var(--slate-900);
   --save-button: color-mix(in oklab, var(--emerald-400) 20%, transparent);
   --save-button-border: var(--emerald-500);
   --save-button-foreground: var(--emerald-300);
@@ -580,15 +579,27 @@
   --danger-zone-button: color-mix(in oklab, var(--red-500) 20%, transparent);
 
   /* ### API Reference Set (Workspace API reference page) ### */
-  --api-ref-header-badge: color-mix(in oklab, var(--amber-400) 15%, transparent);
+  --api-ref-header-badge: color-mix(
+    in oklab,
+    var(--amber-400) 15%,
+    transparent
+  );
   --api-ref-header-badge-foreground: var(--amber-300);
   --api-ref-link: var(--blue-400);
   --api-ref-field-type: var(--blue-400);
   --api-ref-method: var(--green-400);
-  --api-ref-method-badge: color-mix(in oklab, var(--green-500) 15%, transparent);
+  --api-ref-method-badge: color-mix(
+    in oklab,
+    var(--green-500) 15%,
+    transparent
+  );
   --code-block: var(--slate-900);
   --code-block-foreground: var(--slate-200);
-  --download-json-button: color-mix(in oklab, var(--emerald-400) 20%, transparent);
+  --download-json-button: color-mix(
+    in oklab,
+    var(--emerald-400) 20%,
+    transparent
+  );
   --download-json-button-border: var(--emerald-500);
   --download-json-button-foreground: var(--emerald-300);
 
@@ -616,7 +627,7 @@
   --payer-row-border: color-mix(in oklab, var(--amber-400) 40%, transparent);
 
   /* ### Forms ### */
-  /* --input: var(--red-500); */
+  --input: var(--form-input-border);
   /* --input-focus-border: var(--red-500); */
   /* --input-focus-ring: var(--red-500); */
   --required-mark: var(--red-400);
@@ -627,6 +638,7 @@
   --form-foreground: var(--slate-300);
   --form-border: var(--slate-800);
   --form-input-border: var(--slate-900);
+  --form-input-prefix: var(--slate-900);
   --form-label: var(--slate-500);
   --form-button: var(--cyan-700);
   --form-button-foreground: var(--cyan-200);
@@ -808,13 +820,12 @@
   /* Business Select Set */
   --color-create-business-button: var(--create-business-button);
   --color-create-business-button-border: var(--create-business-button-border);
-  --color-create-business-button-foreground: var(--create-business-button-foreground);
+  --color-create-business-button-foreground: var(
+    --create-business-button-foreground
+  );
   --color-business-card-link: var(--business-card-link);
 
   /* Settings + Danger Zone Sets */
-  --color-settings-input: var(--settings-input);
-  --color-settings-input-border: var(--settings-input-border);
-  --color-settings-input-prefix: var(--settings-input-prefix);
   --color-save-button: var(--save-button);
   --color-save-button-border: var(--save-button-border);
   --color-save-button-foreground: var(--save-button-foreground);
@@ -831,7 +842,9 @@
 
   /* API Reference Set */
   --color-api-ref-header-badge: var(--api-ref-header-badge);
-  --color-api-ref-header-badge-foreground: var(--api-ref-header-badge-foreground);
+  --color-api-ref-header-badge-foreground: var(
+    --api-ref-header-badge-foreground
+  );
   --color-api-ref-link: var(--api-ref-link);
   --color-api-ref-field-type: var(--api-ref-field-type);
   --color-api-ref-method: var(--api-ref-method);
@@ -840,7 +853,9 @@
   --color-code-block-foreground: var(--code-block-foreground);
   --color-download-json-button: var(--download-json-button);
   --color-download-json-button-border: var(--download-json-button-border);
-  --color-download-json-button-foreground: var(--download-json-button-foreground);
+  --color-download-json-button-foreground: var(
+    --download-json-button-foreground
+  );
 
   /* ### Status (banners, loading) ### */
   --color-warning-banner: var(--warning-banner);
@@ -874,6 +889,7 @@
   --color-form-foreground: var(--form-foreground);
   --color-form-border: var(--form-border);
   --color-form-input-border: var(--form-input-border);
+  --color-form-input-prefix: var(--form-input-prefix);
   --color-form-label: var(--form-label);
   --color-form-button: var(--form-button);
   --color-form-button-foreground: var(--form-button-foreground);
@@ -921,6 +937,19 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* The one look for every input, textarea and select in the app (Form Set).
+   Size, padding and rounding stay on each field's className.
+   GenericSelect.tsx repeats these colors for the shadcn dropdown. */
+@layer components {
+  .form-input {
+    @apply border border-form-input-border bg-form-background text-form-foreground outline-none;
+    @apply focus-visible:border-input-focus-border focus-visible:ring-2 focus-visible:ring-input-focus-ring;
+    /* A box holding a prefix + input (SocialForm.tsx) */
+    @apply has-[:focus-visible]:border-input-focus-border has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-input-focus-ring;
+    @apply aria-[invalid=true]:border-red-400;
+  }
 }
 
 @layer base {

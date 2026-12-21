@@ -13,7 +13,7 @@ import {
 type Status = "idle" | "sending" | "sent" | "error";
 
 const INPUT_CLASS =
-  "w-full rounded-lg border border-form-input-border bg-form-background px-3 py-2 text-form-foreground outline-none focus-visible:border-input-focus-border focus-visible:ring-2 focus-visible:ring-input-focus-ring aria-[invalid=true]:border-red-400";
+  "w-full rounded-lg form-input px-3 py-2";
 
 /*
  *   The homepage contact form. Checks the fields with the same rules as

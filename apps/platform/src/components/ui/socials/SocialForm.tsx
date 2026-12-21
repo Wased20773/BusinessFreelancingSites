@@ -31,7 +31,7 @@ type SocialFormProps = {
 };
 
 const inputClass =
-  "mt-1 block w-full rounded-lg border-[0.1rem] border-b-[0.2rem] border-blue-400 bg-gray-100 px-3 py-2 disabled:opacity-50";
+  "mt-1 block w-full rounded-lg form-input px-3 py-2 disabled:opacity-50";
 
 /*
  *   Picks a platform, then takes only the profile name. The start of the link is
@@ -70,19 +70,19 @@ export default function SocialForm({
 
   return (
     <form
-      className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm"
+      className="overflow-hidden rounded-2xl border border-form-border bg-form-background text-form-foreground shadow-sm"
       onSubmit={onSubmit}
     >
       <div className="space-y-6 p-5 sm:p-6">
         <fieldset disabled={isProcessing} className="space-y-5">
-          <legend className="mb-3 text-lg font-semibold text-gray-900">
+          <legend className="mb-3 text-lg font-semibold">
             Social info
           </legend>
 
           <div>
             <label
               htmlFor="social-platform"
-              className="font-medium text-gray-900"
+              className="font-medium"
             >
               Platform
               <RequiredField />
@@ -112,30 +112,30 @@ export default function SocialForm({
           <div>
             <label
               htmlFor="social-profile-name"
-              className="font-medium text-gray-900"
+              className="font-medium"
             >
               {config ? `${config.label} name` : "Profile name"}
               <RequiredField />
             </label>
-            <p className="mt-1 text-sm text-gray-600">
+            <p className="mt-1 text-sm text-muted-foreground">
               {config
                 ? `Type just the name from your ${config.label} profile.`
                 : "Choose a platform first."}
             </p>
 
             {config && "hint" in config && (
-              <p className="mt-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900">
+              <p className="mt-2 rounded-lg border border-warning-banner-border bg-warning-banner px-3 py-2 text-sm text-warning-banner-foreground">
                 {config.hint}
               </p>
             )}
 
             <div
-              className={`mt-1 flex w-full items-stretch overflow-hidden rounded-lg border-[0.1rem] border-b-[0.2rem] bg-gray-100 focus-within:ring-2 focus-within:ring-blue-300 ${
-                nameError ? "border-red-400" : "border-blue-400"
+              className={`mt-1 flex w-full items-stretch overflow-hidden rounded-lg form-input ${
+                nameError ? "border-red-400" : ""
               } ${config ? "" : "opacity-50"}`}
             >
               {config && (
-                <span className="flex shrink-0 items-center border-r border-gray-300 bg-gray-200 px-2 text-sm text-gray-600 sm:px-3">
+                <span className="flex shrink-0 items-center border-r border-form-input-border bg-form-input-prefix px-2 text-sm text-muted-foreground sm:px-3">
                   {config.urlPrefix}
                 </span>
               )}
@@ -164,15 +164,15 @@ export default function SocialForm({
 
             <div id="social-profile-name-status" className="mt-2 text-sm">
               {nameError ? (
-                <p className="text-red-700">{nameError}</p>
+                <p className="text-danger-zone-title">{nameError}</p>
               ) : profileUrl ? (
-                <p className="text-gray-600">
+                <p className="text-muted-foreground">
                   Links to{" "}
                   <a
                     href={profileUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="break-all font-medium text-blue-700 underline"
+                    className="break-all font-medium text-business-link underline"
                   >
                     {profileUrl.replace("https://", "")}
                   </a>
@@ -184,7 +184,7 @@ export default function SocialForm({
         </fieldset>
 
         {showSync && (
-          <div className="border-t border-gray-100">
+          <div className="border-t border-form-border">
             <IsSyncedCheckbox
               hasSyncGroup={true}
               htmlFor="sync-social"
@@ -200,7 +200,7 @@ export default function SocialForm({
         {errorMessage && (
           <p
             role="alert"
-            className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700"
+            className="rounded-lg border border-error-box-border bg-error-box px-3 py-2 text-sm text-error-box-foreground"
           >
             {errorMessage}
           </p>
@@ -208,13 +208,13 @@ export default function SocialForm({
       </div>
 
       <div
-        className={`flex flex-wrap items-center gap-3 border-t border-gray-100 bg-gray-50 px-5 py-4 sm:px-6 ${
+        className={`flex flex-wrap items-center gap-3 border-t border-form-border bg-muted px-5 py-4 sm:px-6 ${
           onDelete ? "justify-between" : "justify-end"
         }`}
       >
         {onDelete && (
           <button
-            className="rounded-lg border border-red-300 bg-white px-4 py-2 text-sm font-medium text-red-700 transition-colors hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-40"
+            className="rounded-lg border border-danger-zone-border bg-danger-zone-button px-4 py-2 text-sm font-medium text-danger-zone-title opacity-75 transition-opacity hover:opacity-100 disabled:cursor-not-allowed disabled:opacity-40"
             type="button"
             disabled={isProcessing}
             onClick={onDelete}
@@ -224,7 +224,7 @@ export default function SocialForm({
         )}
 
         <button
-          className="rounded-lg border border-emerald-500 bg-emerald-300 px-4 py-2 text-sm font-medium text-emerald-900 transition-colors hover:bg-emerald-400 disabled:cursor-not-allowed disabled:opacity-40"
+          className="rounded-lg border border-save-button-border bg-save-button px-4 py-2 text-sm font-medium text-save-button-foreground opacity-75 transition-opacity hover:opacity-100 disabled:cursor-not-allowed disabled:opacity-40"
           type="submit"
           disabled={isProcessing || !canSubmit}
         >

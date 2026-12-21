@@ -385,7 +385,7 @@ export default function ApiKeyDetailsPage() {
             </div>
 
             {isEdit ? (
-              <form className="mt-5" onSubmit={handleSubmit}>
+              <form className="mt-5 rounded-lg border border-form-border bg-form-background p-4 text-form-foreground" onSubmit={handleSubmit}>
                 {/* Name */}
                 <div>
                   <label className="font-semibold" htmlFor="api-key-name">
@@ -403,9 +403,7 @@ export default function ApiKeyDetailsPage() {
                     className="
                       block w-full mt-1
                       rounded-lg
-                      border-[0.1rem] border-b-[0.2rem]
-                      border-settings-input-border
-                      bg-settings-input
+                      form-input
                       px-3 py-2
                       disabled:opacity-50
                     "
@@ -462,9 +460,7 @@ export default function ApiKeyDetailsPage() {
                     className="
                       block w-full mt-2
                       rounded-lg
-                      border-[0.1rem] border-b-[0.2rem]
-                      border-settings-input-border
-                      bg-settings-input
+                      form-input
                       px-3 py-2
                       font-mono text-sm
                       disabled:opacity-50
@@ -479,7 +475,7 @@ export default function ApiKeyDetailsPage() {
                     onClick={cancelEdit}
                     className="
                       rounded-lg
-                      border border-panel-divider
+                      border border-form-border
                       px-4 py-2
                       transition-opacity
                       disabled:opacity-50
@@ -601,7 +597,7 @@ export default function ApiKeyDetailsPage() {
         {/* Delete Modal */}
         {clickedDelete && (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-5">
-            <div className="w-full max-w-[500px] rounded-xl border border-panel-divider bg-panel p-5">
+            <div className="w-full max-w-[500px] rounded-xl border border-form-border bg-form-background text-form-foreground p-5">
               <div className="flex justify-between items-start gap-5">
                 <div>
                   <h2 className="text-xl font-semibold">Delete API Key?</h2>
@@ -651,8 +647,7 @@ export default function ApiKeyDetailsPage() {
                   className="
                     w-full mt-3
                     rounded-lg
-                    border border-settings-input-border
-                    bg-settings-input
+                    form-input
                     px-3 py-2
                     disabled:opacity-50
                   "
@@ -664,7 +659,7 @@ export default function ApiKeyDetailsPage() {
                     disabled={loadingDelete}
                     className="
                       rounded-lg
-                      border border-panel-divider
+                      border border-form-border
                       px-4 py-2
                       disabled:opacity-50
                       opacity-75 hover:opacity-100 transition-opacity

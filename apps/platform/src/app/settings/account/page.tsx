@@ -334,7 +334,7 @@ export default function AccountPage() {
           </div>
 
           {isEditingName ? (
-            <form className="mt-4" onSubmit={handleNameSubmit}>
+            <form className="mt-4 rounded-lg border border-form-border bg-form-background p-4 text-form-foreground" onSubmit={handleNameSubmit}>
               <label
                 className="font-medium"
                 htmlFor="account-name"
@@ -349,7 +349,7 @@ export default function AccountPage() {
                 onChange={(event) => setName(event.target.value)}
                 disabled={isSavingName}
                 required
-                className="mt-1 block w-full rounded-lg border-[0.1rem] border-b-[0.2rem] border-settings-input-border bg-settings-input px-3 py-2 disabled:opacity-50"
+                className="mt-1 block w-full rounded-lg form-input px-3 py-2 disabled:opacity-50"
               />
 
               {nameError && (
@@ -366,7 +366,7 @@ export default function AccountPage() {
                   type="button"
                   disabled={isSavingName}
                   onClick={cancelNameEdit}
-                  className="rounded-lg border border-panel-divider bg-panel px-4 py-2 text-sm font-medium transition-opacity disabled:opacity-50 opacity-75 hover:opacity-100"
+                  className="rounded-lg border border-form-border px-4 py-2 text-sm font-medium transition-opacity disabled:opacity-50 opacity-75 hover:opacity-100"
                 >
                   Cancel
                 </button>
@@ -421,7 +421,7 @@ export default function AccountPage() {
           </div>
 
           {isEditingUsername ? (
-            <form className="mt-4" onSubmit={handleUsernameSubmit}>
+            <form className="mt-4 rounded-lg border border-form-border bg-form-background p-4 text-form-foreground" onSubmit={handleUsernameSubmit}>
               <label
                 className="font-medium"
                 htmlFor="account-username"
@@ -436,7 +436,7 @@ export default function AccountPage() {
                 onChange={(event) => setUsername(event.target.value)}
                 disabled={isSavingUsername}
                 required
-                className="mt-1 block w-full rounded-lg border-[0.1rem] border-b-[0.2rem] border-settings-input-border bg-settings-input px-3 py-2 disabled:opacity-50"
+                className="mt-1 block w-full rounded-lg form-input px-3 py-2 disabled:opacity-50"
               />
 
               {usernameError && (
@@ -453,7 +453,7 @@ export default function AccountPage() {
                   type="button"
                   disabled={isSavingUsername}
                   onClick={cancelUsernameEdit}
-                  className="rounded-lg border border-panel-divider bg-panel px-4 py-2 text-sm font-medium transition-opacity disabled:opacity-50 opacity-75 hover:opacity-100"
+                  className="rounded-lg border border-form-border px-4 py-2 text-sm font-medium transition-opacity disabled:opacity-50 opacity-75 hover:opacity-100"
                 >
                   Cancel
                 </button>

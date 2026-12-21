@@ -76,7 +76,7 @@ export default function CreateLocationModal({
       }}
     >
       <div
-        className="w-full max-w-[600px] bg-white border-[0.1rem] border-gray-300 rounded-lg px-5 py-5"
+        className="w-full max-w-[600px] bg-form-background border-[0.1rem] border-form-border text-form-foreground rounded-lg px-5 py-5"
         onMouseDown={(event) => event.stopPropagation()}
       >
         {/* Modal Heading */}
@@ -84,7 +84,7 @@ export default function CreateLocationModal({
           <div>
             <h2 className="text-xl font-semibold">Create Location</h2>
 
-            <p className="text-gray-500 mt-1">
+            <p className="text-muted-foreground mt-1">
               Create a location with its address.
             </p>
           </div>
@@ -113,7 +113,7 @@ export default function CreateLocationModal({
             </label>
 
             <input
-              className="block w-full border-[0.1rem] border-b-[0.2rem] rounded-lg border-blue-400 bg-gray-100 px-3 py-2 mt-1 disabled:opacity-50"
+              className="block w-full form-input rounded-lg px-3 py-2 mt-1 disabled:opacity-50"
               id="create-location-address"
               name="address"
               type="text"
@@ -183,7 +183,7 @@ export default function CreateLocationModal({
                 ZIP / Postal Code
               </label>
               <input
-                className="block w-[75x] border-[0.1rem] border-b-[0.2rem] rounded-lg border-blue-400 bg-gray-100 px-3 py-2 disabled:opacity-50"
+                className="block w-[75x] form-input rounded-lg px-3 py-2 disabled:opacity-50"
                 id="create-location-zip"
                 name="zip"
                 type="text"
@@ -207,7 +207,7 @@ export default function CreateLocationModal({
               />
               <span className="font-semibold">Parking Available</span>
             </label>
-            <p className="text-sm text-gray-500 mt-1">
+            <p className="text-sm text-muted-foreground mt-1">
               Select this if customers have access to parking at this location.
             </p>
           </div>
@@ -215,12 +215,12 @@ export default function CreateLocationModal({
           {/* Error */}
           {/* Out of slots isn't a mistake, it's growth: invite them to add one. */}
           {billingHref ? (
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border-[0.1rem] border-sky-300 bg-sky-50 px-3 py-2">
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border-[0.1rem] border-form-border bg-muted px-3 py-2">
               <div className="flex items-start gap-2">
-                <Sparkles size={18} className="mt-0.5 shrink-0 text-sky-500" />
+                <Sparkles size={18} className="mt-0.5 shrink-0 text-slot-bar" />
                 <div>
-                  <p className="font-medium text-sky-900">Ready to grow?</p>
-                  <p className="text-sm text-sky-800">
+                  <p className="font-medium">Ready to grow?</p>
+                  <p className="text-sm text-muted-foreground">
                     Every location slot is in use. Add a slot to open this new
                     location; it&apos;s a one-time purchase that stays with your
                     business.
@@ -232,14 +232,14 @@ export default function CreateLocationModal({
                 href={billingHref}
                 // The layout stays mounted on navigation, so close the modal too.
                 onClick={() => setIsCreatingLocation(false)}
-                className="shrink-0 rounded-lg bg-sky-500 px-3 py-1.5 text-sm font-medium text-white hover:bg-sky-600"
+                className="shrink-0 rounded-lg bg-slot-button px-3 py-1.5 text-sm font-medium text-slot-button-foreground opacity-75 transition-opacity hover:opacity-100"
               >
                 Add a slot
               </Link>
             </div>
           ) : (
             createErrorMessage && (
-              <p className="text-red-500 bg-red-100 border-[0.1rem] border-red-500 rounded-lg px-2 py-1">
+              <p className="text-error-box-foreground bg-error-box border-[0.1rem] border-error-box-border rounded-lg px-2 py-1">
                 {createErrorMessage}
               </p>
             )
@@ -248,7 +248,7 @@ export default function CreateLocationModal({
           {/* Actions */}
           <div className="flex justify-end gap-3 mt-3">
             <button
-              className="border-[0.1rem] border-gray-400 rounded-lg px-3 py-1 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="border-[0.1rem] border-form-border rounded-lg px-3 py-1 disabled:opacity-50 disabled:cursor-not-allowed"
               type="button"
               disabled={isSubmitting}
               onClick={() => setIsCreatingLocation(false)}
@@ -257,7 +257,7 @@ export default function CreateLocationModal({
             </button>
 
             <button
-              className="bg-emerald-300 border-[0.1rem] border-green-500 rounded-lg text-green-900 px-3 py-1 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="bg-save-button border-[0.1rem] border-save-button-border rounded-lg text-save-button-foreground px-3 py-1 disabled:opacity-50 disabled:cursor-not-allowed"
               type="submit"
               disabled={isSubmitting}
             >

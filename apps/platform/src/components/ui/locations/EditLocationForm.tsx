@@ -18,7 +18,7 @@ type EditLocationFormProps = {
 };
 
 const inputClass =
-  "mt-1 block w-full rounded-lg border-[0.1rem] border-b-[0.2rem] border-blue-400 bg-gray-100 px-3 py-2 disabled:opacity-50";
+  "mt-1 block w-full rounded-lg form-input px-3 py-2 disabled:opacity-50";
 
 export default function EditLocationForm({
   handleSubmit,
@@ -90,20 +90,20 @@ export default function EditLocationForm({
   return (
     <form
       id="edit-location-form"
-      className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm"
+      className="overflow-hidden rounded-2xl border border-form-border bg-form-background text-form-foreground shadow-sm"
       onSubmit={handleSubmit}
       onInput={handleFormInput}
     >
       <div className="space-y-6 px-5 py-4 sm:p-6">
         <fieldset disabled={isProcessing}>
-          <legend className="text-base font-semibold text-gray-900">
+          <legend className="text-base font-semibold">
             Location Info
           </legend>
 
           <div className="space-y-4">
             <div>
               <label
-                className="font-medium text-gray-900"
+                className="font-medium"
                 htmlFor="location-address"
               >
                 Address
@@ -123,7 +123,7 @@ export default function EditLocationForm({
             <div className="flex flex-wrap items-start gap-3">
               <div className="w-[150px]">
                 <label
-                  className="font-medium text-gray-900"
+                  className="font-medium"
                   htmlFor="location-country"
                 >
                   Country
@@ -144,7 +144,7 @@ export default function EditLocationForm({
 
               <div className="w-[150px]">
                 <label
-                  className="font-medium text-gray-900"
+                  className="font-medium"
                   htmlFor="location-state"
                 >
                   State
@@ -164,7 +164,7 @@ export default function EditLocationForm({
 
               <div className="w-[150px]">
                 <label
-                  className="font-medium text-gray-900"
+                  className="font-medium"
                   htmlFor="location-city"
                 >
                   City
@@ -184,13 +184,13 @@ export default function EditLocationForm({
 
             <div>
               <label
-                className="block font-medium text-gray-900"
+                className="block font-medium"
                 htmlFor="location-zip"
               >
                 ZIP / Postal Code
               </label>
               <input
-                className="block w-[100px] rounded-lg border-[0.1rem] border-b-[0.2rem] border-blue-400 bg-gray-100 px-3 py-2 disabled:opacity-50"
+                className="block w-[100px] rounded-lg form-input px-3 py-2 disabled:opacity-50"
                 id="location-zip"
                 name="zip"
                 type="text"
@@ -201,14 +201,14 @@ export default function EditLocationForm({
         </fieldset>
 
         <fieldset disabled={isProcessing}>
-          <legend className="text-base font-semibold text-gray-900">
+          <legend className="text-base font-semibold">
             Location Settings
           </legend>
 
           <div className="space-y-4">
             <div>
               <label
-                className="flex cursor-pointer items-center gap-2 font-medium text-gray-900"
+                className="flex cursor-pointer items-center gap-2 font-medium"
                 htmlFor="location-parking"
               >
                 <input
@@ -220,7 +220,7 @@ export default function EditLocationForm({
                 />
                 Parking Available
               </label>
-              <p className="mt-1 text-sm text-gray-600">
+              <p className="mt-1 text-sm text-muted-foreground">
                 Select this if customers have access to parking at this
                 location.
               </p>
@@ -228,7 +228,7 @@ export default function EditLocationForm({
 
             <div>
               <label
-                className="flex cursor-pointer items-center gap-2 font-medium text-gray-900"
+                className="flex cursor-pointer items-center gap-2 font-medium"
                 htmlFor="location-isActive"
               >
                 <input
@@ -240,7 +240,7 @@ export default function EditLocationForm({
                 />
                 Location Active
               </label>
-              <p className="mt-1 text-sm text-gray-600">
+              <p className="mt-1 text-sm text-muted-foreground">
                 Disable this to prevent the location from appearing on your
                 business website.
               </p>
@@ -248,7 +248,7 @@ export default function EditLocationForm({
 
             <div>
               <label
-                className="flex cursor-pointer items-center gap-2 font-medium text-gray-900"
+                className="flex cursor-pointer items-center gap-2 font-medium"
                 htmlFor="location-enableHours"
               >
                 <input
@@ -260,7 +260,7 @@ export default function EditLocationForm({
                 />
                 Enable Working Hours
               </label>
-              <p className="mt-1 text-sm text-gray-600">
+              <p className="mt-1 text-sm text-muted-foreground">
                 Enable this to display this location&apos;s working hours on
                 your business website.
               </p>
@@ -271,16 +271,16 @@ export default function EditLocationForm({
         {errorMessage && (
           <p
             role="alert"
-            className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700"
+            className="rounded-lg border border-error-box-border bg-error-box px-3 py-2 text-sm text-error-box-foreground"
           >
             {errorMessage}
           </p>
         )}
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-gray-100 bg-gray-50 px-5 py-4 sm:px-6">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-form-border bg-muted px-5 py-4 sm:px-6">
         <button
-          className="rounded-lg border border-red-300 bg-white px-4 py-2 text-sm font-medium text-red-700 transition-colors hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-40"
+          className="rounded-lg border border-danger-zone-border bg-danger-zone-button px-4 py-2 text-sm font-medium text-danger-zone-title opacity-75 transition-opacity hover:opacity-100 disabled:cursor-not-allowed disabled:opacity-40"
           type="button"
           disabled={isProcessing}
           onClick={handleDelete}
@@ -289,7 +289,7 @@ export default function EditLocationForm({
         </button>
 
         <button
-          className="rounded-lg border border-emerald-500 bg-emerald-300 px-4 py-2 text-sm font-medium text-emerald-900 transition-colors hover:bg-emerald-400 disabled:cursor-not-allowed disabled:opacity-40"
+          className="rounded-lg border border-save-button-border bg-save-button px-4 py-2 text-sm font-medium text-save-button-foreground opacity-75 transition-opacity hover:opacity-100 disabled:cursor-not-allowed disabled:opacity-40"
           type="submit"
           disabled={isProcessing || !canSubmit}
         >

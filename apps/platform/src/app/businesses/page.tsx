@@ -226,7 +226,9 @@ export default function BusinessesPage() {
       {/* ##### Page Heading ###### */}
       {/* ######################### */}
       <h1 className="text-2xl font-semibold">Your Businesses</h1>
-      <p className="text-muted-foreground mt-1">Select a business to get started.</p>
+      <p className="text-muted-foreground mt-1">
+        Select a business to get started.
+      </p>
       <div className="border border-panel-border bg-panel shadow-lg rounded-lg mt-5">
         <div className="w-full">
           <div className="flex justify-end p-2">

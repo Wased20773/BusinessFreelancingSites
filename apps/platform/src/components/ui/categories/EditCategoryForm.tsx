@@ -19,7 +19,7 @@ type EditCategoryFormParams = {
 };
 
 const inputClass =
-  "mt-1 block w-full rounded-lg border-[0.1rem] border-b-[0.2rem] border-blue-400 bg-gray-100 px-3 py-2 disabled:opacity-50";
+  "mt-1 block w-full rounded-lg form-input px-3 py-2 disabled:opacity-50";
 
 export default function EditCategoryForm({
   handleSubmit,
@@ -38,13 +38,13 @@ export default function EditCategoryForm({
 
   return (
     <form
-      className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm"
+      className="overflow-hidden rounded-2xl border border-form-border bg-form-background text-form-foreground shadow-sm"
       onSubmit={handleSubmit}
       onInput={handleFormInput}
     >
       <div className="p-5 sm:p-6">
         <fieldset disabled={isProcessing} className="mb-5">
-          <legend className="text-base font-semibold text-gray-900">
+          <legend className="text-base font-semibold">
             {categoryData.parentId ? "Subcategory info" : "Category info"}
           </legend>
 
@@ -52,7 +52,7 @@ export default function EditCategoryForm({
             <div>
               <label
                 htmlFor="category-name"
-                className="font-medium text-gray-900"
+                className="font-medium"
               >
                 Name
                 <RequiredField />
@@ -70,7 +70,7 @@ export default function EditCategoryForm({
             <div>
               <label
                 htmlFor="category-description"
-                className="font-medium text-gray-900"
+                className="font-medium"
               >
                 Description
               </label>
@@ -86,26 +86,26 @@ export default function EditCategoryForm({
         </fieldset>
 
         <fieldset disabled={isProcessing}>
-          <legend className="text-base font-semibold text-gray-900">
+          <legend className="text-base font-semibold">
             Display
           </legend>
 
           <label
             htmlFor="category-visible"
-            className="mt-3 flex cursor-pointer items-center gap-2 text-sm font-medium text-gray-900"
+            className="mt-3 flex cursor-pointer items-center gap-2 text-sm font-medium"
           >
             <input
               id="category-visible"
               name="isVisible"
               type="checkbox"
               defaultChecked={categoryData.isVisible}
-              className="size-4 accent-blue-600"
+              className="size-4 accent-form-button"
             />
             Visible?
           </label>
         </fieldset>
 
-        <p className="mt-4 inline-flex rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-sm font-medium text-gray-700">
+        <p className="mt-4 inline-flex rounded-lg border border-form-border bg-muted px-3 py-2 text-sm font-medium">
           Display Order: {categoryData.order}
         </p>
 
@@ -127,16 +127,16 @@ export default function EditCategoryForm({
         {errorMessage && (
           <p
             role="alert"
-            className="mt-4 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700"
+            className="mt-4 rounded-lg border border-error-box-border bg-error-box px-3 py-2 text-sm text-error-box-foreground"
           >
             {errorMessage}
           </p>
         )}
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-gray-300 bg-gray-50 px-5 py-4 sm:px-6">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-form-border bg-muted px-5 py-4 sm:px-6">
         <button
-          className="rounded-lg border border-red-300 bg-white px-4 py-2 text-sm font-medium text-red-700 transition-colors hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-40"
+          className="rounded-lg border border-danger-zone-border bg-danger-zone-button px-4 py-2 text-sm font-medium text-danger-zone-title opacity-75 transition-opacity hover:opacity-100 disabled:cursor-not-allowed disabled:opacity-40"
           type="button"
           disabled={isProcessing}
           onClick={handleDelete}
@@ -145,7 +145,7 @@ export default function EditCategoryForm({
         </button>
 
         <button
-          className="rounded-lg border border-emerald-500 bg-emerald-300 px-4 py-2 text-sm font-medium text-emerald-900 transition-colors hover:bg-emerald-400 disabled:cursor-not-allowed disabled:opacity-40"
+          className="rounded-lg border border-save-button-border bg-save-button px-4 py-2 text-sm font-medium text-save-button-foreground opacity-75 transition-opacity hover:opacity-100 disabled:cursor-not-allowed disabled:opacity-40"
           type="submit"
           disabled={isProcessing || !canSubmit}
         >

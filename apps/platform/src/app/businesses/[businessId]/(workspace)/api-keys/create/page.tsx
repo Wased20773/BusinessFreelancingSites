@@ -182,8 +182,7 @@ export default function CreateApiKeyPage() {
                 className="
                   min-w-0 flex-1
                   rounded-lg
-                  border border-settings-input-border
-                  bg-settings-input
+                  form-input
                   px-3 py-2
                   font-mono
                 "
@@ -262,7 +261,7 @@ export default function CreateApiKeyPage() {
         </p>
 
         {/* Form */}
-        <section className="border border-panel-border rounded-xl shadow-sm mt-6 p-5 bg-panel">
+        <section className="border border-form-border rounded-xl shadow-sm mt-6 p-5 bg-form-background text-form-foreground">
           <form onSubmit={handleSubmit}>
             <div>
               <label className="font-semibold" htmlFor="api-key-name">
@@ -283,16 +282,14 @@ export default function CreateApiKeyPage() {
                 className="
                   block w-full
                   rounded-lg
-                  border-[0.1rem] border-b-[0.2rem]
-                  border-settings-input-border
-                  bg-settings-input
+                  form-input
                   px-3 py-2
                   disabled:opacity-50
                 "
               />
             </div>
 
-            <div className="mt-5 rounded-lg border border-panel-border bg-muted p-4">
+            <div className="mt-5 rounded-lg border border-form-border bg-muted p-4">
               <p className="font-semibold">Keep API keys private</p>
 
               <p className="text-sm text-muted-foreground mt-1">
@@ -323,7 +320,7 @@ export default function CreateApiKeyPage() {
                 href={`/businesses/${businessId}/api-keys`}
                 className="
                   rounded-lg
-                  border border-panel-divider
+                  border border-form-border
                   px-4 py-2
                   transition-opacity
                   opacity-75 hover:opacity-100

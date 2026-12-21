@@ -43,24 +43,24 @@ export default function ItemAddOnsSection({
 
   return (
     <section aria-labelledby="item-add-ons-heading">
-      <h2 id="item-add-ons-heading" className="text-base font-semibold text-gray-900">
+      <h2 id="item-add-ons-heading" className="text-base font-semibold">
         Add-ons
       </h2>
 
-      <p className="mt-1 text-sm leading-6 text-gray-600">
+      <p className="mt-1 text-sm leading-6 text-muted-foreground">
         Extras that add to the price, such as toppings. A blank price uses the
         add-on&apos;s default.
       </p>
 
       {groupsError ? (
-        <p role="alert" className="mt-3 text-sm text-red-700">
+        <p role="alert" className="mt-3 text-sm text-danger-zone-title">
           {groupsError}
         </p>
       ) : !hasAddOns ? (
-        <p className="mt-3 text-sm text-gray-600">
+        <p className="mt-3 text-sm text-muted-foreground">
           This location has no add-ons yet.{" "}
           {canManage && (
-            <Link href={addOnsHref} className="font-medium text-blue-700 hover:underline">
+            <Link href={addOnsHref} className="font-medium text-business-link hover:underline">
               Create add-ons
             </Link>
           )}
@@ -71,12 +71,12 @@ export default function ItemAddOnsSection({
             <div>
               <label
                 htmlFor="add-ons-vary-by-option"
-                className="flex w-fit cursor-pointer items-center gap-2 text-sm font-medium text-gray-900"
+                className="flex w-fit cursor-pointer items-center gap-2 text-sm font-medium"
               >
                 <input
                   id="add-ons-vary-by-option"
                   type="checkbox"
-                  className="size-4 accent-blue-600"
+                  className="size-4 accent-form-button"
                   checked={varyByOption}
                   disabled={disabled || (!hasOptions && !varyByOption)}
                   onChange={(event) => setVaryByOption(event.target.checked)}
@@ -85,13 +85,13 @@ export default function ItemAddOnsSection({
               </label>
 
               {!hasOptions && !varyByOption && (
-                <p className="mt-1 text-xs text-gray-600">
+                <p className="mt-1 text-xs text-muted-foreground">
                   Add an option first to give each one its own add-ons.
                 </p>
               )}
 
               {!varyByOption && optionsHaveAddOns && (
-                <p className="mt-1 text-xs text-gray-600">
+                <p className="mt-1 text-xs text-muted-foreground">
                   Add-on prices for each option are still saved. Turning this
                   on will use them again.
                 </p>
@@ -100,7 +100,7 @@ export default function ItemAddOnsSection({
           )}
 
           {varyByOption ? (
-            <p className="text-sm text-gray-600">
+            <p className="text-sm text-muted-foreground">
               {canManage
                 ? "Pick each option's add-ons inside its card in Options above."
                 : "This item's add-ons depend on the option; they're listed with each option above."}

@@ -67,7 +67,7 @@ export default function CreateBusinessModal({
       }}
     >
       <div
-        className="w-full max-w-[600px] bg-panel border-[0.1rem] border-panel-divider rounded-lg px-5 py-5"
+        className="w-full max-w-[600px] bg-form-background border-[0.1rem] border-form-border text-form-foreground rounded-lg px-5 py-5"
         onMouseDown={(event) => event.stopPropagation()}
       >
         {/* Modal Heading */}
@@ -103,7 +103,7 @@ export default function CreateBusinessModal({
             </label>
 
             <input
-              className="block w-full border-[0.1rem] border-b-[0.2rem] rounded-lg border-settings-input-border bg-settings-input px-3 py-2 mt-1 disabled:opacity-50"
+              className="block w-full form-input rounded-lg px-3 py-2 mt-1 disabled:opacity-50"
               id="create-business-name"
               name="name"
               type="text"
@@ -122,7 +122,7 @@ export default function CreateBusinessModal({
             </label>
 
             <input
-              className="block w-full border-[0.1rem] border-b-[0.2rem] rounded-lg border-settings-input-border bg-settings-input px-3 py-2 mt-1 disabled:opacity-50"
+              className="block w-full form-input rounded-lg px-3 py-2 mt-1 disabled:opacity-50"
               id="create-location-address"
               name="address"
               type="text"
@@ -192,7 +192,7 @@ export default function CreateBusinessModal({
                 ZIP / Postal Code
               </label>
               <input
-                className="block w-[75px] border-[0.1rem] border-b-[0.2rem] rounded-lg border-settings-input-border bg-settings-input px-3 py-2 disabled:opacity-50"
+                className="block w-[75px] form-input rounded-lg px-3 py-2 disabled:opacity-50"
                 id="create-location-zip"
                 name="zip"
                 type="text"
@@ -231,7 +231,7 @@ export default function CreateBusinessModal({
           {/* Actions */}
           <div className="flex justify-end gap-3 mt-3">
             <button
-              className="border-[0.1rem] border-panel-divider rounded-lg px-3 py-1 opacity-75 transition-opacity hover:opacity-100 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="border-[0.1rem] border-form-border rounded-lg px-3 py-1 opacity-75 transition-opacity hover:opacity-100 disabled:opacity-50 disabled:cursor-not-allowed"
               type="button"
               disabled={isSubmitting}
               onClick={() => setIsCreatingBusiness(false)}
