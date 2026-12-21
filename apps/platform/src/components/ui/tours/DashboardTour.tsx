@@ -57,6 +57,8 @@ export default function DashboardTour({
       animate: true,
       smoothScroll: true,
       overlayOpacity: 0.65,
+      // Theme colors for the popover (globals.css, "Guided tours").
+      popoverClass: "tour-popover",
       allowClose: false,
       disableActiveInteraction: true,
 

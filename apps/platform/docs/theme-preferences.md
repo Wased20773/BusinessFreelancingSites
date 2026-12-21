@@ -11,6 +11,8 @@ code-path:
   - /platform/src/components/ui/settings/ThemePreferences.tsx
   - /platform/src/app/settings/account/page.tsx
   - /platform/src/components/ui/ResponsiveToast.tsx
+  - /platform/src/components/ui/tours/WorkspaceTour.tsx
+  - /platform/src/components/ui/tours/DashboardTour.tsx
 
 last-verified: 2026-12-21
 status: in-progress
@@ -39,13 +41,9 @@ All colors in the app come from named CSS variables in `globals.css` (for exampl
 
 Tailwind classes such as `bg-panel` read those variables through the `@theme inline` block. So the whole app changes theme when one thing changes: whether the `<html>` element has the `dark` class.
 
-```html
-<html class="...">
-  <!-- light values from :root -->
-  <html class="... dark">
-    <!-- dark values from .dark -->
-  </html>
-</html>
+```text
+<html class="...">        →  light values from :root
+<html class="... dark">   →  dark values from .dark
 ```
 
 Turning dark mode on or off is just adding or removing that one class. No component needs to know which theme is active to pick its colors, because the variables do that for it.
@@ -166,7 +164,19 @@ On the server, and during React's first pass in the browser, the code can't know
 
 So both controls wait until the page has loaded in the browser (`useHasMounted`) before showing which choice is active. Until then the nav button shows a neutral icon and no radio button is checked. This only affects the control itself, for a split second. The page colors are already correct thanks to the early script.
 
-## Not covered yet
+## Guided tours
 
-- **driver.js tour pop-ups** still use the library's own light colors.
-- **Social icons** keep their current style. Choosing between the four icon styles is planned separately.
+The workspace and dashboard tours use **driver.js**, which ships its own white pop-up. Both tours pass `popoverClass: "tour-popover"`, and the **Guided tours** rules at the end of `globals.css` recolor that pop-up with our theme names, so it follows light and dark mode like everything else:
+
+| Part of the pop-up        | Color names                      |
+| ------------------------- | -------------------------------- |
+| Pop-up and its arrow      | `panel`, `panel-border`          |
+| Title and text            | `foreground`                     |
+| Step count ("2 of 9")     | `muted-foreground`               |
+| Next / Finish             | `save-button` set                |
+| Back                      | outlined with `panel-border`     |
+| Keyboard focus            | `input-focus-ring`               |
+
+The buttons follow the app's hover rule: no hover color, they just become fully opaque. The pop-up also uses the app's font (Geist) instead of driver.js's default.
+
+driver.js's own CSS is not in a Tailwind layer, so these rules aren't either, and each one starts with `.driver-popover.tour-popover` so it wins over the library's rules.

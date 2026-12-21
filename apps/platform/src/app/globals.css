@@ -1228,3 +1228,89 @@ label:has(input) {
     left: 100%;
   }
 }
+
+/*
+ *   Guided tours (driver.js).
+ *
+ *   The tours add `tour-popover` to driver.js's popover (popoverClass), and
+ *   these rules swap its built-in white/gray look for our theme colors, so
+ *   it follows light and dark mode. No new color names: the popover is a
+ *   panel, Next/Finish use the save button, Back is an outlined button.
+ *
+ *   driver.js's own CSS is not in a layer, so these aren't either. Each rule
+ *   starts with `.driver-popover.tour-popover` to outrank it.
+ **/
+.driver-popover.tour-popover {
+  --driver-popover-font-family: var(--font-geist-sans);
+
+  color: var(--foreground);
+  background-color: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 0.75rem;
+}
+
+.driver-popover.tour-popover .driver-popover-progress-text {
+  color: var(--muted-foreground);
+}
+
+.driver-popover.tour-popover .driver-popover-close-btn {
+  color: var(--muted-foreground);
+}
+
+.driver-popover.tour-popover .driver-popover-close-btn:hover,
+.driver-popover.tour-popover .driver-popover-close-btn:focus {
+  color: var(--foreground);
+}
+
+/* Back (and any other button): outlined, like the Cancel buttons. */
+.driver-popover.tour-popover .driver-popover-footer-btn {
+  color: var(--foreground);
+  background-color: transparent;
+  border: 1px solid var(--panel-border);
+  border-radius: 0.5rem;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  opacity: 0.75;
+  transition: opacity 150ms;
+}
+
+/* Next / Finish: the save button. */
+.driver-popover.tour-popover .driver-popover-next-btn {
+  color: var(--save-button-foreground);
+  background-color: var(--save-button);
+  border-color: var(--save-button-border);
+}
+
+/* No hover colors: buttons only get more opaque (same as the rest of the app). */
+.driver-popover.tour-popover .driver-popover-footer-btn:hover,
+.driver-popover.tour-popover .driver-popover-footer-btn:focus {
+  opacity: 1;
+}
+
+.driver-popover.tour-popover .driver-popover-footer-btn:focus-visible {
+  outline: 2px solid var(--input-focus-ring);
+  outline-offset: 2px;
+}
+
+/* After the button rules, so a disabled Back stays faded. */
+.driver-popover.tour-popover .driver-popover-btn-disabled {
+  opacity: 0.4;
+}
+
+/* The little arrow pointing at the highlighted element. */
+.driver-popover.tour-popover .driver-popover-arrow-side-left {
+  border-left-color: var(--panel);
+}
+
+.driver-popover.tour-popover .driver-popover-arrow-side-right {
+  border-right-color: var(--panel);
+}
+
+.driver-popover.tour-popover .driver-popover-arrow-side-top {
+  border-top-color: var(--panel);
+}
+
+.driver-popover.tour-popover .driver-popover-arrow-side-bottom {
+  border-bottom-color: var(--panel);
+}
