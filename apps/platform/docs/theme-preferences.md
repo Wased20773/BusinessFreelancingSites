@@ -22,11 +22,11 @@ status: in-progress
 
 Every page in the platform can be shown in a light or a dark theme. Users pick how the app looks from three choices:
 
-| Choice     | What the user sees                                                    |
-| ---------- | --------------------------------------------------------------------- |
-| **System** | Whatever their device is set to. This is the default for everyone.    |
-| **Light**  | Always light, no matter what the device says.                         |
-| **Dark**   | Always dark, no matter what the device says.                          |
+| Choice     | What the user sees                                                 |
+| ---------- | ------------------------------------------------------------------ |
+| **System** | Whatever their device is set to. This is the default for everyone. |
+| **Light**  | Always light, no matter what the device says.                      |
+| **Dark**   | Always dark, no matter what the device says.                       |
 
 The choice is remembered **per device, in the browser**. It is not saved to the user's account and there is no database field for it.
 
@@ -40,8 +40,12 @@ All colors in the app come from named CSS variables in `globals.css` (for exampl
 Tailwind classes such as `bg-panel` read those variables through the `@theme inline` block. So the whole app changes theme when one thing changes: whether the `<html>` element has the `dark` class.
 
 ```html
-<html class="...">        <!-- light values from :root -->
-<html class="... dark">   <!-- dark values from .dark -->
+<html class="...">
+  <!-- light values from :root -->
+  <html class="... dark">
+    <!-- dark values from .dark -->
+  </html>
+</html>
 ```
 
 Turning dark mode on or off is just adding or removing that one class. No component needs to know which theme is active to pick its colors, because the variables do that for it.
@@ -66,7 +70,7 @@ If we waited for React to load and then added the `dark` class, a dark mode user
 
 Because this script changes `<html>` before React takes over, React would normally warn that the page doesn't match what it expected. `suppressHydrationWarning` on the `<html>` tag tells React that this difference is on purpose. It only applies to that one tag, not to the rest of the page.
 
-This follows the Next.js guide *Preventing flash before hydration* (`node_modules/next/dist/docs/01-app/02-guides/preventing-flash-before-hydration.md`).
+This follows the Next.js guide _Preventing flash before hydration_ (`node_modules/next/dist/docs/01-app/02-guides/preventing-flash-before-hydration.md`).
 
 ## The library
 
@@ -81,14 +85,14 @@ We use **next-themes**, which was already installed for the shadcn toast compone
 
 It is set up once in `components/providers/ThemeProvider.tsx` and wraps the whole app in `app/layout.tsx`:
 
-| Setting                        | Why                                                                                  |
-| ------------------------------ | ------------------------------------------------------------------------------------ |
-| `attribute="class"`            | Our CSS switches on the `dark` class.                                                |
-| `defaultTheme="system"`        | New visitors follow their device.                                                    |
-| `enableSystem`                 | Makes System an option and watches the device setting.                               |
-| `enableColorScheme`            | Sets `color-scheme` so native browser controls match.                                |
-| `disableTransitionOnChange`    | Switches instantly, instead of every hover/fade transition animating the color change. |
-| `scriptProps`                  | Stops a React development warning about script tags (see the Next.js guide above).  |
+| Setting                     | Why                                                                                    |
+| --------------------------- | -------------------------------------------------------------------------------------- |
+| `attribute="class"`         | Our CSS switches on the `dark` class.                                                  |
+| `defaultTheme="system"`     | New visitors follow their device.                                                      |
+| `enableSystem`              | Makes System an option and watches the device setting.                                 |
+| `enableColorScheme`         | Sets `color-scheme` so native browser controls match.                                  |
+| `disableTransitionOnChange` | Switches instantly, instead of every hover/fade transition animating the color change. |
+| `scriptProps`               | Stops a React development warning about script tags (see the Next.js guide above).     |
 
 ## Workflow
 
@@ -155,8 +159,6 @@ The workspace, dashboard, onboarding and login pages have no switch. They use wh
 - **A dropdown in the nav, not a button that cycles.** All three choices are visible at once, so the user doesn't have to click through options to find the one they want.
 - **Radio buttons in Settings.** Only one choice can be active, and radio buttons say that clearly. They also work with the keyboard (arrow keys move between them) and with screen readers for free.
 - **Row on wide screens, column on small screens.** Uses the free horizontal space on large screens without squeezing the text on phones.
-- **No colors added for the switch itself.** Both controls reuse existing color names (`home-nav-menu`, `panel`, `muted`, `form-button`).
-- **Toasts follow the theme.** The pop-up messages (`ResponsiveToast`) are given the current choice so they aren't stuck in light mode.
 
 ## Showing the current choice safely
 
@@ -168,4 +170,3 @@ So both controls wait until the page has loaded in the browser (`useHasMounted`)
 
 - **driver.js tour pop-ups** still use the library's own light colors.
 - **Social icons** keep their current style. Choosing between the four icon styles is planned separately.
-- **Saving to the account** (see the first design decision) is not planned for now.

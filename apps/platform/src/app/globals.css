@@ -425,6 +425,7 @@
   --demo-browser-url: var(--slate-100);
   --demo-browser-foreground: var(--slate-900);
   --demo-browser-muted-foreground: var(--slate-500);
+  --demo-highlight: var(--cyan-100);
 
   /* ### Buttons ### */
   --primary: var(--cyan-400);
@@ -756,6 +757,7 @@
   --demo-browser-url: var(--slate-800);
   --demo-browser-foreground: var(--slate-300);
   --demo-browser-muted-foreground: var(--slate-400);
+  --demo-highlight: color-mix(in oklab, var(--cyan-400) 20%, transparent);
 
   /* ### Buttons ### */
   /* --primary: ; */
@@ -1049,6 +1051,7 @@
   --color-demo-browser-url: var(--demo-browser-url);
   --color-demo-browser-foreground: var(--demo-browser-foreground);
   --color-demo-browser-muted-foreground: var(--demo-browser-muted-foreground);
+  --color-demo-highlight: var(--demo-highlight);
 
   /* ### Buttons ### */
   --color-primary: var(--primary);

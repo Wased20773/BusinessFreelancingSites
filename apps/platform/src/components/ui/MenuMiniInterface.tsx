@@ -4,13 +4,16 @@ import Image from "next/image";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { flushSync } from "react-dom";
 import { motion, useReducedMotion } from "motion/react";
+import {
+  ChevronDown,
+  ChevronRight,
+  ChevronUp,
+  CirclePlus,
+  Menu,
+  Pencil,
+} from "lucide-react";
 import Logo from "../../../public/logo.svg";
 import ArrowIcon from "@/components/icons/arrow";
-import ChevronIcon from "@/components/icons/chevron";
-import BurgerButton from "@/components/icons/burger-button.svg";
-import ChevronIconSvg from "@/components/icons/chevron.svg";
-import CreateButtonIcon from "@/components/icons/create-button.svg";
-import EditIcon from "@/components/icons/edit.svg";
 import ExitButtonWhite from "@/components/icons/exit-white.svg";
 import Divider from "@/components/layout/Divider";
 import LoadingBar from "@/components/ui/LoadingBar";
@@ -60,7 +63,8 @@ const AUTO_DEMO = {
   itemIndex: 1, // which item moves up (the second one, Cappuccino)
 };
 const MOVE = { duration: 350, easing: "cubic-bezier(0.4, 0, 0.2, 1)" };
-const HIGHLIGHT = "rgb(207 250 254)"; // Tailwind cyan-100
+// --demo-highlight in the Demo Browser set (globals.css), so it follows the theme.
+const HIGHLIGHT_VAR = "--demo-highlight";
 
 export function MenuMiniInterface() {
   const prefersReducedMotion = useReducedMotion();
@@ -219,7 +223,7 @@ function MockMobileNavBar() {
         className={`w-[50px] h-[50px] flex justify-center items-center ${PRESS}`}
         onClick={() => setIsOpen(true)}
       >
-        <Image src={BurgerButton} alt="" width={50} height={50} />
+        <Menu size={40} aria-hidden="true" />
       </button>
 
       <div className="flex flex-row items-center gap-3">
@@ -244,7 +248,7 @@ function MockMobileNavBar() {
         <div className="flex justify-between items-center p-3 gap-3">
           <div className="flex flex-row items-center gap-3">
             <Image src={Logo} alt="" width={50} height={50} />
-            <span className="font-script text-lg text-gray-100">
+            <span className="font-script text-lg text-mobile-nav-title">
               {demoBusinessName}
             </span>
           </div>
@@ -261,10 +265,10 @@ function MockMobileNavBar() {
         </div>
 
         {/* Navigation */}
-        <div className="min-h-0 overflow-y-auto border-b border-gray-500">
+        <div className="min-h-0 overflow-y-auto border-b border-mobile-nav-border">
           <ul>
             {NAV_LINKS.map((name) => (
-              <li key={name} className="border-t border-gray-300">
+              <li key={name} className="border-t border-mobile-nav-divider">
                 <button
                   type="button"
                   className={[
@@ -290,7 +294,7 @@ function MockMobileNavBar() {
             onClick={() => setIsOpen(false)}
           >
             <ArrowIcon direction="left" size={20} theme="dark" />
-            <span className="text-gray-300">Go Back to Workspace</span>
+            <span className="text-mobile-nav-link">Go Back to Workspace</span>
           </button>
         </div>
       </div>
@@ -318,7 +322,7 @@ function MockMenuPage({ layout }: { layout: Layout }) {
       </div>
 
       <div className="mt-6 space-y-5 p-5 pt-0">
-        <div className="overflow-hidden rounded-2xl border bg-card p-3 shadow-sm">
+        <div className="overflow-hidden rounded-2xl border border-panel-border bg-panel p-3 shadow-sm">
           {ACTIONS.map((label, index) => (
             <div key={label}>
               {index > 0 && <Divider />}
@@ -327,10 +331,10 @@ function MockMenuPage({ layout }: { layout: Layout }) {
                 className={`w-full flex justify-between items-center ${PRESS}`}
               >
                 <div className="flex flex-row items-center gap-3">
-                  <Image src={CreateButtonIcon} alt="" width={30} height={30} />
+                  <CirclePlus size={30} strokeWidth={1.75} aria-hidden="true" />
                   <p>{label}</p>
                 </div>
-                <Image src={ChevronIconSvg} alt="" width={20} height={20} />
+                <ChevronRight size={20} aria-hidden="true" />
               </button>
             </div>
           ))}
@@ -361,7 +365,7 @@ function MockSectionHeader({
 }) {
   return (
     <div
-      className={`flex items-center justify-between gap-3 border-b py-4 ${sectionPadding(layout)}`}
+      className={`flex items-center justify-between gap-3 border-b border-panel-divider py-4 ${sectionPadding(layout)}`}
     >
       <span className="text-lg font-semibold">{title}</span>
       {children}
@@ -372,14 +376,14 @@ function MockSectionHeader({
 // Copy of CategoryInfo (with edit access).
 function MockCategoryInfo({ layout }: { layout: Layout }) {
   return (
-    <div className="overflow-hidden rounded-2xl border bg-card shadow-sm">
+    <div className="overflow-hidden rounded-2xl border border-panel-border bg-panel shadow-sm">
       <MockSectionHeader layout={layout} title="Category Information">
         <button
           type="button"
           aria-label="Edit category information (demo)"
-          className={`flex size-12 shrink-0 items-center justify-center rounded-lg border transition-colors hover:border-blue-300 hover:bg-blue-50 ${PRESS}`}
+          className={`shrink-0 rounded-lg border border-panel-border p-2 transition-colors hover:bg-muted ${PRESS}`}
         >
-          <Image src={EditIcon} alt="" width={30} height={30} />
+          <Pencil size={20} aria-hidden="true" />
         </button>
       </MockSectionHeader>
 
@@ -439,21 +443,21 @@ function MockReorderControls({
         type="button"
         aria-label={`Move ${name} up`}
         data-move="up"
-        className="bg-gray-400 px-3 py-1 rounded-t-xl cursor-pointer disabled:cursor-not-allowed disabled:opacity-40"
+        className="bg-reorder-up text-reorder-foreground px-3 py-1 rounded-t-xl cursor-pointer disabled:cursor-not-allowed disabled:opacity-40"
         disabled={isFirst}
         onClick={() => onMove("up")}
       >
-        <ChevronIcon direction="up" size={20} />
+        <ChevronUp size={20} aria-hidden="true" />
       </button>
       <button
         type="button"
         aria-label={`Move ${name} down`}
         data-move="down"
-        className="bg-gray-300 px-3 py-1 rounded-b-xl cursor-pointer disabled:cursor-not-allowed disabled:opacity-40"
+        className="bg-reorder-down text-reorder-foreground px-3 py-1 rounded-b-xl cursor-pointer disabled:cursor-not-allowed disabled:opacity-40"
         disabled={isLast}
         onClick={() => onMove("down")}
       >
-        <ChevronIcon direction="down" size={20} />
+        <ChevronDown size={20} aria-hidden="true" />
       </button>
     </form>
   );
@@ -551,12 +555,17 @@ function MockItemsList({ layout }: { layout: Layout }) {
 
   // Briefly tints a row so the eye follows the item that moved.
   function highlightRow(name: string) {
-    rowRefs.current
-      .get(name)
-      ?.animate(
-        [{ backgroundColor: HIGHLIGHT }, { backgroundColor: "transparent" }],
-        { duration: 1200, easing: "ease-out" },
-      );
+    const row = rowRefs.current.get(name);
+    if (!row) return;
+
+    const highlight = getComputedStyle(row)
+      .getPropertyValue(HIGHLIGHT_VAR)
+      .trim();
+
+    row.animate(
+      [{ backgroundColor: highlight }, { backgroundColor: "transparent" }],
+      { duration: 1200, easing: "ease-out" },
+    );
   }
 
   // The latest moveItem, for the one-time demo below (which runs once and
@@ -663,7 +672,7 @@ function MockItemsList({ layout }: { layout: Layout }) {
   return (
     <div
       ref={sectionRef}
-      className="overflow-hidden rounded-2xl border bg-card shadow-sm"
+      className="overflow-hidden rounded-2xl border border-panel-border bg-panel shadow-sm"
     >
       <MockSectionHeader layout={layout} title="Items" />
 
@@ -672,7 +681,7 @@ function MockItemsList({ layout }: { layout: Layout }) {
           This category has no items
         </p>
       ) : layout === "mobile" ? (
-        <ul className="divide-y divide-border">
+        <ul className="divide-y divide-panel-border">
           {items.map((item, idx) => (
             <li key={item.name} ref={rowRef(item.name)}>
               <div className="flex min-w-0 items-center gap-3 px-3 py-2">
@@ -692,7 +701,7 @@ function MockItemsList({ layout }: { layout: Layout }) {
                     <p className="truncate text-sm font-medium">
                       {item.name}
                     </p>
-                    <p className="truncate text-sm text-muted-foreground">
+                    <p className="truncate text-sm">
                       {item.price}
                     </p>
                     <p className="truncate text-xs text-muted-foreground">
@@ -701,7 +710,7 @@ function MockItemsList({ layout }: { layout: Layout }) {
                   </div>
 
                   <span className="shrink-0 text-muted-foreground">
-                    <Image src={EditIcon} alt="" width={30} height={30} />
+                    <Pencil size={20} aria-hidden="true" />
                   </span>
                 </button>
               </div>
@@ -711,7 +720,7 @@ function MockItemsList({ layout }: { layout: Layout }) {
       ) : (
         <table className="w-full border-collapse text-left text-sm">
           <thead>
-            <tr className="border-b bg-muted text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+            <tr className="border-b border-panel-divider bg-muted text-xs font-semibold uppercase tracking-wide text-muted-foreground">
               <th className="px-3 py-2 font-semibold">Item</th>
               <th className="px-3 py-2 font-semibold">Price</th>
               <th className="px-3 py-2 font-semibold">Order</th>
@@ -720,13 +729,13 @@ function MockItemsList({ layout }: { layout: Layout }) {
             </tr>
           </thead>
 
-          <tbody className="divide-y divide-border">
+          <tbody className="divide-y divide-panel-border">
             {items.map((item, idx) => (
               <tr key={item.name} ref={rowRef(item.name)}>
                 <th className="px-3 py-2 font-medium">
                   {item.name}
                 </th>
-                <td className="px-3 py-2 text-muted-foreground">{item.price}</td>
+                <td className="px-3 py-2">{item.price}</td>
                 <td className="px-3 py-2 text-muted-foreground">{item.order}</td>
                 <td className="px-3 py-2">
                   <MockReorderControls
@@ -740,9 +749,9 @@ function MockItemsList({ layout }: { layout: Layout }) {
                   <button
                     type="button"
                     aria-label={`Edit ${item.name} (demo)`}
-                    className={`flex size-10 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-blue-50 ${PRESS}`}
+                    className={`flex size-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted ${PRESS}`}
                   >
-                    <Image src={EditIcon} alt="" width={30} height={30} />
+                    <Pencil size={20} aria-hidden="true" />
                   </button>
                 </td>
               </tr>
@@ -758,12 +767,14 @@ function MockItemsList({ layout }: { layout: Layout }) {
 // demoCategory.subcategories is left empty on purpose.
 function MockSubcategories({ layout }: { layout: Layout }) {
   return (
-    <div className="overflow-hidden rounded-2xl border bg-card shadow-sm">
+    <div className="overflow-hidden rounded-2xl border border-panel-border bg-panel shadow-sm">
       <MockSectionHeader layout={layout} title="Subcategories" />
 
-      <div className={`p-5 ${sectionPadding(layout)}`}>
-        <p className="font-semibold">You have no subcategories</p>
-        <p className="mt-1 text-sm text-muted-foreground">
+      <div className={`p-5 text-sm text-muted-foreground ${sectionPadding(layout)}`}>
+        <p className="text-base font-semibold text-foreground">
+          You have no subcategories
+        </p>
+        <p className="mt-1">
           Create a subcategory to start organizing the items shown on your
           website.
         </p>
