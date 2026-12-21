@@ -282,6 +282,7 @@ export default function EditSocialPage() {
   if (isFetching) {
     return (
       <FormPageSkeleton
+        surface="form"
         label="Loading social"
         fields={["input", "input", "checkbox"]}
       />

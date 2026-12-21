@@ -1,7 +1,7 @@
 "use client";
 
+import { Menu } from "lucide-react";
 import Image from "next/image";
-import BurgerButton from "@/components/icons/burger-button.svg";
 import ExitButtonWhite from "@/components/icons/exit-white.svg";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -39,13 +39,7 @@ export default function MobileNavBar({
         aria-expanded={isOpen}
         onClick={() => setIsOpen(true)}
       >
-        <Image
-          src={BurgerButton}
-          alt="Open menu button"
-          width={50}
-          height={50}
-          loading="eager"
-        />
+        <Menu size={40} aria-hidden="true" />
       </button>
 
       {variant === "workspace" && businesses && businessId && locations && (

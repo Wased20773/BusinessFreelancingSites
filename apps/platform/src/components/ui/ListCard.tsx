@@ -1,153 +1,229 @@
-import EditIcon from "@/components/icons/edit.svg";
-import Image, { type StaticImageData } from "next/image";
-import Link from "next/link";
-import type { Dispatch, SetStateAction } from "react";
-import { motion } from "motion/react";
 import { listRowMotion } from "@/components/motion/listMotion";
+import { Pencil } from "lucide-react";
+import { motion } from "motion/react";
+import Link from "next/link";
+import type { ReactNode } from "react";
+import Skeleton from "./Skeleton";
 
-type ListCardProps = {
-  variant: string;
+export type ListCardRow = {
   id: string;
-  path?: string;
-  icon?: StaticImageData | string;
-  title: string | null | undefined;
-  subtitle: string | null | undefined;
-  isLast?: boolean;
-  status?: {
-    isActive: boolean;
-  };
-  setIsLoading: Dispatch<SetStateAction<boolean>>;
-  // Position in the list, so rows animate in one after another.
-  index?: number;
+  title: string | null;
+  subtitle: string | null;
+  icon: ReactNode;
+  // The edit page. Left out for members who can only view.
+  href?: string;
 };
 
-export default function ListCard({
-  variant,
-  id,
-  path,
-  icon,
-  title,
-  subtitle,
-  isLast,
-  status,
-  setIsLoading,
-  index = 0,
-}: ListCardProps) {
-  const mobileContent = (
-    <>
-      {status && (
-        <span
-          aria-hidden="true"
-          className={`size-3 shrink-0 rounded-full ${
-            status.isActive ? "bg-emerald-500" : "bg-gray-400"
-          }`}
-        />
-      )}
+type ListCardProps = {
+  // The three column titles on desktop: title, subtitle, icon.
+  columns: [string, string, string];
+  rows: ListCardRow[];
+  canManage: boolean;
+  onOpen: () => void;
+  isLoading: boolean;
+  loadingLabel: string;
+  errorMessage: string | null;
+  emptyTitle: string;
+  emptyMessage: string;
+};
 
-      {icon && (
-        <Image
-          className="size-10 shrink-0 object-contain"
-          src={icon}
-          alt=""
-          width={40}
-          height={40}
-        />
-      )}
+const cellClass = "px-3 py-2";
+
+function TableHead({
+  columns,
+  canManage,
+}: {
+  columns: ListCardProps["columns"];
+  canManage: boolean;
+}) {
+  return (
+    <thead>
+      <tr className="border-b border-panel-divider bg-muted text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+        {columns.map((column) => (
+          <th
+            key={column}
+            scope="col"
+            className={`${cellClass} font-semibold`}
+          >
+            {column}
+          </th>
+        ))}
+        {canManage && <th scope="col" className="w-12 px-3 py-2" />}
+      </tr>
+    </thead>
+  );
+}
+
+// The rows while they load, in the same shape as the real ones.
+function ListCardSkeleton({
+  columns,
+  canManage,
+  label,
+}: {
+  columns: ListCardProps["columns"];
+  canManage: boolean;
+  label: string;
+}) {
+  const widths = ["w-28", "w-32", "w-24"];
+
+  return (
+    <div role="status" aria-label={label}>
+      {/* Mobile */}
+      <ul className="divide-y divide-panel-border md:hidden">
+        {widths.map((width) => (
+          <li key={width} className="flex items-center gap-3 px-3 py-2">
+            <Skeleton className="size-9 shrink-0 rounded-lg" />
+            <div className="min-w-0 flex-1 space-y-2 py-1">
+              <Skeleton className={`h-4 ${width}`} />
+              <Skeleton className="h-3 w-40 max-w-full" />
+            </div>
+            {canManage && <Skeleton className="size-5 shrink-0" />}
+          </li>
+        ))}
+      </ul>
+
+      {/* Desktop */}
+      <table
+        aria-hidden="true"
+        className="hidden w-full border-collapse text-left text-sm md:table"
+      >
+        <TableHead columns={columns} canManage={canManage} />
+        <tbody className="divide-y divide-panel-border">
+          {widths.map((width) => (
+            <tr key={width}>
+              <td className={cellClass}>
+                <Skeleton className={`h-4 ${width}`} />
+              </td>
+              <td className={cellClass}>
+                <Skeleton className="h-4 w-40" />
+              </td>
+              <td className={cellClass}>
+                <Skeleton className="size-9 rounded-lg" />
+              </td>
+              {canManage && (
+                <td className={cellClass}>
+                  <Skeleton className="size-9 rounded-lg" />
+                </td>
+              )}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <span className="sr-only">{label}</span>
+    </div>
+  );
+}
+
+/*
+ *   The one list for contacts and socials. Rows on mobile, a table on desktop.
+ *   The menu has its own (menu/MenuList.tsx), since its rows can be reordered.
+ **/
+export default function ListCard({
+  columns,
+  rows,
+  canManage,
+  onOpen,
+  isLoading,
+  loadingLabel,
+  errorMessage,
+  emptyTitle,
+  emptyMessage,
+}: ListCardProps) {
+  const rowContent = (row: ListCardRow) => (
+    <>
+      <span className="shrink-0">{row.icon}</span>
 
       <div className="min-w-0 flex-1">
-        <p className="truncate font-medium text-gray-900">{title}</p>
-        <p className="truncate text-sm text-gray-600">{subtitle}</p>
+        <p className="truncate font-medium">{row.title}</p>
+        <p className="truncate text-sm text-muted-foreground">{row.subtitle}</p>
       </div>
-
-      {path && (
-        <Image
-          className="shrink-0 object-contain"
-          src={EditIcon}
-          alt=""
-          width={30}
-          height={30}
-          aria-hidden="true"
-        />
-      )}
     </>
   );
 
   return (
-    <>
-      {variant === "mobile" && (
-        <motion.li
-          {...listRowMotion(index)}
-          className={isLast ? "border-b border-gray-200" : undefined}
-          key={id}
+    <div className="overflow-hidden rounded-2xl border border-panel-border bg-panel shadow-sm">
+      {isLoading ? (
+        <ListCardSkeleton
+          columns={columns}
+          canManage={canManage}
+          label={loadingLabel}
+        />
+      ) : errorMessage ? (
+        <p
+          role="alert"
+          className="px-5 py-8 text-sm text-error-box-foreground sm:px-6"
         >
-          {path ? (
-            <Link
-              href={path}
-              aria-label={`Edit ${title ?? "entry"}`}
-              className="flex min-w-0 items-center gap-3 px-3 py-2 transition-colors hover:bg-gray-50 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-blue-500"
-              onClick={() => setIsLoading(true)}
-            >
-              {mobileContent}
-            </Link>
-          ) : (
-            <div className="flex min-w-0 items-center gap-3 px-3 py-2">
-              {mobileContent}
-            </div>
-          )}
-        </motion.li>
+          {errorMessage}
+        </p>
+      ) : rows.length === 0 ? (
+        <div className="px-5 py-8 sm:px-6">
+          <p className="font-semibold">{emptyTitle}</p>
+          <p className="mt-1 text-sm text-muted-foreground">{emptyMessage}</p>
+        </div>
+      ) : (
+        <>
+          {/* Mobile */}
+          <ul className="divide-y divide-panel-border md:hidden">
+            {rows.map((row, index) => (
+              <motion.li key={row.id} {...listRowMotion(index)}>
+                {row.href ? (
+                  <Link
+                    href={row.href}
+                    aria-label={`Edit ${row.title ?? "entry"}`}
+                    className="flex min-w-0 items-center gap-3 px-3 py-2 transition-colors hover:bg-muted"
+                    onClick={onOpen}
+                  >
+                    {rowContent(row)}
+                    <Pencil
+                      size={20}
+                      aria-hidden="true"
+                      className="shrink-0 text-muted-foreground"
+                    />
+                  </Link>
+                ) : (
+                  <div className="flex min-w-0 items-center gap-3 px-3 py-2">
+                    {rowContent(row)}
+                  </div>
+                )}
+              </motion.li>
+            ))}
+          </ul>
+
+          {/* Desktop */}
+          <div className="hidden overflow-x-auto md:block">
+            <table className="w-full border-collapse text-left text-sm">
+              <TableHead columns={columns} canManage={canManage} />
+
+              <tbody className="divide-y divide-panel-border">
+                {rows.map((row, index) => (
+                  <motion.tr key={row.id} {...listRowMotion(index)}>
+                    <th scope="row" className={`${cellClass} font-medium`}>
+                      {row.title}
+                    </th>
+                    <td className={cellClass}>{row.subtitle}</td>
+                    <td className={cellClass}>{row.icon}</td>
+
+                    {canManage && (
+                      <td className={cellClass}>
+                        {row.href && (
+                          <Link
+                            href={row.href}
+                            aria-label={`Edit ${row.title ?? "entry"}`}
+                            className="flex size-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted"
+                            onClick={onOpen}
+                          >
+                            <Pencil size={20} aria-hidden="true" />
+                          </Link>
+                        )}
+                      </td>
+                    )}
+                  </motion.tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </>
       )}
-
-      {variant === "desktop" && (
-        <motion.tr {...listRowMotion(index)} className="text-gray-700">
-          {status ? (
-            <>
-              <th scope="row" className="px-3 py-2 font-normal">
-                <span
-                  aria-hidden="true"
-                  className={`mx-auto block size-3 rounded-full ${
-                    status.isActive ? "bg-emerald-500" : "bg-gray-400"
-                  }`}
-                />
-              </th>
-              <td className="px-3 py-2 font-medium text-gray-900">{title}</td>
-            </>
-          ) : (
-            <th
-              scope="row"
-              className="px-3 py-2 text-left font-medium text-gray-900"
-            >
-              {title}
-            </th>
-          )}
-
-          <td className="px-3 py-2">{subtitle}</td>
-
-          {icon && (
-            <td className="px-3 py-2">
-              <Image src={icon} alt="" width={30} height={30} />
-            </td>
-          )}
-
-          {path && (
-            <td className="px-3 py-2">
-              <Link
-                href={path}
-                aria-label={`Edit ${title ?? "entry"}`}
-                className="mx-auto flex size-9 items-center justify-center rounded-lg text-gray-600 transition-colors hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-blue-500"
-                onClick={() => setIsLoading(true)}
-              >
-                <Image
-                  src={EditIcon}
-                  alt=""
-                  width={30}
-                  height={30}
-                  aria-hidden="true"
-                />
-              </Link>
-            </td>
-          )}
-        </motion.tr>
-      )}
-    </>
+    </div>
   );
 }

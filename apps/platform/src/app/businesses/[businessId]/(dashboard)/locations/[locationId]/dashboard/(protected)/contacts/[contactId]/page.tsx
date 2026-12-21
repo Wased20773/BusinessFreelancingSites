@@ -308,6 +308,7 @@ export default function EditContactPage() {
   if (isFetching) {
     return (
       <FormPageSkeleton
+        surface="form"
         label="Loading contact"
         fields={["input", "input", "checkbox", "checkbox"]}
       />

@@ -117,7 +117,7 @@ export default function SocialsPage() {
         {canManageSocials && (
           <nav
             aria-label="Social actions"
-            className="overflow-hidden rounded-2xl border border-gray-200 bg-white p-3 shadow-sm"
+            className="overflow-hidden rounded-2xl border border-panel-border bg-panel p-3 shadow-sm"
           >
             <ActionItem
               href="socials/create"

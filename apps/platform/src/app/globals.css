@@ -278,6 +278,10 @@
   --sync-locked-button-to: var(--amber-500);
   --sync-locked-button-foreground: var(--white);
 
+  /* ### Social Icon Set (Socials page) ### */
+  /* The tile behind each platform logo; light in dark mode so black logos show */
+  --social-icon: var(--gray-200);
+
   /* ### Billing Set (Workspace billing page) ### */
   /* Current plan status lines */
   --plan-status-renews: var(--emerald-500);
@@ -591,6 +595,9 @@
   --sync-locked-button-to: var(--amber-500);
   --sync-locked-button-foreground: var(--amber-950);
 
+  /* ### Social Icon Set (Socials page) ### */
+  --social-icon: var(--slate-500);
+
   /* ### Billing Set (Workspace billing page) ### */
   --plan-status-renews: var(--emerald-400);
   --plan-status-cancelled: var(--orange-400);
@@ -881,6 +888,9 @@
   --color-sync-locked-button-from: var(--sync-locked-button-from);
   --color-sync-locked-button-to: var(--sync-locked-button-to);
   --color-sync-locked-button-foreground: var(--sync-locked-button-foreground);
+
+  /* Social Icon Set */
+  --color-social-icon: var(--social-icon);
 
   /* Billing Set */
   --color-plan-status-renews: var(--plan-status-renews);

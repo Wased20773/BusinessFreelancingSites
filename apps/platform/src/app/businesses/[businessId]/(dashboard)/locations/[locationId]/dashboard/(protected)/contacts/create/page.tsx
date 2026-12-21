@@ -145,6 +145,7 @@ export default function CreateContactPage() {
   if (status === "loading") {
     return (
       <FormPageSkeleton
+        surface="form"
         label="Loading new contact form"
         fields={["input", "input", "checkbox", "checkbox"]}
         showDelete={false}

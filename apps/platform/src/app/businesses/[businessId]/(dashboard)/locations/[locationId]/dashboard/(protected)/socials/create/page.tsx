@@ -107,6 +107,7 @@ export default function CreateSocialPage() {
   if (status === "loading") {
     return (
       <FormPageSkeleton
+        surface="form"
         label="Loading new social form"
         fields={["input", "input", "checkbox"]}
         showDelete={false}
