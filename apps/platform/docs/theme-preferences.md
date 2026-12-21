@@ -13,6 +13,7 @@ code-path:
   - /platform/src/components/ui/ResponsiveToast.tsx
   - /platform/src/components/ui/tours/WorkspaceTour.tsx
   - /platform/src/components/ui/tours/DashboardTour.tsx
+  - /platform/src/components/ui/tours/showTourCloseButton.ts
 
 last-verified: 2026-12-21
 status: in-progress
@@ -176,6 +177,9 @@ The workspace and dashboard tours use **driver.js**, which ships its own white p
 | Next / Finish             | `save-button` set                |
 | Back                      | outlined with `panel-border`     |
 | Keyboard focus            | `input-focus-ring`               |
+| X (skip tour)             | `muted-foreground`               |
+
+Every step has an **X** in the top right, like the app's other modals (`components/ui/tours/showTourCloseButton.ts`). It skips the rest of the tour, and the tour is still saved as seen, so it won't start again. It is driver.js's own close button: the tours keep `allowClose: false`, so Escape or clicking the dark background can't end the tour by accident.
 
 The buttons follow the app's hover rule: no hover color, they just become fully opaque. The pop-up also uses the app's font (Geist) instead of driver.js's default.
 

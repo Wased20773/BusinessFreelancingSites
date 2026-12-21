@@ -143,8 +143,11 @@ export default function AccountPage() {
        * Refresh the Auth.js session so any
        * navigation using session.user.name
        * updates immediately.
+       *
+       * Pass an object: update() with nothing only re-reads the old cookie
+       * and keeps the old name. With one, auth.ts re-reads it.
        */
-      await update();
+      await update({});
 
       setIsEditingName(false);
     } catch (error) {

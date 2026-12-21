@@ -125,6 +125,9 @@ export default function OnBoardingOptions() {
 
       await onboardingToast.unwrap();
 
+      // Refresh the JWT so onboardingCompleted is true (see the business path).
+      await update({});
+
       router.push("/businesses");
       router.refresh();
     } catch (error) {
@@ -207,8 +210,11 @@ export default function OnBoardingOptions() {
       /*
        * Refresh the JWT/session now that the user has been
        * linked to the newly created business.
+       *
+       * Pass an object: update() with nothing only re-reads the old cookie,
+       * so onboardingCompleted would stay false until the next sign-in.
        */
-      await update();
+      await update({});
 
       /*
        * Onboarding is complete. All users now enter the app

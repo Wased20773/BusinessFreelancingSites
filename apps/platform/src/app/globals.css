@@ -1253,8 +1253,25 @@ label:has(input) {
   color: var(--muted-foreground);
 }
 
+/* The X that skips the tour (showTourCloseButton), top right like other modals. */
 .driver-popover.tour-popover .driver-popover-close-btn {
+  top: 0.5rem;
+  right: 0.5rem;
+  width: 2rem;
+  height: 2rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.5rem;
   color: var(--muted-foreground);
+}
+
+.driver-popover.tour-popover .driver-popover-close-btn:focus-visible {
+  outline: 2px solid var(--input-focus-ring);
+}
+
+/* Keeps a long title from running under the X. */
+.driver-popover.tour-popover .driver-popover-title {
+  padding-right: 2rem;
 }
 
 .driver-popover.tour-popover .driver-popover-close-btn:hover,

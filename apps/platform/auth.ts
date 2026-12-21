@@ -104,6 +104,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
           },
 
           select: {
+            name: true,
             onboardingCompleted: true,
             workspaceTourVersion: true,
             dashboardTourVersion: true,
@@ -111,6 +112,11 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         });
 
         if (userData) {
+          /*
+           * Auth.js only sets token.name at sign-in. Re-reading it here lets
+           * update({}) pick up a name changed on the Account page.
+           */
+          businessToken.name = userData.name;
           businessToken.onboardingCompleted = userData.onboardingCompleted;
           businessToken.workspaceTourVersion = userData.workspaceTourVersion;
           businessToken.dashboardTourVersion = userData.dashboardTourVersion;

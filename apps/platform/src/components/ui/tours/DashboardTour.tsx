@@ -1,9 +1,10 @@
 "use client";
 
-import { Dispatch, SetStateAction, useEffect } from "react";
+import { Dispatch, SetStateAction, useEffect, useRef } from "react";
 import { useSession } from "next-auth/react";
 import { driver } from "driver.js";
 import "driver.js/dist/driver.css";
+import { showTourCloseButton } from "./showTourCloseButton";
 
 type DashboardTourProps = {
   shouldStartTour: boolean;
@@ -30,6 +31,18 @@ export default function DashboardTour({
 }: DashboardTourProps) {
   const { update } = useSession();
 
+  /*
+   * The latest update(). The tour below is set up once, on the first render,
+   * while the session is still loading, and update() from that render does
+   * nothing (it returns early while loading). So the tour calls this ref,
+   * which always holds the update() from the newest render.
+   */
+  const updateRef = useRef(update);
+
+  useEffect(() => {
+    updateRef.current = update;
+  }, [update]);
+
   useEffect(() => {
     if (!shouldStartTour) {
       return;
@@ -45,8 +58,16 @@ export default function DashboardTour({
           throw new Error("Failed to update the dashboard tour version.");
         }
 
-        // Refresh the JWT with the new dashboard tour version.
-        await update();
+        /*
+         * Refresh the JWT so it holds the new version.
+         *
+         * Pass an object (even empty): update() with nothing in it only
+         * re-reads the old cookie (a GET), so the jwt callback never sees
+         * trigger "update", never re-reads the database, and the tour shows
+         * again on every refresh. With an object it POSTs, and auth.ts
+         * re-reads the tour versions from the database.
+         */
+        await updateRef.current({});
       } catch (error) {
         console.error("Failed to update dashboard tour:", error);
       }
@@ -59,6 +80,8 @@ export default function DashboardTour({
       overlayOpacity: 0.65,
       // Theme colors for the popover (globals.css, "Guided tours").
       popoverClass: "tour-popover",
+      // An X in the top right that skips the rest of the tour.
+      onPopoverRender: showTourCloseButton,
       allowClose: false,
       disableActiveInteraction: true,
 
