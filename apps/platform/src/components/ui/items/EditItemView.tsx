@@ -2,6 +2,7 @@
 
 import PageHeading from "@/components/ui/PageHeader";
 import PageState from "@/components/ui/PageState";
+import DetailPageSkeleton from "@/components/ui/DetailPageSkeleton";
 import FormPageSkeleton from "@/components/ui/FormPageSkeleton";
 import { motion } from "motion/react";
 import { fadeInMotion } from "@/components/motion/listMotion";
@@ -317,20 +318,24 @@ export default function EditItemView({
   if (pageState) return pageState;
 
   if (isFetching) {
+    // Members who can only view get the read-only page, not the form.
+    if (!canManageItem) {
+      return <DetailPageSkeleton label="Loading item" sections={[5, 1, 2]} />;
+    }
+
     return (
       <FormPageSkeleton
+        surface="form"
         label="Loading item"
         fields={[
-          "input",
+          "input-pair",
           "textarea",
-          "input",
-          "input",
-          "input",
+          "input-pair",
           "image",
           "checkbox",
-          "rows",
+          "options",
+          "add-ons",
         ]}
-        showDelete={canManageItem}
       />
     );
   }
@@ -367,7 +372,7 @@ export default function EditItemView({
         {errorMessage && (
           <p
             role="alert"
-            className="mt-2 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700"
+            className="mt-2 rounded-lg border border-error-box-border bg-error-box px-3 py-2 text-sm text-error-box-foreground"
           >
             {errorMessage}
           </p>

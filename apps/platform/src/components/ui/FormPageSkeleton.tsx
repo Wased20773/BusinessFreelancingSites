@@ -1,12 +1,16 @@
-import Skeleton, { SkeletonRows } from "./Skeleton";
+import Skeleton from "./Skeleton";
 
 export type SkeletonField =
   | "input"
   | "textarea"
   | "checkbox"
   | "image"
-  // A list inside the form, like an item's options.
-  | "rows"
+  // A wide input with a short one beside it, like an item's name and price.
+  | "input-pair"
+  // An item's options: just the heading, since the list starts closed.
+  | "options"
+  // An item's add-ons: a heading, a checkbox, and the closed groups.
+  | "add-ons"
   // One day of the week: an open checkbox and its open/close times.
   | "day";
 
@@ -51,12 +55,43 @@ function Field({ kind, index }: { kind: SkeletonField; index: number }) {
           </div>
         </div>
       );
-    case "rows":
+    case "input-pair":
       return (
-        <div className="space-y-2">
+        <div className="grid gap-5 sm:grid-cols-[1fr_100px]">
+          {[labelWidth, "w-14"].map((width) => (
+            <div key={width} className="space-y-2">
+              <Skeleton className={`h-4 ${width}`} />
+              <Skeleton className="h-10 w-full rounded-lg" />
+            </div>
+          ))}
+        </div>
+      );
+    case "options":
+      return (
+        <div className="flex items-center gap-2">
+          <Skeleton className="size-5" />
           <Skeleton className="h-5 w-24" />
-          <div className="overflow-hidden rounded-lg border border-panel-border">
-            <SkeletonRows rows={2} label="Loading options" />
+        </div>
+      );
+    case "add-ons":
+      return (
+        <div className="space-y-3">
+          <Skeleton className="h-5 w-20" />
+          <Skeleton className="h-4 w-80 max-w-full" />
+          <div className="flex items-center gap-2">
+            <Skeleton className="size-4 rounded" />
+            <Skeleton className="h-4 w-48" />
+          </div>
+          <div className="divide-y divide-item-add-on-border overflow-hidden rounded-lg border border-item-add-on-border bg-item-add-on-header">
+            {["w-24", "w-32"].map((width) => (
+              <div
+                key={width}
+                className="flex items-center justify-between gap-3 px-3 py-3"
+              >
+                <Skeleton className={`h-4 ${width}`} />
+                <Skeleton className="h-4 w-16" />
+              </div>
+            ))}
           </div>
         </div>
       );
@@ -80,12 +115,15 @@ export default function FormPageSkeleton({
   fields,
   showDelete = true,
   maxWidthClass = "max-w-[1000px]",
+  surface = "panel",
 }: {
   label: string;
   fields: SkeletonField[];
   showDelete?: boolean;
   // Match the real page's width (most are 1000px).
   maxWidthClass?: string;
+  // The card's colors: "form" when the real page is a form card.
+  surface?: "panel" | "form";
 }) {
   return (
     <section
@@ -99,7 +137,11 @@ export default function FormPageSkeleton({
         <Skeleton className="h-8 w-44" />
       </div>
 
-      <div className="mt-[0.5rem] overflow-hidden rounded-2xl border border-panel-border bg-panel shadow-sm">
+      <div className={`mt-[0.5rem] overflow-hidden rounded-2xl border shadow-sm ${
+          surface === "form"
+            ? "border-form-border bg-form-background"
+            : "border-panel-border bg-panel"
+        }`}>
         <div className="space-y-5 p-5 sm:p-6">
           <Skeleton className="h-5 w-36" />
           {fields.map((kind, index) => (
@@ -108,9 +150,9 @@ export default function FormPageSkeleton({
         </div>
 
         <div
-          className={`flex items-center gap-3 border-t border-panel-divider bg-muted px-5 py-4 sm:px-6 ${
-            showDelete ? "justify-between" : "justify-end"
-          }`}
+          className={`flex items-center gap-3 border-t bg-muted px-5 py-4 sm:px-6 ${
+            surface === "form" ? "border-form-border" : "border-panel-divider"
+          } ${showDelete ? "justify-between" : "justify-end"}`}
         >
           {showDelete && <Skeleton className="h-9 w-32 rounded-lg" />}
           <Skeleton className="h-9 w-20 rounded-lg" />

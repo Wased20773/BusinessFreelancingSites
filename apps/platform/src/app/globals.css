@@ -248,6 +248,36 @@
   --status-inactive: var(--gray-100);
   --status-inactive-foreground: var(--gray-600);
 
+  /* ### Reorder Set (the up / down buttons in the menu lists) ### */
+  --reorder-up: var(--gray-400);
+  --reorder-down: var(--gray-300);
+  --reorder-foreground: var(--gray-900);
+
+  /* ### Item Add-on Set (the Add-ons part of an item, NOT the Add-ons page) ### */
+  /* Edit mode: the box of groups, each group's name row, a picked add-on, "Select all" */
+  --item-add-on: var(--white);
+  --item-add-on-border: var(--gray-200);
+  --item-add-on-header: var(--gray-50);
+  --item-add-on-picked: var(--cyan-50);
+  --item-add-on-link: var(--cyan-700);
+  /* View mode: the box around each group's picked add-ons */
+  --item-add-on-view: var(--gray-50);
+  --item-add-on-view-border: var(--gray-200);
+
+  /* ### Sync Locked Set (IsSyncedCheckbox.tsx) ### */
+  /* The gold "Sync to all locations" box on the Free plan (fades from -> to) */
+  --sync-locked-from: var(--amber-50);
+  --sync-locked-to: var(--amber-100);
+  --sync-locked-border: var(--amber-400);
+  --sync-locked-shadow: color-mix(in oklab, var(--amber-300) 50%, transparent);
+  --sync-locked-foreground: var(--amber-900);
+  /* The "Paid plans" tag */
+  --sync-locked-badge: color-mix(in oklab, var(--amber-300) 50%, transparent);
+  /* The star circle and the "See plans" button */
+  --sync-locked-button-from: var(--amber-400);
+  --sync-locked-button-to: var(--amber-500);
+  --sync-locked-button-foreground: var(--white);
+
   /* ### Billing Set (Workspace billing page) ### */
   /* Current plan status lines */
   --plan-status-renews: var(--emerald-500);
@@ -536,6 +566,31 @@
   --status-inactive: color-mix(in oklab, var(--gray-500) 15%, transparent);
   --status-inactive-foreground: var(--gray-500);
 
+  /* ### Reorder Set (the up / down buttons in the menu lists) ### */
+  --reorder-up: var(--slate-500);
+  --reorder-down: var(--slate-600);
+  --reorder-foreground: var(--slate-100);
+
+  /* ### Item Add-on Set (the Add-ons part of an item, NOT the Add-ons page) ### */
+  --item-add-on: var(--slate-900);
+  --item-add-on-border: var(--slate-700);
+  --item-add-on-header: var(--slate-800);
+  --item-add-on-picked: color-mix(in oklab, var(--cyan-400) 15%, transparent);
+  --item-add-on-link: var(--cyan-400);
+  --item-add-on-view: var(--slate-800);
+  --item-add-on-view-border: var(--slate-600);
+
+  /* ### Sync Locked Set (IsSyncedCheckbox.tsx) ### */
+  --sync-locked-from: color-mix(in oklab, var(--amber-500) 10%, transparent);
+  --sync-locked-to: color-mix(in oklab, var(--amber-400) 20%, transparent);
+  --sync-locked-border: color-mix(in oklab, var(--amber-400) 50%, transparent);
+  --sync-locked-shadow: transparent;
+  --sync-locked-foreground: var(--amber-300);
+  --sync-locked-badge: color-mix(in oklab, var(--amber-400) 20%, transparent);
+  --sync-locked-button-from: var(--amber-400);
+  --sync-locked-button-to: var(--amber-500);
+  --sync-locked-button-foreground: var(--amber-950);
+
   /* ### Billing Set (Workspace billing page) ### */
   --plan-status-renews: var(--emerald-400);
   --plan-status-cancelled: var(--orange-400);
@@ -803,6 +858,29 @@
   --color-status-active-foreground: var(--status-active-foreground);
   --color-status-inactive: var(--status-inactive);
   --color-status-inactive-foreground: var(--status-inactive-foreground);
+
+  /* Reorder + Item Add-on Sets */
+  --color-reorder-up: var(--reorder-up);
+  --color-reorder-down: var(--reorder-down);
+  --color-reorder-foreground: var(--reorder-foreground);
+  --color-item-add-on: var(--item-add-on);
+  --color-item-add-on-border: var(--item-add-on-border);
+  --color-item-add-on-header: var(--item-add-on-header);
+  --color-item-add-on-picked: var(--item-add-on-picked);
+  --color-item-add-on-link: var(--item-add-on-link);
+  --color-item-add-on-view: var(--item-add-on-view);
+  --color-item-add-on-view-border: var(--item-add-on-view-border);
+
+  /* Sync Locked Set */
+  --color-sync-locked-from: var(--sync-locked-from);
+  --color-sync-locked-to: var(--sync-locked-to);
+  --color-sync-locked-border: var(--sync-locked-border);
+  --color-sync-locked-shadow: var(--sync-locked-shadow);
+  --color-sync-locked-foreground: var(--sync-locked-foreground);
+  --color-sync-locked-badge: var(--sync-locked-badge);
+  --color-sync-locked-button-from: var(--sync-locked-button-from);
+  --color-sync-locked-button-to: var(--sync-locked-button-to);
+  --color-sync-locked-button-foreground: var(--sync-locked-button-foreground);
 
   /* Billing Set */
   --color-plan-status-renews: var(--plan-status-renews);

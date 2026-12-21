@@ -1,4 +1,4 @@
-import ChevronIcon from "@/components/icons/chevron";
+import { ChevronDown, ChevronUp } from "lucide-react";
 import type { Dispatch, InputEvent, SetStateAction, SubmitEvent } from "react";
 import IsSyncedCheckbox from "../IsSyncedCheckbox";
 import RequiredField from "../RequiredField";
@@ -91,11 +91,11 @@ export default function CreateCategoryForm({
                 : "entries in their list"}{" "}
             using the{" "}
             <span className="inline-flex items-center align-middle">
-              <ChevronIcon direction="up" size={18} />
+              <ChevronUp size={18} aria-hidden="true" />
             </span>{" "}
             and{" "}
             <span className="inline-flex items-center align-middle">
-              <ChevronIcon direction="down" size={18} />
+              <ChevronDown size={18} aria-hidden="true" />
             </span>{" "}
             buttons.
           </p>

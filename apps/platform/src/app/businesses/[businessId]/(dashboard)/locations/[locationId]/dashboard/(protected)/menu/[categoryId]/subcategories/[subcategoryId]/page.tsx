@@ -183,7 +183,7 @@ export default function CategoryPage() {
           <>
             <nav
               aria-label="Subcategory actions"
-              className="overflow-hidden rounded-2xl border border-gray-200 bg-white p-3 shadow-sm"
+              className="overflow-hidden rounded-2xl border border-panel-border bg-panel p-3 shadow-sm"
             >
               <ActionItem
                 href={`/businesses/${businessId}/locations/${locationId}/dashboard/menu/${categoryId}/subcategories/${subcategoryId}/items/create`}

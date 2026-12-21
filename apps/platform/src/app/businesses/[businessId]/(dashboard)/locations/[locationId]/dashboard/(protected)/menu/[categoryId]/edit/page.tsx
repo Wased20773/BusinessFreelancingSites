@@ -273,7 +273,11 @@ export default function EditCategoryPage() {
 
   if (isFetching) {
     return (
-      <FormPageSkeleton label="Loading category" fields={["input", "textarea", "checkbox", "checkbox"]} />
+      <FormPageSkeleton
+        surface="form"
+        label="Loading category"
+        fields={["input", "textarea", "checkbox", "checkbox"]}
+      />
     );
   }
 

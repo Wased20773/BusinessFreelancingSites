@@ -195,6 +195,7 @@ export default function CreateCategoryPage() {
   if (isFetching) {
     return (
       <FormPageSkeleton
+        surface="form"
         label="Loading new subcategory form"
         fields={["input", "textarea", "checkbox"]}
         showDelete={false}

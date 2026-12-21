@@ -1,6 +1,6 @@
 "use client";
 
-import ChevronIcon from "@/components/icons/chevron";
+import { ChevronDown } from "lucide-react";
 import type { AddOnLinkDraft } from "@/lib/items/optionDrafts";
 import type { AddOnGroupJson } from "@/types/types";
 import { useState } from "react";
@@ -15,8 +15,7 @@ type AddOnPickerProps = {
   disabled: boolean;
 };
 
-// A fixed height (the same as a row), so the border is drawn inside it and
-// can't make the row taller.
+// A fixed height (shorter than a row), so it can't make the row taller.
 const priceInputClass =
   "block h-8 w-20 min-w-0 rounded-lg form-input px-2 py-0 text-sm disabled:opacity-50";
 
@@ -120,9 +119,14 @@ export default function AddOnPicker({
     return (
       <div className="space-y-3">
         {pickedGroups.map((group) => (
-          <div key={group.id}>
-            <p className="text-sm font-semibold">{group.name}</p>
-            <ul className="mt-1 space-y-1">
+          <div
+            key={group.id}
+            className="overflow-hidden rounded-lg border border-item-add-on-view-border bg-item-add-on-view"
+          >
+            <p className="border-b border-item-add-on-view-border px-3 py-2 text-sm font-semibold">
+              {group.name}
+            </p>
+            <ul className="space-y-1 px-3 py-2">
               {group.addOns.map((addOn) => {
                 const ownPrice = picked.get(addOn.id)?.price;
 
@@ -159,7 +163,7 @@ export default function AddOnPicker({
         </button>
       </div>
 
-      <div className="divide-y divide-form-border rounded-lg border border-form-border">
+      <div className="divide-y divide-item-add-on-border overflow-hidden rounded-lg border border-item-add-on-border bg-item-add-on">
         {visibleGroups.map((group) => {
           const isOpen = openGroups.has(group.id);
           const panelId = `${idPrefix}-group-${group.id}`;
@@ -169,7 +173,7 @@ export default function AddOnPicker({
 
           return (
             <div key={group.id}>
-              <div className="flex items-center justify-between gap-3 px-3 py-2">
+              <div className="flex items-center justify-between gap-3 bg-item-add-on-header px-3 py-2">
                 <button
                   type="button"
                   aria-expanded={isOpen}
@@ -180,7 +184,7 @@ export default function AddOnPicker({
                   <span
                     className={`shrink-0 transition-transform ${isOpen ? "" : "-rotate-90"}`}
                   >
-                    <ChevronIcon direction="down" size={16} />
+                    <ChevronDown size={16} aria-hidden="true" />
                   </span>
                   <span className="truncate font-medium">
                     {group.name}
@@ -197,14 +201,14 @@ export default function AddOnPicker({
                     selectAll(group.addOns.map((addOn) => addOn.id));
                     setOpenGroups((current) => new Set(current).add(group.id));
                   }}
-                  className="shrink-0 text-sm font-medium text-business-link hover:underline disabled:cursor-not-allowed disabled:opacity-50 disabled:no-underline"
+                  className="shrink-0 text-sm font-medium text-item-add-on-link hover:underline disabled:cursor-not-allowed disabled:opacity-50 disabled:no-underline"
                 >
                   Select all
                 </button>
               </div>
 
               {isOpen && (
-                <ul id={panelId} className="space-y-2 px-3 pb-3">
+                <ul id={panelId} className="space-y-1 p-1">
                   {group.addOns.map((addOn) => {
                     const link = picked.get(addOn.id);
                     const checkboxId = `${idPrefix}-add-on-${addOn.id}`;
@@ -214,7 +218,9 @@ export default function AddOnPicker({
                         key={addOn.id}
                         // Same height and no wrapping whether it's picked or
                         // not, so checking a box never moves the rows below.
-                        className="flex h-8 items-center justify-between gap-3"
+                        className={`flex h-10 items-center justify-between gap-3 rounded-md px-2 ${
+                          link ? "bg-item-add-on-picked" : ""
+                        }`}
                       >
                         <label
                           htmlFor={checkboxId}

@@ -305,6 +305,7 @@ export default function EditSubcategoryPage() {
   if (isFetching) {
     return (
       <FormPageSkeleton
+        surface="form"
         label="Loading subcategory"
         fields={["input", "textarea", "checkbox", "checkbox"]}
       />

@@ -33,9 +33,9 @@ export default function IsSyncedCheckbox({
   if (!syncEnabled) {
     return (
       // Grid
-      <div className="mt-4 hover:scale-[1.01] transition-transform grid grid-cols-[auto_1fr] md:grid-cols-[auto_1fr_auto] items-center border border-amber-400 rounded-lg bg-gradient-to-r from-amber-50 via-yellow-50 to-amber-100 p-3 shadow-md shadow-amber-200/60 gap-x-3 gap-y-2">
+      <div className="mt-4 hover:scale-[1.01] transition-transform grid grid-cols-[auto_1fr] md:grid-cols-[auto_1fr_auto] items-center border border-sync-locked-border rounded-lg bg-gradient-to-r from-sync-locked-from to-sync-locked-to p-3 shadow-md shadow-sync-locked-shadow gap-x-3 gap-y-2">
         {/* Star */}
-        <div className="flex h-9 w-9 items-center justify-center md:row-span-2 rounded-full bg-gradient-to-br from-amber-400 to-yellow-500 text-white shadow-sm shadow-amber-400/50">
+        <div className="flex h-9 w-9 items-center justify-center md:row-span-2 rounded-full bg-gradient-to-br from-sync-locked-button-from to-sync-locked-button-to text-sync-locked-button-foreground shadow-sm shadow-sync-locked-shadow">
           <Sparkles size={18} />
         </div>
 
@@ -46,19 +46,22 @@ export default function IsSyncedCheckbox({
             <input
               id={htmlFor}
               type="checkbox"
-              className="mt-1 shrink-0 cursor-not-allowed accent-amber-500"
+              className="mt-1 shrink-0 cursor-not-allowed accent-sync-locked-border"
               checked={false}
               disabled
               aria-describedby={`${htmlFor}-locked`}
             />
             <label
               htmlFor={htmlFor}
-              className="cursor-not-allowed font-semibold text-amber-900"
+              className="cursor-not-allowed font-semibold"
             >
-              Sync to all locations
+              {/* A span, since labels get the form label color in globals.css */}
+              <span className="text-sync-locked-foreground">
+                Sync to all locations
+              </span>
             </label>
           </div>
-          <span className="inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-full bg-amber-200/70 px-2 py-0.5 text-xs font-semibold text-amber-800">
+          <span className="inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-full bg-sync-locked-badge px-2 py-0.5 text-xs font-semibold text-sync-locked-foreground">
             <Lock size={11} />
             Paid plans
           </span>
@@ -66,7 +69,7 @@ export default function IsSyncedCheckbox({
 
         {/* Description */}
         <div className="col-span-2 md:col-span-1 md:col-start-2 md:row-start-2">
-          <p id={`${htmlFor}-locked`} className="text-sm text-amber-800/80">
+          <p id={`${htmlFor}-locked`} className="text-sm text-sync-locked-foreground opacity-80">
             Sync is available on paid plans. Update every location at once
             instead of one by one. For now, changes here only apply to this
             location.
@@ -78,7 +81,7 @@ export default function IsSyncedCheckbox({
           {billingHref && (
             <Link
               href={billingHref}
-              className="block text-center rounded-lg bg-gradient-to-r from-amber-400 to-yellow-500 px-2 py-3 md:py-1.5 text-sm font-semibold text-white shadow-sm shadow-amber-400/50 transition hover:from-amber-500 hover:to-yellow-600"
+              className="block text-center rounded-lg bg-gradient-to-r from-sync-locked-button-from to-sync-locked-button-to px-2 py-3 md:py-1.5 text-sm font-semibold text-sync-locked-button-foreground shadow-sm shadow-sync-locked-shadow opacity-75 transition-opacity hover:opacity-100"
             >
               See plans
             </Link>
@@ -97,7 +100,7 @@ export default function IsSyncedCheckbox({
         id={htmlFor}
         name={inputName}
         type="checkbox"
-        className="mt-1"
+        className="mt-1 accent-form-button"
         checked={isSynced}
         onChange={(event) => setIsSynced(event.target.checked)}
         disabled={isSaving}

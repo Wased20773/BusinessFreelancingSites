@@ -244,17 +244,16 @@ export default function CreateItemView({
   if (isFetching) {
     return (
       <FormPageSkeleton
+        surface="form"
         label="Loading new item form"
         fields={[
-          "input",
+          "input-pair",
           "textarea",
-          "input",
-          "input",
-          "image",
+          "input-pair",
           "input",
           "checkbox",
-          "rows",
-          "checkbox",
+          "options",
+          "add-ons",
         ]}
         showDelete={false}
       />

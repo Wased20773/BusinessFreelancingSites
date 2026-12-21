@@ -3,11 +3,11 @@
 import "../../page.css";
 import { cardMotion, fadeInMotion } from "@/components/motion/listMotion";
 import AddOnGroupCard from "@/components/ui/addOns/AddOnGroupCard";
+import AddOnGroupsSkeleton from "@/components/ui/addOns/AddOnGroupsSkeleton";
 import IsSyncedCheckbox from "@/components/ui/IsSyncedCheckbox";
 import PageHeading from "@/components/ui/PageHeader";
 import PageState from "@/components/ui/PageState";
 import RequiredField from "@/components/ui/RequiredField";
-import { SkeletonRows } from "@/components/ui/Skeleton";
 import {
   createAddOnGroup,
   getAddOnGroups,
@@ -33,7 +33,7 @@ export default function AddOnsPage() {
   const { data: session, status } = useSession();
 
   const [groups, setGroups] = useState<AddOnGroupJson[]>([]);
-  // isFetching: the groups are loading (shows skeleton rows).
+  // isFetching: the groups are loading (shows placeholder cards).
   // isLoading: a link was clicked and the next page is opening.
   const [isFetching, setIsFetching] = useState(true);
   const [isLoading, setIsLoading] = useState(false);
@@ -160,8 +160,8 @@ export default function AddOnsPage() {
 
       <div className="mt-6 space-y-5 p-5 pt-0">
         <header>
-          <h2 className="text-2xl font-semibold text-gray-900">Add-ons</h2>
-          <p className="mt-1 text-sm text-gray-600">
+          <h2 className="text-2xl font-semibold">Add-ons</h2>
+          <p className="mt-1 text-sm text-muted-foreground">
             Extras that add to an item&apos;s price, such as toppings or sauces.
             Make them here, sorted into groups, then pick the ones each item
             offers in the item&apos;s form.
@@ -171,7 +171,12 @@ export default function AddOnsPage() {
         {canManage && (
           <motion.div
             {...cardMotion(0)}
-            className="rounded-2xl border border-form-border bg-form-background p-4 text-form-foreground shadow-sm"
+            // The form's look while creating; otherwise a plain panel with the button.
+            className={`rounded-2xl border p-4 shadow-sm ${
+              isCreatingGroup
+                ? "border-form-border bg-form-background text-form-foreground"
+                : "border-panel-border bg-panel"
+            }`}
           >
             {isCreatingGroup ? (
               <form onSubmit={handleCreateGroup}>
@@ -237,15 +242,13 @@ export default function AddOnsPage() {
         )}
 
         {isFetching ? (
-          <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
-            <SkeletonRows label="Loading add-ons" showReorder={canManage} />
-          </div>
+          <AddOnGroupsSkeleton canManage={canManage} />
         ) : errorMessage ? (
-          <p role="alert" className="text-red-700">
+          <p role="alert" className="text-error-box-foreground">
             {errorMessage}
           </p>
         ) : groups.length === 0 ? (
-          <p className="rounded-2xl border border-dashed border-gray-300 p-6 text-center text-sm text-gray-600">
+          <p className="rounded-2xl border border-dashed border-panel-divider bg-panel p-6 text-center text-sm text-muted-foreground">
             {canManage
               ? "No add-on groups yet. Create a group, such as Sauces or Toppings, then add its add-ons."
               : "This location has no add-ons yet."}

@@ -81,7 +81,7 @@ export default function EditItemForm({
 }: EditItemFormParams) {
   if (!canManage) {
     return (
-      <section className="overflow-hidden rounded-2xl border border-form-border bg-form-background text-form-foreground shadow-sm">
+      <section className="overflow-hidden rounded-2xl border border-panel-border bg-panel shadow-sm">
         <div className="p-5 sm:p-6">
           <h2 className="text-base font-semibold">Item info</h2>
 
@@ -150,7 +150,7 @@ export default function EditItemForm({
             {itemData.isAvailable ? "Available" : "Unavailable"}
           </p>
 
-          <p className="mt-4 inline-flex rounded-lg border border-form-border bg-muted px-3 py-2 text-sm font-medium">
+          <p className="mt-4 inline-flex rounded-lg border border-panel-border bg-muted px-3 py-2 text-sm font-medium">
             Display Order: {itemData.order}
           </p>
 

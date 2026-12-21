@@ -121,7 +121,7 @@ export default function CategoriesPage() {
       <div className="mt-6 space-y-5">
         <nav
           aria-label="Menu actions"
-          className="divide-y divide-gray-200 overflow-hidden rounded-2xl border border-gray-200 bg-white px-3 shadow-sm [&>*]:py-3"
+          className="divide-y divide-panel-border overflow-hidden rounded-2xl border border-panel-border bg-panel px-3 shadow-sm [&>*]:py-3"
         >
           {canManageMenu && (
             <ActionItem

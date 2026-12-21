@@ -1,6 +1,6 @@
 "use client";
 
-import ChevronIcon from "@/components/icons/chevron";
+import { ChevronDown, ChevronUp } from "lucide-react";
 import Divider from "@/components/layout/Divider";
 import Image from "next/image";
 import type {
@@ -280,11 +280,11 @@ export default function CreateItemForm({
             A lower order appears first on your website. You can reorder items
             in the items list using the{" "}
             <span className="inline-flex items-center align-middle">
-              <ChevronIcon direction="up" size={18} />
+              <ChevronUp size={18} aria-hidden="true" />
             </span>{" "}
             and{" "}
             <span className="inline-flex items-center align-middle">
-              <ChevronIcon direction="down" size={18} />
+              <ChevronDown size={18} aria-hidden="true" />
             </span>{" "}
             buttons.
           </p>

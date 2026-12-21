@@ -1,14 +1,13 @@
 "use client";
 
 import { newOptionDraft, type OptionDraft } from "@/lib/items/optionDrafts";
-import { Plus, Trash2 } from "lucide-react";
+import { ChevronDown, Plus, Trash2 } from "lucide-react";
 import {
   useState,
   type Dispatch,
   type ReactNode,
   type SetStateAction,
 } from "react";
-import ChevronIcon from "@/components/icons/chevron";
 import ReorderControls from "../controls/ReorderControls";
 import { AnimatePresence, motion } from "motion/react";
 import { listRowMotion } from "@/components/motion/listMotion";
@@ -88,7 +87,7 @@ export default function ItemOptionsEditor({
           <span
             className={`shrink-0 transition-transform ${isOpen ? "" : "-rotate-90"}`}
           >
-            <ChevronIcon direction="down" size={25} />
+            <ChevronDown size={25} aria-hidden="true" />
           </span>
           Options
           <span className="text-sm font-normal text-muted-foreground">
@@ -132,7 +131,7 @@ export default function ItemOptionsEditor({
 
             {/* Read-only list for members who can't edit the item. */}
             {!canManage && drafts.length > 0 && (
-              <ul className="mt-4 divide-y divide-form-border">
+              <ul className="mt-4 divide-y divide-panel-border">
                 {drafts.map((draft, index) => (
                   <motion.li
                     key={draft.key}
@@ -167,7 +166,7 @@ export default function ItemOptionsEditor({
                     key={draft.key}
                     // Saved options come in one after another; one just added shows straight away.
                     {...listRowMotion(draft.id ? index : 0)}
-                    className={`p-3 mb-0${drafts.at(-1) !== draft && " border-b"}`}
+                    className={`p-3 ${drafts.at(-1) !== draft ? "border-b border-form-border" : ""}`}
                   >
                     <div className="grid grid-cols-[minmax(0,1fr)_110px] gap-3">
                       <div className="min-w-0">

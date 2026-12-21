@@ -1,6 +1,5 @@
 "use client";
 
-import ChevronIcon from "@/components/icons/chevron";
 import { listRowMotion } from "@/components/motion/listMotion";
 import AddOnForm from "@/components/ui/addOns/AddOnForm";
 import ReorderControls from "@/components/ui/controls/ReorderControls";
@@ -26,7 +25,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { EllipsisVertical, Pencil, Plus, Trash2 } from "lucide-react";
+import { ChevronDown, EllipsisVertical, Pencil, Plus, Trash2 } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { type SubmitEvent, useState } from "react";
 import { toast } from "sonner";
@@ -214,10 +213,10 @@ export default function AddOnGroupCard({
   return (
     <section
       aria-labelledby={`${panelId}-heading`}
-      className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm"
+      className="overflow-hidden rounded-2xl border border-panel-border bg-panel shadow-sm"
     >
       {/* Header */}
-      <div className="flex items-center justify-between gap-3 border-b border-gray-200 px-4 py-3 sm:px-5">
+      <div className="flex items-center justify-between gap-3 border-b border-panel-border px-4 py-3 sm:px-5">
         {isRenaming ? (
           <form onSubmit={handleRename} className="min-w-0 flex-1 rounded-lg border border-form-border bg-form-background p-4 text-form-foreground">
             <fieldset disabled={isSaving} className="space-y-2">
@@ -274,13 +273,13 @@ export default function AddOnGroupCard({
               <span
                 className={`shrink-0 transition-transform ${isOpen ? "" : "-rotate-90"}`}
               >
-                <ChevronIcon direction="down" size={18} />
+                <ChevronDown size={18} aria-hidden="true" />
               </span>
               <span className="min-w-0">
-                <span className="block truncate text-lg font-semibold text-gray-900">
+                <span className="block truncate text-lg font-semibold">
                   {group.name}
                 </span>
-                <span className="block text-sm font-normal text-gray-600">
+                <span className="block text-sm font-normal text-muted-foreground">
                   {plural(group.addOns.length, "add-on")}
                   {group.isSynced && " · Synced"}
                 </span>
@@ -306,7 +305,7 @@ export default function AddOnGroupCard({
                   type="button"
                   disabled={isSaving}
                   aria-label={`${group.name} actions`}
-                  className="rounded-lg border border-gray-300 p-2 hover:bg-gray-50 disabled:opacity-50"
+                  className="rounded-lg border border-panel-border p-2 transition-colors hover:bg-muted disabled:opacity-50"
                 >
                   <EllipsisVertical size={16} />
                 </button>
@@ -370,14 +369,14 @@ export default function AddOnGroupCard({
               )}
 
               {group.addOns.length === 0 && !isCreating && (
-                <p className="text-sm text-gray-600">
+                <p className="text-sm text-muted-foreground">
                   No add-ons in this group yet.
                   {canManage && " Use the ⋮ menu above to create one."}
                 </p>
               )}
 
               {group.addOns.length > 0 && (
-                <ul className="divide-y divide-gray-200">
+                <ul className="divide-y divide-panel-border">
                   {current.items.map((addOn, index) => (
                     <motion.li
                       key={addOn.id}
@@ -396,15 +395,15 @@ export default function AddOnGroupCard({
                       ) : (
                         <div className="flex items-center justify-between gap-3">
                           <div className="min-w-0">
-                            <p className="flex flex-wrap items-center gap-2 font-medium text-gray-900">
+                            <p className="flex flex-wrap items-center gap-2 font-medium">
                               <span className="truncate">{addOn.name}</span>
                               {!addOn.isAvailable && (
-                                <span className="rounded-full bg-gray-200 px-2 py-0.5 text-xs font-medium text-gray-700">
+                                <span className="rounded-full bg-status-inactive px-2 py-0.5 text-xs font-medium text-status-inactive-foreground">
                                   Unavailable
                                 </span>
                               )}
                             </p>
-                            <p className="text-sm text-gray-600">
+                            <p className="text-sm text-muted-foreground">
                               {[
                                 addOn.description,
                                 addOn.calories !== null
@@ -420,7 +419,7 @@ export default function AddOnGroupCard({
                           </div>
 
                           <div className="flex shrink-0 items-center gap-3">
-                            <span className="font-medium whitespace-nowrap text-gray-900">
+                            <span className="font-medium whitespace-nowrap">
                               ${Number(addOn.price).toFixed(2)}
                             </span>
                             {canManage && (
@@ -433,7 +432,7 @@ export default function AddOnGroupCard({
                                   }}
                                   disabled={isSaving}
                                   aria-label={`Edit ${addOn.name}`}
-                                  className="rounded-lg border border-gray-300 p-2 hover:bg-gray-50"
+                                  className="rounded-lg border border-panel-border p-2 transition-colors hover:bg-muted"
                                 >
                                   <Pencil size={16} />
                                 </button>
