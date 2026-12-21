@@ -1,15 +1,12 @@
 "use client";
 
 import { SubmitEvent, useState } from "react";
-import Image from "next/image";
 import axios from "axios";
 import { toast } from "sonner";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 
-import PeopleGroupIcon from "@/components/icons/people-group.svg";
-import ShopIcon from "@/components/icons/shop.svg";
-import CodeIcon from "@/components/icons/code.svg";
+import { Code, Store, Users } from "lucide-react";
 import ArrowIcon from "@/components/icons/arrow";
 
 type OnboardingType = "staff" | "business" | "developer" | null;
@@ -38,6 +35,42 @@ type OnboardingResponse = {
     onboardingCompleted: boolean;
   };
 };
+
+const ROLE_ICONS = {
+  staff: {
+    Icon: Users,
+    className: "bg-onboarding-staff text-onboarding-staff-foreground",
+  },
+  business: {
+    Icon: Store,
+    className: "bg-onboarding-business text-onboarding-business-foreground",
+  },
+  developer: {
+    Icon: Code,
+    className: "bg-onboarding-developer text-onboarding-developer-foreground",
+  },
+};
+
+// A role's icon in its colored circle. `size` is the whole circle.
+function RoleIcon({
+  role,
+  size,
+}: {
+  role: Exclude<OnboardingType, null>;
+  size: number;
+}) {
+  const { Icon, className } = ROLE_ICONS[role];
+
+  return (
+    <span
+      aria-hidden="true"
+      className={`flex items-center justify-center rounded-full ${className}`}
+      style={{ width: size, height: size }}
+    >
+      <Icon size={size * 0.55} strokeWidth={1.75} />
+    </span>
+  );
+}
 
 export default function OnBoardingOptions() {
   const [selectedType, setSelectedType] = useState<OnboardingType>(null);
@@ -201,7 +234,7 @@ export default function OnBoardingOptions() {
 
   return (
     <div className="mx-3">
-      <div className="max-w-[1000px] h-fit border-[0.1rem] border-gray-400 rounded-lg mx-auto mt-10 overflow-hidden">
+      <div className="max-w-[1000px] h-fit border-[0.1rem] border-panel-border bg-panel rounded-lg mx-auto mt-10 overflow-hidden">
         <div className="relative overflow-hidden">
           {/* ################################ */}
           {/* ##### Role Selection Step ##### */}
@@ -222,7 +255,7 @@ export default function OnBoardingOptions() {
                 What best describes you?
               </h1>
 
-              <p className="text-gray-500 text-center mt-1 mb-5">
+              <p className="text-muted-foreground text-center mt-1 mb-5">
                 Choose how you plan to use the platform. Don&apos;t worry, this
                 selection does not affect your role when joining a business. We
                 only use it to better understand how people use the platform, so
@@ -233,23 +266,16 @@ export default function OnBoardingOptions() {
                 {/* Staff */}
                 <button
                   type="button"
-                  className="flex flex-col border-[0.1rem] border-gray-300 rounded-lg px-4 py-4 text-left hover:border-gray-500 transition-colors"
+                  className="flex flex-col border-[0.1rem] border-panel-border rounded-lg px-4 py-4 text-left hover:bg-muted transition-colors"
                   onClick={() => setSelectedType("staff")}
                 >
                   <div className="flex justify-center">
-                    <Image
-                      className="bg-gray-200 rounded-full p-2"
-                      src={PeopleGroupIcon}
-                      alt=""
-                      aria-hidden="true"
-                      width={60}
-                      height={60}
-                    />
+                    <RoleIcon role="staff" size={60} />
                   </div>
 
                   <p className="font-semibold text-center mt-1">Staff</p>
 
-                  <p className="flex-1 text-gray-600 mt-2">
+                  <p className="flex-1 text-muted-foreground mt-2">
                     Join an existing business and view the information you have
                     access to.
                   </p>
@@ -258,25 +284,18 @@ export default function OnBoardingOptions() {
                 {/* Business Owner */}
                 <button
                   type="button"
-                  className="flex flex-col border-[0.1rem] border-gray-300 rounded-lg px-4 py-4 text-left hover:border-emerald-500 transition-colors"
+                  className="flex flex-col border-[0.1rem] border-panel-border rounded-lg px-4 py-4 text-left hover:bg-muted transition-colors"
                   onClick={() => setSelectedType("business")}
                 >
                   <div className="flex justify-center">
-                    <Image
-                      className="bg-emerald-200 rounded-full p-2"
-                      src={ShopIcon}
-                      alt=""
-                      aria-hidden="true"
-                      width={60}
-                      height={60}
-                    />
+                    <RoleIcon role="business" size={60} />
                   </div>
 
                   <p className="font-semibold text-center mt-1">
                     Business Owner
                   </p>
 
-                  <p className="flex-1 text-gray-600 mt-2">
+                  <p className="flex-1 text-muted-foreground mt-2">
                     Create your business and locations, manage their
                     information, and invite your team.
                   </p>
@@ -285,23 +304,16 @@ export default function OnBoardingOptions() {
                 {/* Developer */}
                 <button
                   type="button"
-                  className="flex flex-col border-[0.1rem] border-gray-300 rounded-lg px-4 py-4 text-left hover:border-blue-500 transition-colors"
+                  className="flex flex-col border-[0.1rem] border-panel-border rounded-lg px-4 py-4 text-left hover:bg-muted transition-colors"
                   onClick={() => setSelectedType("developer")}
                 >
                   <div className="flex justify-center">
-                    <Image
-                      className="bg-blue-200 rounded-full p-2"
-                      src={CodeIcon}
-                      alt=""
-                      aria-hidden="true"
-                      width={60}
-                      height={60}
-                    />
+                    <RoleIcon role="developer" size={60} />
                   </div>
 
                   <p className="font-semibold text-center mt-1">Developer</p>
 
-                  <p className="flex-1 text-gray-600 mt-2">
+                  <p className="flex-1 text-muted-foreground mt-2">
                     Join an existing business and build or maintain its website.
                   </p>
                 </button>
@@ -326,7 +338,7 @@ export default function OnBoardingOptions() {
           >
             <button
               type="button"
-              className="flex flex-row items-center justify-center gap-2 text-blue-500 mb-5 disabled:opacity-50"
+              className="flex flex-row items-center justify-center gap-2 text-business-card-link mb-5 disabled:opacity-50"
               onClick={() => {
                 setSelectedType(null);
                 setErrorMessage(null);
@@ -343,38 +355,31 @@ export default function OnBoardingOptions() {
             {selectedType === "staff" && (
               <div className="max-w-[600px] mx-auto flex flex-col items-center">
                 <div className="flex justify-center">
-                  <Image
-                    className="bg-gray-200 rounded-full p-2"
-                    src={PeopleGroupIcon}
-                    alt=""
-                    aria-hidden="true"
-                    width={70}
-                    height={70}
-                  />
+                  <RoleIcon role="staff" size={70} />
                 </div>
 
                 <h2 className="text-xl font-semibold text-center mt-2">
                   Staff Access
                 </h2>
 
-                <p className="text-gray-600 text-center mt-3">
+                <p className="text-muted-foreground text-center mt-3">
                   Staff members join businesses through an invitation from an
                   existing business.
                 </p>
 
-                <p className="text-gray-600 text-center mt-2">
+                <p className="text-muted-foreground text-center mt-2">
                   Ask the business owner or an authorized administrator to
                   invite your account.
                 </p>
 
                 {errorMessage && (
-                  <p className="w-full mt-3 text-red-500 bg-red-100 border-[0.1rem] border-red-500 rounded-lg px-2 py-1">
+                  <p className="w-full mt-3 text-error-box-foreground bg-error-box border-[0.1rem] border-error-box-border rounded-lg px-2 py-1">
                     {errorMessage}
                   </p>
                 )}
 
                 <button
-                  className="mt-3 bg-emerald-300 border-[0.1rem] border-green-500 rounded-lg text-green-900 px-3 py-1 disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="mt-3 bg-save-button border-[0.1rem] border-save-button-border rounded-lg text-save-button-foreground px-3 py-1 opacity-75 transition-opacity hover:opacity-100 disabled:opacity-50 disabled:cursor-not-allowed"
                   type="button"
                   onClick={handleContinue}
                   disabled={isSubmitting}
@@ -391,21 +396,14 @@ export default function OnBoardingOptions() {
             {selectedType === "business" && (
               <div className="max-w-[600px] mx-auto">
                 <div className="flex justify-center">
-                  <Image
-                    className="bg-emerald-200 rounded-full p-2"
-                    src={ShopIcon}
-                    alt=""
-                    aria-hidden="true"
-                    width={70}
-                    height={70}
-                  />
+                  <RoleIcon role="business" size={70} />
                 </div>
 
                 <h2 className="text-xl font-semibold text-center mt-2">
                   Create Your Business
                 </h2>
 
-                <p className="text-gray-600 text-center mt-2 mb-5">
+                <p className="text-muted-foreground text-center mt-2 mb-5">
                   Start by creating your business and its first location.
                 </p>
 
@@ -458,7 +456,7 @@ export default function OnBoardingOptions() {
                   )}
 
                   <button
-                    className="mt-3 ml-auto bg-save-button border-[0.1rem] border-save-button-border rounded-lg text-save-button-foreground px-3 py-1 disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="mt-3 ml-auto bg-save-button border-[0.1rem] border-save-button-border rounded-lg text-save-button-foreground px-3 py-1 opacity-75 transition-opacity hover:opacity-100 disabled:opacity-50 disabled:cursor-not-allowed"
                     type="submit"
                     disabled={isSubmitting}
                   >
@@ -475,37 +473,30 @@ export default function OnBoardingOptions() {
             {selectedType === "developer" && (
               <div className="max-w-[600px] mx-auto flex flex-col items-center">
                 <div className="flex justify-center">
-                  <Image
-                    className="bg-blue-200 rounded-full p-2"
-                    src={CodeIcon}
-                    alt=""
-                    aria-hidden="true"
-                    width={70}
-                    height={70}
-                  />
+                  <RoleIcon role="developer" size={70} />
                 </div>
 
                 <h2 className="text-xl font-semibold text-center mt-2">
                   Developer Access
                 </h2>
 
-                <p className="text-gray-600 text-center mt-3">
+                <p className="text-muted-foreground text-center mt-3">
                   Developers join an existing business through an invitation.
                 </p>
 
-                <p className="text-gray-600 text-center mt-2">
+                <p className="text-muted-foreground text-center mt-2">
                   Once invited, the business will appear in your account and you
                   can access the tools available to your developer role.
                 </p>
 
                 {errorMessage && (
-                  <p className="w-full mt-3 text-red-500 bg-red-100 border-[0.1rem] border-red-500 rounded-lg px-2 py-1">
+                  <p className="w-full mt-3 text-error-box-foreground bg-error-box border-[0.1rem] border-error-box-border rounded-lg px-2 py-1">
                     {errorMessage}
                   </p>
                 )}
 
                 <button
-                  className="mt-3 bg-emerald-300 border-[0.1rem] border-green-500 rounded-lg text-green-900 px-3 py-1 disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="mt-3 bg-save-button border-[0.1rem] border-save-button-border rounded-lg text-save-button-foreground px-3 py-1 opacity-75 transition-opacity hover:opacity-100 disabled:opacity-50 disabled:cursor-not-allowed"
                   type="button"
                   onClick={handleContinue}
                   disabled={isSubmitting}

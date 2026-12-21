@@ -17,15 +17,15 @@ export default function LoginButton() {
           type="submit"
           className="
             relative
-            h-10 w-full
+            h-12 w-full
             flex items-center justify-center
-            border border-gray-200 shadow-md
+            border border-google-button-border shadow-md
             rounded
             px-2
-            bg-white
+            bg-google-button
             text-sm font-medium
-            text-[#1f1f1f]
-            hover:bg-[#f8faff]
+            text-google-button-foreground
+            transition-shadow hover:shadow-lg
           "
         >
           <Image

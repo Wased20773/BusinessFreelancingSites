@@ -282,6 +282,24 @@
   /* The tile behind each platform logo; light in dark mode so black logos show */
   --social-icon: var(--gray-200);
 
+  /* ### Onboarding Set (onboarding page: each role's icon circle) ### */
+  --onboarding-staff: var(--gray-200);
+  --onboarding-staff-foreground: var(--gray-600);
+  --onboarding-business: var(--emerald-200);
+  --onboarding-business-foreground: var(--emerald-700);
+  --onboarding-developer: var(--blue-200);
+  --onboarding-developer-foreground: var(--blue-800);
+
+  /* ### Login Page Set ### */
+  --login-page: var(--slate-50);
+  --login-card-shadow: var(--gray-200);
+  /* The small "Your workspace" line */
+  --login-eyebrow: var(--sky-500);
+  /* "Sign in with Google". Text and dark values are Google's own brand colors */
+  --google-button: var(--white);
+  --google-button-border: var(--gray-200);
+  --google-button-foreground: #1f1f1f;
+
   /* ### Billing Set (Workspace billing page) ### */
   /* Current plan status lines */
   --plan-status-renews: var(--emerald-500);
@@ -598,6 +616,22 @@
   /* ### Social Icon Set (Socials page) ### */
   --social-icon: var(--slate-500);
 
+  /* ### Onboarding Set (onboarding page: each role's icon circle) ### */
+  --onboarding-staff: var(--slate-600);
+  --onboarding-staff-foreground: var(--slate-200);
+  --onboarding-business: color-mix(in oklab, var(--emerald-400) 20%, transparent);
+  --onboarding-business-foreground: var(--emerald-300);
+  --onboarding-developer: color-mix(in oklab, var(--blue-400) 20%, transparent);
+  --onboarding-developer-foreground: var(--blue-200);
+
+  /* ### Login Page Set ### */
+  --login-page: var(--slate-900);
+  --login-card-shadow: var(--slate-950);
+  --login-eyebrow: var(--sky-400);
+  --google-button: #131314;
+  --google-button-border: #8e918f;
+  --google-button-foreground: #e3e3e3;
+
   /* ### Billing Set (Workspace billing page) ### */
   --plan-status-renews: var(--emerald-400);
   --plan-status-cancelled: var(--orange-400);
@@ -891,6 +925,20 @@
 
   /* Social Icon Set */
   --color-social-icon: var(--social-icon);
+
+  /* Onboarding + Login Page Sets */
+  --color-onboarding-staff: var(--onboarding-staff);
+  --color-onboarding-staff-foreground: var(--onboarding-staff-foreground);
+  --color-onboarding-business: var(--onboarding-business);
+  --color-onboarding-business-foreground: var(--onboarding-business-foreground);
+  --color-onboarding-developer: var(--onboarding-developer);
+  --color-onboarding-developer-foreground: var(--onboarding-developer-foreground);
+  --color-login-page: var(--login-page);
+  --color-login-card-shadow: var(--login-card-shadow);
+  --color-login-eyebrow: var(--login-eyebrow);
+  --color-google-button: var(--google-button);
+  --color-google-button-border: var(--google-button-border);
+  --color-google-button-foreground: var(--google-button-foreground);
 
   /* Billing Set */
   --color-plan-status-renews: var(--plan-status-renews);
