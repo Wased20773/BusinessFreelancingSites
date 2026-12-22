@@ -1,6 +1,6 @@
 ---
 title: Admin API
-code-paths  
+code-paths:
   - apps/platform/src/app/api/account
   - apps/platform/src/app/api/businesses
   - apps/platform/src/app/api/businesses/[businessId]
@@ -288,12 +288,12 @@ Downloads all of the business's dashboard data as one JSON file, grouped by loca
 
 Each location is built from the same selects as the public API (`lib/businessData/selects.ts`), so every section has the same shape as its public endpoint:
 
-| Location field | Same shape as |
-| --- | --- |
-| location fields, `days` | `GET /api/business/locations/schedule` (Monday first) |
-| `categories` | `GET /api/business/menu` (add-ons resolved into `addOnGroups`) |
-| `contacts` | `GET /api/business/contacts` |
-| `socials` | `GET /api/business/socials` |
+| Location field          | Same shape as                                                  |
+| ----------------------- | -------------------------------------------------------------- |
+| location fields, `days` | `GET /api/business/locations/schedule` (Monday first)          |
+| `categories`            | `GET /api/business/menu` (add-ons resolved into `addOnGroups`) |
+| `contacts`              | `GET /api/business/contacts`                                   |
+| `socials`               | `GET /api/business/socials`                                    |
 
 Differences from the public API:
 
@@ -1975,13 +1975,13 @@ Deletes a contact.
 
 The client sends only a `platform` key and the profile name. The server fills in `domain`, `icon`, and `url` from the platform list in `src/data/socials.ts`, so a social can only point to a supported platform. Any `domain`, `icon`, or `url` in the request is ignored.
 
-| `platform`  | Link built                       | Allowed name                                        |
-| ----------- | -------------------------------- | --------------------------------------------------- |
-| `instagram` | `https://instagram.com/{name}`   | 1–30 letters, numbers, periods, underscores         |
-| `facebook`  | `https://facebook.com/{name}`    | 5–50 letters, numbers, periods (usernames only)     |
-| `youtube`   | `https://youtube.com/@{name}`    | 3–30 letters, numbers, periods, underscores, hyphens |
-| `tiktok`    | `https://tiktok.com/@{name}`     | 2–24 letters, numbers, periods, underscores         |
-| `x`         | `https://x.com/{name}`           | 1–15 letters, numbers, underscores                  |
+| `platform`  | Link built                     | Allowed name                                         |
+| ----------- | ------------------------------ | ---------------------------------------------------- |
+| `instagram` | `https://instagram.com/{name}` | 1–30 letters, numbers, periods, underscores          |
+| `facebook`  | `https://facebook.com/{name}`  | 5–50 letters, numbers, periods (usernames only)      |
+| `youtube`   | `https://youtube.com/@{name}`  | 3–30 letters, numbers, periods, underscores, hyphens |
+| `tiktok`    | `https://tiktok.com/@{name}`   | 2–24 letters, numbers, periods, underscores          |
+| `x`         | `https://x.com/{name}`         | 1–15 letters, numbers, underscores                   |
 
 A leading `@` in `profileName` is dropped. A name that breaks the platform's rules, or a pasted link, returns `400` with a message saying what to fix.
 
