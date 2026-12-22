@@ -1,15 +1,27 @@
-import { howItWorks } from "@/data/howItWorks";
+import { howItWorks, type HowItWorksStep } from "@/data/howItWorks";
 import { FadeIn } from "../motion/FadeIn";
 
-export function HowItWorks() {
+/*
+ *   Numbered step cards. The homepage uses the defaults; For Developers
+ *   passes its own heading and steps.
+ **/
+export function HowItWorks({
+  id = "how-it-works",
+  heading = "How It Works",
+  steps = howItWorks,
+}: {
+  id?: string;
+  heading?: string;
+  steps?: HowItWorksStep[];
+}) {
   return (
-    <section className="max-w-[1200px] mx-auto px-3" id="how-it-works">
-      <h2 className="w-fit mx-auto">How It Works</h2>
+    <section className="max-w-[1200px] mx-auto px-3" id={id}>
+      <h2 className="w-fit mx-auto">{heading}</h2>
 
       <ol className="flex flex-col gap-4 md:grid md:grid-cols-[1fr_1fr]">
-        {howItWorks.map((work, idx) => {
+        {steps.map((work, idx) => {
           // A last card that's alone on its row spans both columns.
-          const isLoneLast = idx === howItWorks.length - 1 && idx % 2 === 0;
+          const isLoneLast = idx === steps.length - 1 && idx % 2 === 0;
 
           return (
             <FadeIn

@@ -6,7 +6,8 @@ import { toast } from "sonner";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 
-import { Code, Store, Users } from "lucide-react";
+import { ArrowRight, Code, Store, Users } from "lucide-react";
+import Link from "next/link";
 import ArrowIcon from "@/components/icons/arrow";
 
 type OnboardingType = "staff" | "business" | "developer" | null;
@@ -494,6 +495,15 @@ export default function OnBoardingOptions() {
                   Once invited, the business will appear in your account and you
                   can access the tools available to your developer role.
                 </p>
+
+                {/* Somewhere to start while waiting for an invitation. */}
+                <Link
+                  href="/documentation"
+                  className="mt-3 inline-flex items-center gap-1 font-medium text-business-card-link opacity-75 transition-opacity hover:opacity-100"
+                >
+                  New to the API? Read the documentation
+                  <ArrowRight size={16} aria-hidden="true" />
+                </Link>
 
                 {errorMessage && (
                   <p className="w-full mt-3 text-error-box-foreground bg-error-box border-[0.1rem] border-error-box-border rounded-lg px-2 py-1">

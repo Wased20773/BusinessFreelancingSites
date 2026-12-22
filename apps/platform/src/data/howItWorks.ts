@@ -1,4 +1,9 @@
-export const howItWorks = [
+export type HowItWorksStep = {
+  heading: string;
+  description: string;
+};
+
+export const howItWorks: HowItWorksStep[] = [
   {
     heading: "Create",
     description: "Create your business by registering its first location.",

@@ -163,8 +163,11 @@ export default function WorkspaceLayoutClient({
           instead of stretching the whole page sideways on phones.
           relative: absolutely positioned elements in a page (like sr-only
           labels) are placed inside main, so they scroll with it instead of
-          making the whole document taller and scrolling the header away. */}
-      <main className="relative min-h-0 min-w-0 overflow-y-auto">
+          making the whole document taller and scrolling the header away.
+          scroll-smooth: anchor jumps (the API Reference side menu) glide like
+          on the public pages. html's smooth scrolling doesn't reach here,
+          because the workspace scrolls inside main, not the window. */}
+      <main className="relative min-h-0 min-w-0 overflow-y-auto scroll-smooth">
         {/* The Billing page already explains it in the Current Plan card. */}
         {payerLeftNotice && !pathname.endsWith("/billing") && (
           <PayerLeftBanner notice={payerLeftNotice} businessId={businessId} />
