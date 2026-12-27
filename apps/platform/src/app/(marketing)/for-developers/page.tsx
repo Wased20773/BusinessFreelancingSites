@@ -62,7 +62,7 @@ export default async function ForDevelopersPage() {
           </div>
         </div>
 
-        <FadeIn direction="left" offset={60}>
+        <FadeIn direction="none">
           <pre className="overflow-x-auto rounded-xl bg-code-block p-5 text-sm text-code-block-foreground shadow-lg">
             <code>{fetchSnippet}</code>
           </pre>
@@ -90,30 +90,32 @@ export default async function ForDevelopersPage() {
         </h2>
 
         <ul className="grid gap-4 sm:grid-cols-2">
-          {developerFeatures.map(({ title, description, icon: Icon, link }, idx) => (
-            <FadeIn
-              key={title}
-              as="li"
-              direction={idx % 2 === 0 ? "right" : "left"}
-              offset={60}
-              className="flex flex-col gap-2 rounded-2xl border border-panel-border bg-panel p-5 shadow-sm"
-            >
-              <span className="flex items-center gap-3">
-                <Icon size={24} aria-hidden="true" className="shrink-0" />
-                <h3 className="font-semibold">{title}</h3>
-              </span>
-              <p className="text-sm text-muted-foreground">{description}</p>
-              {link && (
-                <Link
-                  href={link.href}
-                  className="mt-auto inline-flex w-fit items-center gap-1 text-sm font-medium text-api-ref-link opacity-75 transition-opacity hover:opacity-100"
-                >
-                  {link.label}
-                  <ArrowRight size={14} aria-hidden="true" />
-                </Link>
-              )}
-            </FadeIn>
-          ))}
+          {developerFeatures.map(
+            ({ title, description, icon: Icon, link }, idx) => (
+              <FadeIn
+                key={title}
+                as="li"
+                direction={idx % 2 === 0 ? "right" : "left"}
+                offset={60}
+                className="flex flex-col gap-2 rounded-2xl border border-panel-border bg-panel p-5 shadow-sm"
+              >
+                <span className="flex items-center gap-3">
+                  <Icon size={24} aria-hidden="true" className="shrink-0" />
+                  <h3 className="font-semibold">{title}</h3>
+                </span>
+                <p className="text-sm text-muted-foreground">{description}</p>
+                {link && (
+                  <Link
+                    href={link.href}
+                    className="mt-auto inline-flex w-fit items-center gap-1 text-sm font-medium text-api-ref-link opacity-75 transition-opacity hover:opacity-100"
+                  >
+                    {link.label}
+                    <ArrowRight size={14} aria-hidden="true" />
+                  </Link>
+                )}
+              </FadeIn>
+            ),
+          )}
         </ul>
       </section>
 
