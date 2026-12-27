@@ -72,7 +72,7 @@ export default async function ApiReference({ businessId }: ApiReferenceProps) {
       <div className="lg:grid lg:grid-cols-[230px_minmax(0,1fr)] lg:gap-6">
         <ApiReferenceSidebar
           intro={{ id: "getting-started", label: "Getting started" }}
-          endpoints={sidebarEndpoints}
+          items={sidebarEndpoints}
           outro={{ id: "errors", label: "Errors" }}
           variant={isPublic ? "public" : "workspace"}
         />

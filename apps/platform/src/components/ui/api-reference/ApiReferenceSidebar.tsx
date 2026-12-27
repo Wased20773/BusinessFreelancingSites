@@ -11,10 +11,12 @@ export type ApiReferenceSidebarItem = {
 };
 
 type ApiReferenceSidebarProps = {
-  intro: ApiReferenceSidebarItem;
-  endpoints: ApiReferenceSidebarItem[];
-  outro: ApiReferenceSidebarItem;
+  intro?: ApiReferenceSidebarItem;
+  items: ApiReferenceSidebarItem[];
+  outro?: ApiReferenceSidebarItem;
   variant: "public" | "workspace";
+  // Button, panel and group heading text.
+  label?: string;
 };
 
 // stickyTopPx must match buttonTop.
@@ -23,17 +25,18 @@ const PLACEMENT = {
   workspace: { sidebarTop: "lg:top-5", buttonTop: "top-3", stickyTopPx: 12 },
 };
 
-// Side menu on wide screens; Endpoints button + slide-in panel on small ones.
+// Side menu on wide screens; a button + slide-in panel on small ones.
 export default function ApiReferenceSidebar({
   intro,
-  endpoints,
+  items,
   outro,
   variant,
+  label = "Endpoints",
 }: ApiReferenceSidebarProps) {
   const placement = PLACEMENT[variant];
   const panelId = useId();
 
-  const [activeId, setActiveId] = useState(intro.id);
+  const [activeId, setActiveId] = useState(intro?.id ?? items[0]?.id);
   const [isOpen, setIsOpen] = useState(false);
   const [isCompact, setIsCompact] = useState(false);
 
@@ -48,7 +51,9 @@ export default function ApiReferenceSidebar({
   useEffect(() => {
     if (typeof IntersectionObserver === "undefined") return;
 
-    const ids = [intro.id, ...endpoints.map((item) => item.id), outro.id];
+    const ids = [intro, ...items, outro]
+      .filter((item) => item !== undefined)
+      .map((item) => item.id);
     const sections = ids
       .map((id) => document.getElementById(id))
       .filter((section): section is HTMLElement => section !== null);
@@ -72,7 +77,7 @@ export default function ApiReferenceSidebar({
 
     sections.forEach((section) => observer.observe(section));
     return () => observer.disconnect();
-  }, [intro.id, endpoints, outro.id]);
+  }, [intro, items, outro]);
 
   // Shrink the button once its spot scrolls past.
   useEffect(() => {
@@ -165,22 +170,26 @@ export default function ApiReferenceSidebar({
 
   const links = (
     <>
-      <ul className="space-y-1">
-        <li>{renderLink(intro)}</li>
-      </ul>
+      {intro && (
+        <ul className="mb-4 space-y-1">
+          <li>{renderLink(intro)}</li>
+        </ul>
+      )}
 
-      <p className="mt-4 px-2 pb-1 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
-        Endpoints
+      <p className="px-2 pb-1 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+        {label}
       </p>
       <ul className="space-y-1">
-        {endpoints.map((item) => (
+        {items.map((item) => (
           <li key={item.id}>{renderLink(item)}</li>
         ))}
       </ul>
 
-      <ul className="mt-4 space-y-1 border-t border-panel-divider pt-3">
-        <li>{renderLink(outro)}</li>
-      </ul>
+      {outro && (
+        <ul className="mt-4 space-y-1 border-t border-panel-divider pt-3">
+          <li>{renderLink(outro)}</li>
+        </ul>
+      )}
     </>
   );
 
@@ -205,7 +214,7 @@ export default function ApiReferenceSidebar({
         <button
           ref={openButtonRef}
           type="button"
-          aria-label="Endpoints"
+          aria-label={label}
           aria-expanded={isOpen}
           aria-controls={panelId}
           onClick={() => setIsOpen(true)}
@@ -221,7 +230,7 @@ export default function ApiReferenceSidebar({
               isCompact ? "max-w-0 opacity-0" : "mr-2 max-w-40 opacity-100",
             ].join(" ")}
           >
-            Endpoints
+            {label}
           </span>
           <ArrowRight size={20} aria-hidden="true" className="shrink-0" />
         </button>
@@ -246,7 +255,7 @@ export default function ApiReferenceSidebar({
               id={panelId}
               role="dialog"
               aria-modal="true"
-              aria-label="Endpoints"
+              aria-label={label}
               className="fixed inset-y-0 left-0 z-[61] flex w-[min(20rem,85vw)] flex-col border-r border-panel-border bg-panel shadow-xl lg:hidden"
               initial={{ x: "-100%" }}
               animate={{ x: 0 }}
@@ -258,7 +267,7 @@ export default function ApiReferenceSidebar({
                 <button
                   ref={closeButtonRef}
                   type="button"
-                  aria-label="Close endpoints"
+                  aria-label={`Close ${label.toLowerCase()}`}
                   onClick={closePanel}
                   className="rounded-lg p-1.5 opacity-75 transition-opacity hover:opacity-100"
                 >
@@ -267,7 +276,7 @@ export default function ApiReferenceSidebar({
               </div>
 
               <nav
-                aria-label="Endpoints menu"
+                aria-label={`${label} menu`}
                 className="min-h-0 flex-1 overflow-y-auto p-3"
               >
                 {links}

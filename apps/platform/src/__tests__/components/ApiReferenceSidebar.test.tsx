@@ -62,7 +62,7 @@ function renderSidebar() {
     <>
       <ApiReferenceSidebar
         intro={{ id: "getting-started", label: "Getting started" }}
-        endpoints={endpoints}
+        items={endpoints}
         outro={{ id: "errors", label: "Errors" }}
         variant="workspace"
       />

@@ -369,6 +369,12 @@
   --download-json-button-border: var(--green-500);
   --download-json-button-foreground: var(--green-900);
 
+  /* ### Guide Set (Guides page: each guide card) ### */
+  --guide: var(--gray-100);
+  /* The numbered circle on each step */
+  --guide-step: var(--slate-900);
+  --guide-step-foreground: var(--white);
+
   /* ### Status (banners, loading) ### */
   /* Warning Banner Set: e.g. the payer-left banner in the workspace */
   --warning-banner: var(--amber-50);
@@ -708,6 +714,11 @@
   --download-json-button-border: var(--emerald-500);
   --download-json-button-foreground: var(--emerald-300);
 
+  /* ### Guide Set (Guides page: each guide card) ### */
+  --guide: var(--slate-800);
+  --guide-step: var(--slate-200);
+  --guide-step-foreground: var(--slate-900);
+
   /* ### Status (banners, loading) ### */
   /* Warning Banner Set */
   --warning-banner: color-mix(in oklab, var(--amber-950) 80%, transparent);
@@ -1001,6 +1012,9 @@
   --color-api-ref-method-badge: var(--api-ref-method-badge);
   --color-code-block: var(--code-block);
   --color-code-block-foreground: var(--code-block-foreground);
+  --color-guide: var(--guide);
+  --color-guide-step: var(--guide-step);
+  --color-guide-step-foreground: var(--guide-step-foreground);
   --color-download-json-button: var(--download-json-button);
   --color-download-json-button-border: var(--download-json-button-border);
   --color-download-json-button-foreground: var(
