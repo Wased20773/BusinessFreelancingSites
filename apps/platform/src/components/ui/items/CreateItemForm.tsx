@@ -13,7 +13,7 @@ import type {
 } from "react";
 import Cropper, { type Area, type Point } from "react-easy-crop";
 import IsSyncedCheckbox from "../IsSyncedCheckbox";
-import RequiredField from "../RequiredField";
+import ItemNamePriceFields from "./ItemNamePriceFields";
 
 type CreateItemFormProps = {
   handleSubmit(event: SubmitEvent<HTMLFormElement>): Promise<void>;
@@ -48,6 +48,10 @@ type CreateItemFormProps = {
   handleUseCrop(): Promise<void>;
   handleEditCrop(): void;
 
+  // Whether options set the price instead of the item.
+  hasOptions: boolean;
+  setHasOptions: Dispatch<SetStateAction<boolean>>;
+
   // The options editor, saved together with the item.
   options: ReactNode;
 };
@@ -80,6 +84,8 @@ export default function CreateItemForm({
   handleCropComplete,
   handleUseCrop,
   handleEditCrop,
+  hasOptions,
+  setHasOptions,
   options,
 }: CreateItemFormProps) {
   return (
@@ -95,37 +101,10 @@ export default function CreateItemForm({
           </legend>
 
           <div className="mt-4 space-y-4">
-            <div className="grid sm:grid-cols-[1fr_100px] gap-5">
-              <div>
-                <label htmlFor="item-name" className={labelClass}>
-                  Name
-                  <RequiredField />
-                </label>
-                <input
-                  className={inputClass}
-                  id="item-name"
-                  name="name"
-                  type="text"
-                  required
-                />
-              </div>
-
-              <div>
-                <label htmlFor="item-price" className={labelClass}>
-                  Price
-                  <RequiredField />
-                </label>
-                <input
-                  className={inputClass}
-                  id="item-price"
-                  name="price"
-                  type="number"
-                  min="0"
-                  step="0.01"
-                  required
-                />
-              </div>
-            </div>
+            <ItemNamePriceFields
+              hasOptions={hasOptions}
+              setHasOptions={setHasOptions}
+            />
 
             <div>
               <label htmlFor="item-description" className={labelClass}>
@@ -264,6 +243,27 @@ export default function CreateItemForm({
                 />
                 Available?
               </label>
+              <p className="mt-1 text-xs text-muted-foreground">
+                Turn this off when it&apos;s sold out. Your website can still show
+                it.
+              </p>
+
+              <label
+                htmlFor="item-visible"
+                className="mt-3 flex cursor-pointer items-center gap-2 text-sm font-medium"
+              >
+                <input
+                  id="item-visible"
+                  name="isVisible"
+                  type="checkbox"
+                  defaultChecked
+                  className="size-4 accent-form-button"
+                />
+                Visible?
+              </label>
+              <p className="mt-1 text-xs text-muted-foreground">
+                Turn this off to hide it from your website without deleting it.
+              </p>
             </fieldset>
           </div>
         </fieldset>

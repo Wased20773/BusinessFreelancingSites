@@ -20,6 +20,10 @@ export type OptionInput = {
   addOns?: AddOnLinkInput[];
 };
 
+// An item with options is priced by them, so its own price is saved as 0.
+export const itemPrice = <T>(price: T, hasOptions: boolean): T | 0 =>
+  hasOptions ? 0 : price;
+
 /*
  *   Checks the options array from a request body. Returns the cleaned
  *   options, or an error message for a 400.

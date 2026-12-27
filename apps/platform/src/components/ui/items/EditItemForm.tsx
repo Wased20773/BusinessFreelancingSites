@@ -13,7 +13,7 @@ import type {
 } from "react";
 import Cropper, { type Area, type Point } from "react-easy-crop";
 import IsSyncedCheckbox from "../IsSyncedCheckbox";
-import RequiredField from "../RequiredField";
+import ItemNamePriceFields from "./ItemNamePriceFields";
 
 type EditItemFormParams = {
   canManage: boolean;
@@ -41,6 +41,10 @@ type EditItemFormParams = {
   handleEditCrop(): void;
   handleDeleteImage(): Promise<void>;
   handleDelete(): Promise<void>;
+
+  // Whether options set the price instead of the item.
+  hasOptions: boolean;
+  setHasOptions: Dispatch<SetStateAction<boolean>>;
 
   // The options editor (or read-only list), saved together with the item.
   options: ReactNode;
@@ -77,6 +81,8 @@ export default function EditItemForm({
   hasSyncGroup,
   handleDelete,
   isDeleting,
+  hasOptions,
+  setHasOptions,
   options,
 }: EditItemFormParams) {
   if (!canManage) {
@@ -94,7 +100,7 @@ export default function EditItemForm({
             <div>
               <dt className="font-medium text-muted-foreground">Price</dt>
               <dd className="mt-1 font-medium">
-                {Number(itemData.price).toFixed(2) == "0.00"
+                {hasOptions
                   ? "Uses Options"
                   : `$${Number(itemData.price).toFixed(2)}`}
               </dd>
@@ -148,6 +154,7 @@ export default function EditItemForm({
           <h3 className="text-sm font-medium">Availability</h3>
           <p className="mt-1 text-sm">
             {itemData.isAvailable ? "Available" : "Unavailable"}
+            {!itemData.isVisible && ", hidden from your website"}
           </p>
 
           <p className="mt-4 inline-flex rounded-lg border border-panel-border bg-muted px-3 py-2 text-sm font-medium">
@@ -175,39 +182,13 @@ export default function EditItemForm({
           </legend>
 
           <div className="mt-4 space-y-4">
-            <div className="grid sm:grid-cols-[1fr_100px] gap-5">
-              <div>
-                <label htmlFor="item-name" className={labelClass}>
-                  Name
-                  <RequiredField />
-                </label>
-                <input
-                  className={inputClass}
-                  id="item-name"
-                  name="name"
-                  type="text"
-                  defaultValue={itemData.name}
-                  required
-                />
-              </div>
-
-              <div>
-                <label htmlFor="item-price" className={labelClass}>
-                  Price
-                  <RequiredField />
-                </label>
-                <input
-                  className={inputClass}
-                  id="item-price"
-                  name="price"
-                  type="number"
-                  min="0"
-                  step="0.01"
-                  defaultValue={Number(itemData.price)}
-                  required
-                />
-              </div>
-            </div>
+            <ItemNamePriceFields
+              name={itemData.name}
+              price={Number(itemData.price)}
+              hasOptions={hasOptions}
+              setHasOptions={setHasOptions}
+              savedOptions={itemData.options.length}
+            />
 
             <div>
               <label htmlFor="item-description" className={labelClass}>
@@ -371,6 +352,27 @@ export default function EditItemForm({
             />
             Available?
           </label>
+          <p className="mt-1 text-xs text-muted-foreground">
+            Turn this off when it&apos;s sold out. Your website can still show
+            it.
+          </p>
+
+          <label
+            htmlFor="item-visible"
+            className="mt-3 flex cursor-pointer items-center gap-2 text-sm font-medium"
+          >
+            <input
+              id="item-visible"
+              name="isVisible"
+              type="checkbox"
+              defaultChecked={itemData.isVisible}
+              className="size-4 accent-form-button"
+            />
+            Visible?
+          </label>
+          <p className="mt-1 text-xs text-muted-foreground">
+            Turn this off to hide it from your website without deleting it.
+          </p>
         </fieldset>
 
         <p className="mt-4 inline-flex rounded-lg border border-form-border bg-muted px-3 py-2 text-sm font-medium">

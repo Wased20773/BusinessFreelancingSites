@@ -10,6 +10,7 @@ export function readItemFields(form: HTMLFormElement):
         containsList: string[];
         calories: number | null;
         price: number;
+        isVisible: boolean;
         isAvailable: boolean;
       };
     }
@@ -21,6 +22,7 @@ export function readItemFields(form: HTMLFormElement):
   const containsList = formData.get("containsList");
   const calories = formData.get("calories");
   const price = formData.get("price");
+  const hasOptions = formData.get("hasOptions") !== null;
 
   const fields = {
     name: typeof name === "string" ? name.trim() : "",
@@ -39,7 +41,13 @@ export function readItemFields(form: HTMLFormElement):
         : [],
     calories:
       typeof calories === "string" && calories !== "" ? Number(calories) : null,
-    price: typeof price === "string" && price !== "" ? Number(price) : NaN,
+    // With options, the options have the prices.
+    price: hasOptions
+      ? 0
+      : typeof price === "string" && price !== ""
+        ? Number(price)
+        : NaN,
+    isVisible: formData.get("isVisible") !== null,
     isAvailable: formData.get("isAvailable") !== null,
   };
 
@@ -49,4 +57,18 @@ export function readItemFields(form: HTMLFormElement):
     return { error: "An item price is required." };
 
   return { fields };
+}
+
+// Whether the form has a name and a price (its own, or from options).
+export function canSubmitItem(form: HTMLFormElement): boolean {
+  const formData = new FormData(form);
+  const name = formData.get("name");
+  // Read from the input: it's disabled while the options have the prices.
+  const price = form.elements.namedItem("price") as HTMLInputElement | null;
+
+  return (
+    typeof name === "string" &&
+    name.trim() !== "" &&
+    (formData.get("hasOptions") !== null || Boolean(price?.value.trim()))
+  );
 }

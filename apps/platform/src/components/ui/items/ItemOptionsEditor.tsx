@@ -40,9 +40,11 @@ export default function ItemOptionsEditor({
   disabled,
   renderOptionExtras,
 }: ItemOptionsEditorProps) {
-  // The list folds closed like the Add-ons groups. Drafts live in the
-  // page, so folding never loses what was typed.
-  const [isOpen, setIsOpen] = useState(false);
+  // The list folds closed like the Add-ons groups, but starts open when
+  // nothing is saved yet. Drafts live in the page, so folding keeps them.
+  const [isOpen, setIsOpen] = useState(() =>
+    drafts.every((draft) => !draft.id),
+  );
 
   function updateDraft(key: string, changes: Partial<OptionDraft>) {
     setDrafts((current) =>
@@ -109,12 +111,8 @@ export default function ItemOptionsEditor({
           >
             <div className="mt-1 space-y-1 text-sm leading-6 text-muted-foreground">
               <p>
-                Variations of the item, each with its own price. For example,
-                different sizes. For extras like toppings, use Add-ons below.
-              </p>
-              <p>
-                If the item has a price, option prices are added to it. If the
-                item is $0.00, the option price is used instead.
+                Versions of this item, such as sizes. Each one has its own full
+                price. For extras like toppings, use Add-ons below.
               </p>
               {canManage && (
                 <p className="font-medium">
@@ -181,7 +179,7 @@ export default function ItemOptionsEditor({
                           id={`option-name-${draft.key}`}
                           type="text"
                           className={inputClass}
-                          placeholder="Extra Cheese"
+                          placeholder="Large"
                           value={draft.name}
                           disabled={disabled}
                           onChange={(event) =>
@@ -204,7 +202,7 @@ export default function ItemOptionsEditor({
                           min="0"
                           step="0.01"
                           className={inputClass}
-                          placeholder="1.50"
+                          placeholder="5.50"
                           value={draft.price}
                           disabled={disabled}
                           onChange={(event) =>

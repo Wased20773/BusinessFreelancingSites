@@ -9,7 +9,7 @@ import { prisma } from "@/lib/prisma";
 import { AccessLevel } from "@business-freelancer/database";
 import { NextResponse } from "next/server";
 import { allowSync } from "@/lib/billing/sync";
-import { newOptionRows, parseOptions } from "@/lib/items/itemOptions";
+import { itemPrice, newOptionRows, parseOptions } from "@/lib/items/itemOptions";
 import {
   addOnIdsInSave,
   copyAddOnLinksToCopies,
@@ -88,6 +88,7 @@ export async function POST(
     }
 
     const { options } = parsedOptions;
+    const price = itemPrice(body.price, options.length > 0);
 
     // Optional: the item's add-ons (see docs/add-ons-plan.md).
     const addOnFields = readItemAddOnFields(body);
@@ -131,6 +132,9 @@ export async function POST(
     }
 
     body.isSynced = await allowSync(businessId, body.isSynced);
+
+    // Optional: shown unless it is turned off.
+    const isVisible = body.isVisible !== false;
 
     const slug = createSlug(body.name);
 
@@ -204,8 +208,9 @@ export async function POST(
             description: body.description,
             containsList: body.containsList,
             calories: body.calories,
-            price: body.price,
+            price,
             order: nextOrder,
+            isVisible,
             isAvailable: body.isAvailable,
             addOnsVaryByOption,
             slug,
@@ -238,6 +243,7 @@ export async function POST(
             calories: true,
             price: true,
             order: true,
+            isVisible: true,
             isAvailable: true,
             slug: true,
             imageKey: true,
@@ -363,13 +369,14 @@ export async function POST(
       description: body.description,
       containsList: body.containsList,
       calories: body.calories,
-      price: body.price,
+      price,
 
       /*
        * Each parent Category receives its own next order.
        */
       order: (orderByCategoryId.get(parentCategory.id) ?? 0) + 1,
 
+      isVisible,
       isAvailable: body.isAvailable,
       addOnsVaryByOption,
       slug,

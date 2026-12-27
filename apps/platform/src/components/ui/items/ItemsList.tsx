@@ -18,14 +18,11 @@ type ItemsListParams = {
 
 // What the list shows as the item's price: its own, or its options' range.
 function getPriceText(item: Pick<ItemJson, "price" | "options">) {
-  const itemPrice = Number(item.price);
+  if (item.options.length === 0) return `$${Number(item.price).toFixed(2)}`;
 
-  // Item has a base price; options are add-ons/toppings.
-  if (itemPrice > 0) return `$${itemPrice.toFixed(2)}`;
-
-  // Without a base price, available options determine the price.
-  const optionPrices = item.options
-    .filter((option) => option.isAvailable)
+  // Sold-out options only count when every option is sold out.
+  const available = item.options.filter((option) => option.isAvailable);
+  const optionPrices = (available.length > 0 ? available : item.options)
     .map((option) => Number(option.price))
     .filter((price) => Number.isFinite(price))
     .sort((a, b) => a - b);
@@ -132,6 +129,10 @@ export default function ItemsList({
         order: item.order,
         href: `${categoryId}/items/${item.id}`,
         price: getPriceText(item),
+        tags: [
+          ...(item.isVisible ? [] : ["Hidden"]),
+          ...(item.isAvailable ? [] : ["Unavailable"]),
+        ],
       }))}
       showPrice
       linkVerb={canManage ? "Edit" : "View"}

@@ -2,6 +2,7 @@ import {
   draftsFromLinks,
   draftsFromOptions,
   draftsToPayload,
+  itemOptionsPayload,
   linksToPayload,
   type OptionDraft,
 } from "@/lib/items/optionDrafts";
@@ -125,5 +126,19 @@ describe("add-on links", () => {
     expect(
       linksToPayload([{ addOnId: "ranch", price: "abc" }], "Add-ons"),
     ).toEqual({ error: "Add-ons: add-on prices must be 0 or more." });
+  });
+});
+
+describe("itemOptionsPayload", () => {
+  it("sends no options when the item has none, whatever was typed", () => {
+    expect(
+      itemOptionsPayload(false, [draft({ name: "Large", price: "5" })]),
+    ).toEqual({ options: [] });
+  });
+
+  it("needs at least one option when the item has options", () => {
+    expect(itemOptionsPayload(true, [draft({ name: "", price: "" })])).toEqual({
+      error: expect.stringContaining("Add at least one option"),
+    });
   });
 });

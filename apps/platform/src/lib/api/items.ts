@@ -13,6 +13,7 @@ export type ItemFormBody = {
   containsList: string[];
   calories: number | null;
   price: number;
+  isVisible: boolean;
   isAvailable: boolean;
   isSynced: boolean;
   options: OptionPayload[];

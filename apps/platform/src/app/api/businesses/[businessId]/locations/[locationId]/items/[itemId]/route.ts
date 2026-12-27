@@ -5,6 +5,7 @@ import {
   verifyLocationInBusiness,
 } from "@/app/api/route_helper";
 import {
+  itemPrice,
   parseOptions,
   replaceItemOptions,
   type OptionInput,
@@ -41,6 +42,7 @@ const ITEM_SELECT = {
   calories: true,
   price: true,
   order: true,
+  isVisible: true,
   isAvailable: true,
   addOnsVaryByOption: true,
   slug: true,
@@ -184,6 +186,10 @@ export async function PATCH(
         { status: 404 },
       );
     }
+
+    const optionCount = options
+      ? options.length
+      : await prisma.itemOption.count({ where: { itemId: item.id } });
 
     const slug = createSlug(body.name);
 
@@ -510,7 +516,10 @@ export async function PATCH(
       description: body.description,
       containsList: body.containsList,
       calories: body.calories,
-      price: body.price,
+      price: itemPrice(body.price, optionCount > 0),
+      ...(typeof body.isVisible === "boolean"
+        ? { isVisible: body.isVisible }
+        : {}),
       isAvailable: body.isAvailable,
       ...(addOnFields.addOnsVaryByOption !== undefined
         ? { addOnsVaryByOption: addOnFields.addOnsVaryByOption }

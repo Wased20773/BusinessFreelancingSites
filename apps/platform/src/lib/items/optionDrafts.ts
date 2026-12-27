@@ -140,3 +140,21 @@ export function draftsToPayload(
 
   return { options };
 }
+
+// The options to save: none when "This item has options" is off.
+export function itemOptionsPayload(
+  hasOptions: boolean,
+  drafts: OptionDraft[],
+): { options: OptionPayload[] } | { error: string } {
+  if (!hasOptions) return { options: [] };
+
+  const payload = draftsToPayload(drafts);
+
+  if ("options" in payload && payload.options.length === 0) {
+    return {
+      error: 'Add at least one option, or turn off "This item has options".',
+    };
+  }
+
+  return payload;
+}

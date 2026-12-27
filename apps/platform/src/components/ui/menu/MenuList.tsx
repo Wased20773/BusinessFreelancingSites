@@ -14,6 +14,8 @@ export type MenuListRow = {
   href: string;
   // Items only. null: the item has no price to show yet.
   price?: string | null;
+  // Shown next to the name, e.g. "Hidden".
+  tags?: string[];
 };
 
 type MenuListProps = {
@@ -37,6 +39,17 @@ type MenuListProps = {
 };
 
 const cellClass = "px-3 py-2";
+
+function RowTags({ tags = [] }: { tags?: string[] }) {
+  return tags.map((tag) => (
+    <span
+      key={tag}
+      className="shrink-0 rounded-full bg-status-inactive px-2 py-0.5 text-xs font-medium text-status-inactive-foreground"
+    >
+      {tag}
+    </span>
+  ));
+}
 
 function TableHead({
   nameLabel,
@@ -235,7 +248,10 @@ export default function MenuList({
                     onClick={onOpen}
                   >
                     <div className="min-w-0 flex-1">
-                      <p className="truncate text-sm font-medium">{row.name}</p>
+                      <p className="flex flex-wrap items-center gap-2 text-sm font-medium">
+                        <span className="truncate">{row.name}</span>
+                        <RowTags tags={row.tags} />
+                      </p>
                       {showPrice && (
                         <p className="truncate text-sm">{row.price}</p>
                       )}
@@ -269,7 +285,10 @@ export default function MenuList({
                 {rows.map((row, index) => (
                   <motion.tr key={row.id} {...listRowMotion(index)}>
                     <th scope="row" className={`${cellClass} font-medium`}>
-                      {row.name}
+                      <span className="flex flex-wrap items-center gap-2">
+                        {row.name}
+                        <RowTags tags={row.tags} />
+                      </span>
                     </th>
 
                     {showPrice && <td className={cellClass}>{row.price}</td>}

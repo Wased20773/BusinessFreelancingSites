@@ -14,11 +14,11 @@ import { useItemImage } from "@/components/ui/items/useItemImage";
 import { createItem, createItemImage } from "@/lib/api/items";
 import { requestError } from "@/lib/api/requestError";
 import {
-  draftsToPayload,
+  itemOptionsPayload,
   type AddOnLinkDraft,
   type OptionDraft,
 } from "@/lib/items/optionDrafts";
-import { readItemFields } from "@/lib/items/readItemFields";
+import { canSubmitItem, readItemFields } from "@/lib/items/readItemFields";
 import { ACCESS_LEVEL, type ItemJson } from "@/types/types";
 import axios from "axios";
 import { useSession } from "next-auth/react";
@@ -69,6 +69,7 @@ export default function CreateItemView({
   const [isSynced, setIsSynced] = useState<boolean>(false);
   const [hasSyncGroup, setHasSyncGroup] = useState<boolean>(false);
   const [optionDrafts, setOptionDrafts] = useState<OptionDraft[]>([]);
+  const [hasOptions, setHasOptions] = useState<boolean>(false);
 
   const itemImage = useItemImage();
 
@@ -82,6 +83,9 @@ export default function CreateItemView({
     locationId,
     status === "authenticated" && canCreateItem,
   );
+
+  // Without options there is only the item's own add-on list.
+  const varyByOption = hasOptions && addOns.varyByOption;
 
   // One option's picked add-ons (used when add-ons vary by option).
   function setOptionAddOns(key: string, next: AddOnLinkDraft[]) {
@@ -138,16 +142,7 @@ export default function CreateItemView({
   }, [businessId, locationId, categoryId, status, canCreateItem]);
 
   function handleFormInput(event: InputEvent<HTMLFormElement>) {
-    const formData = new FormData(event.currentTarget);
-    const name = formData.get("name");
-    const price = formData.get("price");
-
-    setCanSubmit(
-      typeof name === "string" &&
-        name.trim() !== "" &&
-        typeof price === "string" &&
-        price.trim() !== "",
-    );
+    setCanSubmit(canSubmitItem(event.currentTarget));
   }
 
   async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
@@ -161,7 +156,7 @@ export default function CreateItemView({
       return;
     }
 
-    const options = draftsToPayload(optionDrafts);
+    const options = itemOptionsPayload(hasOptions, optionDrafts);
 
     if ("error" in options) {
       setErrorMessage(options.error);
@@ -187,6 +182,7 @@ export default function CreateItemView({
             isSynced,
             options: options.options,
             ...addOnFields,
+            addOnsVaryByOption: varyByOption,
           }),
           {
             loading: "Creating item...",
@@ -298,39 +294,43 @@ export default function CreateItemView({
           handleCropComplete={itemImage.handleCropComplete}
           handleUseCrop={itemImage.handleUseCrop}
           handleEditCrop={itemImage.handleEditCrop}
+          hasOptions={hasOptions}
+          setHasOptions={setHasOptions}
           options={
             <>
-              <ItemOptionsEditor
-                canManage={true}
-                drafts={optionDrafts}
-                setDrafts={setOptionDrafts}
-                disabled={isLoading || isCreating}
-                renderOptionExtras={
-                  addOns.varyByOption
-                    ? (draft) => (
-                        <AddOnPicker
-                          idPrefix={`option-${draft.key}`}
-                          groups={addOns.groups}
-                          value={draft.addOns}
-                          onChange={(next) => setOptionAddOns(draft.key, next)}
-                          canManage={true}
-                          disabled={isLoading || isCreating}
-                        />
-                      )
-                    : undefined
-                }
-              />
+              {hasOptions && (
+                <ItemOptionsEditor
+                  canManage={true}
+                  drafts={optionDrafts}
+                  setDrafts={setOptionDrafts}
+                  disabled={isLoading || isCreating}
+                  renderOptionExtras={
+                    varyByOption
+                      ? (draft) => (
+                          <AddOnPicker
+                            idPrefix={`option-${draft.key}`}
+                            groups={addOns.groups}
+                            value={draft.addOns}
+                            onChange={(next) => setOptionAddOns(draft.key, next)}
+                            canManage={true}
+                            disabled={isLoading || isCreating}
+                          />
+                        )
+                      : undefined
+                  }
+                />
+              )}
 
-              <div className="mt-6">
+              <div className={hasOptions ? "mt-6" : ""}>
                 <ItemAddOnsSection
                   groups={addOns.groups}
                   groupsError={addOns.groupsError}
                   addOnsHref={`/businesses/${businessId}/locations/${locationId}/dashboard/menu/add-ons`}
-                  varyByOption={addOns.varyByOption}
+                  varyByOption={varyByOption}
                   setVaryByOption={addOns.setVaryByOption}
                   itemAddOns={addOns.itemAddOns}
                   setItemAddOns={addOns.setItemAddOns}
-                  optionDrafts={optionDrafts}
+                  optionDrafts={hasOptions ? optionDrafts : []}
                   canManage={true}
                   disabled={isLoading || isCreating}
                 />

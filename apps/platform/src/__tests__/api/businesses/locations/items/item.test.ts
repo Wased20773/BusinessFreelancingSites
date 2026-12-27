@@ -52,6 +52,7 @@ const updateBody = {
   containsList: ["onion"],
   calories: 300,
   price: 3,
+  isVisible: false,
   isAvailable: true,
 };
 
@@ -65,6 +66,7 @@ const itemSelect = {
   calories: true,
   price: true,
   order: true,
+  isVisible: true,
   isAvailable: true,
   addOnsVaryByOption: true,
   slug: true,
@@ -568,6 +570,13 @@ describe("/api/businesses/[businessId]/locations/[locationId]/items/[itemId]", (
         expect(response.status).toBe(200);
         expect(mockPrisma.$transaction).toHaveBeenCalledTimes(1);
 
+        // The options have the prices, not the item.
+        expect(mockPrisma.item.update).toHaveBeenCalledWith(
+          expect.objectContaining({
+            data: expect.objectContaining({ price: 0 }),
+          }),
+        );
+
         // Removed from the list → deleted.
         expect(mockPrisma.itemOption.delete).toHaveBeenCalledWith({
           where: { id: "option-a" },
@@ -602,6 +611,24 @@ describe("/api/businesses/[businessId]/locations/[locationId]/items/[itemId]", (
 
         expect(mockPrisma.itemOption.updateMany).not.toHaveBeenCalled();
         expect(mockPrisma.itemOption.createMany).not.toHaveBeenCalled();
+      });
+
+      it.each([
+        ["keeps the item's price when its options are removed", [], 1, 3],
+        ["saves 0 when options aren't sent but the item has some", undefined, 2, 0],
+      ])("%s", async (_, options, savedOptions, price) => {
+        mockSuccessfulAuthentication();
+        mockLocationInBusiness();
+        mockPrisma.item.findFirst
+          .mockResolvedValueOnce(existingItem())
+          .mockResolvedValueOnce(null)
+          .mockResolvedValueOnce({ id: "item-123" });
+        mockPrisma.itemOption.count.mockResolvedValue(savedOptions);
+        mockPrisma.itemOption.findMany.mockResolvedValue([]);
+
+        await patchItem({ ...updateBody, isSynced: false, options });
+
+        expect(mockPrisma.item.update.mock.calls[0][0].data.price).toBe(price);
       });
 
       it("applies option changes to every synced copy of the item", async () => {

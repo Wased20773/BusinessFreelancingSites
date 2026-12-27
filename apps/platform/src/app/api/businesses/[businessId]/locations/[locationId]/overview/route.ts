@@ -113,6 +113,7 @@ export async function GET(
             calories: true,
             price: true,
             order: true,
+            isVisible: true,
             isAvailable: true,
             slug: true,
             imageKey: true,

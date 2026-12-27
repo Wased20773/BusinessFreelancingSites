@@ -33,6 +33,7 @@ const itemBody = {
   containsList: ["onion", "cilantro"],
   calories: 250,
   price: 2,
+  isVisible: true,
   isAvailable: true,
 };
 
@@ -280,6 +281,7 @@ describe("POST /api/businesses/[businessId]/locations/[locationId]/categories/[c
         calories: true,
         price: true,
         order: true,
+        isVisible: true,
         isAvailable: true,
         slug: true,
         imageKey: true,
@@ -289,6 +291,21 @@ describe("POST /api/businesses/[businessId]/locations/[locationId]/categories/[c
         updatedAt: true,
       },
     });
+  });
+
+  it.each([
+    [false, false],
+    [undefined, true],
+  ])("saves isVisible %s as %s", async (sent, saved) => {
+    mockSuccessfulAuthentication();
+    mockLocationInBusiness();
+    mockPrisma.category.findFirst.mockResolvedValue(category);
+    mockPrisma.item.findFirst.mockResolvedValue(null);
+    mockPrisma.item.create.mockResolvedValue({ id: "item-123" });
+
+    await postItem({ ...itemBody, isVisible: sent, isSynced: false });
+
+    expect(mockPrisma.item.create.mock.calls[0][0].data.isVisible).toBe(saved);
   });
 
   describe("synchronized", () => {
@@ -506,6 +523,8 @@ describe("POST /api/businesses/[businessId]/locations/[locationId]/categories/[c
       expect(mockPrisma.item.create).toHaveBeenCalledWith(
         expect.objectContaining({
           data: expect.objectContaining({
+            // The options have the prices, not the item.
+            price: 0,
             options: {
               createMany: {
                 data: [

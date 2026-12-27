@@ -23,11 +23,11 @@ import {
 import { requestError } from "@/lib/api/requestError";
 import {
   draftsFromOptions,
-  draftsToPayload,
+  itemOptionsPayload,
   type AddOnLinkDraft,
   type OptionDraft,
 } from "@/lib/items/optionDrafts";
-import { readItemFields } from "@/lib/items/readItemFields";
+import { canSubmitItem, readItemFields } from "@/lib/items/readItemFields";
 import { ACCESS_LEVEL, type ItemJson } from "@/types/types";
 import axios from "axios";
 import { useSession } from "next-auth/react";
@@ -62,6 +62,7 @@ export default function EditItemView({
 
   const [itemData, setItemData] = useState<ItemJson | null>(null);
   const [optionDrafts, setOptionDrafts] = useState<OptionDraft[]>([]);
+  const [hasOptions, setHasOptions] = useState<boolean>(false);
 
   // isFetching: the item is loading (shows the form skeleton).
   // isLoading: a link was clicked and the next page is opening.
@@ -94,6 +95,9 @@ export default function EditItemView({
     status === "authenticated" && canViewItem,
   );
 
+  // Without options there is only the item's own add-on list.
+  const varyByOption = hasOptions && addOns.varyByOption;
+
   // One option's picked add-ons (used when add-ons vary by option).
   function setOptionAddOns(key: string, next: AddOnLinkDraft[]) {
     setOptionDrafts((current) =>
@@ -107,6 +111,7 @@ export default function EditItemView({
   function showItem(item: ItemJson, keepOriginalImage = false) {
     setItemData(item);
     setOptionDrafts(draftsFromOptions(item.options ?? []));
+    setHasOptions((item.options ?? []).length > 0);
     addOns.showSaved(item);
     itemImage.showSavedImage(
       item.imageKey ?? null,
@@ -149,16 +154,7 @@ export default function EditItemView({
   }, [businessId, locationId, itemId, status, canViewItem]);
 
   function handleFormInput(event: InputEvent<HTMLFormElement>) {
-    const formData = new FormData(event.currentTarget);
-    const name = formData.get("name");
-    const price = formData.get("price");
-
-    setCanSubmit(
-      typeof name === "string" &&
-        name.trim() !== "" &&
-        typeof price === "string" &&
-        price.trim() !== "",
-    );
+    setCanSubmit(canSubmitItem(event.currentTarget));
   }
 
   // ----------------------------
@@ -176,7 +172,7 @@ export default function EditItemView({
       return;
     }
 
-    const options = draftsToPayload(optionDrafts);
+    const options = itemOptionsPayload(hasOptions, optionDrafts);
 
     if ("error" in options) {
       setErrorMessage(options.error);
@@ -204,6 +200,7 @@ export default function EditItemView({
               isSynced,
               options: options.options,
               ...addOnFields,
+              addOnsVaryByOption: varyByOption,
             });
 
             // Images use their own route.
@@ -407,42 +404,48 @@ export default function EditItemView({
             handleEditCrop={itemImage.handleEditCrop}
             handleDeleteImage={handleDeleteImage}
             handleDelete={handleDelete}
+            hasOptions={hasOptions}
+            setHasOptions={setHasOptions}
             options={
               <>
-                <ItemOptionsEditor
-                  canManage={canManageItem}
-                  drafts={optionDrafts}
-                  setDrafts={setOptionDrafts}
-                  disabled={isProcessing}
-                  renderOptionExtras={
-                    addOns.varyByOption
-                      ? (draft) => (
-                          <AddOnPicker
-                            idPrefix={`option-${draft.key}`}
-                            groups={addOns.groups}
-                            value={draft.addOns}
-                            onChange={(next) =>
-                              setOptionAddOns(draft.key, next)
-                            }
-                            canManage={canManageItem}
-                            disabled={isProcessing}
-                          />
-                        )
-                      : undefined
-                  }
-                />
+                {hasOptions && (
+                  <>
+                    <ItemOptionsEditor
+                      canManage={canManageItem}
+                      drafts={optionDrafts}
+                      setDrafts={setOptionDrafts}
+                      disabled={isProcessing}
+                      renderOptionExtras={
+                        varyByOption
+                          ? (draft) => (
+                              <AddOnPicker
+                                idPrefix={`option-${draft.key}`}
+                                groups={addOns.groups}
+                                value={draft.addOns}
+                                onChange={(next) =>
+                                  setOptionAddOns(draft.key, next)
+                                }
+                                canManage={canManageItem}
+                                disabled={isProcessing}
+                              />
+                            )
+                          : undefined
+                      }
+                    />
 
-                <Divider />
+                    <Divider />
+                  </>
+                )}
 
                 <ItemAddOnsSection
                   groups={addOns.groups}
                   groupsError={addOns.groupsError}
                   addOnsHref={`/businesses/${businessId}/locations/${locationId}/dashboard/menu/add-ons`}
-                  varyByOption={addOns.varyByOption}
+                  varyByOption={varyByOption}
                   setVaryByOption={addOns.setVaryByOption}
                   itemAddOns={addOns.itemAddOns}
                   setItemAddOns={addOns.setItemAddOns}
-                  optionDrafts={optionDrafts}
+                  optionDrafts={hasOptions ? optionDrafts : []}
                   canManage={canManageItem}
                   disabled={isProcessing}
                 />
