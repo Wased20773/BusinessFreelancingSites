@@ -36,7 +36,7 @@ export default async function ForDevelopersPage() {
       {/* Hero */}
       <section
         aria-labelledby="for-developers-heading"
-        className="mx-auto grid w-full max-w-[1200px] items-center gap-10 px-5 pt-6 lg:grid-cols-2"
+        className="mx-auto grid w-full max-w-[1200px] grid-cols-1 items-center gap-10 px-5 pt-6 lg:grid-cols-2"
       >
         <div className="flex flex-col items-center gap-4 text-center lg:items-start lg:text-left">
           <p className="font-mono text-sm font-semibold text-api-ref-method">
