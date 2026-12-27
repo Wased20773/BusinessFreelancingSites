@@ -15,6 +15,7 @@ jest.mock("@/lib/redis/tokenBucket", () => ({
 
 // No cache in tests, unless a test sets one up.
 jest.mock("@/lib/redis/cacheClient", () => ({
+  hasCache: jest.fn().mockReturnValue(false),
   runOnCache: jest.fn().mockResolvedValue(null),
 }));
 

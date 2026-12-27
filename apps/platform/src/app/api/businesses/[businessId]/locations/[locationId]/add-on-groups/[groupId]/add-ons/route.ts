@@ -8,10 +8,13 @@ import {
 import { allowSync } from "@/lib/billing/sync";
 import { prisma } from "@/lib/prisma";
 import { NextResponse } from "next/server";
+import { clearsCache } from "@/lib/redis/clearsCache";
 
 // POST /api/businesses/[businessId]/locations/[locationId]/add-on-groups/[groupId]/add-ons
 // Synced: the add-on is created in every synced copy of its group.
-export async function POST(
+export const POST = clearsCache("menu", handlePost);
+
+async function handlePost(
   request: Request,
   {
     params,

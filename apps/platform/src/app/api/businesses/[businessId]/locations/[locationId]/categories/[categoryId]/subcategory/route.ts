@@ -9,9 +9,12 @@ import { prisma } from "@/lib/prisma";
 import { AccessLevel } from "@business-freelancer/database";
 import { NextResponse } from "next/server";
 import { allowSync } from "@/lib/billing/sync";
+import { clearsCache } from "@/lib/redis/clearsCache";
 
 // POST /api/businesses/[businessId]/locations/[locationId]/categories/[categoryId]/subcategory
-export async function POST(
+export const POST = clearsCache("menu", handlePost);
+
+async function handlePost(
   request: Request,
   {
     params,

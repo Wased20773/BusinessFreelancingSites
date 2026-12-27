@@ -7,9 +7,12 @@ import { authenticateBusinessAccess } from "@/lib/auth/authenticateBusinessAcces
 import { prisma } from "@/lib/prisma";
 import { AccessLevel } from "@business-freelancer/database";
 import { NextResponse } from "next/server";
+import { clearsCache } from "@/lib/redis/clearsCache";
 
 // PATCH /api/businesses/[businessId]/locations/[locationId]/days/[dayId]
-export async function PATCH(
+export const PATCH = clearsCache("schedule", handlePatch);
+
+async function handlePatch(
   request: Request,
   {
     params,

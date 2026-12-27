@@ -7,9 +7,12 @@ import { authenticateBusinessAccess } from "@/lib/auth/authenticateBusinessAcces
 import { prisma } from "@/lib/prisma";
 import { AccessLevel } from "@business-freelancer/database";
 import { NextResponse } from "next/server";
+import { clearsCache } from "@/lib/redis/clearsCache";
 
 // POST /api/businesses/[businessId]/locations/[locationId]/contacts
-export async function POST(
+export const POST = clearsCache("contacts", handlePost);
+
+async function handlePost(
   request: Request,
   { params }: { params: Promise<{ businessId: string; locationId: string }> },
 ): Promise<NextResponse> {

@@ -9,6 +9,7 @@ import {
 import { allowSync } from "@/lib/billing/sync";
 import { prisma } from "@/lib/prisma";
 import { NextResponse } from "next/server";
+import { clearsCache } from "@/lib/redis/clearsCache";
 
 type AddOnParams = {
   params: Promise<{ businessId: string; locationId: string; addOnId: string }>;
@@ -24,7 +25,9 @@ class GroupNotSyncedError extends Error {}
 //   locations, a copy is added to each synced copy of its group.
 // - Saved unsynced: only this location's add-on changes; it keeps its
 //   syncGroupId so it can rejoin later.
-export async function PATCH(
+export const PATCH = clearsCache("menu", handlePatch);
+
+async function handlePatch(
   request: Request,
   { params }: AddOnParams,
 ): Promise<NextResponse> {
@@ -176,7 +179,9 @@ export async function PATCH(
 // DELETE /api/businesses/[businessId]/locations/[locationId]/add-ons/[addOnId]
 // Items using the add-on lose it (cascade). The dashboard warns first and
 // suggests turning it off instead.
-export async function DELETE(
+export const DELETE = clearsCache("menu", handleDelete);
+
+async function handleDelete(
   request: Request,
   { params }: AddOnParams,
 ): Promise<NextResponse> {

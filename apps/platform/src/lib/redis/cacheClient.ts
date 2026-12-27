@@ -37,6 +37,10 @@ type CacheConnection = ReturnType<typeof connectCache>;
 
 let connection: CacheConnection | undefined;
 
+export function hasCache(): boolean {
+  return Boolean(process.env.CACHE_REDIS_URL);
+}
+
 // Returns null when there is no cache, or it is down or too slow.
 export async function runOnCache<T>(
   command: (client: CacheConnection["client"]) => Promise<T>,

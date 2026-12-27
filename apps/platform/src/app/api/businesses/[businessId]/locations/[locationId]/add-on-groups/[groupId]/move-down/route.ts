@@ -4,9 +4,12 @@ import {
   moveAddOnRecord,
 } from "@/lib/addOns/addOnRoutes";
 import { NextResponse } from "next/server";
+import { clearsCache } from "@/lib/redis/clearsCache";
 
 // PATCH /api/businesses/[businessId]/locations/[locationId]/add-on-groups/[groupId]/move-down
-export async function PATCH(
+export const PATCH = clearsCache("menu", handlePatch);
+
+async function handlePatch(
   request: Request,
   {
     params,

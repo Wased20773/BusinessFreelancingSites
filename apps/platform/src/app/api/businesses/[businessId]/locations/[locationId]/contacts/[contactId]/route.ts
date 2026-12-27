@@ -8,9 +8,12 @@ import { authenticateBusinessAccess } from "@/lib/auth/authenticateBusinessAcces
 import { prisma } from "@/lib/prisma";
 import { AccessLevel } from "@business-freelancer/database";
 import { NextResponse } from "next/server";
+import { clearsCache } from "@/lib/redis/clearsCache";
 
 // PATCH /api/businesses/[businessId]/locations/[locationId]/contacts/[contactId]
-export async function PATCH(
+export const PATCH = clearsCache("contacts", handlePatch);
+
+async function handlePatch(
   request: Request,
   {
     params,
@@ -89,7 +92,9 @@ export async function PATCH(
 }
 
 // DELETE /api/businesses/[businessId]/locations/[locationId]/contacts/[contactId]
-export async function DELETE(
+export const DELETE = clearsCache("contacts", handleDelete);
+
+async function handleDelete(
   request: Request,
   {
     params,

@@ -8,9 +8,12 @@ import { prisma } from "@/lib/prisma";
 import { AccessLevel, DayOfWeek } from "@business-freelancer/database";
 import { NextResponse } from "next/server";
 import { allowSync } from "@/lib/billing/sync";
+import { clearsCache } from "@/lib/redis/clearsCache";
 
 // POST /api/businesses/[businessId]/locations/[locationId]/days
-export async function POST(
+export const POST = clearsCache("schedule", handlePost);
+
+async function handlePost(
   request: Request,
   { params }: { params: Promise<{ businessId: string; locationId: string }> },
 ): Promise<NextResponse> {
@@ -202,7 +205,9 @@ export async function POST(
 }
 
 // DELETE /api/businesses/[businessId]/locations/[locationId]/days
-export async function DELETE(
+export const DELETE = clearsCache("schedule", handleDelete);
+
+async function handleDelete(
   request: Request,
   {
     params,

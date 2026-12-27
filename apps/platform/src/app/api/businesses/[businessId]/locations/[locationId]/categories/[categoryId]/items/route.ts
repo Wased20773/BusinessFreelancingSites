@@ -19,9 +19,12 @@ import {
   replaceOptionAddOns,
 } from "@/lib/addOns/addOnLinks";
 import type { Prisma } from "@business-freelancer/database";
+import { clearsCache } from "@/lib/redis/clearsCache";
 
 // POST /api/businesses/[businessId]/locations/[locationId]/categories/[categoryId]/items
-export async function POST(
+export const POST = clearsCache("menu", handlePost);
+
+async function handlePost(
   request: Request,
   {
     params,

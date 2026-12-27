@@ -12,6 +12,7 @@ import {
 import { allowSync } from "@/lib/billing/sync";
 import { prisma } from "@/lib/prisma";
 import { NextResponse } from "next/server";
+import { clearsCache } from "@/lib/redis/clearsCache";
 
 type LocationParams = {
   params: Promise<{ businessId: string; locationId: string }>;
@@ -71,7 +72,9 @@ export async function GET(
 
 // POST /api/businesses/[businessId]/locations/[locationId]/add-on-groups
 // Synced: the group is created at every location of the business.
-export async function POST(
+export const POST = clearsCache("menu", handlePost);
+
+async function handlePost(
   request: Request,
   { params }: LocationParams,
 ): Promise<NextResponse> {

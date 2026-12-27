@@ -17,13 +17,16 @@ import { uploadImage } from "@/lib/s3/upload";
 import { AccessLevel } from "@business-freelancer/database";
 import { NextResponse } from "next/server";
 import { allowSync } from "@/lib/billing/sync";
+import { clearsCache } from "@/lib/redis/clearsCache";
 
 const MAX_IMAGE_SIZE = 10 * 1024 * 1024;
 
 const ALLOWED_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"] as const;
 
 // POST /api/businesses/[businessId]/locations/[locationId]/items/[itemId]/image
-export async function POST(
+export const POST = clearsCache("menu", handlePost);
+
+async function handlePost(
   request: Request,
   {
     params,
@@ -300,7 +303,9 @@ export async function POST(
 }
 
 // PATCH /api/businesses/[businessId]/locations/[locationId]/items/[itemId]/image
-export async function PATCH(
+export const PATCH = clearsCache("menu", handlePatch);
+
+async function handlePatch(
   request: Request,
   {
     params,
@@ -624,7 +629,9 @@ export async function PATCH(
 }
 
 // DELETE /api/businesses/[businessId]/locations/[locationId]/items/[itemId]/image
-export async function DELETE(
+export const DELETE = clearsCache("menu", handleDelete);
+
+async function handleDelete(
   request: Request,
   {
     params,

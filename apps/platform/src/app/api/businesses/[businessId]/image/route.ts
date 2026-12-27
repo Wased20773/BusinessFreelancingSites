@@ -10,6 +10,7 @@ import {
 import { uploadImage } from "@/lib/s3/upload";
 import { AccessLevel } from "@business-freelancer/database";
 import { NextResponse } from "next/server";
+import { clearsCache } from "@/lib/redis/clearsCache";
 
 const MAX_ORIGINAL_IMAGE_SIZE = 10 * 1024 * 1024; // 10 MB
 
@@ -72,7 +73,9 @@ async function getOriginalImage(
 }
 
 // POST /api/businesses/[businessId]/image
-export async function POST(
+export const POST = clearsCache("business", handlePost);
+
+async function handlePost(
   request: Request,
   { params }: { params: Promise<{ businessId: string }> },
 ): Promise<NextResponse> {
@@ -242,7 +245,9 @@ export async function POST(
 }
 
 // PATCH /api/businesses/[businessId]/image
-export async function PATCH(
+export const PATCH = clearsCache("business", handlePatch);
+
+async function handlePatch(
   request: Request,
   { params }: { params: Promise<{ businessId: string }> },
 ): Promise<NextResponse> {
@@ -464,7 +469,9 @@ export async function PATCH(
 }
 
 // DELETE /api/businesses/[businessId]/image
-export async function DELETE(
+export const DELETE = clearsCache("business", handleDelete);
+
+async function handleDelete(
   request: Request,
   { params }: { params: Promise<{ businessId: string }> },
 ): Promise<NextResponse> {

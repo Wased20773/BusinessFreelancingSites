@@ -31,6 +31,7 @@ import {
 import { AccessLevel } from "@business-freelancer/database";
 import { NextResponse } from "next/server";
 import { allowSync } from "@/lib/billing/sync";
+import { clearsCache } from "@/lib/redis/clearsCache";
 
 const ITEM_SELECT = {
   id: true,
@@ -57,7 +58,9 @@ const ITEM_SELECT = {
 class OptionNotOnItemError extends Error {}
 
 // PATCH /api/businesses/[businessId]/locations/[locationId]/items/[itemId]
-export async function PATCH(
+export const PATCH = clearsCache("menu", handlePatch);
+
+async function handlePatch(
   request: Request,
   {
     params,
@@ -726,7 +729,9 @@ function getImageExtensionFromKey(
 }
 
 // DELETE /api/businesses/[businessId]/locations/[locationId]/items/[itemId]
-export async function DELETE(
+export const DELETE = clearsCache("menu", handleDelete);
+
+async function handleDelete(
   request: Request,
   {
     params,

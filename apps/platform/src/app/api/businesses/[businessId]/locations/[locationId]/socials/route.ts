@@ -9,9 +9,12 @@ import {
   validateBusinessLocationParams,
   verifyLocationInBusiness,
 } from "@/app/api/route_helper";
+import { clearsCache } from "@/lib/redis/clearsCache";
 
 // POST /api/businesses/[businessId]/locations/[locationId]/socials
-export async function POST(
+export const POST = clearsCache("socials", handlePost);
+
+async function handlePost(
   request: Request,
   { params }: { params: Promise<{ businessId: string; locationId: string }> },
 ): Promise<NextResponse> {

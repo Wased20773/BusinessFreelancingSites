@@ -9,6 +9,7 @@ import {
 import { allowSync } from "@/lib/billing/sync";
 import { prisma } from "@/lib/prisma";
 import { NextResponse } from "next/server";
+import { clearsCache } from "@/lib/redis/clearsCache";
 
 type GroupParams = {
   params: Promise<{ businessId: string; locationId: string; groupId: string }>;
@@ -16,7 +17,9 @@ type GroupParams = {
 
 // PATCH /api/businesses/[businessId]/locations/[locationId]/add-on-groups/[groupId]
 // Renames, hides or shows the group. Synced: every synced copy changes too.
-export async function PATCH(
+export const PATCH = clearsCache("menu", handlePatch);
+
+async function handlePatch(
   request: Request,
   { params }: GroupParams,
 ): Promise<NextResponse> {
@@ -111,7 +114,9 @@ export async function PATCH(
 // DELETE /api/businesses/[businessId]/locations/[locationId]/add-on-groups/[groupId]
 // Deletes the group, its add-ons, and every item's links to them. Unlike
 // categories this is allowed with add-ons inside; the dashboard warns first.
-export async function DELETE(
+export const DELETE = clearsCache("menu", handleDelete);
+
+async function handleDelete(
   request: Request,
   { params }: GroupParams,
 ): Promise<NextResponse> {

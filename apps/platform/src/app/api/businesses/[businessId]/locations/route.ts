@@ -10,6 +10,7 @@ import {
 import { prisma } from "@/lib/prisma";
 import { AccessLevel } from "@business-freelancer/database";
 import { NextResponse } from "next/server";
+import { clearsCache } from "@/lib/redis/clearsCache";
 
 type RouteContext = {
   params: Promise<{
@@ -18,7 +19,9 @@ type RouteContext = {
 };
 
 // POST /api/businesses/[businessId]/locations
-export async function POST(
+export const POST = clearsCache("location", handlePost);
+
+async function handlePost(
   request: Request,
   { params }: RouteContext,
 ): Promise<NextResponse> {

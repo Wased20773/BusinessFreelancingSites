@@ -9,6 +9,7 @@ import { getObjectUrl } from "@/lib/s3/get-url";
 import { deleteObjects } from "@/lib/s3/delete";
 import { AccessLevel } from "@business-freelancer/database";
 import { NextResponse } from "next/server";
+import { clearsCache } from "@/lib/redis/clearsCache";
 
 // GET /api/businesses/[businessId]
 export async function GET(
@@ -109,7 +110,9 @@ export async function GET(
 }
 
 // PATCH /api/businesses/[businessId]
-export async function PATCH(
+export const PATCH = clearsCache("business", handlePatch);
+
+async function handlePatch(
   request: Request,
   { params }: { params: Promise<{ businessId: string }> },
 ): Promise<NextResponse> {
@@ -203,7 +206,9 @@ export async function PATCH(
 }
 
 // DELETE /api/businesses/[businessId]
-export async function DELETE(
+export const DELETE = clearsCache("business", handleDelete);
+
+async function handleDelete(
   request: Request,
   { params }: { params: Promise<{ businessId: string }> },
 ): Promise<NextResponse> {
