@@ -75,6 +75,7 @@ function itemRow(overrides: Record<string, unknown> = {}) {
     calories: 190,
     price: "0",
     order: 1,
+    isVisible: true,
     isAvailable: true,
     slug: "latte",
     imageKey: "items/latte.webp",
@@ -163,6 +164,20 @@ describe("GET /api/business/menu/items/[itemId]", () => {
   });
 
   it("only looks for the item in the authenticated location", async () => {
+    mockSessionReadAccess();
+    mockPrisma.item.findFirst.mockResolvedValue(itemRow());
+
+    await getItem();
+
+    expect(lastItemQuery().where).toEqual({
+      id: ITEM_ID,
+      locationId: LOCATION_ID,
+      location: {},
+      category: {},
+    });
+  });
+
+  it("leaves out hidden items, and items in inactive locations or hidden categories, for an API key", async () => {
     mockApiKeyReadAccess();
     mockPrisma.item.findFirst.mockResolvedValue(itemRow());
 
@@ -171,6 +186,12 @@ describe("GET /api/business/menu/items/[itemId]", () => {
     expect(lastItemQuery().where).toEqual({
       id: ITEM_ID,
       locationId: LOCATION_ID,
+      isVisible: true,
+      location: { isActive: true },
+      category: {
+        isVisible: true,
+        OR: [{ parentId: null }, { parent: { isVisible: true } }],
+      },
     });
   });
 
@@ -212,6 +233,8 @@ describe("GET /api/business/menu/items/[itemId]", () => {
         expect.objectContaining({
           id: ITEM_ID,
           name: "Latte",
+          // It has options, so its own price is hidden.
+          price: null,
           imageKey: "https://signed.example/items/latte.webp",
           addOnGroups: [],
           options: [
@@ -235,6 +258,7 @@ describe("GET /api/business/menu/items/[itemId]", () => {
       const body = await response.json();
 
       const query = lastItemQuery();
+      expect(query.select).not.toHaveProperty("isVisible");
       expect(query.select).not.toHaveProperty("syncGroupId");
       expect(query.select).not.toHaveProperty("isSynced");
       expect(query.select.options.select).not.toHaveProperty("syncGroupId");
@@ -253,7 +277,7 @@ describe("GET /api/business/menu/items/[itemId]", () => {
   });
 
   describe("dashboard session requests", () => {
-    it("asks for sync fields on the item and its options", async () => {
+    it("asks for isVisible and the sync fields on the item and its options", async () => {
       mockSessionReadAccess();
       mockPrisma.item.findFirst.mockResolvedValue(itemRow());
 
@@ -261,7 +285,11 @@ describe("GET /api/business/menu/items/[itemId]", () => {
 
       const query = lastItemQuery();
       expect(query.select).toEqual(
-        expect.objectContaining({ syncGroupId: true, isSynced: true }),
+        expect.objectContaining({
+          isVisible: true,
+          syncGroupId: true,
+          isSynced: true,
+        }),
       );
       expect(query.select.options.select).toEqual(
         expect.objectContaining({ syncGroupId: true, isSynced: true }),
@@ -281,6 +309,7 @@ describe("GET /api/business/menu/items/[itemId]", () => {
           imageKey: "https://signed.example/items/latte.webp",
           originalImageKey:
             "https://signed.example/items/latte-original.webp",
+          price: "0",
           syncGroupId: "sync-123",
           isSynced: true,
           addOnsVaryByOption: false,

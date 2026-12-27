@@ -72,6 +72,11 @@ const addOnFields: ApiField[] = [
       priceField.description,
   },
   { name: "order", type: "number", description: "Display order, ascending." },
+  {
+    name: "isAvailable",
+    type: "boolean",
+    description: "False when it's sold out.",
+  },
 ];
 
 export const ADD_ON_GROUP_FIELDS: ApiField[] = [
@@ -86,7 +91,7 @@ export const ADD_ON_GROUP_FIELDS: ApiField[] = [
     name: "addOns",
     type: "AddOn[]",
     description:
-      "Only add-ons that are available. A group with none isn't listed.",
+      "Hidden add-ons are left out. A group with none isn't listed.",
     fields: addOnFields,
   },
 ];
@@ -102,7 +107,12 @@ const optionFields: ApiField[] = [
   idField,
   { name: "itemId", type: UUID },
   { name: "name", type: "string" },
-  priceField,
+  {
+    ...priceField,
+    description:
+      "The full price of this version. It isn't added to the item's price. " +
+      priceField.description,
+  },
   { name: "order", type: "number", description: "Display order, ascending." },
   { name: "isAvailable", type: "boolean" },
   ...timestampFields,
@@ -123,9 +133,19 @@ const itemFields: ApiField[] = [
     description: "Ingredients or allergens the item contains.",
   },
   { name: "calories", type: "number | null" },
-  priceField,
+  {
+    ...priceField,
+    type: "string (decimal) | null",
+    description:
+      "Null when the item has options: use the chosen option's price. " +
+      priceField.description,
+  },
   { name: "order", type: "number", description: "Display order, ascending." },
-  { name: "isAvailable", type: "boolean" },
+  {
+    name: "isAvailable",
+    type: "boolean",
+    description: "False when it's sold out.",
+  },
   {
     name: "slug",
     type: "string",
@@ -142,11 +162,11 @@ const itemFields: ApiField[] = [
     name: "options",
     type: "ItemOption[]",
     description:
-      "Variations such as sizes, ordered by order. If the item's price is 0, the chosen option's price is the full price.",
+      "Versions of the item, such as sizes, ordered by order. If there are any, the customer picks one and pays its price instead of the item's.",
     fields: optionFields,
   },
   addOnGroupsField(
-    "Extras that add to the price, such as toppings. Total = item price (or the chosen option's price) + every add-on picked. Empty when the add-ons depend on the option: then each option has its own addOnGroups.",
+    "Extras that add to the price, such as toppings. Total = the chosen option's price (or the item's price if it has no options) + every add-on picked. Empty when the add-ons depend on the option: then each option has its own addOnGroups.",
   ),
 ];
 
@@ -156,11 +176,6 @@ const categoryBaseFields: ApiField[] = [
   { name: "name", type: "string" },
   { name: "description", type: "string | null" },
   { name: "order", type: "number", description: "Display order, ascending." },
-  {
-    name: "isVisible",
-    type: "boolean",
-    description: "When false, the business has hidden this category.",
-  },
 ];
 
 const subcategoryFields: ApiField[] = [
@@ -215,7 +230,11 @@ const locationFields: ApiField[] = [
   { name: "state", type: "string | null" },
   { name: "city", type: "string | null" },
   { name: "parking", type: "boolean", description: "Parking is available." },
-  { name: "isActive", type: "boolean" },
+  {
+    name: "isActive",
+    type: "boolean",
+    description: "Always true: inactive locations are left out.",
+  },
   {
     name: "enableHours",
     type: "boolean",
@@ -276,7 +295,7 @@ function sampleExtras(
       id: "e5f6a7b8-0002-4e9f-8a0b-1c2d3e4f5a6b",
       name: "Extras",
       order: 2,
-      addOns: [{ id, name, description, calories, price, order: 1 }],
+      addOns: [{ id, name, description, calories, price, order: 1, isAvailable: true }],
     },
   ];
 }
@@ -297,7 +316,7 @@ const sampleAsada = {
   description: "Grilled steak, onion, and cilantro on a corn tortilla.",
   containsList: ["beef", "onion", "cilantro", "corn"],
   calories: 210,
-  price: "3.5",
+  price: null,
   order: 1,
   isAvailable: true,
   slug: "carne-asada-taco",
@@ -307,8 +326,8 @@ const sampleAsada = {
     {
       id: "c3d4e5f6-0001-4c7d-8e9f-0a1b2c3d4e5f",
       itemId: ASADA_ID,
-      name: "Add cheese",
-      price: "0.75",
+      name: "Regular",
+      price: "3.5",
       order: 1,
       isAvailable: true,
       ...timestamps,
@@ -317,8 +336,8 @@ const sampleAsada = {
     {
       id: "c3d4e5f6-0002-4c7d-8e9f-0a1b2c3d4e5f",
       itemId: ASADA_ID,
-      name: "Flour tortilla",
-      price: "0",
+      name: "Large",
+      price: "5.25",
       order: 2,
       isAvailable: true,
       ...timestamps,
@@ -338,6 +357,7 @@ const sampleAsada = {
           calories: 10,
           price: "0.5",
           order: 1,
+          isAvailable: true,
         },
         {
           id: "f6a7b8c9-0002-4f0a-9b1c-2d3e4f5a6b7c",
@@ -346,6 +366,7 @@ const sampleAsada = {
           calories: 60,
           price: "1.25",
           order: 2,
+          isAvailable: false,
         },
       ],
     },
@@ -378,7 +399,7 @@ const sampleHorchata = {
   description: "Rice and cinnamon agua fresca.",
   containsList: ["rice", "milk", "cinnamon"],
   calories: 180,
-  price: "4",
+  price: null,
   order: 1,
   isAvailable: true,
   slug: "horchata",
@@ -389,7 +410,7 @@ const sampleHorchata = {
       id: "c3d4e5f6-0003-4c7d-8e9f-0a1b2c3d4e5f",
       itemId: HORCHATA_ID,
       name: "Large",
-      price: "1.5",
+      price: "5.5",
       order: 1,
       isAvailable: true,
       ...timestamps,
@@ -408,6 +429,7 @@ const sampleHorchata = {
               calories: 120,
               price: "1",
               order: 1,
+              isAvailable: true,
             },
           ],
         },
@@ -424,7 +446,6 @@ const sampleAguas = {
   name: "Aguas Frescas",
   description: null,
   order: 1,
-  isVisible: true,
   ...timestamps,
 };
 
@@ -435,7 +456,6 @@ const sampleTacosCategory = {
   name: "Tacos",
   description: "Served with salsa verde.",
   order: 1,
-  isVisible: true,
   ...timestamps,
   items: [sampleAsada, samplePastor],
   subcategories: [],
@@ -449,7 +469,7 @@ const sampleSoda = {
   description: null,
   containsList: [],
   calories: 150,
-  price: "3",
+  price: null,
   order: 1,
   isAvailable: true,
   slug: "mexican-coke",
@@ -459,10 +479,10 @@ const sampleSoda = {
     {
       id: "c3d4e5f6-0004-4c7d-8e9f-0a1b2c3d4e5f",
       itemId: SODA_ID,
-      name: "Diet",
-      price: "0",
+      name: "Glass bottle",
+      price: "3",
       order: 1,
-      isAvailable: false,
+      isAvailable: true,
       ...timestamps,
       addOnGroups: [],
     },
@@ -483,7 +503,7 @@ const sampleCoffee = {
   description: "Coffee brewed with cinnamon and piloncillo.",
   containsList: ["coffee", "cinnamon"],
   calories: 90,
-  price: "0",
+  price: null,
   order: 2,
   isAvailable: true,
   slug: "cafe-de-olla",
@@ -539,7 +559,6 @@ const sampleDrinksCategory = {
   name: "Drinks",
   description: null,
   order: 2,
-  isVisible: true,
   ...timestamps,
   items: [sampleSoda, sampleCoffee],
   subcategories: [{ ...sampleAguas, items: [sampleHorchata, sampleJamaica] }],
@@ -668,7 +687,7 @@ export const PUBLIC_API_ENDPOINTS: ApiEndpoint[] = [
     method: "GET",
     path: "/api/business/locations",
     description:
-      "Every location of the business, active locations first, then oldest first. Use a location's id as the x-location-id header for the location-scoped endpoints.",
+      "Every active location of the business, oldest first. Use a location's id as the x-location-id header for the location-scoped endpoints.",
     requiresLocation: false,
     responseType: "array",
     fields: locationFields,
@@ -681,7 +700,6 @@ export const PUBLIC_API_ENDPOINTS: ApiEndpoint[] = [
         zip: null,
         city: "Santa Monica",
         parking: false,
-        isActive: false,
         enableHours: false,
       },
     ],
@@ -851,7 +869,6 @@ export const PUBLIC_API_ENDPOINTS: ApiEndpoint[] = [
           name: "Tacos",
           description: "Served with salsa verde.",
           order: 1,
-          isVisible: true,
           subcategories: [],
           ...timestamps,
         },
@@ -861,7 +878,6 @@ export const PUBLIC_API_ENDPOINTS: ApiEndpoint[] = [
           name: "Drinks",
           description: null,
           order: 2,
-          isVisible: true,
           subcategories: [sampleAguas],
           ...timestamps,
         },
@@ -874,7 +890,7 @@ export const PUBLIC_API_ENDPOINTS: ApiEndpoint[] = [
     method: "GET",
     path: "/api/business/categories/{categoryId}",
     description:
-      "One category with its items and subcategories, in the same shape as a category in the menu endpoint. The categories array has one entry, or is empty if the category does not exist at this location.",
+      "One category with its items and subcategories, in the same shape as a category in the menu endpoint. The categories array has one entry, or is empty if the category is hidden or does not exist at this location.",
     requiresLocation: true,
     pathParams: [
       { name: "categoryId", description: "A category id from the menu or categories endpoint." },
@@ -905,7 +921,7 @@ export const PUBLIC_API_ERRORS: { status: number; when: string }[] = [
   { status: 400, when: "A location-scoped endpoint was called without the x-location-id header." },
   { status: 401, when: "The API key is missing, invalid, or inactive." },
   { status: 403, when: "Called from a browser origin that is not in the key's allowed origins." },
-  { status: 404, when: "The x-location-id does not belong to the key's business." },
+  { status: 404, when: "The x-location-id does not belong to the key's business, or the location is inactive." },
   { status: 429, when: "Rate limit reached. The body includes retryAfterMs." },
   { status: 500, when: "Something went wrong on the platform." },
 ];

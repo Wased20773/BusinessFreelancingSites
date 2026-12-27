@@ -31,15 +31,16 @@ export async function GET(request: Request): Promise<NextResponse> {
 
     if (rateLimit instanceof NextResponse) return rateLimit;
 
+    const isDashboard = authentication.authenticationType === "session";
+
     const response = await getLocationResponse(
       authentication.businessId,
       authentication.locationId,
       {
-        socials: socialsQuery(
-          authentication.authenticationType === "session",
-        ),
+        socials: socialsQuery(isDashboard),
       },
       "social",
+      { isDashboard },
     );
 
     if (!response.ok) return response;

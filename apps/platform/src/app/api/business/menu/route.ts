@@ -21,17 +21,22 @@ export async function GET(request: Request): Promise<NextResponse> {
 
     if (rateLimit instanceof NextResponse) return rateLimit;
 
+    const isDashboard = authentication.authenticationType === "session";
+
     return await getLocationResponse(
       authentication.businessId,
       authentication.locationId,
       {
         // Parent categories, with their items and subcategories.
-        categories: menuCategoriesQuery(
-          authentication.authenticationType === "session",
-        ),
+        categories: menuCategoriesQuery(isDashboard),
       },
       "menu",
-      { signImages: true, transform: resolveMenuAddOns },
+      {
+        isDashboard,
+        signImages: true,
+        transform: (location) =>
+          resolveMenuAddOns(location, { hideUnusedPrice: !isDashboard }),
+      },
     );
   } catch (error) {
     console.error("Failed to fetch business menu:", error);

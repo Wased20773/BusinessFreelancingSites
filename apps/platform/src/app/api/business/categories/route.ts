@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { getLocationResponse, rateLimiterRead } from "../../route_helper";
 import { authenticateBusinessReadAccess } from "@/lib/auth/authenticateBusinessReadAccess";
 import { AccessLevel } from "@business-freelancer/database";
+import { categoryFilter } from "@/lib/businessData/selects";
 
 // GET /api/business/categories
 export async function GET(request: Request): Promise<NextResponse> {
@@ -19,12 +20,14 @@ export async function GET(request: Request): Promise<NextResponse> {
 
     if (rateLimit instanceof NextResponse) return rateLimit;
 
+    const isDashboard = authentication.authenticationType === "session";
+
     return await getLocationResponse(
       authentication.businessId,
       authentication.locationId,
       {
         categories: {
-          where: { parentId: null },
+          where: { parentId: null, ...categoryFilter(isDashboard) },
           orderBy: { order: "asc" },
           select: {
             id: true,
@@ -32,8 +35,8 @@ export async function GET(request: Request): Promise<NextResponse> {
             name: true,
             description: true,
             order: true,
-            isVisible: true,
             subcategories: {
+              where: categoryFilter(isDashboard),
               orderBy: { order: "asc" },
               select: {
                 id: true,
@@ -42,10 +45,9 @@ export async function GET(request: Request): Promise<NextResponse> {
                 name: true,
                 description: true,
                 order: true,
-                isVisible: true,
 
-                ...(authentication.authenticationType === "session"
-                  ? { syncGroupId: true, isSynced: true }
+                ...(isDashboard
+                  ? { isVisible: true, syncGroupId: true, isSynced: true }
                   : {}),
 
                 createdAt: true,
@@ -53,8 +55,8 @@ export async function GET(request: Request): Promise<NextResponse> {
               },
             },
 
-            ...(authentication.authenticationType === "session"
-              ? { syncGroupId: true, isSynced: true }
+            ...(isDashboard
+              ? { isVisible: true, syncGroupId: true, isSynced: true }
               : {}),
 
             createdAt: true,
@@ -63,6 +65,7 @@ export async function GET(request: Request): Promise<NextResponse> {
         },
       },
       "category",
+      { isDashboard },
     );
   } catch (error) {
     console.error("Failed to fetch business menu categories:", error);

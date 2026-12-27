@@ -75,7 +75,7 @@ function selectToShape(select: Record<string, unknown>): Shape {
  * Item add-on links are selected raw and resolved into addOnGroups before the
  * response is sent (lib/addOns/resolveAddOns.ts). This turns the selected
  * link shape into the shape that's sent: each group with its add-ons, minus
- * isAvailable (unavailable add-ons are left out) and the setting itself.
+ * isVisible (hidden ones are left out) and the setting itself.
  * lib/addOns/resolveAddOns.test.ts checks the resolver returns this shape.
  */
 function withResolvedAddOns(shape: Shape): Shape {
@@ -90,7 +90,8 @@ function withResolvedAddOns(shape: Shape): Shape {
   if (links && links.addOn) {
     const { group, ...addOn } = links.addOn;
 
-    delete addOn.isAvailable;
+    delete addOn.isVisible;
+    delete group?.isVisible;
     delete resolved.addOns;
     delete resolved.addOnsVaryByOption;
     resolved.addOnGroups = { ...(group ?? {}), addOns: addOn };

@@ -5,6 +5,11 @@ import { AccessLevel } from "@business-freelancer/database";
 import { NextResponse } from "next/server";
 import { rateLimiterRead } from "@/app/api/route_helper";
 import {
+  categoryFilter,
+  itemFilter,
+  locationFilter,
+} from "@/lib/businessData/selects";
+import {
   ADD_ON_LINKS_QUERY,
   resolveItemAddOns,
 } from "@/lib/addOns/resolveAddOns";
@@ -58,10 +63,15 @@ export async function GET(
 
     if (rateLimit instanceof NextResponse) return rateLimit;
 
+    const isDashboard = authentication.authenticationType === "session";
+
     const item = await prisma.item.findFirst({
       where: {
         id: itemId,
         locationId: authentication.locationId,
+        ...itemFilter(isDashboard),
+        location: locationFilter(isDashboard),
+        category: categoryFilter(isDashboard),
       },
 
       select: {
@@ -79,8 +89,8 @@ export async function GET(
         imageKey: true,
         originalImageKey: true,
 
-        ...(authentication.authenticationType === "session"
-          ? { syncGroupId: true, isSynced: true }
+        ...(isDashboard
+          ? { isVisible: true, syncGroupId: true, isSynced: true }
           : {}),
 
         createdAt: true,
@@ -99,9 +109,7 @@ export async function GET(
             order: true,
             isAvailable: true,
 
-            ...(authentication.authenticationType === "session"
-              ? { syncGroupId: true, isSynced: true }
-              : {}),
+            ...(isDashboard ? { syncGroupId: true, isSynced: true } : {}),
 
             createdAt: true,
             updatedAt: true,
@@ -127,7 +135,7 @@ export async function GET(
      * Public API-key requests do not need access to it.
      */
     const originalImageUrl =
-      authentication.authenticationType === "session" && item.originalImageKey
+      isDashboard && item.originalImageKey
         ? await getObjectUrl(item.originalImageKey)
         : null;
 
@@ -137,11 +145,12 @@ export async function GET(
      */
     const itemWithImageUrl = {
       ...resolveItemAddOns(item, {
-        keepSavedLinks: authentication.authenticationType === "session",
+        keepSavedLinks: isDashboard,
+        hideUnusedPrice: !isDashboard,
       }),
       imageKey: imageUrl,
 
-      ...(authentication.authenticationType === "session"
+      ...(isDashboard
         ? {
             originalImageKey: originalImageUrl,
           }

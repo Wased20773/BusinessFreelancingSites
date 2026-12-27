@@ -253,6 +253,7 @@ describe("getLocationResponse", () => {
       "missing-location",
       select,
       "contact",
+      { isDashboard: true },
     );
 
     expect(response.status).toBe(404);
@@ -280,6 +281,7 @@ describe("getLocationResponse", () => {
       "location-123",
       select,
       "menu",
+      { isDashboard: true },
     );
 
     expect(response.status).toBe(500);
@@ -296,6 +298,7 @@ describe("getLocationResponse", () => {
       "location-123",
       select,
       "contact",
+      { isDashboard: true },
     );
 
     expect(response.status).toBe(200);

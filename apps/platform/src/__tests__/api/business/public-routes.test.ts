@@ -169,6 +169,20 @@ describe.each([
     );
   });
 
+  it("returns 404 for an inactive location, but only to an API key", async () => {
+    mockPrisma.location.findFirst.mockResolvedValue(null);
+    mockApiKeyReadAccess();
+
+    const response = await get();
+
+    expect(response.status).toBe(404);
+    expect(lastLocationQuery()).toEqual(
+      expect.objectContaining({
+        where: { id: LOCATION_ID, businessId: BUSINESS_ID, isActive: true },
+      }),
+    );
+  });
+
   it("returns 500 when fetching the location data fails", async () => {
     mockSessionReadAccess();
     mockPrisma.location.findFirst.mockRejectedValue(
@@ -351,6 +365,146 @@ describe.each([
   });
 });
 
+// A visible category, whose parent (if any) is visible too.
+const VISIBLE = {
+  isVisible: true,
+  OR: [{ parentId: null }, { parent: { isVisible: true } }],
+};
+
+describe.each([
+  {
+    route: "GET /api/business/menu",
+    get: () => GET_MENU(createPublicRequest("/api/business/menu")),
+    where: { parentId: null },
+  },
+  {
+    route: "GET /api/business/categories",
+    get: () => GET_CATEGORIES(createPublicRequest("/api/business/categories")),
+    where: { parentId: null },
+  },
+  {
+    route: "GET /api/business/categories/[categoryId]",
+    get: () =>
+      GET_CATEGORY(
+        createPublicRequest("/api/business/categories/category-123"),
+        createRouteContext({ categoryId: "category-123" }),
+      ),
+    where: { id: "category-123" },
+  },
+])("$route hidden categories", ({ get, where }) => {
+  function categoriesQuery() {
+    return lastLocationQuery().select.categories as unknown as {
+      where: object;
+      select: { subcategories: { where: object; select: object } };
+    };
+  }
+
+  it("leaves out hidden categories and subcategories for an API key", async () => {
+    mockApiKeyReadAccess();
+    mockPrisma.location.findFirst.mockResolvedValue({ categories: [] });
+
+    await get();
+
+    expect(categoriesQuery().where).toEqual({ ...where, ...VISIBLE });
+    expect(categoriesQuery().select.subcategories.where).toEqual(VISIBLE);
+    expect(categoriesQuery().select).not.toHaveProperty("isVisible");
+    expect(categoriesQuery().select.subcategories.select).not.toHaveProperty(
+      "isVisible",
+    );
+  });
+
+  it("still returns them to the dashboard", async () => {
+    mockSessionReadAccess();
+    mockPrisma.location.findFirst.mockResolvedValue({ categories: [] });
+
+    await get();
+
+    expect(categoriesQuery().where).toEqual(where);
+    expect(categoriesQuery().select.subcategories.where).toEqual({});
+    expect(categoriesQuery().select).toHaveProperty("isVisible", true);
+    expect(categoriesQuery().select.subcategories.select).toHaveProperty(
+      "isVisible",
+      true,
+    );
+  });
+});
+
+describe.each([
+  {
+    route: "GET /api/business/menu",
+    get: () => GET_MENU(createPublicRequest("/api/business/menu")),
+  },
+  {
+    route: "GET /api/business/categories/[categoryId]",
+    get: () =>
+      GET_CATEGORY(
+        createPublicRequest("/api/business/categories/category-123"),
+        createRouteContext({ categoryId: "category-123" }),
+      ),
+  },
+])("$route hidden items", ({ get }) => {
+  async function itemQueries() {
+    mockPrisma.location.findFirst.mockResolvedValue({ categories: [] });
+    await get();
+
+    type WithItems = {
+      select: { items: { where: object; select: { isVisible?: true } } };
+    };
+    const { select } = lastLocationQuery().select.categories as unknown as {
+      select: WithItems["select"] & { subcategories: WithItems };
+    };
+
+    return [select.items, select.subcategories.select.items].map((items) => ({
+      where: items.where,
+      sendsIsVisible: items.select.isVisible === true,
+    }));
+  }
+
+  it("leaves them out for an API key, in subcategories too", async () => {
+    mockApiKeyReadAccess();
+
+    // Unavailable items aren't filtered: they're sent as sold out.
+    expect(await itemQueries()).toEqual([
+      { where: { isVisible: true }, sendsIsVisible: false },
+      { where: { isVisible: true }, sendsIsVisible: false },
+    ]);
+  });
+
+  it("still returns them to the dashboard", async () => {
+    mockSessionReadAccess();
+
+    expect(await itemQueries()).toEqual([
+      { where: {}, sendsIsVisible: true },
+      { where: {}, sendsIsVisible: true },
+    ]);
+  });
+
+  it("hides the price of items with options in subcategories too, not on the dashboard", async () => {
+    const latte = {
+      price: "0",
+      addOnsVaryByOption: false,
+      addOns: [],
+      options: [{ price: "4.5", addOns: [] }],
+    };
+    const menu = {
+      categories: [{ items: [latte], subcategories: [{ items: [latte] }] }],
+    };
+
+    mockPrisma.location.findFirst.mockResolvedValue(menu);
+    mockApiKeyReadAccess();
+    const [publicCategory] = (await (await get()).json()).categories;
+
+    expect(publicCategory.items[0].price).toBeNull();
+    expect(publicCategory.subcategories[0].items[0].price).toBeNull();
+    expect(publicCategory.items[0].options[0].price).toBe("4.5");
+
+    mockSessionReadAccess();
+    const [dashboardCategory] = (await (await get()).json()).categories;
+
+    expect(dashboardCategory.items[0].price).toBe("0");
+  });
+});
+
 describe("GET /api/business/categories/[categoryId]", () => {
   it("returns 400 when the categoryId is missing", async () => {
     const response = await GET_CATEGORY(
@@ -506,10 +660,23 @@ describe("GET /api/business/locations", () => {
     });
   });
 
-  it("returns the business's locations, active first", async () => {
+  it("only returns active locations to an API key", async () => {
+    mockApiKeyReadAccess();
+    mockPrisma.location.findMany.mockResolvedValue([]);
+
+    await getLocations();
+
+    expect(mockPrisma.location.findMany).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: { businessId: BUSINESS_ID, isActive: true },
+      }),
+    );
+  });
+
+  it("returns every location to the dashboard, active first", async () => {
     const locations = [{ id: LOCATION_ID, address: "123 Example St" }];
 
-    mockApiKeyReadAccess();
+    mockSessionReadAccess();
     mockPrisma.location.findMany.mockResolvedValue(locations);
 
     const response = await getLocations();
@@ -552,7 +719,7 @@ describe("GET /api/business/locations/schedule", () => {
 
     expect(lastLocationQuery()).toEqual(
       expect.objectContaining({
-        where: { id: LOCATION_ID, businessId: BUSINESS_ID },
+        where: { id: LOCATION_ID, businessId: BUSINESS_ID, isActive: true },
       }),
     );
   });

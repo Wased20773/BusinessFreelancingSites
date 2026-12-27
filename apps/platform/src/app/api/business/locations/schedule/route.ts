@@ -5,6 +5,7 @@ import { prisma } from "@/lib/prisma";
 import { rateLimiterRead } from "@/app/api/route_helper";
 import {
   LOCATION_FIELDS,
+  locationFilter,
   SCHEDULE_DAYS_QUERY,
   sortDays,
 } from "@/lib/businessData/selects";
@@ -33,6 +34,7 @@ export async function GET(request: Request): Promise<NextResponse> {
       where: {
         id: locationId,
         businessId: authentication.businessId,
+        ...locationFilter(authentication.authenticationType === "session"),
       },
       select: {
         ...LOCATION_FIELDS,

@@ -3,7 +3,11 @@ import { authenticateBusinessReadAccess } from "@/lib/auth/authenticateBusinessR
 import { AccessLevel } from "@business-freelancer/database";
 import { prisma } from "@/lib/prisma";
 import { rateLimiterRead } from "../../route_helper";
-import { LOCATION_FIELDS, LOCATION_ORDER } from "@/lib/businessData/selects";
+import {
+  LOCATION_FIELDS,
+  LOCATION_ORDER,
+  locationFilter,
+} from "@/lib/businessData/selects";
 
 // GET /api/business/locations
 export async function GET(request: Request): Promise<NextResponse> {
@@ -28,6 +32,7 @@ export async function GET(request: Request): Promise<NextResponse> {
     const locations = await prisma.location.findMany({
       where: {
         businessId: authentication.businessId,
+        ...locationFilter(authentication.authenticationType === "session"),
       },
       orderBy: LOCATION_ORDER,
       select: LOCATION_FIELDS,

@@ -1,3 +1,4 @@
+import { locationFilter } from "@/lib/businessData/selects";
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { DayOfWeek, Prisma } from "@business-freelancer/database";
@@ -63,7 +64,6 @@ type SyncPrismaModel =
   | typeof prisma.category
   | typeof prisma.social
   | typeof prisma.item
-  | typeof prisma.itemOption
   | typeof prisma.locationDay;
 
 type LocationResourceName =
@@ -145,13 +145,16 @@ export async function signImageKeys<T>(data: T): Promise<T> {
  *
  *   Pass `transform` to reshape the location before it's sent (the menu
  *   uses it to resolve item add-ons).
+ *
+ *   Inactive locations are a 404 unless `isDashboard` is true.
  **/
 export async function getLocationResponse<T extends Prisma.LocationSelect>(
   businessId: string,
   locationId: string,
   select: T,
   resourceName: LocationResourceName,
-  options?: {
+  options: {
+    isDashboard: boolean;
     signImages?: boolean;
     transform?: (location: Record<string, unknown>) => unknown;
   },
@@ -161,6 +164,7 @@ export async function getLocationResponse<T extends Prisma.LocationSelect>(
       where: {
         id: locationId,
         businessId: businessId,
+        ...locationFilter(options.isDashboard),
       },
       select,
     });
@@ -172,10 +176,10 @@ export async function getLocationResponse<T extends Prisma.LocationSelect>(
       );
     }
 
-    const signed = options?.signImages
+    const signed = options.signImages
       ? await signImageKeys(location)
       : location;
-    const body = options?.transform
+    const body = options.transform
       ? options.transform(signed as Record<string, unknown>)
       : signed;
 

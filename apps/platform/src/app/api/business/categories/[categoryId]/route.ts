@@ -6,6 +6,7 @@ import {
 import { getLocationResponse, rateLimiterRead } from "../../../route_helper";
 import { authenticateBusinessReadAccess } from "@/lib/auth/authenticateBusinessReadAccess";
 import { AccessLevel } from "@business-freelancer/database";
+import { categoryFilter, itemFilter } from "@/lib/businessData/selects";
 
 // GET /api/business/categories/[categoryId]
 export async function GET(
@@ -35,13 +36,15 @@ export async function GET(
 
     if (rateLimit instanceof NextResponse) return rateLimit;
 
+    const isDashboard = authentication.authenticationType === "session";
+
     return await getLocationResponse(
       authentication.businessId,
       authentication.locationId,
       {
         categories: {
           // Parent category at the root level.
-          where: { id: categoryId },
+          where: { id: categoryId, ...categoryFilter(isDashboard) },
           select: {
             id: true,
             locationId: true,
@@ -49,10 +52,9 @@ export async function GET(
             name: true,
             description: true,
             order: true,
-            isVisible: true,
 
-            ...(authentication.authenticationType === "session"
-              ? { syncGroupId: true, isSynced: true }
+            ...(isDashboard
+              ? { isVisible: true, syncGroupId: true, isSynced: true }
               : {}),
 
             createdAt: true,
@@ -60,6 +62,7 @@ export async function GET(
 
             // Parent category items
             items: {
+              where: itemFilter(isDashboard),
               orderBy: {
                 order: "asc",
               },
@@ -68,6 +71,7 @@ export async function GET(
                 id: true,
                 locationId: true,
                 categoryId: true,
+                ...(isDashboard ? { isVisible: true } : {}),
                 name: true,
                 description: true,
                 containsList: true,
@@ -105,6 +109,7 @@ export async function GET(
 
             // Child categories
             subcategories: {
+              where: categoryFilter(isDashboard),
               orderBy: {
                 order: "asc",
               },
@@ -116,16 +121,16 @@ export async function GET(
                 name: true,
                 description: true,
                 order: true,
-                isVisible: true,
                 createdAt: true,
                 updatedAt: true,
 
-                ...(authentication.authenticationType === "session"
-                  ? { syncGroupId: true, isSynced: true }
+                ...(isDashboard
+                  ? { isVisible: true, syncGroupId: true, isSynced: true }
                   : {}),
 
                 // Items belonging to this subcategory
                 items: {
+                  where: itemFilter(isDashboard),
                   orderBy: {
                     order: "asc",
                   },
@@ -134,6 +139,7 @@ export async function GET(
                     id: true,
                     locationId: true,
                     categoryId: true,
+                    ...(isDashboard ? { isVisible: true } : {}),
                     name: true,
                     description: true,
                     containsList: true,
@@ -174,7 +180,12 @@ export async function GET(
         },
       },
       "category",
-      { signImages: true, transform: resolveMenuAddOns },
+      {
+        isDashboard,
+        signImages: true,
+        transform: (location) =>
+          resolveMenuAddOns(location, { hideUnusedPrice: !isDashboard }),
+      },
     );
   } catch (error) {
     console.error("Failed to fetch category:", error);

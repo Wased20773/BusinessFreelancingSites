@@ -20,15 +20,16 @@ export async function GET(request: Request): Promise<NextResponse> {
 
     if (rateLimit instanceof NextResponse) return rateLimit;
 
+    const isDashboard = authentication.authenticationType === "session";
+
     return await getLocationResponse(
       authentication.businessId,
       authentication.locationId,
       {
-        contacts: contactsQuery(
-          authentication.authenticationType === "session",
-        ),
+        contacts: contactsQuery(isDashboard),
       },
       "contact",
+      { isDashboard },
     );
   } catch (error) {
     console.error("Failed to fetch business contacts:", error);
