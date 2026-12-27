@@ -70,7 +70,10 @@ export async function GET(
         id: itemId,
         locationId: authentication.locationId,
         ...itemFilter(isDashboard),
-        location: locationFilter(isDashboard),
+        location: {
+          businessId: authentication.businessId,
+          ...locationFilter(isDashboard),
+        },
         category: categoryFilter(isDashboard),
       },
 

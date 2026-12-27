@@ -3,7 +3,7 @@
  */
 
 import { AccessLevel } from "@business-freelancer/database";
-import { LOCATION_ID } from "@/__tests__/helpers/ids";
+import { BUSINESS_ID, LOCATION_ID } from "@/__tests__/helpers/ids";
 import {
   createPublicRequest,
   mockApiKeyReadAccess,
@@ -172,7 +172,7 @@ describe("GET /api/business/menu/items/[itemId]", () => {
     expect(lastItemQuery().where).toEqual({
       id: ITEM_ID,
       locationId: LOCATION_ID,
-      location: {},
+      location: { businessId: BUSINESS_ID },
       category: {},
     });
   });
@@ -187,7 +187,7 @@ describe("GET /api/business/menu/items/[itemId]", () => {
       id: ITEM_ID,
       locationId: LOCATION_ID,
       isVisible: true,
-      location: { isActive: true },
+      location: { businessId: BUSINESS_ID, isActive: true },
       category: {
         isVisible: true,
         OR: [{ parentId: null }, { parent: { isVisible: true } }],
