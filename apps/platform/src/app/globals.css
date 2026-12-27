@@ -362,7 +362,7 @@
   --api-ref-method: var(--green-700);
   --api-ref-method-badge: var(--green-50);
   /* The dark code examples (request example, sample JSON) */
-  --code-block: var(--gray-900);
+  --code-block: var(--slate-600);
   --code-block-foreground: var(--gray-100);
   /* The green "Download business JSON" button */
   --download-json-button: var(--emerald-300);
@@ -620,7 +620,11 @@
   /* ### Onboarding Set (onboarding page: each role's icon circle) ### */
   --onboarding-staff: var(--slate-600);
   --onboarding-staff-foreground: var(--slate-200);
-  --onboarding-business: color-mix(in oklab, var(--emerald-400) 20%, transparent);
+  --onboarding-business: color-mix(
+    in oklab,
+    var(--emerald-400) 20%,
+    transparent
+  );
   --onboarding-business-foreground: var(--emerald-300);
   --onboarding-developer: color-mix(in oklab, var(--blue-400) 20%, transparent);
   --onboarding-developer-foreground: var(--blue-200);
@@ -694,7 +698,7 @@
     var(--green-500) 15%,
     transparent
   );
-  --code-block: var(--slate-900);
+  --code-block: var(--gray-800);
   --code-block-foreground: var(--slate-200);
   --download-json-button: color-mix(
     in oklab,
@@ -934,7 +938,9 @@
   --color-onboarding-business: var(--onboarding-business);
   --color-onboarding-business-foreground: var(--onboarding-business-foreground);
   --color-onboarding-developer: var(--onboarding-developer);
-  --color-onboarding-developer-foreground: var(--onboarding-developer-foreground);
+  --color-onboarding-developer-foreground: var(
+    --onboarding-developer-foreground
+  );
   --color-login-page: var(--login-page);
   --color-login-card-shadow: var(--login-card-shadow);
   --color-login-eyebrow: var(--login-eyebrow);
