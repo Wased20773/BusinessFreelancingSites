@@ -4,6 +4,7 @@ import { NextResponse } from "next/server";
 import { AccessLevel } from "@business-freelancer/database";
 import { resolveMenuAddOns } from "@/lib/addOns/resolveAddOns";
 import { menuCategoriesQuery } from "@/lib/businessData/selects";
+import { cachedResponse } from "@/lib/redis/cachedResponse";
 
 // GET /api/business/menu
 export async function GET(request: Request): Promise<NextResponse> {
@@ -23,19 +24,30 @@ export async function GET(request: Request): Promise<NextResponse> {
 
     const isDashboard = authentication.authenticationType === "session";
 
-    return await getLocationResponse(
-      authentication.businessId,
-      authentication.locationId,
+    return await cachedResponse(
       {
-        // Parent categories, with their items and subcategories.
-        categories: menuCategoriesQuery(isDashboard),
+        businessId: authentication.businessId,
+        locationId: authentication.locationId,
+        area: "menu",
+        copy: isDashboard ? "dashboard" : "public",
       },
-      "menu",
-      {
-        isDashboard,
-        signImages: true,
-        transform: (location) =>
-          resolveMenuAddOns(location, { hideUnusedPrice: !isDashboard }),
+      "/api/business/menu",
+      async () => {
+        return await getLocationResponse(
+          authentication.businessId,
+          authentication.locationId,
+          {
+            // Parent categories, with their items and subcategories.
+            categories: menuCategoriesQuery(isDashboard),
+          },
+          "menu",
+          {
+            isDashboard,
+            signImages: true,
+            transform: (location) =>
+              resolveMenuAddOns(location, { hideUnusedPrice: !isDashboard }),
+          },
+        );
       },
     );
   } catch (error) {

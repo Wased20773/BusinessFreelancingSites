@@ -3,6 +3,7 @@ import { getLocationResponse, rateLimiterRead } from "../../route_helper";
 import { authenticateBusinessReadAccess } from "@/lib/auth/authenticateBusinessReadAccess";
 import { AccessLevel } from "@business-freelancer/database";
 import { categoryFilter } from "@/lib/businessData/selects";
+import { cachedResponse } from "@/lib/redis/cachedResponse";
 
 // GET /api/business/categories
 export async function GET(request: Request): Promise<NextResponse> {
@@ -22,29 +23,47 @@ export async function GET(request: Request): Promise<NextResponse> {
 
     const isDashboard = authentication.authenticationType === "session";
 
-    return await getLocationResponse(
-      authentication.businessId,
-      authentication.locationId,
+    return await cachedResponse(
       {
-        categories: {
-          where: { parentId: null, ...categoryFilter(isDashboard) },
-          orderBy: { order: "asc" },
-          select: {
-            id: true,
-            locationId: true,
-            name: true,
-            description: true,
-            order: true,
-            subcategories: {
-              where: categoryFilter(isDashboard),
+        businessId: authentication.businessId,
+        locationId: authentication.locationId,
+        area: "menu",
+        copy: isDashboard ? "dashboard" : "public",
+      },
+      "/api/business/categories",
+      async () => {
+        return await getLocationResponse(
+          authentication.businessId,
+          authentication.locationId,
+          {
+            categories: {
+              where: { parentId: null, ...categoryFilter(isDashboard) },
               orderBy: { order: "asc" },
               select: {
                 id: true,
                 locationId: true,
-                parentId: true,
                 name: true,
                 description: true,
                 order: true,
+                subcategories: {
+                  where: categoryFilter(isDashboard),
+                  orderBy: { order: "asc" },
+                  select: {
+                    id: true,
+                    locationId: true,
+                    parentId: true,
+                    name: true,
+                    description: true,
+                    order: true,
+
+                    ...(isDashboard
+                      ? { isVisible: true, syncGroupId: true, isSynced: true }
+                      : {}),
+
+                    createdAt: true,
+                    updatedAt: true,
+                  },
+                },
 
                 ...(isDashboard
                   ? { isVisible: true, syncGroupId: true, isSynced: true }
@@ -54,18 +73,11 @@ export async function GET(request: Request): Promise<NextResponse> {
                 updatedAt: true,
               },
             },
-
-            ...(isDashboard
-              ? { isVisible: true, syncGroupId: true, isSynced: true }
-              : {}),
-
-            createdAt: true,
-            updatedAt: true,
           },
-        },
+          "category",
+          { isDashboard },
+        );
       },
-      "category",
-      { isDashboard },
     );
   } catch (error) {
     console.error("Failed to fetch business menu categories:", error);

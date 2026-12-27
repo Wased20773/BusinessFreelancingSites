@@ -9,6 +9,7 @@ import {
   SCHEDULE_DAYS_QUERY,
   sortDays,
 } from "@/lib/businessData/selects";
+import { cachedResponse } from "@/lib/redis/cachedResponse";
 
 // GET /api/business/locations/schedule
 export async function GET(request: Request): Promise<NextResponse> {
@@ -28,30 +29,41 @@ export async function GET(request: Request): Promise<NextResponse> {
 
     if (rateLimit instanceof NextResponse) return rateLimit;
 
-    const { locationId } = await authentication;
+    const isDashboard = authentication.authenticationType === "session";
 
-    const location = await prisma.location.findFirst({
-      where: {
-        id: locationId,
+    return await cachedResponse(
+      {
         businessId: authentication.businessId,
-        ...locationFilter(authentication.authenticationType === "session"),
+        locationId: authentication.locationId,
+        area: "schedule",
+        copy: isDashboard ? "dashboard" : "public",
       },
-      select: {
-        ...LOCATION_FIELDS,
-        days: SCHEDULE_DAYS_QUERY,
+      "/api/business/locations/schedule",
+      async () => {
+        const location = await prisma.location.findFirst({
+          where: {
+            id: authentication.locationId,
+            businessId: authentication.businessId,
+            ...locationFilter(isDashboard),
+          },
+          select: {
+            ...LOCATION_FIELDS,
+            days: SCHEDULE_DAYS_QUERY,
+          },
+        });
+
+        if (!location) {
+          return NextResponse.json(
+            { error: "Location not found while fetching schedule data" },
+            { status: 404 },
+          );
+        }
+
+        sortDays(location.days);
+
+        return NextResponse.json(location, { status: 200 });
       },
-    });
-
-    if (!location) {
-      return NextResponse.json(
-        { error: "Location not found while fetching schedule data" },
-        { status: 404 },
-      );
-    }
-
-    sortDays(location.days);
-
-    return NextResponse.json(location, { status: 200 });
+    );
   } catch (error) {
     console.error("Failed to fetch location schedule:", error);
 

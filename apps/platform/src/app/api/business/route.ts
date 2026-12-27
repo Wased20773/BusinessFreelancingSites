@@ -4,6 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { AccessLevel } from "@business-freelancer/database";
 import { rateLimiterRead, signImageKeys } from "../route_helper";
 import { BUSINESS_FIELDS } from "@/lib/businessData/selects";
+import { cachedResponse } from "@/lib/redis/cachedResponse";
 
 // GET /api/business
 export async function GET(request: Request): Promise<NextResponse> {
@@ -27,21 +28,35 @@ export async function GET(request: Request): Promise<NextResponse> {
 
     if (rateLimit instanceof NextResponse) return rateLimit;
 
-    const business = await prisma.business.findUnique({
-      where: {
-        id: authentication.businessId,
+    const isDashboard = authentication.authenticationType === "session";
+
+    return await cachedResponse(
+      {
+        businessId: authentication.businessId,
+        area: "business",
+        copy: isDashboard ? "dashboard" : "public",
       },
-      select: BUSINESS_FIELDS,
-    });
+      "/api/business",
+      async () => {
+        const business = await prisma.business.findUnique({
+          where: {
+            id: authentication.businessId,
+          },
+          select: BUSINESS_FIELDS,
+        });
 
-    if (!business) {
-      return NextResponse.json(
-        { error: "Business not found" },
-        { status: 404 },
-      );
-    }
+        if (!business) {
+          return NextResponse.json(
+            { error: "Business not found" },
+            { status: 404 },
+          );
+        }
 
-    return NextResponse.json(await signImageKeys(business), { status: 200 });
+        return NextResponse.json(await signImageKeys(business), {
+          status: 200,
+        });
+      },
+    );
   } catch (error) {
     console.error("Failed to fetch business:", error);
 

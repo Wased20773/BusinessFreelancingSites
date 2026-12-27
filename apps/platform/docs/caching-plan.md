@@ -8,6 +8,7 @@ code-path:
   - /platform/src/lib/redis/client.ts
   - /platform/src/lib/redis/cacheClient.ts
   - /platform/src/lib/redis/cache.ts
+  - /platform/src/lib/redis/cachedResponse.ts
   - /platform/src/lib/redis/tokenBucket.ts
 
 last-verified: 2026-12-27
@@ -22,7 +23,7 @@ Client websites read their business data (business info, locations, hours, menu,
 
 This plan adds a **cache**: a copy of each API answer kept in Redis for a few minutes. Most calls are answered from Redis, which is fast and cheap, and the database is only asked when the copy is missing or out of date.
 
-**Progress:** build steps 1 and 2 have their code (`cacheClient.ts` and `cache.ts` in `src/lib/redis`). No route uses the cache yet, and the second Redis server still has to be created.
+**Progress:** build steps 1 to 3 are done in code. Every public route uses the cache (`cachedResponse.ts` in `src/lib/redis`). Saves do not refresh it yet (steps 4 and 5), so an edit can take up to 6 minutes to show. **Do not set `CACHE_REDIS_URL` on the live site before step 5 is done.** Without it, the cache is off. The second Redis server still has to be created.
 
 ## Why a shared cache is correct here
 
@@ -57,6 +58,8 @@ Visitor opens the menu page on the client's website
   → The client site shows the menu (and keeps it for a few minutes)
 ```
 
+- Every answer has an `X-Cache` header: `HIT` (from the cache), `MISS` (from the database) or `BYPASS` (no cache, or it is down).
+- Only successful answers are saved, never errors.
 - The API key check and the rate limit run first, on every call. An invalid key or a business over its limit never reaches the cache or the database.
 - Caching does not give customers extra calls under their rate limit. It protects the database and lowers server cost.
 - The API key lookup still reads the database on every call. It is a small, indexed lookup, so it stays as is at first (see [Later improvements](#later-improvements)).

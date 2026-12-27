@@ -8,6 +8,7 @@ import {
   LOCATION_ORDER,
   locationFilter,
 } from "@/lib/businessData/selects";
+import { cachedResponse } from "@/lib/redis/cachedResponse";
 
 // GET /api/business/locations
 export async function GET(request: Request): Promise<NextResponse> {
@@ -29,16 +30,28 @@ export async function GET(request: Request): Promise<NextResponse> {
 
     if (rateLimit instanceof NextResponse) return rateLimit;
 
-    const locations = await prisma.location.findMany({
-      where: {
-        businessId: authentication.businessId,
-        ...locationFilter(authentication.authenticationType === "session"),
-      },
-      orderBy: LOCATION_ORDER,
-      select: LOCATION_FIELDS,
-    });
+    const isDashboard = authentication.authenticationType === "session";
 
-    return NextResponse.json(locations, { status: 200 });
+    return await cachedResponse(
+      {
+        businessId: authentication.businessId,
+        area: "locations",
+        copy: isDashboard ? "dashboard" : "public",
+      },
+      "/api/business/locations",
+      async () => {
+        const locations = await prisma.location.findMany({
+          where: {
+            businessId: authentication.businessId,
+            ...locationFilter(isDashboard),
+          },
+          orderBy: LOCATION_ORDER,
+          select: LOCATION_FIELDS,
+        });
+
+        return NextResponse.json(locations, { status: 200 });
+      },
+    );
   } catch (error) {
     console.error("Failed to fetch business locations:", error);
 

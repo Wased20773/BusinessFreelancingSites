@@ -7,6 +7,7 @@ import { getLocationResponse, rateLimiterRead } from "../../../route_helper";
 import { authenticateBusinessReadAccess } from "@/lib/auth/authenticateBusinessReadAccess";
 import { AccessLevel } from "@business-freelancer/database";
 import { categoryFilter, itemFilter } from "@/lib/businessData/selects";
+import { cachedResponse } from "@/lib/redis/cachedResponse";
 
 // GET /api/business/categories/[categoryId]
 export async function GET(
@@ -38,82 +39,22 @@ export async function GET(
 
     const isDashboard = authentication.authenticationType === "session";
 
-    return await getLocationResponse(
-      authentication.businessId,
-      authentication.locationId,
+    return await cachedResponse(
       {
-        categories: {
-          // Parent category at the root level.
-          where: { id: categoryId, ...categoryFilter(isDashboard) },
-          select: {
-            id: true,
-            locationId: true,
-            parentId: true,
-            name: true,
-            description: true,
-            order: true,
-
-            ...(isDashboard
-              ? { isVisible: true, syncGroupId: true, isSynced: true }
-              : {}),
-
-            createdAt: true,
-            updatedAt: true,
-
-            // Parent category items
-            items: {
-              where: itemFilter(isDashboard),
-              orderBy: {
-                order: "asc",
-              },
-
-              select: {
-                id: true,
-                locationId: true,
-                categoryId: true,
-                ...(isDashboard ? { isVisible: true } : {}),
-                name: true,
-                description: true,
-                containsList: true,
-                calories: true,
-                price: true,
-                order: true,
-                isAvailable: true,
-                slug: true,
-                imageKey: true,
-                createdAt: true,
-                updatedAt: true,
-                // Resolved into addOnGroups before sending.
-                addOnsVaryByOption: true,
-                addOns: ADD_ON_LINKS_QUERY,
-
-                options: {
-                  orderBy: {
-                    order: "asc",
-                  },
-
-                  select: {
-                    id: true,
-                    itemId: true,
-                    name: true,
-                    price: true,
-                    order: true,
-                    isAvailable: true,
-                    createdAt: true,
-                    updatedAt: true,
-                    addOns: ADD_ON_LINKS_QUERY,
-                  },
-                },
-              },
-            },
-
-            // Child categories
-            subcategories: {
-              where: categoryFilter(isDashboard),
-              orderBy: {
-                order: "asc",
-              },
-
+        businessId: authentication.businessId,
+        locationId: authentication.locationId,
+        area: "menu",
+        copy: isDashboard ? "dashboard" : "public",
+      },
+      `/api/business/categories/${categoryId}`,
+      async () => {
+        return await getLocationResponse(
+          authentication.businessId,
+          authentication.locationId,
+          {
+            categories: {
+              // Parent category at the root level.
+              where: { id: categoryId, ...categoryFilter(isDashboard) },
               select: {
                 id: true,
                 locationId: true,
@@ -121,14 +62,15 @@ export async function GET(
                 name: true,
                 description: true,
                 order: true,
-                createdAt: true,
-                updatedAt: true,
 
                 ...(isDashboard
                   ? { isVisible: true, syncGroupId: true, isSynced: true }
                   : {}),
 
-                // Items belonging to this subcategory
+                createdAt: true,
+                updatedAt: true,
+
+                // Parent category items
                 items: {
                   where: itemFilter(isDashboard),
                   orderBy: {
@@ -174,17 +116,87 @@ export async function GET(
                     },
                   },
                 },
+
+                // Child categories
+                subcategories: {
+                  where: categoryFilter(isDashboard),
+                  orderBy: {
+                    order: "asc",
+                  },
+
+                  select: {
+                    id: true,
+                    locationId: true,
+                    parentId: true,
+                    name: true,
+                    description: true,
+                    order: true,
+                    createdAt: true,
+                    updatedAt: true,
+
+                    ...(isDashboard
+                      ? { isVisible: true, syncGroupId: true, isSynced: true }
+                      : {}),
+
+                    // Items belonging to this subcategory
+                    items: {
+                      where: itemFilter(isDashboard),
+                      orderBy: {
+                        order: "asc",
+                      },
+
+                      select: {
+                        id: true,
+                        locationId: true,
+                        categoryId: true,
+                        ...(isDashboard ? { isVisible: true } : {}),
+                        name: true,
+                        description: true,
+                        containsList: true,
+                        calories: true,
+                        price: true,
+                        order: true,
+                        isAvailable: true,
+                        slug: true,
+                        imageKey: true,
+                        createdAt: true,
+                        updatedAt: true,
+                        // Resolved into addOnGroups before sending.
+                        addOnsVaryByOption: true,
+                        addOns: ADD_ON_LINKS_QUERY,
+
+                        options: {
+                          orderBy: {
+                            order: "asc",
+                          },
+
+                          select: {
+                            id: true,
+                            itemId: true,
+                            name: true,
+                            price: true,
+                            order: true,
+                            isAvailable: true,
+                            createdAt: true,
+                            updatedAt: true,
+                            addOns: ADD_ON_LINKS_QUERY,
+                          },
+                        },
+                      },
+                    },
+                  },
+                },
               },
             },
           },
-        },
-      },
-      "category",
-      {
-        isDashboard,
-        signImages: true,
-        transform: (location) =>
-          resolveMenuAddOns(location, { hideUnusedPrice: !isDashboard }),
+          "category",
+          {
+            isDashboard,
+            signImages: true,
+            transform: (location) =>
+              resolveMenuAddOns(location, { hideUnusedPrice: !isDashboard }),
+          },
+        );
       },
     );
   } catch (error) {
