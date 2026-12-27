@@ -6,10 +6,12 @@ code-path:
   - /platform/src/lib/auth/authenticateBusinessReadAccess.ts
   - /platform/src/lib/api-keys/authenticateBusinessApiKey.ts
   - /platform/src/lib/redis/client.ts
+  - /platform/src/lib/redis/cacheClient.ts
+  - /platform/src/lib/redis/cache.ts
   - /platform/src/lib/redis/tokenBucket.ts
 
-last-verified: 2026-12-26
-status: planned
+last-verified: 2026-12-27
+status: in progress
 ---
 
 # Caching Plan
@@ -20,7 +22,7 @@ Client websites read their business data (business info, locations, hours, menu,
 
 This plan adds a **cache**: a copy of each API answer kept in Redis for a few minutes. Most calls are answered from Redis, which is fast and cheap, and the database is only asked when the copy is missing or out of date.
 
-It is a plan for later. Nothing here is built yet.
+**Progress:** build steps 1 and 2 have their code (`cacheClient.ts` and `cache.ts` in `src/lib/redis`). No route uses the cache yet, and the second Redis server still has to be created.
 
 ## Why a shared cache is correct here
 
@@ -71,6 +73,7 @@ Member saves a change
 
 - **Rebuild, don't edit the cached copy.** This applies to every area, business info included. One edit can change many spots in the answer (reordering, an add-on group copied into every item that uses it, hiding a category, syncing to all locations), and two edits at the same moment could overwrite each other. Rebuilding runs the same database query the API already uses, so the cache always matches what the API would return.
 - **The edit's own response is never cached.** The refresh runs the GET query once per caller type, so the public copy never gets sync fields.
+- **Old answers can't be saved.** A slow request could read the database before an edit, then save its old answer after the refresh. To stop that, each group has a **version**. A refresh first clears the group and gives it a new version, then runs the query. An answer is only saved if the version is still the one it started with. This also settles two refreshes at the same moment: the newest wins.
 - **Whether or not it was cached,** the rebuild saves the fresh answer, so the next call is fast.
 - **Synced changes** ("Sync to all locations") rebuild every location they touched.
 - **Turning a location off** does the same as deleting it for the `public` copy: client websites get a `404` for inactive locations, so its public keys are removed. The `dashboard` copy stays. Turning it back on needs nothing extra: the next call fills the keys again.
@@ -178,8 +181,8 @@ What it needs:
 
 ## Build steps
 
-1. Add the second Redis server (cache) and its client, with `allkeys-lru`. Set Redis #1 to `noeviction`.
-2. A small cache helper: read a group's field, save a field, replace or delete a group. The expiry (with jitter) is set only when the group is created (`EXPIRE ... NX`), never when a field is added. Any Redis error counts as "not found".
+1. Add the second Redis server (cache, version 7 or newer) and its client, with `allkeys-lru`. Its address goes in `CACHE_REDIS_URL`; without it, the API runs with no cache. Set Redis #1 to `noeviction`.
+2. A small cache helper: read a group's field, save a field, clear a group. The expiry (with jitter) is set only when the group is created (`EXPIRE ... NX`), never when a field is added. Any Redis error, or an answer slower than half a second, counts as "not found".
 3. Use it in each public route, after the API key check and rate limit, choosing the `public` or `dashboard` copy from the sign-in type.
 4. One "refresh area" helper per area (business, locations, schedule, menu, contacts, socials) that runs the route's query for a location and saves both copies.
 5. Call the matching refresh from every save route in the table above, including every location a synced change touched.
