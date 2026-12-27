@@ -1,6 +1,6 @@
 import axios from "axios";
 
-export type ReorderContext = "category" | "item" | "itemOption";
+export type ReorderContext = "category" | "item";
 export type ReorderDirection = "up" | "down";
 
 type MoveBaseParams = {
@@ -20,13 +20,7 @@ type MoveItemParams = MoveBaseParams & {
   itemId: string;
 };
 
-type MoveItemOptionParams = MoveBaseParams & {
-  context: "itemOption";
-  itemId: string;
-  optionId: string;
-};
-
-type MoveParams = MoveCategoryParams | MoveItemParams | MoveItemOptionParams;
+type MoveParams = MoveCategoryParams | MoveItemParams;
 
 // ----------------------------
 // MOVE UP & DOWN OPERATIONS
@@ -54,15 +48,6 @@ export async function moveOrder(params: MoveParams) {
         `/locations/${params.locationId}` +
         `/categories/${params.categoryId}` +
         `/items/${params.itemId}` +
-        `/move-${params.direction}`;
-      break;
-
-    case "itemOption":
-      url =
-        `/api/businesses/${params.businessId}` +
-        `/locations/${params.locationId}` +
-        `/items/${params.itemId}` +
-        `/options/${params.optionId}` +
         `/move-${params.direction}`;
       break;
   }
