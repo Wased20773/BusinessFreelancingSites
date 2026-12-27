@@ -36,15 +36,14 @@ export default function AddOnForm({
   const id = addOn?.id ?? "new";
 
   const [name, setName] = useState(addOn?.name ?? "");
-  const [price, setPrice] = useState(
-    addOn ? String(Number(addOn.price)) : "",
-  );
+  const [price, setPrice] = useState(addOn ? String(Number(addOn.price)) : "");
   const [description, setDescription] = useState(addOn?.description ?? "");
   const [calories, setCalories] = useState(
     addOn?.calories !== null && addOn?.calories !== undefined
       ? String(addOn.calories)
       : "",
   );
+  const [isVisible, setIsVisible] = useState(addOn?.isVisible ?? true);
   const [isAvailable, setIsAvailable] = useState(addOn?.isAvailable ?? true);
   // New add-ons in a synced group start synced, like new items.
   const [isSynced, setIsSynced] = useState(addOn?.isSynced ?? groupIsSynced);
@@ -76,6 +75,7 @@ export default function AddOnForm({
       price: priceNumber,
       description: description.trim() || null,
       calories: caloriesNumber,
+      isVisible,
       isAvailable,
       isSynced,
     });
@@ -93,7 +93,10 @@ export default function AddOnForm({
       <fieldset disabled={isSaving} className="space-y-3">
         <div className="grid grid-cols-[minmax(0,1fr)_110px] gap-3">
           <div className="min-w-0">
-            <label htmlFor={`add-on-name-${id}`} className="text-sm font-medium">
+            <label
+              htmlFor={`add-on-name-${id}`}
+              className="text-sm font-medium"
+            >
               Name
               <RequiredField />
             </label>
@@ -109,7 +112,10 @@ export default function AddOnForm({
           </div>
 
           <div>
-            <label htmlFor={`add-on-price-${id}`} className="text-sm font-medium">
+            <label
+              htmlFor={`add-on-price-${id}`}
+              className="text-sm font-medium"
+            >
               Price
               <RequiredField />
             </label>
@@ -133,7 +139,10 @@ export default function AddOnForm({
 
         <div className="grid grid-cols-[minmax(0,1fr)_110px] gap-3">
           <div className="min-w-0">
-            <label htmlFor={`add-on-description-${id}`} className="text-sm font-medium">
+            <label
+              htmlFor={`add-on-description-${id}`}
+              className="text-sm font-medium"
+            >
               Description
             </label>
             <input
@@ -147,7 +156,10 @@ export default function AddOnForm({
           </div>
 
           <div>
-            <label htmlFor={`add-on-calories-${id}`} className="text-sm font-medium">
+            <label
+              htmlFor={`add-on-calories-${id}`}
+              className="text-sm font-medium"
+            >
               Calories
             </label>
             <input
@@ -163,19 +175,44 @@ export default function AddOnForm({
           </div>
         </div>
 
-        <label
-          htmlFor={`add-on-available-${id}`}
-          className="flex w-fit cursor-pointer items-center gap-2 text-sm"
-        >
-          <input
-            id={`add-on-available-${id}`}
-            type="checkbox"
-            className="size-4 accent-form-button"
-            checked={isAvailable}
-            onChange={(event) => setIsAvailable(event.target.checked)}
-          />
-          Available
-        </label>
+        <div className="space-y-1">
+          <label
+            htmlFor={`add-on-available-${id}`}
+            className="flex w-fit cursor-pointer items-center gap-2 text-sm font-medium"
+          >
+            <input
+              id={`add-on-available-${id}`}
+              type="checkbox"
+              className="size-4 accent-form-button"
+              checked={isAvailable}
+              onChange={(event) => setIsAvailable(event.target.checked)}
+            />
+            Available
+          </label>
+          <p className="text-xs text-muted-foreground">
+            Turn this off when it&apos;s sold out. Your website can still show
+            it.
+          </p>
+        </div>
+
+        <div className="space-y-1">
+          <label
+            htmlFor={`add-on-visible-${id}`}
+            className="flex w-fit cursor-pointer items-center gap-2 text-sm font-medium"
+          >
+            <input
+              id={`add-on-visible-${id}`}
+              type="checkbox"
+              className="size-4 accent-form-button"
+              checked={isVisible}
+              onChange={(event) => setIsVisible(event.target.checked)}
+            />
+            Visible
+          </label>
+          <p className="text-xs text-muted-foreground">
+            Turn this off to hide it from your items and website.
+          </p>
+        </div>
 
         <IsSyncedCheckbox
           hasSyncGroup={groupIsSynced}

@@ -49,7 +49,8 @@ const ranch = {
   description: " Cool and creamy ",
   calories: 110,
   price: 0.499,
-  isAvailable: true,
+  isVisible: false,
+  isAvailable: false,
 };
 
 const savedRanch = {
@@ -57,7 +58,8 @@ const savedRanch = {
   description: "Cool and creamy",
   calories: 110,
   price: 0.5,
-  isAvailable: true,
+  isVisible: false,
+  isAvailable: false,
 };
 
 beforeEach(() => {

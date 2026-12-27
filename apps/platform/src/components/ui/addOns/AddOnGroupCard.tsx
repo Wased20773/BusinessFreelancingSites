@@ -68,9 +68,10 @@ export default function AddOnGroupCard({
   const [page, setPage] = useState(1);
   const [isSaving, setIsSaving] = useState(false);
 
-  // What's being edited: the group's name, a new add-on, or an add-on id.
+  // What's being edited: the group itself, a new add-on, or an add-on id.
   const [isRenaming, setIsRenaming] = useState(false);
   const [newName, setNewName] = useState(group.name);
+  const [newVisible, setNewVisible] = useState(group.isVisible);
   const [renameSynced, setRenameSynced] = useState(group.isSynced);
   const [isCreating, setIsCreating] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -113,6 +114,7 @@ export default function AddOnGroupCard({
       () =>
         updateAddOnGroup(businessId, locationId, group.id, {
           name: newName.trim(),
+          isVisible: newVisible,
           isSynced: renameSynced,
         }),
       {
@@ -231,6 +233,23 @@ export default function AddOnGroupCard({
                 className="block w-full min-w-0 rounded-lg form-input px-3 py-2"
                 autoFocus
               />
+              <label
+                htmlFor={`${panelId}-visible`}
+                className="flex w-fit cursor-pointer items-center gap-2 text-sm font-medium"
+              >
+                <input
+                  id={`${panelId}-visible`}
+                  type="checkbox"
+                  className="size-4 accent-form-button"
+                  checked={newVisible}
+                  onChange={(event) => setNewVisible(event.target.checked)}
+                />
+                Visible
+              </label>
+              <p className="text-xs text-muted-foreground">
+                Turn this off to hide the group from your items and website.
+                Items keep their picks for when you turn it back on.
+              </p>
               <IsSyncedCheckbox
                 hasSyncGroup={Boolean(group.syncGroupId)}
                 htmlFor={`${panelId}-sync`}
@@ -238,7 +257,7 @@ export default function AddOnGroupCard({
                 isSynced={renameSynced}
                 setIsSynced={setRenameSynced}
                 isSaving={isSaving}
-                description="Rename this group at every location in the synced group"
+                description="Apply changes to this group at every location in the synced group"
               />
               <div className="flex gap-2">
                 <button
@@ -252,6 +271,7 @@ export default function AddOnGroupCard({
                   onClick={() => {
                     setIsRenaming(false);
                     setNewName(group.name);
+                    setNewVisible(group.isVisible);
                   }}
                   className="rounded-lg border border-form-border px-3 py-1.5 text-sm opacity-75 transition-opacity hover:opacity-100"
                 >
@@ -276,8 +296,13 @@ export default function AddOnGroupCard({
                 <ChevronDown size={18} aria-hidden="true" />
               </span>
               <span className="min-w-0">
-                <span className="block truncate text-lg font-semibold">
-                  {group.name}
+                <span className="flex items-center gap-2 text-lg font-semibold">
+                  <span className="truncate">{group.name}</span>
+                  {!group.isVisible && (
+                    <span className="shrink-0 rounded-full bg-status-inactive px-2 py-0.5 text-xs font-medium text-status-inactive-foreground">
+                      Hidden
+                    </span>
+                  )}
                 </span>
                 <span className="block text-sm font-normal text-muted-foreground">
                   {plural(group.addOns.length, "add-on")}
@@ -397,6 +422,11 @@ export default function AddOnGroupCard({
                           <div className="min-w-0">
                             <p className="flex flex-wrap items-center gap-2 font-medium">
                               <span className="truncate">{addOn.name}</span>
+                              {!addOn.isVisible && (
+                                <span className="rounded-full bg-status-inactive px-2 py-0.5 text-xs font-medium text-status-inactive-foreground">
+                                  Hidden
+                                </span>
+                              )}
                               {!addOn.isAvailable && (
                                 <span className="rounded-full bg-status-inactive px-2 py-0.5 text-xs font-medium text-status-inactive-foreground">
                                   Unavailable
@@ -487,10 +517,12 @@ export default function AddOnGroupCard({
             ) : (
               <p>No items use this add-on.</p>
             )}
-            <p className="text-sm">
-              To keep it saved for later, edit it and turn off{" "}
-              <strong>Available</strong> instead.
-            </p>
+            {deletingAddOn?.isVisible && (
+              <p className="text-sm">
+                To keep it saved for later, edit it and turn off{" "}
+                <strong>Visible</strong> instead.
+              </p>
+            )}
             {deletingAddOn?.isSynced && (
               <p className="text-sm">
                 It&apos;s synced, so it&apos;s also deleted at your other
@@ -518,6 +550,12 @@ export default function AddOnGroupCard({
                   addOnsInUse.length === 1 ? "it" : "them"
                 }.`}
             </p>
+            {group.isVisible && (
+              <p className="text-sm">
+                To keep it saved for later, edit it and turn off{" "}
+                <strong>Visible</strong> instead.
+              </p>
+            )}
             {group.isSynced && (
               <p className="text-sm">
                 It&apos;s synced, so it&apos;s also deleted at your other

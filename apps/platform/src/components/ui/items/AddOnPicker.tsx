@@ -23,8 +23,8 @@ const priceInputClass =
  *   Picks which add-ons an item (or one option) offers, group by group.
  *   Each picked add-on has a price box: empty uses the add-on's default.
  *
- *   Sold-out add-ons aren't shown, but stay picked: saving keeps their
- *   links, so they come back when they're available again.
+ *   Hidden groups and add-ons aren't shown, but stay picked: saving keeps
+ *   their links, so they come back when they're visible again.
  *
  *   The inputs have no `name`, so they don't mix with the item form's fields.
  **/
@@ -37,9 +37,10 @@ export default function AddOnPicker({
   disabled,
 }: AddOnPickerProps) {
   const visibleGroups = groups
+    .filter((group) => group.isVisible)
     .map((group) => ({
       ...group,
-      addOns: group.addOns.filter((addOn) => addOn.isAvailable),
+      addOns: group.addOns.filter((addOn) => addOn.isVisible),
     }))
     .filter((group) => group.addOns.length > 0);
 
@@ -85,7 +86,7 @@ export default function AddOnPicker({
     ]);
   }
 
-  // Clears what's shown. Sold-out picks stay, like everywhere else here.
+  // Clears what's shown. Hidden picks stay, like everywhere else here.
   const visibleIds = new Set(
     visibleGroups.flatMap((group) => group.addOns.map((addOn) => addOn.id)),
   );
@@ -135,7 +136,14 @@ export default function AddOnPicker({
                     key={addOn.id}
                     className="flex justify-between gap-3 text-sm"
                   >
-                    <span className="truncate">{addOn.name}</span>
+                    <span className="flex min-w-0 items-center gap-2">
+                      <span className="truncate">{addOn.name}</span>
+                      {!addOn.isAvailable && (
+                        <span className="shrink-0 rounded-full bg-status-inactive px-2 py-0.5 text-xs font-medium text-status-inactive-foreground">
+                          Unavailable
+                        </span>
+                      )}
+                    </span>
                     <span className="whitespace-nowrap">
                       +${Number(ownPrice || addOn.price).toFixed(2)}
                     </span>
@@ -237,6 +245,11 @@ export default function AddOnPicker({
                             }
                           />
                           <span className="truncate">{addOn.name}</span>
+                          {!addOn.isAvailable && (
+                            <span className="shrink-0 rounded-full bg-status-inactive px-2 py-0.5 text-xs font-medium text-status-inactive-foreground">
+                              Unavailable
+                            </span>
+                          )}
                         </label>
 
                         {link ? (

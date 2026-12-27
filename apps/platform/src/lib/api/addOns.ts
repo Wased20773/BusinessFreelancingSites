@@ -14,6 +14,7 @@ export type AddOnFormBody = {
   description: string | null;
   calories: number | null;
   price: number;
+  isVisible: boolean;
   isAvailable: boolean;
   isSynced: boolean;
 };
@@ -48,7 +49,7 @@ export async function updateAddOnGroup(
   businessId: string,
   locationId: string,
   groupId: string,
-  data: { name: string; isSynced: boolean },
+  data: { name: string; isVisible: boolean; isSynced: boolean },
 ) {
   return axios
     .patch(`${base(businessId, locationId)}/add-on-groups/${groupId}`, data)

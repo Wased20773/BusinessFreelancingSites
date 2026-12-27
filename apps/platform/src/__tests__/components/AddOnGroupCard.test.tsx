@@ -1,8 +1,14 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import AddOnGroupCard, {
   ADD_ONS_PER_PAGE,
 } from "@/components/ui/addOns/AddOnGroupCard";
+import { updateAddOn, updateAddOnGroup } from "@/lib/api/addOns";
 import type { AddOnGroupJson } from "@/types/types";
+
+jest.mock("@/lib/api/addOns", () => ({
+  updateAddOn: jest.fn().mockResolvedValue({}),
+  updateAddOnGroup: jest.fn().mockResolvedValue({}),
+}));
 
 /*
  * One group on the Add-ons page: what it shows, and the delete warnings
@@ -12,6 +18,7 @@ import type { AddOnGroupJson } from "@/types/types";
 const group = {
   id: "sauces",
   name: "Sauces",
+  isVisible: true,
   syncGroupId: "sync-1",
   isSynced: true,
   addOns: [
@@ -21,6 +28,7 @@ const group = {
       description: "Cool and creamy",
       calories: 110,
       price: "0.5",
+      isVisible: true,
       isAvailable: true,
       isSynced: true,
       usedByItems: 2,
@@ -31,6 +39,7 @@ const group = {
       description: null,
       calories: null,
       price: "0.5",
+      isVisible: true,
       isAvailable: false,
       isSynced: false,
       usedByItems: 0,
@@ -38,12 +47,12 @@ const group = {
   ],
 } as unknown as AddOnGroupJson;
 
-function renderCard(canManage = true) {
+function renderCard(canManage = true, shown = group) {
   render(
     <AddOnGroupCard
       businessId="business-1"
       locationId="location-1"
-      group={group}
+      group={shown}
       canManage={canManage}
       isFirst
       isLast
@@ -104,7 +113,7 @@ describe("AddOnGroupCard", () => {
     const dialog = screen.getByRole("dialog");
 
     expect(dialog).toHaveTextContent("It's used by 2 items.");
-    expect(dialog).toHaveTextContent("turn off Available instead");
+    expect(dialog).toHaveTextContent("turn off Visible instead");
     expect(dialog).toHaveTextContent("also deleted at your other locations");
   });
 
@@ -138,6 +147,58 @@ describe("AddOnGroupCard", () => {
     pickAction("Edit group");
 
     expect(screen.getByLabelText("Group name")).toHaveValue("Sauces");
+  });
+
+  it("hides the group from the edit form", async () => {
+    renderCard();
+
+    expect(screen.queryByText("Hidden")).not.toBeInTheDocument();
+    pickAction("Edit group");
+    fireEvent.click(screen.getByLabelText("Visible"));
+    await act(async () => {
+      fireEvent.click(screen.getByRole("button", { name: "Save" }));
+    });
+
+    expect(updateAddOnGroup).toHaveBeenCalledWith(
+      "business-1",
+      "location-1",
+      "sauces",
+      { name: "Sauces", isVisible: false, isSynced: true },
+    );
+  });
+
+  it("hides an add-on without marking it unavailable", async () => {
+    renderCard();
+    openGroup();
+
+    fireEvent.click(screen.getByRole("button", { name: "Edit Ranch" }));
+    fireEvent.click(screen.getByLabelText("Visible"));
+    await act(async () => {
+      fireEvent.click(screen.getByRole("button", { name: "Save add-on" }));
+    });
+
+    expect(updateAddOn).toHaveBeenCalledWith(
+      "business-1",
+      "location-1",
+      "ranch",
+      expect.objectContaining({ isVisible: false, isAvailable: true }),
+    );
+  });
+
+  it("marks a hidden add-on", () => {
+    renderCard(true, {
+      ...group,
+      addOns: [{ ...group.addOns[0], isVisible: false }],
+    });
+    fireEvent.click(screen.getByRole("button", { name: /^Sauces.*1 add-on/ }));
+
+    expect(screen.getByText("Hidden")).toBeInTheDocument();
+  });
+
+  it("marks a hidden group", () => {
+    renderCard(true, { ...group, isVisible: false });
+
+    expect(screen.getByText("Hidden")).toBeInTheDocument();
   });
 
   it(`shows ${ADD_ONS_PER_PAGE} add-ons per page, with buttons for the rest`, () => {

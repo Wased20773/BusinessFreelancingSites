@@ -169,6 +169,7 @@ describe("POST add-on group", () => {
           locationId: LOCATION_ID,
           name: "Sauces",
           order: 3,
+          isVisible: true,
           syncGroupId: null,
           isSynced: false,
         },
@@ -196,8 +197,8 @@ describe("POST add-on group", () => {
     expect(response.status).toBe(201);
     expect(mockPrisma.addOnGroup.createMany).toHaveBeenCalledWith({
       data: [
-        { locationId: LOCATION_ID, name: "Sauces", order: 3, syncGroupId: "sync-1", isSynced: true },
-        { locationId: "location-b", name: "Sauces", order: 1, syncGroupId: "sync-1", isSynced: true },
+        { locationId: LOCATION_ID, name: "Sauces", order: 3, isVisible: true, syncGroupId: "sync-1", isSynced: true },
+        { locationId: "location-b", name: "Sauces", order: 1, isVisible: true, syncGroupId: "sync-1", isSynced: true },
       ],
     });
   });
@@ -254,6 +255,25 @@ describe("PATCH add-on group", () => {
       },
       data: { name: "Dips", isSynced: true },
     });
+  });
+
+  it("hides every synced copy when saved synced", async () => {
+    mockSuccessfulAuthentication();
+    mockLocationInBusiness();
+    mockPrisma.addOnGroup.findFirst
+      .mockResolvedValueOnce({ id: "group-1", syncGroupId: "sync-1" })
+      .mockResolvedValueOnce({ id: "group-1" });
+
+    await PATCH(
+      request("PATCH", { name: "Dips", isVisible: false, isSynced: true }),
+      groupContext,
+    );
+
+    expect(mockPrisma.addOnGroup.updateMany).toHaveBeenCalledWith(
+      expect.objectContaining({
+        data: { name: "Dips", isVisible: false, isSynced: true },
+      }),
+    );
   });
 
   it("renames only this location's group when saved unsynced", async () => {

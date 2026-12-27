@@ -18,7 +18,7 @@ type LocationParams = {
 };
 
 // GET /api/businesses/[businessId]/locations/[locationId]/add-on-groups
-// Every group with all its add-ons (available or not) and how many items
+// Every group with all its add-ons (hidden or not) and how many items
 // use each add-on. For the Add-ons page and the item form's picker.
 export async function GET(
   request: Request,
@@ -101,6 +101,7 @@ export async function POST(
     }
 
     const isSynced = await allowSync(businessId, body.isSynced);
+    const isVisible = body.isVisible !== false;
 
     if (!isSynced) {
       const nextOrder = await getNextOrder(prisma.addOnGroup, { locationId });
@@ -112,6 +113,7 @@ export async function POST(
           locationId,
           name: groupName.name,
           order: nextOrder,
+          isVisible,
           syncGroupId: null,
           isSynced: false,
         },
@@ -141,6 +143,7 @@ export async function POST(
         locationId: location.id,
         name: groupName.name,
         order: (location.addOnGroups[0]?.order ?? 0) + 1,
+        isVisible,
         syncGroupId,
         isSynced: true,
       })),

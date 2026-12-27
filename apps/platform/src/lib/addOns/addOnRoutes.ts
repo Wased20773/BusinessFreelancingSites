@@ -25,6 +25,7 @@ export const ADD_ON_GROUP_SELECT = {
   locationId: true,
   name: true,
   order: true,
+  isVisible: true,
   syncGroupId: true,
   isSynced: true,
   createdAt: true,
@@ -40,6 +41,7 @@ export const ADD_ON_SELECT = {
   calories: true,
   price: true,
   order: true,
+  isVisible: true,
   isAvailable: true,
   syncGroupId: true,
   isSynced: true,
@@ -87,6 +89,7 @@ export type AddOnFields = {
   description: string | null;
   calories: number | null;
   price: number;
+  isVisible: boolean;
   isAvailable: boolean;
 };
 
@@ -98,7 +101,7 @@ export function readAddOnFields(
 
   if (!name) return { error: "Missing add-on name" };
 
-  const { price, calories, description, isAvailable } = body;
+  const { price, calories, description, isVisible, isAvailable } = body;
 
   if (typeof price !== "number" || !Number.isFinite(price) || price < 0) {
     return { error: "The add-on needs a price of 0 or more" };
@@ -131,6 +134,7 @@ export function readAddOnFields(
           : null,
       calories: typeof calories === "number" ? calories : null,
       price: Math.round(price * 100) / 100,
+      isVisible: isVisible !== false,
       isAvailable: isAvailable !== false,
     },
   };
@@ -256,7 +260,9 @@ export async function moveAddOnRecord(
   });
 
   return NextResponse.json(
-    { message: `${label[0].toUpperCase()}${label.slice(1)} moved ${direction}` },
+    {
+      message: `${label[0].toUpperCase()}${label.slice(1)} moved ${direction}`,
+    },
     { status: 200 },
   );
 }

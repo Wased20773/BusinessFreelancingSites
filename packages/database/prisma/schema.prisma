@@ -420,6 +420,7 @@ model AddOnGroup {
   locationId  String
   name        String
   order       Int      @default(1)
+  isVisible   Boolean  @default(true)
   syncGroupId String?
   isSynced    Boolean  @default(false)
   createdAt   DateTime @default(now())
@@ -444,6 +445,8 @@ model AddOn {
   // The default price. An item can set its own on its link.
   price       Decimal  @db.Decimal(10, 2)
   order       Int      @default(1)
+  // isVisible: shown at all. isAvailable: sold out or not.
+  isVisible   Boolean  @default(true)
   isAvailable Boolean  @default(true)
   syncGroupId String?
   isSynced    Boolean  @default(false)

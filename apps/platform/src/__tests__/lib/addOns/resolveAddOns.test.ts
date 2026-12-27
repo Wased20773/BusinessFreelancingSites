@@ -19,14 +19,16 @@ function link(
     price = null,
     defaultPrice = "0.5",
     order = 1,
+    isVisible = true,
     isAvailable = true,
-    group = { id: "sauces", name: "Sauces", order: 1 },
+    group = { id: "sauces", name: "Sauces", order: 1, isVisible: true },
   }: {
     price?: string | null;
     defaultPrice?: string;
     order?: number;
+    isVisible?: boolean;
     isAvailable?: boolean;
-    group?: { id: string; name: string; order: number };
+    group?: AddOnLinkRow["addOn"]["group"];
   } = {},
 ): AddOnLinkRow {
   return {
@@ -40,13 +42,14 @@ function link(
       calories: null,
       price: decimal(defaultPrice),
       order,
+      isVisible,
       isAvailable,
       group,
     },
   };
 }
 
-const MEATS = { id: "meats", name: "Meats", order: 2 };
+const MEATS = { id: "meats", name: "Meats", order: 2, isVisible: true };
 
 describe("resolveAddOnGroups", () => {
   it("uses the item's own price when set, otherwise the add-on's default", () => {
@@ -61,15 +64,36 @@ describe("resolveAddOnGroups", () => {
     ]);
   });
 
-  it("leaves out unavailable add-ons, and groups with nothing left", () => {
+  it("leaves out hidden add-ons, and groups with nothing left", () => {
     const groups = resolveAddOnGroups([
       link("ranch"),
-      link("garlic", { isAvailable: false, order: 2 }),
-      link("bacon", { isAvailable: false, group: MEATS }),
+      link("garlic", { isVisible: false, order: 2 }),
+      link("bacon", { isVisible: false, group: MEATS }),
     ]);
 
     expect(groups.map((group) => group.id)).toEqual(["sauces"]);
     expect(groups[0].addOns.map((addOn) => addOn.id)).toEqual(["ranch"]);
+  });
+
+  it("keeps unavailable add-ons, marked so the website can show sold out", () => {
+    const [group] = resolveAddOnGroups([
+      link("ranch"),
+      link("garlic", { isAvailable: false, order: 2 }),
+    ]);
+
+    expect(group.addOns.map((addOn) => [addOn.id, addOn.isAvailable])).toEqual([
+      ["ranch", true],
+      ["garlic", false],
+    ]);
+  });
+
+  it("leaves out hidden groups, even with visible add-ons", () => {
+    const groups = resolveAddOnGroups([
+      link("ranch"),
+      link("bacon", { group: { ...MEATS, isVisible: false } }),
+    ]);
+
+    expect(groups.map((group) => group.id)).toEqual(["sauces"]);
   });
 
   it("orders groups and add-ons by their order on the Add-ons page", () => {
@@ -134,6 +158,17 @@ describe("resolveItemAddOns", () => {
     expect(resolved.options[0].addOnGroups.map((group) => group.id)).toEqual([
       "meats",
     ]);
+  });
+
+  it("hides the item's price for client websites only when it has options", () => {
+    const priced = { ...item(false), price: "0" };
+    const hide = { hideUnusedPrice: true };
+
+    expect(resolveItemAddOns(priced, hide)).toHaveProperty("price", null);
+    expect(resolveItemAddOns(priced)).toHaveProperty("price", "0");
+    expect(
+      resolveItemAddOns({ ...priced, price: "3.5", options: [] }, hide),
+    ).toHaveProperty("price", "3.5");
   });
 
   it("keeps both saved link sets for the dashboard", () => {

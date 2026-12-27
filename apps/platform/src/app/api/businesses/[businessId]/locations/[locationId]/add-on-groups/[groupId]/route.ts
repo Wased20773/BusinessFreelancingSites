@@ -15,7 +15,7 @@ type GroupParams = {
 };
 
 // PATCH /api/businesses/[businessId]/locations/[locationId]/add-on-groups/[groupId]
-// Renames the group. Synced: every synced copy is renamed too.
+// Renames, hides or shows the group. Synced: every synced copy changes too.
 export async function PATCH(
   request: Request,
   { params }: GroupParams,
@@ -46,6 +46,13 @@ export async function PATCH(
     }
 
     const isSynced = await allowSync(businessId, body.isSynced);
+    const changes = {
+      name: groupName.name,
+      // Left out: stays as it is.
+      ...(typeof body.isVisible === "boolean"
+        ? { isVisible: body.isVisible }
+        : {}),
+    };
 
     const group = await prisma.addOnGroup.findFirst({
       where: { id: groupId, locationId },
@@ -66,12 +73,12 @@ export async function PATCH(
           // Synced copies, plus this group even if it was unsynced.
           OR: [{ isSynced: true }, { id: group.id }],
         },
-        data: { name: groupName.name, isSynced: true },
+        data: { ...changes, isSynced: true },
       });
     } else {
       await prisma.addOnGroup.update({
         where: { id: group.id },
-        data: { name: groupName.name, isSynced: false },
+        data: { ...changes, isSynced: false },
       });
     }
 

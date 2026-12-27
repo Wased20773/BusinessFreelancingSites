@@ -22,8 +22,11 @@ export const ADD_ON_LINKS_QUERY = {
         calories: true,
         price: true,
         order: true,
+        isVisible: true,
         isAvailable: true,
-        group: { select: { id: true, name: true, order: true } },
+        group: {
+          select: { id: true, name: true, order: true, isVisible: true },
+        },
       },
     },
   },
@@ -42,8 +45,9 @@ export type AddOnLinkRow = {
     calories: number | null;
     price: Decimal;
     order: number;
+    isVisible: boolean;
     isAvailable: boolean;
-    group: { id: string; name: string; order: number };
+    group: { id: string; name: string; order: number; isVisible: boolean };
   };
 };
 
@@ -54,6 +58,7 @@ export type ResolvedAddOn = {
   calories: number | null;
   price: Decimal;
   order: number;
+  isAvailable: boolean;
 };
 
 export type ResolvedAddOnGroup = {
@@ -64,17 +69,20 @@ export type ResolvedAddOnGroup = {
 };
 
 /*
- *   Groups the links by add-on group. Unavailable add-ons are left out,
- *   so a group only appears when it has an add-on to show. Groups and
+ *   Groups the links by add-on group. Hidden groups and add-ons are
+ *   left out, so a group only appears when it has an add-on to show.
+ *   Unavailable ones are kept, so the website can show them as sold out. Groups and
  *   add-ons follow their order on the Add-ons page.
  **/
-export function resolveAddOnGroups(links: AddOnLinkRow[]): ResolvedAddOnGroup[] {
+export function resolveAddOnGroups(
+  links: AddOnLinkRow[],
+): ResolvedAddOnGroup[] {
   const groups = new Map<string, ResolvedAddOnGroup>();
 
   for (const link of links) {
     const { addOn } = link;
 
-    if (!addOn.isAvailable) continue;
+    if (!addOn.isVisible || !addOn.group.isVisible) continue;
 
     let group = groups.get(addOn.group.id);
 
@@ -96,6 +104,7 @@ export function resolveAddOnGroups(links: AddOnLinkRow[]): ResolvedAddOnGroup[] 
       // The item's own price, or the add-on's default.
       price: link.price ?? addOn.price,
       order: addOn.order,
+      isAvailable: addOn.isAvailable,
     });
   }
 
@@ -126,17 +135,24 @@ function savedLinks(links: AddOnLinkRow[]): AddOnLinkJson[] {
  *   an empty list, so the shape is always the same.
  *
  *   keepSavedLinks (dashboard only): also returns addOnsVaryByOption and
- *   both saved link sets, including unused and unavailable ones, so the
+ *   both saved link sets, including unused and hidden ones, so the
  *   item form can show and keep them.
+ *
+ *   hideUnusedPrice (client websites): an item with options sends null as
+ *   its own price, so it can't be mistaken for a real one.
  **/
 export function resolveItemAddOns<T extends ItemWithLinks>(
   item: T,
-  { keepSavedLinks = false }: { keepSavedLinks?: boolean } = {},
+  {
+    keepSavedLinks = false,
+    hideUnusedPrice = false,
+  }: { keepSavedLinks?: boolean; hideUnusedPrice?: boolean } = {},
 ) {
   const { addOnsVaryByOption, addOns, options, ...rest } = item;
 
   return {
     ...rest,
+    ...((hideUnusedPrice && options.length > 0 ? { price: null } : {}) as object),
     ...(keepSavedLinks
       ? { addOnsVaryByOption, addOns: savedLinks(addOns) }
       : {}),
@@ -147,9 +163,7 @@ export function resolveItemAddOns<T extends ItemWithLinks>(
       return {
         ...optionRest,
         ...(keepSavedLinks ? { addOns: savedLinks(optionAddOns) } : {}),
-        addOnGroups: addOnsVaryByOption
-          ? resolveAddOnGroups(optionAddOns)
-          : [],
+        addOnGroups: addOnsVaryByOption ? resolveAddOnGroups(optionAddOns) : [],
       };
     }),
   };
@@ -161,7 +175,10 @@ type MenuCategory = {
 } & Record<string, unknown>;
 
 // Resolves the add-ons of every item in a menu response.
-export function resolveMenuAddOns(location: Record<string, unknown>) {
+export function resolveMenuAddOns(
+  location: Record<string, unknown>,
+  { hideUnusedPrice = false }: { hideUnusedPrice?: boolean } = {},
+) {
   const resolveCategory = (category: MenuCategory): MenuCategory => ({
     ...category,
     ...(category.items
@@ -169,7 +186,7 @@ export function resolveMenuAddOns(location: Record<string, unknown>) {
           // Items selected without their add-on links are left as they are.
           items: category.items.map((item) =>
             item && typeof item === "object" && "addOns" in item
-              ? resolveItemAddOns(item as ItemWithLinks)
+              ? resolveItemAddOns(item as ItemWithLinks, { hideUnusedPrice })
               : item,
           ),
         }

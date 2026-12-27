@@ -9,17 +9,38 @@ import type { AddOnGroupJson } from "@/types/types";
  * See docs/add-ons-plan.md.
  */
 
-function addOn(id: string, price: string, isAvailable = true) {
-  return { id, name: id, price, isAvailable, usedByItems: 0 };
+function addOn(
+  id: string,
+  price: string,
+  isVisible = true,
+  isAvailable = true,
+) {
+  return { id, name: id, price, isVisible, isAvailable, usedByItems: 0 };
 }
 
 const groups = [
   {
     id: "sauces",
     name: "Sauces",
-    addOns: [addOn("Ranch", "0.5"), addOn("Buffalo", "0.75"), addOn("Garlic", "0.5", false)],
+    isVisible: true,
+    addOns: [
+      addOn("Ranch", "0.5"),
+      addOn("Buffalo", "0.75"),
+      addOn("Garlic", "0.5", false),
+    ],
   },
-  { id: "empty", name: "Sold out group", addOns: [addOn("Old", "1", false)] },
+  {
+    id: "empty",
+    name: "All hidden group",
+    isVisible: true,
+    addOns: [addOn("Old", "1", false)],
+  },
+  {
+    id: "hidden",
+    name: "Hidden group",
+    isVisible: false,
+    addOns: [addOn("Truffle", "3")],
+  },
 ] as unknown as AddOnGroupJson[];
 
 function renderPicker(value: AddOnLinkDraft[], canManage = true) {
@@ -40,16 +61,16 @@ function renderPicker(value: AddOnLinkDraft[], canManage = true) {
 }
 
 describe("AddOnPicker", () => {
-  it("hides sold-out add-ons, and groups with nothing left", () => {
+  it("leaves out hidden add-ons, and groups with nothing left", () => {
     renderPicker([]);
     fireEvent.click(screen.getByRole("button", { name: /sauces/i }));
 
     expect(screen.getByLabelText("Ranch")).toBeInTheDocument();
     expect(screen.queryByLabelText("Garlic")).not.toBeInTheDocument();
-    expect(screen.queryByText("Sold out group")).not.toBeInTheDocument();
+    expect(screen.queryByText("All hidden group")).not.toBeInTheDocument();
   });
 
-  it("keeps a sold-out add-on that was picked when another is picked", () => {
+  it("keeps a hidden add-on that was picked when another is picked", () => {
     const onChange = renderPicker([{ addOnId: "Garlic", price: "" }]);
 
     fireEvent.click(screen.getByRole("button", { name: /sauces/i }));
@@ -59,6 +80,44 @@ describe("AddOnPicker", () => {
       { addOnId: "Garlic", price: "" },
       { addOnId: "Ranch", price: "" },
     ]);
+  });
+
+  it("shows an unavailable add-on, marked, and lets it be picked", () => {
+    const onChange = jest.fn();
+
+    render(
+      <AddOnPicker
+        idPrefix="item"
+        groups={
+          [
+            { ...groups[0], addOns: [addOn("Chipotle", "1", true, false)] },
+          ] as unknown as AddOnGroupJson[]
+        }
+        value={[]}
+        onChange={onChange}
+        canManage
+        disabled={false}
+      />,
+    );
+    fireEvent.click(screen.getByRole("button", { name: /sauces/i }));
+
+    expect(screen.getByText("Unavailable")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("checkbox", { name: /chipotle/i }));
+
+    expect(onChange).toHaveBeenCalledWith([{ addOnId: "Chipotle", price: "" }]);
+  });
+
+  it("doesn't show a hidden group, but keeps what was picked from it", () => {
+    const onChange = renderPicker([
+      { addOnId: "Truffle", price: "" },
+      { addOnId: "Ranch", price: "" },
+    ]);
+
+    expect(screen.queryByText("Hidden group")).not.toBeInTheDocument();
+    expect(screen.getByText("1 picked")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Clear all" }));
+
+    expect(onChange).toHaveBeenCalledWith([{ addOnId: "Truffle", price: "" }]);
   });
 
   it("shows the default price as a hint in a picked add-on's price box", () => {
@@ -88,7 +147,7 @@ describe("AddOnPicker", () => {
     ]);
   });
 
-  it("clears every shown pick, keeping sold-out ones", () => {
+  it("clears every shown pick, keeping hidden ones", () => {
     const onChange = renderPicker([
       { addOnId: "Ranch", price: "1" },
       { addOnId: "Garlic", price: "" },
@@ -152,7 +211,9 @@ describe("ItemAddOnsSection", () => {
   });
 
   it("notes that saved per-option add-on prices are kept while it's off", () => {
-    renderSection({ optionDrafts: [option([{ addOnId: "Ranch", price: "2" }])] });
+    renderSection({
+      optionDrafts: [option([{ addOnId: "Ranch", price: "2" }])],
+    });
 
     expect(
       screen.getByText(/add-on prices for each option are still saved/i),
@@ -163,7 +224,9 @@ describe("ItemAddOnsSection", () => {
     renderSection({ varyByOption: true, optionDrafts: [option([])] });
 
     expect(screen.getByText(/inside its card in options/i)).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: "Select all" })).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: "Select all" }),
+    ).not.toBeInTheDocument();
   });
 
   it("links to the Add-ons page when there are none", () => {
@@ -182,9 +245,8 @@ describe("ItemAddOnsSection", () => {
       />,
     );
 
-    expect(screen.getByRole("link", { name: "Create add-ons" })).toHaveAttribute(
-      "href",
-      "/add-ons",
-    );
+    expect(
+      screen.getByRole("link", { name: "Create add-ons" }),
+    ).toHaveAttribute("href", "/add-ons");
   });
 });
