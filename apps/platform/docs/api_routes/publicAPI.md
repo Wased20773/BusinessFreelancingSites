@@ -67,6 +67,18 @@ This helps keep relavant records in sync when multiple locations contain the sam
 
 When a response includes these fields there will be a `SYNC` badge next to the path.
 
+### Hidden Content
+
+`isVisible` is only sent to the dashboard, on categories and items. Client websites never get hidden content, so they don't get the field either.
+
+Client website requests (API key) never receive content the business has turned off. Dashboard requests still get everything, so it can be edited and turned back on.
+
+- **Inactive locations** (`isActive: false`) are left out of `/api/business/locations`. Any route called with their `x-location-id` responds `404`.
+- **Hidden categories** (`isVisible: false`) are left out, along with their subcategories and items. Fetching one by ID returns an empty `categories` array, and fetching one of its items responds `404`.
+- **Hidden items** (`isVisible: false`) are left out of their category. Fetching one by ID responds `404`.
+- **Hidden add-on groups and add-ons** (`isVisible: false`) are left out of every item's `addOnGroups`.
+- **Unavailable items, options and add-ons** (`isAvailable: false`) are still returned, so a website can show them as sold out.
+
 ## Business
 
 ### GET /api/business
@@ -178,7 +190,7 @@ Fetches public social media links for a businesses location.
 
 ### GET /api/business/locations
 
-Fetches all public locations for a business.
+Fetches all active locations for a business.
 
 #### Headers
 
@@ -298,7 +310,6 @@ Fetches all categories for a businesses location, including their subcategories.
       "name": "String",
       "description": "String | null",
       "order": "Int",
-      "isVisible": "Boolean",
       "subcategories": [],
       "createdAt": "DateTime",
       "updatedAt": "DateTime"
@@ -339,7 +350,6 @@ route.
       "name": "String",
       "description": "String | null",
       "order": "Int",
-      "isVisible": "Boolean",
       "items": [
         {
           "id": "UUID",
@@ -349,7 +359,7 @@ route.
           "description": "String | null",
           "containsList": "String[]",
           "calories": "Int",
-          "price": "String",
+          "price": "String | null",
           "order": "Int",
           "isAvailable": "Boolean",
           "slug": "String",
@@ -381,7 +391,8 @@ route.
                   "description": "String | null",
                   "calories": "Int | null",
                   "price": "String",
-                  "order": "Int"
+                  "order": "Int",
+                  "isAvailable": "Boolean"
                 }
               ]
             }
@@ -400,9 +411,10 @@ route.
 
 #### Add-ons
 
-Each item's `addOnGroups` lists the extras it offers (toppings, sauces), grouped and ordered like the business's Add-ons page. Only available add-ons are listed, and a group with none isn't. Each add-on's `price` is already set for this item.
+Each item's `addOnGroups` lists the extras it offers (toppings, sauces), grouped and ordered like the business's Add-ons page. Hidden groups and add-ons are left out, and so is a group with nothing to show. A sold-out add-on is listed with `isAvailable: false`. Each add-on's `price` is already set for this item.
 
-- Total price = the item's price (or the chosen option's price, when the item's price is `0`) + every add-on picked.
+- Total price = the chosen option's price (or the item's price, if it has no options) + every add-on picked.
+- An option's `price` is always its full price and is never added to the item's. For client websites, an item with options has a `price` of `null`. The dashboard gets the saved price, `0`.
 - When the add-ons depend on the option (for example pepperoni costs more on a large), the item's `addOnGroups` is empty and each option has its own `addOnGroups` instead.
 
 #### Used For
@@ -438,7 +450,6 @@ NOTICE: If you only need one of the categories, please use [/api/business/catego
       "name": "String",
       "description": "String | null",
       "order": "Int",
-      "isVisible": "Boolean",
       "items": [
         {
           "id": "UUID",
@@ -448,7 +459,7 @@ NOTICE: If you only need one of the categories, please use [/api/business/catego
           "description": "String | null",
           "containsList": "String[]",
           "calories": "Int",
-          "price": "String",
+          "price": "String | null",
           "order": "Int",
           "isAvailable": "Boolean",
           "slug": "String",
@@ -480,7 +491,8 @@ NOTICE: If you only need one of the categories, please use [/api/business/catego
                   "description": "String | null",
                   "calories": "Int | null",
                   "price": "String",
-                  "order": "Int"
+                  "order": "Int",
+                  "isAvailable": "Boolean"
                 }
               ]
             }

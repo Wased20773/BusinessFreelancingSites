@@ -188,39 +188,6 @@ image: File
 
 No request body.
 
-## Item Options
-
-### POST /api/admin/items/[itemId]/options
-
-```json
-{
-  "name": "String",
-  "price": "Decimal"
-}
-```
-
-### PATCH /api/admin/items/[itemId]/options/[optionId]
-
-```json
-{
-  "name": "String",
-  "price": "Decimal",
-  "isAvailable": "Boolean"
-}
-```
-
-### PATCH /api/admin/items/[itemId]/options/[optionId]/move-up
-
-No request body.
-
-### PATCH /api/admin/items/[itemId]/options/[optionId]/move-down
-
-No request body.
-
-### DELETE /api/admin/items/[itemId]/options/[optionId]
-
-No request body.
-
 ## Contacts
 
 ### POST /api/admin/contacts

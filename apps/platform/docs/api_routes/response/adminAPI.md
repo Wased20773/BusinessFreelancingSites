@@ -390,66 +390,6 @@ status: planned
 }
 ```
 
-## Item Options
-
-### POST /api/admin/items/[itemId]/options
-
-```json
-{
-  "id": "UUID",
-  "itemId": "UUID",
-  "name": "String",
-  "price": "Decimal",
-  "order": "Int",
-  "isAvailable": "Boolean",
-  "createdAt": "DateTime",
-  "updatedAt": "DateTime"
-}
-```
-
-### PATCH /api/admin/items/[itemId]/options/[optionId]
-
-```json
-{
-  "id": "UUID",
-  "itemId": "UUID",
-  "name": "String",
-  "price": "Decimal",
-  "isAvailable": "Boolean",
-  "updatedAt": "DateTime"
-}
-```
-
-### PATCH /api/admin/items/[itemId]/options/[optionId]/move-up
-
-```json
-{
-  "id": "UUID",
-  "itemId": "UUID",
-  "order": "Int",
-  "updatedAt": "DateTime"
-}
-```
-
-### PATCH /api/admin/items/[itemId]/options/[optionId]/move-down
-
-```json
-{
-  "id": "UUID",
-  "itemId": "UUID",
-  "order": "Int",
-  "updatedAt": "DateTime"
-}
-```
-
-### DELETE /api/admin/items/[itemId]/options/[optionId]
-
-```json
-{
-  "message": "String"
-}
-```
-
 ## Contacts
 
 ### POST /api/admin/contacts

@@ -298,7 +298,7 @@ Each location is built from the same selects as the public API (`lib/businessDat
 Differences from the public API:
 
 - `syncGroupId` and `isSynced` are included, like any dashboard request.
-- Each location also has `addOnGroups`: every add-on group with all of its add-ons, available or not, as the Add-ons page shows them.
+- Each location also has `addOnGroups`: every add-on group with all of its add-ons, hidden or not, as the Add-ons page shows them.
 
 Never included: API keys, billing, or the business's users.
 
@@ -887,6 +887,7 @@ Fetches everything the dashboard overview needs for one location in a single req
       "calories": "Int | null",
       "price": "String",
       "order": "Int",
+      "isVisible": "Boolean",
       "isAvailable": "Boolean",
       "slug": "String",
       "imageKey": "String | null",
@@ -1327,6 +1328,7 @@ Creates an item at the end of the category. Returns `409` if an item with the sa
   "description": "String | null",
   "containsList": "String[]",
   "calories": "Int | null",
+  "isVisible": "Boolean",
   "isAvailable": "Boolean",
   "options": [
     {
@@ -1342,6 +1344,10 @@ Creates an item at the end of the category. Returns `409` if an item with the sa
 ```
 
 `name`, `price`, and `isSynced` are required.
+
+An item with options is priced by them: each option's `price` is its full price, and the item's own `price` is saved as `0` whatever is sent.
+
+`isVisible` is optional and defaults to `true`. A hidden item is left out of the public API; `isAvailable: false` only marks it as sold out.
 
 `addOnsVaryByOption`, `addOns`, and each option's `addOns` are optional. See [Item add-ons](#item-add-ons).
 
@@ -1360,6 +1366,7 @@ Creates an item at the end of the category. Returns `409` if an item with the sa
   "calories": "Int | null",
   "price": "String",
   "order": "Int",
+  "isVisible": "Boolean",
   "isAvailable": "Boolean",
   "slug": "String",
   "imageKey": "String | null",
@@ -1428,6 +1435,7 @@ Changing `isSynced` also moves the item's image:
   "description": "String | null",
   "containsList": "String[]",
   "calories": "Int | null",
+  "isVisible": "Boolean",
   "isAvailable": "Boolean",
   "options": [
     {
@@ -1445,6 +1453,10 @@ Changing `isSynced` also moves the item's image:
 
 `name`, `price`, and `isSynced` are required.
 
+An item with options is priced by them: each option's `price` is its full price, and the item's own `price` is saved as `0` whatever is sent.
+
+Leaving out `isVisible` keeps it as it is. With `isSynced: true`, hiding or showing the item changes every synced copy too.
+
 `options` is optional. When sent, it is the item's **full** option list in display order, and the item and all option changes are saved in **one transaction** (nothing changes if any part fails):
 
 - An option with an `id` is updated, and takes the order of its place in the list. The `id` must be one of this item's options (`400` otherwise).
@@ -1453,7 +1465,7 @@ Changing `isSynced` also moves the item's image:
 
 Leave `options` out to change only the item; its options are untouched. With `isSynced: true`, option changes also reach the synced copies of each option on the other locations' items, and new options are added at the end of each copy's list (order stays per item). With `isSynced: false`, option changes apply to this item only. Option names must be unique (ignoring case): `400` for duplicates in the list, `409` if the database still finds a clash.
 
-The [Item Options](#item-options) routes still work for changing one option at a time.
+This is the only way to change saved options: there are no separate option routes. Adding, editing, reordering and deleting all happen by sending the new list.
 
 #### Item add-ons
 
@@ -1479,6 +1491,7 @@ The single item route (`GET /api/business/menu/items/[itemId]`) returns `addOnsV
   "calories": "Int | null",
   "price": "String",
   "order": "Int",
+  "isVisible": "Boolean",
   "isAvailable": "Boolean",
   "slug": "String",
   "imageKey": "String | null",
@@ -1604,131 +1617,13 @@ Removes an item's image. A shared image is only deleted from S3 when the whole g
 
 Same shape as [POST](#post-apibusinessesbusinessidlocationslocationiditemsitemidimage-sync) with `imageKey` and `originalImageKey` set to `null`. A synced delete only returns `message`.
 
-## Item Options
-
-Options are ordered per item by `order`.
-
-### POST /api/businesses/[businessId]/locations/[locationId]/items/[itemId]/options `SYNC`
-
-Creates an option at the end of the item's list. When synced, the item must belong to a sync group and the option is added to every synced copy of it.
-
-**Access:** `owner`, `admin`
-
-| Param  | Type | Note                            |
-| ------ | ---- | ------------------------------- |
-| itemId | UUID | The `Item` to add the option to |
-
-#### Request Body
-
-```json
-{
-  "name": "String",
-  "price": "Number | String",
-  "isSynced": "Boolean",
-  "isAvailable": "Boolean"
-}
-```
-
-`name`, `price`, and `isSynced` are required.
-
-#### Response `201`
-
-```json
-{
-  "id": "UUID",
-  "itemId": "UUID",
-  "name": "String",
-  "price": "String",
-  "order": "Int",
-  "isAvailable": "Boolean",
-  "syncGroupId": "UUID | null",
-  "isSynced": "Boolean",
-  "createdAt": "DateTime",
-  "updatedAt": "DateTime"
-}
-```
-
-### PATCH /api/businesses/[businessId]/locations/[locationId]/items/[itemId]/options/[optionId] `SYNC`
-
-Updates an option.
-
-**Access:** `owner`, `admin`
-
-| Param    | Type | Note                        |
-| -------- | ---- | --------------------------- |
-| itemId   | UUID | The `Item` the option is on |
-| optionId | UUID | The `ItemOption` to update  |
-
-#### Request Body
-
-Same as [POST options](#post-apibusinessesbusinessidlocationslocationiditemsitemidoptions-sync).
-
-#### Response
-
-Same as the POST response without `createdAt`. A synced update only returns `{ "message": "String" }`.
-
-### PATCH /api/businesses/[businessId]/locations/[locationId]/items/[itemId]/options/[optionId]/move-up
-
-Swaps the option's `order` with the option directly above it. Returns `400` if it is already at the top. Ordering is never synced.
-
-**Access:** `owner`, `admin`
-
-| Param    | Type | Note                        |
-| -------- | ---- | --------------------------- |
-| itemId   | UUID | The `Item` the option is on |
-| optionId | UUID | The `ItemOption` to move    |
-
-No request body.
-
-#### Response
-
-```json
-{
-  "id": "UUID",
-  "itemId": "UUID",
-  "order": "Int",
-  "updatedAt": "DateTime"
-}
-```
-
-### PATCH /api/businesses/[businessId]/locations/[locationId]/items/[itemId]/options/[optionId]/move-down
-
-Same as [move-up](#patch-apibusinessesbusinessidlocationslocationiditemsitemidoptionsoptionidmove-up), but swaps with the option directly below it.
-
-### DELETE /api/businesses/[businessId]/locations/[locationId]/items/[itemId]/options/[optionId] `SYNC`
-
-Deletes an option and re-numbers the remaining options on the item.
-
-**Access:** `owner`, `admin`
-
-| Param    | Type | Note                        |
-| -------- | ---- | --------------------------- |
-| itemId   | UUID | The `Item` the option is on |
-| optionId | UUID | The `ItemOption` to delete  |
-
-#### Request Body
-
-```json
-{
-  "deleteAllSynced": "Boolean"
-}
-```
-
-#### Response
-
-```json
-{
-  "message": "String"
-}
-```
-
 ## Add-ons
 
 Extras that add to an item's price (toppings, sauces). Each location has **groups** of add-ons; items pick from them (see [Item add-ons](#item-add-ons)). Groups and add-ons sync like categories. Order is per location (groups) and per group (add-ons). See [add-ons-plan.md](../add-ons-plan.md).
 
 ### GET /api/businesses/[businessId]/locations/[locationId]/add-on-groups
 
-Every group with all of its add-ons (available or not), in order. Each add-on has `usedByItems`: how many items use it, counting an item once even when several of its options use it.
+Every group with all of its add-ons (hidden or not), in order. Each add-on has `usedByItems`: how many items use it, counting an item once even when several of its options use it.
 
 **Access:** `owner`, `admin`, `staff`, `developer`
 
@@ -1742,6 +1637,7 @@ Every group with all of its add-ons (available or not), in order. Each add-on ha
       "locationId": "UUID",
       "name": "String",
       "order": "Int",
+      "isVisible": "Boolean",
       "syncGroupId": "UUID | null",
       "isSynced": "Boolean",
       "createdAt": "DateTime",
@@ -1756,6 +1652,7 @@ Every group with all of its add-ons (available or not), in order. Each add-on ha
           "calories": "Int | null",
           "price": "String",
           "order": "Int",
+          "isVisible": "Boolean",
           "isAvailable": "Boolean",
           "syncGroupId": "UUID | null",
           "isSynced": "Boolean",
@@ -1784,11 +1681,12 @@ Creates a group at the end of the location's list. When synced, the group is cre
 ```json
 {
   "name": "String",
+  "isVisible": "Boolean",
   "isSynced": "Boolean"
 }
 ```
 
-Both are required. Names are unique per location (`409`).
+`name` and `isSynced` are required. `isVisible` is optional and defaults to `true`. Names are unique per location (`409`).
 
 #### Response `201`
 
@@ -1796,7 +1694,7 @@ The created group (unsynced), or `{ "message", "count", "syncGroupId" }` (synced
 
 ### PATCH /api/businesses/[businessId]/locations/[locationId]/add-on-groups/[groupId] `SYNC`
 
-Renames a group. With `isSynced: true` on a synced group, every synced copy is renamed.
+Renames, hides or shows a group. With `isSynced: true` on a synced group, every synced copy changes too. A hidden group (`isVisible: false`) is left out of the item form and the public API; items keep their links to it. Leaving out `isVisible` keeps it as it is.
 
 **Access:** `owner`, `admin`
 
@@ -1805,6 +1703,7 @@ Renames a group. With `isSynced: true` on a synced group, every synced copy is r
 ```json
 {
   "name": "String",
+  "isVisible": "Boolean",
   "isSynced": "Boolean"
 }
 ```
@@ -1848,9 +1747,12 @@ Creates an add-on at the end of the group. When synced, the group must belong to
   "isSynced": "Boolean",
   "description": "String | null",
   "calories": "Int | null",
+  "isVisible": "Boolean",
   "isAvailable": "Boolean"
 }
 ```
+
+`isVisible` decides if the add-on shows at all (the item form and the public API). `isAvailable` only marks it as sold out. Both are optional and default to `true`, on updates too.
 
 `name`, `price` (`0` or more, rounded to cents), and `isSynced` are required. `price` is the add-on's **default**; items can set their own. Names are unique per group (`409`).
 
@@ -1880,7 +1782,7 @@ Swaps the add-on with the one above it in its group. `400` when it's already at 
 
 ### DELETE /api/businesses/[businessId]/locations/[locationId]/add-ons/[addOnId] `SYNC`
 
-Deletes an add-on; items using it lose it. Warn the user first with its `usedByItems`, and suggest turning `isAvailable` off instead, which keeps it saved. The rest of its group is re-numbered.
+Deletes an add-on; items using it lose it. Warn the user first with its `usedByItems`, and suggest turning `isVisible` off instead, which keeps it saved. The rest of its group is re-numbered.
 
 **Access:** `owner`, `admin`
 

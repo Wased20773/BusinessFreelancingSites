@@ -20,17 +20,17 @@ This document records every add-on decision made so far, including the ideas tha
 
 ## Why Add-ons
 
-Today an item's `price` has two meanings:
+An item is priced in one of two ways:
 
-- **0**: the item's options carry the full price.
-- **More than 0**: the item's price is the full price.
+- **No options**: the item's own `price`.
+- **Options** (versions such as sizes): the chosen option's `price`, which is its full price. The item's own `price` is saved as `0`.
 
 That covers most menus, but there is no way to say "pepperoni adds $2". Typing extras as options doesn't work either, because an option replaces the item's price instead of adding to it.
 
 ## Principles
 
 - **The name works for any business.** These are called "Add-ons", not "Toppings". Food is the first kind of business, but bookstores, toy shops, and other retail come later (see [Business Types](#business-types-later)).
-- **Add-ons always add on top.** `total = (chosen option's price, or the item's price if it has no options) + every add-on picked`. The existing 0-or-more rule for item prices doesn't change.
+- **Add-ons always add on top.** `total = (chosen option's price, or the item's price if it has no options) + every add-on picked`.
 - **Made once, used by many items.** An add-on is created on its own page, never inside an item. Turning it off changes it everywhere it's used. Changing its default price changes it on every item that doesn't set its own price (see [Prices](#prices)).
 - **We store the data; the client website decides how to use it.** Ordering rules, such as "pick up to 3", belong to the client website, not to the platform.
 
@@ -45,6 +45,7 @@ One per heading on the Add-ons page, for example "Sauces", "Meats", or "Spice".
 | `id`, `locationId`        | Belongs to one location, like `Category`.                                       |
 | `name`                    | Required. Unique within the location.                                           |
 | `order`                   | Order on the Add-ons page, in the item picker, and on the client website.       |
+| `isVisible` | Off hides the whole group from the item form and the client website. Items keep their links, so turning it back on restores them. |
 | `syncGroupId`, `isSynced` | Same multi-location sync as categories (see [Sync](#sync-between-locations)).   |
 
 ### AddOn
@@ -56,7 +57,8 @@ One per heading on the Add-ons page, for example "Sauces", "Meats", or "Spice".
 | `price`                   | Required. The **default price**, `Decimal(10, 2)`, 0 or more. Items can set their own (see [Prices](#prices)).                      |
 | `description`             | Optional. For example "Medium heat" or "Contains dairy".                                                                            |
 | `calories`                | Optional. Only shown for food businesses (see [Business Types](#business-types-later)).                                             |
-| `isAvailable`             | The "sold out" switch. Off keeps the add-on and its links, but hides it from the client website and dashboard where its being used. Saving an item keeps its links to hidden add-ons. |
+| `isVisible`               | Off hides the add-on from the item form and the client website. Items keep their links, so turning it back on restores them. |
+| `isAvailable`             | The "sold out" switch. The add-on still shows in the item form and is still sent to the client website, marked as unavailable. |
 | `order`                   | Order within its group.                                                                                                             |
 | `syncGroupId`, `isSynced` | As above.                                                                                                                           |
 
@@ -144,7 +146,7 @@ The public menu response (`GET /api/business/menu`), the single category (`GET /
 
 - **Checkbox off**: `item.addOnGroups`, the groups with the add-ons this item uses. Each add-on's `price` is already resolved: the item's own price if set, otherwise the default.
 - **Checkbox on**: the same shape on each option, `option.addOnGroups`, with that option's prices.
-- Unavailable add-ons and empty groups are left out. Order follows the group and add-on `order`.
+- Hidden groups, hidden add-ons and empty groups are left out. Unavailable add-ons are sent with `isAvailable: false`. Order follows the group and add-on `order`.
 
 The exact shape goes into the [API Reference](../src/data/apiReference.ts) when this is built.
 

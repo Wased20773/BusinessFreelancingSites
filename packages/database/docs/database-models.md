@@ -266,9 +266,10 @@ A shared PostgreSQL database stores business information for all client websites
 | `description`      | String?                     |                                            |
 | `containsList`     | String[]                    | List of item contents                      |
 | `calories`         | Int?                        |                                            |
-| `price`            | Decimal                     | Price with precision 10, scale 2           |
+| `price`            | Decimal                     | Price with precision 10, scale 2. 0 when the item has options |
 | `order`            | Int                         | Display order; defaults to 1               |
-| `isAvailable`      | Boolean                     | Defaults to true                           |
+| `isVisible`        | Boolean                     | Defaults to true. Off hides it from the client website |
+| `isAvailable`      | Boolean                     | Defaults to true. Off marks it as sold out |
 | `addOnsVaryByOption` | Boolean                   | Defaults to false. Which add-on links are used: the item's (`false`) or each option's (`true`). Both stay saved |
 | `slug`             | String                      | Unique within the location                 |
 | `imageKey`         | String?                     | Optional image storage key                 |
@@ -291,7 +292,7 @@ A shared PostgreSQL database stores business information for all client websites
 | `id`          | String        | Primary key (UUID)                         |
 | `itemId`      | String        | Owning item                                |
 | `name`        | String        |                                            |
-| `price`       | Decimal       | Option price with precision 10, scale 2    |
+| `price`       | Decimal       | The option's full price, precision 10, scale 2 |
 | `order`       | Int           | Display order; defaults to 1               |
 | `isAvailable` | Boolean       | Defaults to true                           |
 | `syncGroupId` | String?       | Optional group used to synchronize records |
@@ -313,6 +314,7 @@ A heading on a location's Add-ons page, for example "Sauces". See `apps/platform
 | `locationId`  | String                | Owning location                            |
 | `name`        | String                | Unique within the location                 |
 | `order`       | Int                   | Display order; defaults to 1               |
+| `isVisible`   | Boolean               | Defaults to true                           |
 | `syncGroupId` | String?               | Optional group used to synchronize records |
 | `isSynced`    | Boolean               | Defaults to false                          |
 | `createdAt`   | DateTime              | Creation timestamp                         |
@@ -336,7 +338,8 @@ An extra that adds to an item's price. Every add-on belongs to a group.
 | `calories`    | Int?                      |                                                           |
 | `price`       | Decimal                   | The default price; items can set their own on their link  |
 | `order`       | Int                       | Display order within the group; defaults to 1             |
-| `isAvailable` | Boolean                   | Defaults to true. Off hides it but keeps its links        |
+| `isVisible`   | Boolean                   | Defaults to true. Off hides it but keeps its links        |
+| `isAvailable` | Boolean                   | Defaults to true. Off marks it as sold out                |
 | `syncGroupId` | String?                   | Optional group used to synchronize records                |
 | `isSynced`    | Boolean                   | Defaults to false                                         |
 | `createdAt`   | DateTime                  | Creation timestamp                                        |

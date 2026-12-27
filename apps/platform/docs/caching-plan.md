@@ -73,6 +73,7 @@ Member saves a change
 - **The edit's own response is never cached.** The refresh runs the GET query once per caller type, so the public copy never gets sync fields.
 - **Whether or not it was cached,** the rebuild saves the fresh answer, so the next call is fast.
 - **Synced changes** ("Sync to all locations") rebuild every location they touched.
+- **Turning a location off** does the same as deleting it for the `public` copy: client websites get a `404` for inactive locations, so its public keys are removed. The `dashboard` copy stays. Turning it back on needs nothing extra: the next call fills the keys again.
 - **Deleting a location** rebuilds the Locations list and removes that location's Schedule, Menu, Contacts and Socials keys. The request check doesn't confirm the location still exists, so without this anyone sending the old location ID would get its cached data until it expires.
 
 ## Cache keys and areas
@@ -101,7 +102,7 @@ All save routes live under `/api/businesses/[businessId]/...`:
 | `locations/[locationId]` (delete)                                                          | Locations; removes that location's Schedule, Menu, Contacts and Socials keys |
 | `days`, `days/[dayId]`, `days/[dayId]/hours`, `hours/[hourId]`                             | Schedule                                                                     |
 | `categories` and everything under it (items, subcategories, move up/down)                  | Menu                                                                         |
-| `items/[itemId]`, `items/[itemId]/image`, `items/[itemId]/options` and everything under it | Menu                                                                         |
+| `items/[itemId]`, `items/[itemId]/image`                                                   | Menu                                                                         |
 | `add-on-groups` and everything under it, `add-ons/[addOnId]` and everything under it       | Menu                                                                         |
 | `contacts`, `contacts/[contactId]`                                                         | Contacts                                                                     |
 | `socials`, `socials/[socialId]`                                                            | Socials                                                                      |
@@ -152,10 +153,28 @@ The Guides and Documentation should tell developers to:
 
 ## Later improvements
 
+- **Webhooks, so client sites update right away** (see [Webhooks](#webhooks)). The goal is for a dashboard change to show on the client site almost instantly.
 - **Cache the API key lookup** in Redis, refreshed when a key is changed, turned off or deleted. That removes the last database read from cached calls.
 - **The short lock** (see [Cache stampede](#cache-stampede)) if one key gets very busy.
 - **A separate API address** (`api.` subdomain), so the API can move to its own servers later without client sites changing their code.
 - **A CDN in front of S3** (for AWS, CloudFront). Images don't go through the API or Redis: signed links send browsers straight to S3, which charges for each download and the data sent. A CDN keeps copies close to visitors, so S3 is asked far less often.
+
+### Webhooks
+
+A client site that keeps its own copy only sees a change when that copy expires. A webhook fixes that: when an owner saves, we tell the client site, and it clears its copy.
+
+1. The owner saves a change, and we refresh our own cache **first**. Otherwise the client site could fetch the old answer again.
+2. We send a small `POST` to the client site's webhook address: the location and the area that changed (for example `menu`), not the data itself.
+3. The client site clears its copy of that area. Its next visit calls the API and gets the new answer.
+
+What it needs:
+
+- **An address and a secret** for each client site, set up in the workspace.
+- **A signature** on every message, made with the secret, so the client site can tell it really came from us.
+- **Sending in the background, with retries.** A slow or offline client site must never slow down the owner's save.
+- **Every synced location.** A synced save sends a message for each location it changed.
+- **Expiry stays on** as a safety net for missed messages. It must stay under 1 hour, because the signed image links stop working after that.
+- **A guide with copyable code** for the client site's side.
 
 ## Build steps
 
