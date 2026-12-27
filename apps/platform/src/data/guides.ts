@@ -405,43 +405,42 @@ const menu = await fetch("${baseUrl}/api/business/menu", {
         },
       ],
     },
-    // TODO: turn this guide on once our own cache is built and verified (docs/caching-plan.md).
-    // {
-    //   id: "developer-caching",
-    //   title: "Caching",
-    //   steps: [
-    //     {
-    //       title: "Cache every answer (recommended)",
-    //       description:
-    //         "Save each answer on your server for a few minutes and reuse it for every visitor. Your site loads faster, and you make far fewer calls. In Next.js, revalidate does this for you: 300 means 5 minutes.",
-    //       codeLabel: "JavaScript",
-    //       code: (
-    //         baseUrl,
-    //       ) => `const menu = await fetch("${baseUrl}/api/business/menu", {
-    //   headers: {
-    //     Authorization: \`Bearer \${process.env.${BP_API_KEY_NAME}}\`,
-    //     "x-location-id": process.env.BUSINESS_PLATFORM_LOCATION_ID,
-    //   },
-    //   next: { revalidate: 300 },
-    // }).then((response) => response.json());`,
-    //     },
-    //     {
-    //       title: "Choose how long to keep it",
-    //       description:
-    //         "Use a lower number, like 60, to show changes sooner. Keep it under 1 hour, because image links stop working after that.",
-    //     },
-    //     {
-    //       title: "When changes show up",
-    //       description:
-    //         "A change made in the dashboard shows on your site after your saved answer expires. If you don't see it right away, wait a few minutes and refresh.",
-    //     },
-    //     {
-    //       title: "We cache too!",
-    //       description:
-    //         "We keep a copy on our side and update it when the business saves a change. Every call still counts toward the rate limit, so keeping your own copy helps you stay under it.",
-    //     },
-    //   ],
-    // },
+    {
+      id: "developer-caching",
+      title: "Caching",
+      steps: [
+        {
+          title: "Cache every answer (recommended)",
+          description:
+            "Save each answer on your server for a few minutes and reuse it for every visitor. Your site loads faster, and you make far fewer calls. In Next.js, revalidate does this for you: 300 means 5 minutes.",
+          codeLabel: "JavaScript",
+          code: (
+            baseUrl,
+          ) => `const menu = await fetch("${baseUrl}/api/business/menu", {
+  headers: {
+    Authorization: \`Bearer \${process.env.${BP_API_KEY_NAME}}\`,
+    "x-location-id": process.env.BUSINESS_PLATFORM_LOCATION_ID,
+  },
+  next: { revalidate: 300 },
+}).then((response) => response.json());`,
+        },
+        {
+          title: "Choose how long to keep it",
+          description:
+            "Use a lower number, like 60, to show changes sooner. Keep it at 30 minutes or less, because image links stop working after 1 hour.",
+        },
+        {
+          title: "When changes show up",
+          description:
+            "A change made in the dashboard shows on your site after your saved answer expires. If you don't see it right away, wait a few minutes and refresh.",
+        },
+        {
+          title: "We cache too!",
+          description:
+            "We keep a copy on our side and update it when the business saves a change. Every call still counts toward the rate limit, so keeping your own copy helps you stay under it.",
+        },
+      ],
+    },
     {
       id: "developer-menu",
       title: "Showing the Menu",
