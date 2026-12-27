@@ -22,6 +22,7 @@ import { GET as GET_SOCIALS } from "@/app/api/business/socials/route";
 import { GET as GET_CATEGORIES } from "@/app/api/business/categories/route";
 import { GET as GET_CATEGORY } from "@/app/api/business/categories/[categoryId]/route";
 import { GET as GET_MENU } from "@/app/api/business/menu/route";
+import { GET as GET_ADD_ON_GROUPS } from "@/app/api/business/add-on-groups/route";
 import { GET as GET_ITEM } from "@/app/api/business/menu/items/[itemId]/route";
 
 jest.mock("@/lib/prisma", () => ({ prisma: mockPrisma }));
@@ -58,6 +59,11 @@ const ROUTES = [
   { path: "/api/business/socials", area: "socials", get: GET_SOCIALS },
   { path: "/api/business/menu", area: "menu", get: GET_MENU },
   { path: "/api/business/categories", area: "menu", get: GET_CATEGORIES },
+  {
+    path: "/api/business/add-on-groups",
+    area: "menu",
+    get: GET_ADD_ON_GROUPS,
+  },
   {
     path: "/api/business/categories/c1",
     area: "menu",

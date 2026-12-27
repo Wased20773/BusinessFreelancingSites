@@ -187,6 +187,30 @@ export function menuCategoriesQuery(isDashboard: boolean) {
   } as const;
 }
 
+// Every add-on a client website can list, at its base price.
+export const PUBLIC_ADD_ON_GROUPS_QUERY = {
+  where: { isVisible: true, addOns: { some: { isVisible: true } } },
+  orderBy: { order: "asc" },
+  select: {
+    id: true,
+    name: true,
+    order: true,
+    addOns: {
+      where: { isVisible: true },
+      orderBy: { order: "asc" },
+      select: {
+        id: true,
+        name: true,
+        description: true,
+        calories: true,
+        price: true,
+        order: true,
+        isAvailable: true,
+      },
+    },
+  },
+} as const;
+
 export function contactsQuery(withSync: boolean) {
   return {
     orderBy: [

@@ -92,7 +92,7 @@ Answers are grouped by **business, location and area**. Each group is one Redis 
 | Business  | `cache:{business}:business:{copy}`            | `/api/business`                                                                                                    |
 | Locations | `cache:{business}:locations:{copy}`           | `/api/business/locations`                                                                                          |
 | Schedule  | `cache:{business}:{location}:schedule:{copy}` | `/api/business/locations/schedule`                                                                                 |
-| Menu      | `cache:{business}:{location}:menu:{copy}`     | `/api/business/menu`, `/api/business/menu/items/{id}`, `/api/business/categories`, `/api/business/categories/{id}` |
+| Menu      | `cache:{business}:{location}:menu:{copy}`     | `/api/business/menu`, `/api/business/menu/items/{id}`, `/api/business/categories`, `/api/business/categories/{id}`, `/api/business/add-on-groups` |
 | Contacts  | `cache:{business}:{location}:contacts:{copy}` | `/api/business/contacts`                                                                                           |
 | Socials   | `cache:{business}:{location}:socials:{copy}`  | `/api/business/socials`                                                                                            |
 

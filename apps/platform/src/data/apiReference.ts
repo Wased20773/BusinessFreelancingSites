@@ -96,6 +96,25 @@ export const ADD_ON_GROUP_FIELDS: ApiField[] = [
   },
 ];
 
+// Same shape, but with each add-on's base price.
+const baseAddOnGroupFields = ADD_ON_GROUP_FIELDS.map((field) =>
+  field.name === "addOns"
+    ? {
+        ...field,
+        fields: addOnFields.map((addOnField) =>
+          addOnField.name === "price"
+            ? {
+                ...priceField,
+                description:
+                  "The base price. An item or option can charge a different price, so use the one in its own addOnGroups when it's added to an item. " +
+                  priceField.description,
+              }
+            : addOnField,
+        ),
+      }
+    : field,
+);
+
 const addOnGroupsField = (description: string): ApiField => ({
   name: "addOnGroups",
   type: "AddOnGroup[]",
@@ -914,6 +933,32 @@ export const PUBLIC_API_ENDPOINTS: ApiEndpoint[] = [
       { name: "categories", type: "Category[]", fields: menuCategoryFields },
     ],
     example: { categories: [sampleTacosCategory, sampleDrinksCategory] },
+  },
+  {
+    id: "add-on-groups",
+    title: "Add-on Groups",
+    method: "GET",
+    path: "/api/business/add-on-groups",
+    description:
+      "Every add-on at the location with its base price, sorted into groups. Use it to list add-ons on their own, such as a sides or extras section. For the add-ons an item offers, use the item's addOnGroups instead.",
+    requiresLocation: true,
+    responseType: "object",
+    fields: [
+      {
+        name: "addOnGroups",
+        type: "AddOnGroup[]",
+        fields: baseAddOnGroupFields,
+      },
+    ],
+    example: {
+      addOnGroups: sampleExtras(
+        "f6a7b8c9-0003-4f0a-9b1c-2d3e4f5a6b7c",
+        "Guacamole",
+        "1.5",
+        "Made fresh every morning.",
+        90,
+      ),
+    },
   },
 ];
 

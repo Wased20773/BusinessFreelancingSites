@@ -150,6 +150,8 @@ The public menu response (`GET /api/business/menu`), the single category (`GET /
 
 The exact shape goes into the [API Reference](../src/data/apiReference.ts) when this is built.
 
+Client websites can also list every add-on on its own, for example as sides, with `GET /api/business/add-on-groups`. It returns the same shape with each add-on's **base price**, whether or not an item uses it. Hidden ones are left out here too.
+
 ## Business Types (later)
 
 Not part of this build; recorded so the design leaves room for it.
@@ -190,6 +192,7 @@ None. The number of groups and add-ons doesn't depend on the billing tier, the s
 | Part | Where |
 |---|---|
 | Group and add-on routes | `src/app/api/businesses/[businessId]/locations/[locationId]/add-on-groups/` and `.../add-ons/` |
+| Public list of every add-on | `src/app/api/business/add-on-groups/route.ts` |
 | Shared route checks and parsing | `src/lib/addOns/addOnRoutes.ts` |
 | Saving item links, copying them to synced items | `src/lib/addOns/addOnLinks.ts`, used by the item create and edit routes |
 | Resolving links into `addOnGroups` | `src/lib/addOns/resolveAddOns.ts` |

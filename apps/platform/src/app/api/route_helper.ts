@@ -67,6 +67,7 @@ type SyncPrismaModel =
   | typeof prisma.locationDay;
 
 type LocationResourceName =
+  | "add-on group"
   | "business"
   | "category"
   | "contact"

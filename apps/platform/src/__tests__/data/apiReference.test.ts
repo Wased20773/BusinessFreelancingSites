@@ -32,6 +32,7 @@ import { GET as GET_SOCIALS } from "@/app/api/business/socials/route";
 import { GET as GET_CATEGORIES } from "@/app/api/business/categories/route";
 import { GET as GET_CATEGORY } from "@/app/api/business/categories/[categoryId]/route";
 import { GET as GET_MENU } from "@/app/api/business/menu/route";
+import { GET as GET_ADD_ON_GROUPS } from "@/app/api/business/add-on-groups/route";
 
 jest.mock("@/lib/prisma", () => ({
   prisma: mockPrisma,
@@ -223,6 +224,11 @@ const routeSelects: Record<string, () => Promise<Record<string, unknown>>> = {
   menu: async () => {
     mockPrisma.location.findFirst.mockResolvedValue({ categories: [] });
     await GET_MENU(createPublicRequest("/api/business/menu"));
+    return lastSelect(mockPrisma.location.findFirst);
+  },
+  "add-on-groups": async () => {
+    mockPrisma.location.findFirst.mockResolvedValue({ addOnGroups: [] });
+    await GET_ADD_ON_GROUPS(createPublicRequest("/api/business/add-on-groups"));
     return lastSelect(mockPrisma.location.findFirst);
   },
 };

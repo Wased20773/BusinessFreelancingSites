@@ -1,6 +1,7 @@
 ---
 title: Public API
 code-paths:
+  - apps/platform/src/app/api/business/add-on-groups
   - apps/platform/src/app/api/business/categories
   - apps/platform/src/app/api/business/contacts
   - apps/platform/src/app/api/business/locations
@@ -76,7 +77,7 @@ Client website requests (API key) never receive content the business has turned 
 - **Inactive locations** (`isActive: false`) are left out of `/api/business/locations`. Any route called with their `x-location-id` responds `404`.
 - **Hidden categories** (`isVisible: false`) are left out, along with their subcategories and items. Fetching one by ID returns an empty `categories` array, and fetching one of its items responds `404`.
 - **Hidden items** (`isVisible: false`) are left out of their category. Fetching one by ID responds `404`.
-- **Hidden add-on groups and add-ons** (`isVisible: false`) are left out of every item's `addOnGroups`.
+- **Hidden add-on groups and add-ons** (`isVisible: false`) are left out of every item's `addOnGroups` and of `/api/business/add-on-groups`. A group with nothing to show is left out too.
 - **Unavailable items, options and add-ons** (`isAvailable: false`) are still returned, so a website can show them as sold out.
 
 ## Business
@@ -515,6 +516,50 @@ Items have `addOnGroups` too; see [Add-ons](#add-ons) above.
 
 - Single page with full menu data (categories, subcategories, items, itemOptions)
 - Render all categories
+
+## Add-on Groups
+
+### GET /api/business/add-on-groups
+
+Fetches every add-on at the location with its **base price**, sorted into groups. Add-ons that no item uses are included.
+
+An item or option can charge a different price for an add-on. When an add-on is picked for an item, use the price in that item's `addOnGroups`.
+
+#### Headers
+
+| Key           | Type |
+| ------------- | ---- |
+| x-location-id | UUID |
+| x-business-id | UUID |
+
+#### Response
+
+```json
+{
+  "addOnGroups": [
+    {
+      "id": "UUID",
+      "name": "String",
+      "order": "Int",
+      "addOns": [
+        {
+          "id": "UUID",
+          "name": "String",
+          "description": "String | null",
+          "calories": "Int | null",
+          "price": "String",
+          "order": "Int",
+          "isAvailable": "Boolean"
+        }
+      ]
+    }
+  ]
+}
+```
+
+#### Used For
+
+- Listing add-ons on their own, such as a sides or extras section
 
 ## Menu Item
 
