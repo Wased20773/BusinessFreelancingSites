@@ -13,6 +13,28 @@ A shared PostgreSQL database stores business information for all client websites
 
 ## Models
 
+### Webhook
+
+A client site's address, called after a save. See the [Webhooks Plan](../../../apps/platform/docs/webhooks-plan.md).
+
+| Field              | Type                  | Notes                                                       |
+| ------------------ | --------------------- | ----------------------------------------------------------- |
+| `id`               | String                | Primary key (UUID)                                          |
+| `businessId`       | String                |                                                             |
+| `name`             | String                |                                                             |
+| `url`              | String                | The address we call                                         |
+| `isActive`         | Boolean               | Defaults to true                                            |
+| `secretVersion`    | Int                   | Defaults to 1. The secret is made from it, and never stored |
+| `secretReplacedAt` | DateTime?             | The old secret also signs for 24 hours after this           |
+| `lastSentAt`       | DateTime?             | When the last message finished                              |
+| `lastStatus`       | Int?                  | The site's status code. Empty if it never answered          |
+| `lastError`        | String?               | A short reason, for example "Timed out"                     |
+| `createdAt`        | DateTime              | Creation timestamp                                          |
+| `updatedAt`        | DateTime              | Last update timestamp                                       |
+| `business`         | [Business](#business) | Relation; deletes cascade                                   |
+
+**Constraints and indexes:** `@@index([businessId])`.
+
 ### BusinessApiKey
 
 | Field        | Type                  | Notes                                                |
@@ -44,6 +66,7 @@ A shared PostgreSQL database stores business information for all client websites
 | `users`            | [BusinessUser](#businessuser)[]     | Users and their business roles      |
 | `locations`        | [Location](#location)[]             | Locations that own business content |
 | `apiKeys`          | [BusinessApiKey](#businessapikey)[] | API keys for this business          |
+| `webhooks`         | [Webhook](#webhook)[]               | Client site addresses called after a save |
 
 ### User
 
@@ -464,6 +487,7 @@ Where the itemSlug is required but the other two params are optional. This will 
 ```txt
 Business
 ├── BusinessApiKey[]
+├── Webhook[]
 ├── BusinessUser[]
 └── Location[]
     ├── LocationDay[]
@@ -489,6 +513,7 @@ Business
 | Foreign key                 | References       | On delete |
 | --------------------------- | ---------------- | --------- |
 | `BusinessApiKey.businessId` | `Business.id`    | Cascade   |
+| `Webhook.businessId`        | `Business.id`    | Cascade   |
 | `BusinessUser.businessId`   | `Business.id`    | Cascade   |
 | `BusinessUser.userId`       | `User.id`        | Cascade   |
 | `BusinessUser.roleId`       | `Role.id`        | Cascade   |

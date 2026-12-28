@@ -76,6 +76,31 @@ model BusinessApiKey {
   @@index([businessId])
 }
 
+// A client site's address, called after a save (docs/webhooks-plan.md).
+// The secret isn't stored: it's made from the id and secretVersion.
+model Webhook {
+  id         String  @id @default(uuid())
+  businessId String
+  name       String
+  url        String
+  isActive   Boolean @default(true)
+
+  secretVersion    Int       @default(1)
+  secretReplacedAt DateTime? // the old secret also signs for 24 hours after this
+
+  // The last message sent. No status means the site never answered.
+  lastSentAt DateTime?
+  lastStatus Int?
+  lastError  String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  business Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+
+  @@index([businessId])
+}
+
 model Subscription {
   id         String @id @default(uuid())
   businessId String @unique
@@ -133,6 +158,7 @@ model Business {
   users         BusinessUser[]
   locations     Location[]
   apiKeys       BusinessApiKey[]
+  webhooks      Webhook[]
   subscription  Subscription?
   slotPurchases LocationSlotPurchase[]
 }
