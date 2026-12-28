@@ -782,7 +782,7 @@
   /* --primary-foreground: ; */
 
   /* Login Button Set */
-  --login-button: var(--emerald-600);
+  --login-button: var(--emerald-700);
   --login-button-foreground: var(--emerald-100);
   /* --secondary: ; */
   /* --secondary-foreground: ; */

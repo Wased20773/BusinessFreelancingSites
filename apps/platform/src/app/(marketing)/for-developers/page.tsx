@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 
 // Shared button looks (same as the homepage hero's Get Started).
 const PRIMARY_BUTTON =
-  "inline-flex items-center gap-2 rounded-lg bg-login-button px-6 py-3 font-semibold text-login-button-foreground opacity-75 transition-opacity hover:opacity-100";
+  "inline-flex items-center gap-2 rounded-lg bg-login-button px-6 py-3 font-semibold text-login-button-foreground";
 const SECONDARY_BUTTON =
   "inline-flex items-center gap-2 rounded-lg border border-panel-border px-6 py-3 font-semibold opacity-75 transition-opacity hover:opacity-100";
 
