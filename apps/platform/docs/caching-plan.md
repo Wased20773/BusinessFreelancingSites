@@ -168,20 +168,7 @@ The Guides and Documentation should tell developers to:
 
 ### Webhooks
 
-A client site that keeps its own copy only sees a change when that copy expires. A webhook fixes that: when an owner saves, we tell the client site, and it clears its copy.
-
-1. The owner saves a change, and we clear our own cache **first**. Otherwise the client site could fetch the old answer again.
-2. We send a small `POST` to the client site's webhook address: the location and the area that changed (for example `menu`), not the data itself.
-3. The client site clears its copy of that area. Its next visit calls the API and gets the new answer.
-
-What it needs:
-
-- **An address and a secret** for each client site, set up in the workspace.
-- **A signature** on every message, made with the secret, so the client site can tell it really came from us.
-- **Sending in the background, with retries.** A slow or offline client site must never slow down the owner's save.
-- **Every synced location.** A synced save sends a message for each location it changed.
-- **Expiry stays on** as a safety net for missed messages. It must stay under 1 hour, because the signed image links stop working after that.
-- **A guide with copyable code** for the client site's side.
+A client site that keeps its own copy only sees a change when that copy expires. A webhook fixes that: when an owner saves, we tell the client site, and it drops its copy. The full design is in the [Webhooks Plan](webhooks-plan.md).
 
 ## Build steps
 
