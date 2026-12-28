@@ -466,7 +466,7 @@ const contacts = await getData("/api/business/contacts", locationId);`,
         {
           title: "Choose how long to keep it",
           description:
-            "10 seconds is a good start. Use a higher number to make fewer calls, or a lower one to show changes sooner. Keep it at 30 minutes or less, because image links stop working after 1 hour.",
+            "Use a higher number to make fewer calls, or a lower one to show changes sooner. Keep it at 30 minutes or less, because image links stop working after 1 hour.",
         },
         {
           title: "When changes show up",
