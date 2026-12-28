@@ -8,7 +8,7 @@ code-path:
   - platform/src/data/guides.ts
 
 last-verified: 2026-12-27
-status: planning
+status: ready to build
 ---
 
 # Webhooks Plan
@@ -52,6 +52,7 @@ X-Webhook-Signature: 5f2b...
 ```json
 {
   "id": "UUID",
+  "version": 1,
   "type": "data.changed",
   "areas": ["menu"],
   "locationIds": ["UUID"],
@@ -71,6 +72,9 @@ X-Webhook-Signature: 5f2b...
 
 These are the same areas the cache uses, so both follow one rule.
 
+- `id` stays the same when we try again, so a site can tell a repeat from a new message.
+- `version` lets us change the message later without breaking sites. New fields can be added at any time. Removing or renaming one needs a new version.
+
 ## How a site knows it's from us
 
 Anyone can send a request to a public address, so every message is **signed**.
@@ -82,6 +86,8 @@ Anyone can send a request to a public address, so every message is **signed**.
 
 **We don't store the secret in the database.** We make it from the webhook's ID and version, using one private key in our env file (`WEBHOOK_SIGNING_KEY`). A leaked database would not leak any secrets. "Replace secret" raises the version, which makes a new secret.
 
+**Replacing a secret doesn't cause downtime.** For 24 hours we sign each message with both the new and the old secret, separated by a comma in `X-Webhook-Signature`. The site keeps working with either one until its env file is updated.
+
 ## Sending safely
 
 The address is typed in by a user, and our server calls it. Without checks, someone could point it at our own private systems.
@@ -89,11 +95,14 @@ The address is typed in by a user, and our server calls it. Without checks, some
 - Only `https://` addresses. `http://localhost` is allowed in development only.
 - The address must lead to a public server. Private and internal IP addresses are refused, checked **every time we send**, because an address can be changed later.
 - Redirects are not followed.
-- We stop waiting after 5 seconds, and never show the site's answer to the user, only its status code.
+- We stop waiting after 10 seconds, and never show the site's answer to the user, only its status code.
 
 ## When a site is down
 
-- We try **3 times**: right away, after 5 seconds, and after 30 seconds. Any `2xx` answer means it worked.
+- We try up to **3 times**: right away, after about 5 seconds, and after about 30 seconds. Any `2xx` answer means it worked.
+- Each wait is a little random, so many failed messages don't all come back at the same moment.
+- We only try again when it could help: no answer, a `5xx`, a `408` or a `429` (too many requests). Other `4xx` answers, such as a wrong secret, would fail again, so we stop.
+- Every try is signed again with the current time, so a late one isn't refused as old.
 - After that we give up on that message. The site still updates when its own copy expires, so nothing stays old for long.
 - The webhook's page shows the last result, for example "Delivered 2 minutes ago" or "Failed: 500", so a developer can see that something is wrong.
 - Sending runs after the owner has their answer (`after()` in Next.js), so a slow site never slows down a save.
@@ -123,12 +132,13 @@ It uses the same access levels as API keys.
 | `url`                    | `String`    |                                                    |
 | `isActive`               | `Boolean`   | Default true                                       |
 | `secretVersion`          | `Int`       | Default 1. Goes up when the secret is replaced     |
+| `secretReplacedAt`       | `DateTime?` | The old secret also signs for 24 hours after this  |
 | `lastSentAt`             | `DateTime?` |                                                    |
 | `lastStatus`             | `Int?`      | The site's status code. Empty if it never answered |
 | `lastError`              | `String?`   | A short reason, for example "Timed out"            |
 | `createdAt`, `updatedAt` | `DateTime`  |                                                    |
 
-`PlanLimits` also gets `maxWebhooks`.
+`PlanLimits` also gets `maxWebhooks`: 1, 3, 10 and 25, the same as API keys. Like the other limits, these are placeholders until pricing is final.
 
 ## The client site's side
 
@@ -142,19 +152,22 @@ Plain JavaScript, the same everywhere:
 // webhook-check.js
 import { createHmac, timingSafeEqual } from "node:crypto";
 
-export function isFromPlatform(body, timestamp, signature) {
+export function isFromPlatform(body, timestamp, signatures) {
+  const isRecent = Math.abs(Date.now() / 1000 - Number(timestamp)) < 300;
+  if (!isRecent || !signatures) return false;
+
   const expected = createHmac("sha256", process.env.WEBHOOK_SECRET)
     .update(`${timestamp}.${body}`)
     .digest();
-  const received = Buffer.from(signature ?? "", "hex");
 
-  const isRecent = Math.abs(Date.now() / 1000 - Number(timestamp)) < 300;
+  // There are two signatures for a day after the secret is replaced.
+  return signatures.split(",").some((signature) => {
+    const received = Buffer.from(signature, "hex");
 
-  return (
-    isRecent &&
-    received.length === expected.length &&
-    timingSafeEqual(received, expected)
-  );
+    return (
+      received.length === expected.length && timingSafeEqual(received, expected)
+    );
+  });
 }
 ```
 
@@ -178,9 +191,9 @@ app.post(
   express.text({ type: "application/json" }),
   (req, res) => {
     const timestamp = req.get("x-webhook-timestamp");
-    const signature = req.get("x-webhook-signature");
+    const signatures = req.get("x-webhook-signature");
 
-    if (!isFromPlatform(req.body, timestamp, signature)) {
+    if (!isFromPlatform(req.body, timestamp, signatures)) {
       return res.status(401).send("Invalid signature");
     }
 
@@ -203,9 +216,9 @@ import { revalidateTag } from "next/cache";
 export async function POST(request) {
   const body = await request.text();
   const timestamp = request.headers.get("x-webhook-timestamp");
-  const signature = request.headers.get("x-webhook-signature");
+  const signatures = request.headers.get("x-webhook-signature");
 
-  if (!isFromPlatform(body, timestamp, signature)) {
+  if (!isFromPlatform(body, timestamp, signatures)) {
     return new Response("Invalid signature", { status: 401 });
   }
 
@@ -228,6 +241,26 @@ Planned, after the JavaScript version is built and working. Python and Java come
 
 Each language needs the same three pieces: `getData`, the check, and a route. The message and signature don't change, so nothing on our side does either. To keep every version correct, all of them must pass the same test: one sample secret, timestamp, body and signature that they have to accept, and a few changed ones they have to refuse.
 
+## Best practices we checked
+
+From Donal Tobin's webhook article (Integrate.io, February 6, 2026). Most of it is about receiving webhooks that carry data, such as orders. Ours only say that something changed, so some parts don't apply.
+
+| Practice                                       | What we do                                                           |
+| ---------------------------------------------- | -------------------------------------------------------------------- |
+| Sign messages, compare in constant time        | Yes, in the check                                                    |
+| Refuse old messages                            | Yes, older than 5 minutes                                            |
+| HTTPS only                                     | Yes                                                                  |
+| Replace secrets without downtime               | Yes, both secrets work for 24 hours                                  |
+| Answer fast                                    | The site's route only drops saved answers, which takes no time       |
+| Handle repeats and any order                   | Safe already: dropping saved answers twice does no harm              |
+| Retry with growing, slightly random waits      | Yes, 3 tries                                                         |
+| Send as little data as possible                | Yes, only area names and location IDs                                |
+| Version the message                            | Yes, `version`                                                       |
+| Show what's failing                            | The last result for now. A history and alerts are later improvements |
+| Queue, and a list of failed messages to resend | Not now. A lost message only means the site waits for its timer      |
+| Compare data regularly to find gaps            | Not needed: the timer does this                                      |
+| Allow only known IP addresses                  | No. Our address can change, and the signature already proves it's us |
+
 ## Build steps
 
 1. Database: the `Webhook` model and its migration. Bryan runs it.
@@ -237,7 +270,14 @@ Each language needs the same three pieces: `getData`, the check, and a route. Th
 5. Routes to create, edit, delete, test, and replace the secret, with the plan limit.
 6. The Webhooks section on the API Keys page.
 7. Try the whole flow with two small local sites, one in Next.js and one in plain JavaScript: edit an item, reload the site, see the change.
-8. A developer guide, the Documentation page, and the Caching guide's "When changes show up" step.
+8. Tests:
+   - A valid message is accepted. A wrong secret, a changed body and an old message are refused.
+   - The old secret works for 24 hours after a replacement, then stops.
+   - `5xx`, `408`, `429` and no answer are tried again. Other `4xx` answers are not.
+   - A slow or broken site never slows down or fails a save.
+   - Private addresses and redirects are refused.
+   - Every save route sends a message, also when the cache is off.
+9. A developer guide, the Documentation page, and the Caching guide's "When changes show up" step.
 
 ## Design decisions
 
@@ -247,6 +287,8 @@ Each language needs the same three pieces: `getData`, the check, and a route. Th
 - **No queue at first.** Expiry already covers a lost message, and a queue is another service to pay for and look after.
 - **Webhook calls don't count toward the rate limit.** The calls the site makes to our API afterward do, like always.
 - **Not tied to an API key.** Replacing a leaked key shouldn't break the webhook.
+
+- **Every plan gets webhooks.** Messages cost us almost nothing, and instant updates are a main selling point.
 
 ## Later improvements
 
@@ -258,6 +300,4 @@ Each language needs the same three pieces: `getData`, the check, and a route. Th
 
 ## Open questions
 
-1. **Which plans get webhooks?** Suggested: every plan, with 1 on Free. Messages cost us almost nothing, and instant updates are a main selling point.
-2. **How many per plan?** Suggested: the same numbers as API keys (1, 3, 10, 25), since a business usually needs one of each per website.
-3. **Where does it live?** Suggested: a section on the API Keys page. The other choice is its own tab in the sidebar.
+- The final number of webhooks per plan, to decide together with the other limits.
