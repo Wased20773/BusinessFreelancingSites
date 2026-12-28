@@ -28,16 +28,16 @@ export const workers: Record<string, Worker> = {
     ],
   },
   // Placeholder until Arsh approves and sends the details.
-  arsh: {
-    role: "Startup Advisor",
-    fullName: "Arsh Haque",
-    email: "haq@pdx.edu",
-    story: [
-      {
-        heading: "My Mentor",
-        description:
-          "Arsh Haque is part of Portland State University's Cube startup community. He provides guidance as I navigate entrepreneurship, connect with potential clients, and work toward turning Business Platform into a sustainable business that helps small business owners.",
-      },
-    ],
-  },
+  // arsh: {
+  //   role: "Startup Advisor",
+  //   fullName: "Arsh Haque",
+  //   email: "haq@pdx.edu",
+  //   story: [
+  //     {
+  //       heading: "My Mentor",
+  //       description:
+  //         "Arsh Haque is part of Portland State University's Cube startup community. He provides guidance as I navigate entrepreneurship, connect with potential clients, and work toward turning Business Platform into a sustainable business that helps small business owners.",
+  //     },
+  //   ],
+  // },
 };

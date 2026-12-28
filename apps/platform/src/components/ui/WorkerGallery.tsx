@@ -11,20 +11,38 @@ const ROLE_GLOW: Record<string, string> = {
   // "Founder & Software Engineer": "shadow-[0_0_15px_var(--color-ceo-glow)]",
 };
 
+// Each card is 2 columns wide, so a row that isn't full can be centered.
+function cardColumns(idx: number, count: number) {
+  const isAloneInTwos = count % 2 === 1 && idx === count - 1;
+  const leftInThrees = count % 3;
+  const startsLastRow = leftInThrees > 0 && idx === count - leftInThrees;
+
+  const twoAcross = isAloneInTwos ? "lg:col-start-2" : "";
+  const threeAcross = !startsLastRow
+    ? ""
+    : leftInThrees === 1
+      ? "xl:col-start-3"
+      : "xl:col-start-2";
+
+  return `lg:col-span-2 xl:col-span-2 ${twoAcross} ${threeAcross}`;
+}
+
 // Clicking a worker lights up their image and shows their story below it.
 export default function WorkerGallery() {
   const [selected, setSelected] = useState<string | null>(null);
 
   return (
     // Dense: the next workers stay beside the selected one, above the story.
-    <div className="mx-auto grid w-full max-w-[1000px] grid-flow-dense gap-x-8 px-5 lg:grid-cols-2 xl:grid-cols-3">
-      {Object.entries(workers).map(([firstName, worker]) => {
+    <div className="mx-auto grid w-full max-w-[1000px] grid-flow-dense gap-x-8 px-5 lg:grid-cols-4 xl:grid-cols-6">
+      {Object.entries(workers).map(([firstName, worker], idx, all) => {
         const isOpen = selected === firstName;
         const storyId = `${firstName}-story`;
 
         return (
           <Fragment key={firstName}>
-            <h2 className="mx-auto w-full max-w-[280px] pb-8 !text-xl">
+            <h2
+              className={`mx-auto w-full max-w-[280px] pb-8 !text-xl ${cardColumns(idx, all.length)}`}
+            >
               <button
                 type="button"
                 aria-expanded={isOpen}
