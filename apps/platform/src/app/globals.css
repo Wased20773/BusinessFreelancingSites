@@ -451,6 +451,9 @@
   /* Homepage: the double dashed lines between sections */
   --section-divider: var(--gray-200);
 
+  /* About Us: the glow around the CEO's photo */
+  --ceo-glow: var(--gray-400);
+
   /* The thin line between items (Divider.tsx) */
   --divider: var(--gray-200);
 
@@ -791,6 +794,9 @@
   /* Homepage: the double dashed lines between sections */
   --section-divider: var(--slate-800);
 
+  /* About Us: the glow around the CEO's photo */
+  --ceo-glow: var(--white);
+
   /* The thin line between items (Divider.tsx) */
   --divider: var(--slate-500);
 
@@ -1085,6 +1091,7 @@
   /* ### Borders ### */
   --color-border: var(--border);
   --color-section-divider: var(--section-divider);
+  --color-ceo-glow: var(--ceo-glow);
   --color-divider: var(--divider);
 
   /* ### Charts ### */
