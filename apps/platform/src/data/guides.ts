@@ -410,10 +410,49 @@ const menu = await fetch("${baseUrl}/api/business/menu", {
       title: "Caching",
       steps: [
         {
-          title: "Cache every answer (recommended)",
+          title: "Save each answer (recommended)",
           description:
-            "Save each answer on your server for a few minutes and reuse it for every visitor. Your site loads faster, and you make far fewer calls. In Next.js, revalidate does this for you: 300 means 5 minutes.",
+            "Keep each answer on your server for 10 seconds and reuse it for every visitor. Your site loads faster, and you make far fewer calls. This is plain JavaScript, so it works on any JavaScript server.",
           codeLabel: "JavaScript",
+          code: (baseUrl) => `const saved = {};
+
+export async function getData(
+  path,
+  locationId = process.env.BUSINESS_PLATFORM_LOCATION_ID,
+) {
+  const key = \`\${locationId} \${path}\`;
+  const copy = saved[key];
+
+  if (copy && Date.now() < copy.expiresAt) return copy.data;
+
+  const response = await fetch("${baseUrl}" + path, {
+    headers: {
+      Authorization: \`Bearer \${process.env.${BP_API_KEY_NAME}}\`,
+      "x-location-id": locationId,
+    },
+  });
+
+  if (!response.ok) throw new Error(\`Could not load \${path}\`);
+
+  const data = await response.json();
+  saved[key] = { data, expiresAt: Date.now() + 10_000 }; // 10 seconds
+
+  return data;
+}`,
+        },
+        {
+          title: "Use it for every call",
+          description:
+            "Call getData on your server with the endpoint you need. For a site with several locations, pass the location ID too.",
+          codeLabel: "JavaScript",
+          code: () => `const menu = await getData("/api/business/menu");
+const contacts = await getData("/api/business/contacts", locationId);`,
+        },
+        {
+          title: "Using Next.js?",
+          description:
+            "Next.js can save answers for you, so you don't need getData. Add revalidate to your fetch, with the number of seconds to keep the answer.",
+          codeLabel: "Next.js",
           code: (
             baseUrl,
           ) => `const menu = await fetch("${baseUrl}/api/business/menu", {
@@ -421,18 +460,18 @@ const menu = await fetch("${baseUrl}/api/business/menu", {
     Authorization: \`Bearer \${process.env.${BP_API_KEY_NAME}}\`,
     "x-location-id": process.env.BUSINESS_PLATFORM_LOCATION_ID,
   },
-  next: { revalidate: 300 },
+  next: { revalidate: 10 },
 }).then((response) => response.json());`,
         },
         {
           title: "Choose how long to keep it",
           description:
-            "Use a lower number, like 60, to show changes sooner. Keep it at 30 minutes or less, because image links stop working after 1 hour.",
+            "10 seconds is a good start. Use a higher number to make fewer calls, or a lower one to show changes sooner. Keep it at 30 minutes or less, because image links stop working after 1 hour.",
         },
         {
           title: "When changes show up",
           description:
-            "A change made in the dashboard shows on your site after your saved answer expires. If you don't see it right away, wait a few minutes and refresh.",
+            "A change made in the dashboard shows on your site after your saved answer expires. If you don't see it right away, wait a few seconds and refresh. You may need to refresh twice.",
         },
         {
           title: "We cache too!",
