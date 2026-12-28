@@ -47,6 +47,7 @@ export const mockPrisma = {
   social: createMockModel(),
   subscription: createMockModel(),
   user: createMockModel(),
+  webhook: createMockModel(),
 
   $transaction: jest.fn(),
 };

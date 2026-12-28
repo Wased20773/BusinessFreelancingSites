@@ -1,0 +1,6 @@
+{
+  "secret": "whsec_sample_secret_for_tests_only",
+  "timestamp": "1798392000",
+  "body": "{\"id\":\"7d8f1c1e-0c1e-4c39-9b57-2a3d9e1f0a11\",\"version\":1,\"type\":\"data.changed\",\"areas\":[\"menu\"],\"locationIds\":[\"3f2b8a90-5a44-4a0e-8f6e-1c2d3e4f5a6b\"],\"createdAt\":\"2026-12-27T20:00:00.000Z\"}",
+  "signature": "b66e8bbbcdbf0765fc3042d2eadc7fa6c117a0f6ed853cca061b9e71d50c81cc"
+}

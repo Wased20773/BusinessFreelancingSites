@@ -2,6 +2,7 @@ import type { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { clearCache, type CacheGroup } from "@/lib/redis/cache";
 import { hasCache } from "@/lib/redis/cacheClient";
+import { sendWebhooksAfterSave } from "@/lib/webhooks/sendWebhooks";
 
 type LocationArea = Extract<CacheGroup, { locationId: string }>["area"];
 
@@ -64,7 +65,8 @@ export async function clearSavedArea(
 
 /*
  *   Wraps a save route, so the cache is cleared after the save and before
- *   the answer is sent. The next call reads the database again.
+ *   the answer is sent. The next call reads the database again. Then the
+ *   business's webhooks are sent in the background.
  **/
 export function clearsCache<
   TContext extends {
@@ -80,12 +82,20 @@ export function clearsCache<
     // 4xx: nothing was saved. A 500 may have saved part of it.
     if (response.status >= 400 && response.status < 500) return response;
 
+    // The save itself worked, so never report it as failed from here on.
+    const { businessId, locationId } = await context.params;
+
     try {
-      const { businessId, locationId } = await context.params;
       await clearSavedArea(saved, businessId, locationId);
     } catch (error) {
-      // The save itself worked, so don't report it as failed.
       console.error("Failed to clear the cache after a save:", error);
+    }
+
+    // After the clear, so client sites can't fetch the old answer again.
+    try {
+      sendWebhooksAfterSave(saved, businessId, locationId);
+    } catch (error) {
+      console.error("Failed to start the webhooks after a save:", error);
     }
 
     return response;

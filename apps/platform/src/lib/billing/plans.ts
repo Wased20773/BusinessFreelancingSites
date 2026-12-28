@@ -6,6 +6,7 @@ export type PlanLimits = {
   rateLimit: { burst: number; perMinute: number };
   maxMembers: number;
   maxApiKeys: number;
+  maxWebhooks: number;
   maxOriginsPerKey: number;
   sync: boolean;
 };
@@ -29,6 +30,7 @@ export const PLANS: Record<PlanKey, Plan> = {
       rateLimit: { burst: 30, perMinute: 15 },
       maxMembers: 3,
       maxApiKeys: 1,
+      maxWebhooks: 1,
       maxOriginsPerKey: 3,
       sync: false,
     },
@@ -42,6 +44,7 @@ export const PLANS: Record<PlanKey, Plan> = {
       rateLimit: { burst: 150, perMinute: 60 },
       maxMembers: 5,
       maxApiKeys: 3,
+      maxWebhooks: 3,
       maxOriginsPerKey: 3,
       sync: true,
     },
@@ -55,6 +58,7 @@ export const PLANS: Record<PlanKey, Plan> = {
       rateLimit: { burst: 400, perMinute: 180 },
       maxMembers: 15,
       maxApiKeys: 10,
+      maxWebhooks: 10,
       maxOriginsPerKey: 5,
       sync: true,
     },
@@ -68,6 +72,7 @@ export const PLANS: Record<PlanKey, Plan> = {
       rateLimit: { burst: 1000, perMinute: 500 },
       maxMembers: 50,
       maxApiKeys: 25,
+      maxWebhooks: 25,
       maxOriginsPerKey: 10,
       sync: true,
     },

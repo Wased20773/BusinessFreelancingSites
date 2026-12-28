@@ -8,6 +8,7 @@ import { mockPrisma, resetPrismaMock } from "@/__tests__/mocks/prisma";
 import { cacheKey, clearCache } from "@/lib/redis/cache";
 import { hasCache } from "@/lib/redis/cacheClient";
 import { clearsCache, type SavedArea } from "@/lib/redis/clearsCache";
+import { sendWebhooksAfterSave } from "@/lib/webhooks/sendWebhooks";
 
 jest.mock("@/lib/prisma", () => ({ prisma: mockPrisma }));
 
@@ -18,6 +19,7 @@ jest.mock("@/lib/redis/cache", () => ({
 
 const mockClear = jest.mocked(clearCache);
 const mockHasCache = jest.mocked(hasCache);
+const mockSend = jest.mocked(sendWebhooksAfterSave);
 const request = new Request("http://localhost", { method: "PATCH" });
 const context = () =>
   createRouteContext({ businessId: "b1", locationId: "l1" });
@@ -106,10 +108,52 @@ describe("clearsCache", () => {
   });
 });
 
+describe("webhooks after a save", () => {
+  it("sends them once the cache is cleared", async () => {
+    await save("menu");
+
+    expect(mockSend).toHaveBeenCalledTimes(1);
+    expect(mockSend).toHaveBeenCalledWith("menu", "b1", "l1");
+    expect(mockSend.mock.invocationCallOrder[0]).toBeGreaterThan(
+      Math.max(...mockClear.mock.invocationCallOrder),
+    );
+  });
+
+  it("sends them without a cache too", async () => {
+    mockHasCache.mockReturnValue(false);
+    await save("menu");
+
+    expect(mockSend).toHaveBeenCalledTimes(1);
+  });
+
+  it("sends them when clearing the cache fails", async () => {
+    jest.spyOn(console, "error").mockImplementation(() => {});
+    mockPrisma.location.findMany.mockRejectedValue(new Error("down"));
+    await save("menu");
+
+    expect(mockSend).toHaveBeenCalledTimes(1);
+  });
+
+  it("sends nothing when the save was refused", async () => {
+    await save("menu", 403);
+
+    expect(mockSend).not.toHaveBeenCalled();
+  });
+
+  it("still reports the save as done when sending can't start", async () => {
+    jest.spyOn(console, "error").mockImplementation(() => {});
+    mockSend.mockImplementation(() => {
+      throw new Error("broken");
+    });
+
+    expect((await save("menu")).status).toBe(200);
+  });
+});
+
 describe("save routes", () => {
   const root = join(process.cwd(), "src/app/api/businesses/[businessId]");
   // These save nothing the public API returns.
-  const NOT_CACHED = /^(api-keys|billing|leave|users)\//;
+  const NOT_CACHED = /^(api-keys|billing|leave|users|webhooks)\//;
 
   const routes = readdirSync(root, { recursive: true })
     .map((file) => String(file).replaceAll("\\", "/"))

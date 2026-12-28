@@ -5,6 +5,7 @@ code-paths:
   - apps/platform/src/app/api/businesses
   - apps/platform/src/app/api/businesses/[businessId]
   - apps/platform/src/app/api/businesses/[businessId]/api-keys
+  - apps/platform/src/app/api/businesses/[businessId]/webhooks
   - apps/platform/src/app/api/businesses/[businessId]/export
   - apps/platform/src/lib/businessData
   - apps/platform/src/app/api/businesses/[businessId]/image
@@ -519,6 +520,41 @@ No request body.
   "message": "String"
 }
 ```
+
+## Webhooks
+
+A webhook is an address on a client website that we call after every save. The message, the signature and the retries are described in the [Webhooks Plan](../webhooks-plan.md).
+
+| Route                                                           | Access                                 | What it does                                                                             |
+| --------------------------------------------------------------- | -------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `GET /api/businesses/[businessId]/webhooks`                     | `developer`, `owner`, `admin`, `staff` | Every webhook, newest first, with its last result. Never returns the secret.             |
+| `POST /api/businesses/[businessId]/webhooks`                    | `developer`                            | Creates one from `{ name, url }`. Returns `201` with `{ webhook, secret }`.              |
+| `PATCH /api/businesses/[businessId]/webhooks/[webhookId]`       | `developer`                            | Changes `name`, `url` or `isActive`. At least one is required. Returns the webhook.      |
+| `DELETE /api/businesses/[businessId]/webhooks/[webhookId]`      | `developer`                            | Deletes it. Returns `{ message }`.                                                       |
+| `POST /api/businesses/[businessId]/webhooks/[webhookId]/secret` | `developer`                            | Replaces the secret. Returns `{ webhook, secret }`. The old one works for 24 more hours. |
+| `POST /api/businesses/[businessId]/webhooks/[webhookId]/test`   | `developer`                            | Sends one test message. Returns `{ delivered, status, error }`. 10 per minute.           |
+
+#### Webhook
+
+```json
+{
+  "id": "UUID",
+  "businessId": "UUID",
+  "name": "String",
+  "url": "String",
+  "isActive": "Boolean",
+  "secretReplacedAt": "DateTime | null",
+  "lastSentAt": "DateTime | null",
+  "lastStatus": "Number | null",
+  "lastError": "String | null",
+  "createdAt": "DateTime",
+  "updatedAt": "DateTime"
+}
+```
+
+- The secret is only returned when it's created or replaced.
+- `403` with `"code": "PLAN_LIMIT"` when the plan's `maxWebhooks` is reached.
+- `503` when `WEBHOOK_SIGNING_KEY` is missing or under 32 characters.
 
 ## Business Users
 

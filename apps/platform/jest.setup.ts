@@ -19,6 +19,11 @@ jest.mock("@/lib/redis/cacheClient", () => ({
   runOnCache: jest.fn().mockResolvedValue(null),
 }));
 
+// after() only works inside a real request.
+jest.mock("@/lib/webhooks/sendWebhooks", () => ({
+  sendWebhooksAfterSave: jest.fn(),
+}));
+
 jest.mock("@/lib/s3/upload", () => ({
   uploadImage: jest.fn(),
 }));

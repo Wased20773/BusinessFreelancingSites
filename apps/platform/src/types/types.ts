@@ -65,6 +65,29 @@ export type UpdateBusinessApiKeyResponse = Pick<
   | "updatedAt"
 >;
 
+// Webhooks
+export type WebhookJson = {
+  id: string;
+  businessId: string;
+  name: string;
+  url: string;
+  isActive: boolean;
+  secretReplacedAt: string | null;
+  lastSentAt: string | null;
+  lastStatus: number | null;
+  lastError: string | null;
+  createdAt: string;
+  updatedAt: string;
+};
+
+export type WebhookSecretResponse = { webhook: WebhookJson; secret: string };
+
+export type WebhookTestResult = {
+  delivered: boolean;
+  status: number | null;
+  error: string | null;
+};
+
 // Business
 export type BusinessJson = Omit<Business, "createdAt" | "updatedAt"> & {
   createdAt: string;
