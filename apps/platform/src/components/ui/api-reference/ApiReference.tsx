@@ -8,6 +8,11 @@ import {
   PUBLIC_API_ERRORS,
 } from "@/data/apiReference";
 import {
+  WEBHOOK_EXAMPLE,
+  WEBHOOK_FIELDS,
+  WEBHOOK_HEADERS,
+} from "@/data/webhookReference";
+import {
   buildFetchSnippet,
   getRequestBaseUrl,
 } from "@/lib/api-reference/fetchSnippet";
@@ -72,7 +77,7 @@ export default async function ApiReference({ businessId }: ApiReferenceProps) {
       <div className="lg:grid lg:grid-cols-[230px_minmax(0,1fr)] lg:gap-6">
         <ApiReferenceSidebar
           intro={{ id: "getting-started", label: "Getting started" }}
-          items={sidebarEndpoints}
+          items={[...sidebarEndpoints, { id: "webhooks", label: "Webhooks" }]}
           outro={{ id: "errors", label: "Errors" }}
           variant={isPublic ? "public" : "workspace"}
         />
@@ -257,6 +262,43 @@ export default async function ApiReference({ businessId }: ApiReferenceProps) {
               </div>
             </section>
           ))}
+
+          {/* Webhooks */}
+          <section
+            id="webhooks"
+            aria-labelledby="webhooks-heading"
+            className={`${scrollMargin} rounded-2xl border border-panel-border bg-panel p-5 shadow-sm sm:p-6`}
+          >
+            <h2 id="webhooks-heading" className="text-lg font-semibold">
+              Webhooks
+            </h2>
+
+            <p className="mt-1 text-sm text-muted-foreground">
+              Optional. After every save, we send a POST request to your site
+              so it can clear its saved answers and show the change right away.
+              Any 2xx answer means you got it. If your site doesn&apos;t answer,
+              or answers 408, 429 or 5xx, we try up to 3 times. For the code,
+              see the Webhooks guide in{" "}
+              <Link href="/guides" className="text-api-ref-link underline">
+                Guides
+              </Link>
+              .
+            </p>
+
+            <h3 className="mt-5 mb-3 text-sm font-semibold tracking-wide text-muted-foreground uppercase">
+              Headers
+            </h3>
+            <FieldTree fields={WEBHOOK_HEADERS} />
+
+            <h3 className="mt-5 mb-3 text-sm font-semibold tracking-wide text-muted-foreground uppercase">
+              Message fields
+            </h3>
+            <FieldTree fields={WEBHOOK_FIELDS} />
+
+            <pre className="mt-5 overflow-x-auto rounded-lg bg-code-block p-4 text-xs text-code-block-foreground">
+              <code>{JSON.stringify(WEBHOOK_EXAMPLE, null, 2)}</code>
+            </pre>
+          </section>
 
           {/* Errors */}
           <section

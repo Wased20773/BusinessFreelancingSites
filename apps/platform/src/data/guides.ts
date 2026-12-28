@@ -471,12 +471,137 @@ const contacts = await getData("/api/business/contacts", locationId);`,
         {
           title: "When changes show up",
           description:
-            "A change made in the dashboard shows on your site after your saved answer expires. If you don't see it right away, wait a few seconds and refresh. You may need to refresh twice.",
+            "A change made in the dashboard shows on your site after your saved answer expires. If you don't see it right away, wait a few seconds and refresh. You may need to refresh twice. To show changes right away, see the Webhooks guide.",
         },
         {
           title: "We cache too!",
           description:
             "We keep a copy on our side and update it when the business saves a change. Every call still counts toward the rate limit, so keeping your own copy helps you stay under it.",
+        },
+      ],
+    },
+    {
+      id: "developer-webhooks",
+      title: "Webhooks",
+      steps: [
+        {
+          title: "What a webhook does",
+          description:
+            "When the business saves a change, we send your site a short message. Your site clears its saved answers, so the next visitor sees the change right away. It's optional, and works with any server.",
+        },
+        {
+          title: "Does your site have a server?",
+          description:
+            "Webhooks need a server to receive the message. A site made only of files, such as one on S3 with CloudFront, can't use them. Call our API from the browser instead, and each visit gets the newest data. Add your site to the key's \"Allowed Origins\" first.",
+        },
+        {
+          title: "Create a webhook",
+          description:
+            'Open API Keys and select "Create Webhook". Enter a name and the address on your site that will receive the message, for example https://example.com/api/webhook.',
+        },
+        {
+          title: "Save the secret",
+          description:
+            "Copy the secret and save it in your project's env file. It's only shown once. Your site uses it to check that a message is really from us.",
+          codeLabel: ".env.local",
+          code: () => `WEBHOOK_SECRET=whsec_your_secret`,
+        },
+        {
+          title: "Add the check",
+          description:
+            "Copy this into your project. It refuses messages that aren't from us, were changed, or are older than 5 minutes. It works in any JavaScript framework.",
+          codeLabel: "webhook-check.js",
+          code: () => `import { createHmac, timingSafeEqual } from "node:crypto";
+
+export function isFromPlatform(body, timestamp, signatures) {
+  const isRecent = Math.abs(Date.now() / 1000 - Number(timestamp)) < 300;
+  if (!isRecent || !signatures) return false;
+
+  const expected = createHmac("sha256", process.env.WEBHOOK_SECRET)
+    .update(\`\${timestamp}.\${body}\`)
+    .digest();
+
+  // There are two signatures for a day after the secret is replaced.
+  return signatures.split(",").some((signature) => {
+    const received = Buffer.from(signature, "hex");
+
+    return (
+      received.length === expected.length && timingSafeEqual(received, expected)
+    );
+  });
+}`,
+        },
+        {
+          title: "Clear your saved answers",
+          description:
+            "If you use getData from the Caching guide, add this function next to it, in the same file.",
+          codeLabel: "JavaScript",
+          code: () => `export function clearSaved() {
+  for (const key in saved) delete saved[key];
+}`,
+        },
+        {
+          title: "Receive the message",
+          description:
+            "Add a route at the address you entered. This example uses Express. In another framework, only the lines that read the request change. Pass the body to the check exactly as it arrived, before turning it into JSON.",
+          codeLabel: "Express",
+          code: () => `app.post(
+  "/api/webhook",
+  express.text({ type: "application/json" }),
+  (req, res) => {
+    const timestamp = req.get("x-webhook-timestamp");
+    const signatures = req.get("x-webhook-signature");
+
+    if (!isFromPlatform(req.body, timestamp, signatures)) {
+      return res.status(401).send("Invalid signature");
+    }
+
+    clearSaved();
+    res.send("OK");
+  },
+);`,
+        },
+        {
+          title: "Using Next.js?",
+          description:
+            'If you use revalidate instead of getData, add the same tag to every fetch: next: { revalidate: 300, tags: ["business-platform"] }. Then add this route, which clears everything with that tag.',
+          codeLabel: "app/api/webhook/route.js",
+          code: () => `import { revalidateTag } from "next/cache";
+import { isFromPlatform } from "@/webhook-check"; // where you saved the check
+
+export async function POST(request) {
+  const body = await request.text();
+  const timestamp = request.headers.get("x-webhook-timestamp");
+  const signatures = request.headers.get("x-webhook-signature");
+
+  if (!isFromPlatform(body, timestamp, signatures)) {
+    return new Response("Invalid signature", { status: 401 });
+  }
+
+  revalidateTag("business-platform", { expire: 0 });
+
+  return new Response("OK");
+}`,
+        },
+        {
+          title: "Send a test",
+          description:
+            'Put your site online, open the webhook in API Keys, and select "Send Test". If it fails with 401, check that the secret in your env file is correct.',
+        },
+        {
+          title: "Keep answers longer",
+          description:
+            "With a webhook, you can keep your saved answers for 5 minutes instead of 10 seconds. Don't remove the time limit: it covers a message that never arrives.",
+        },
+        {
+          title: "Is your site on several servers?",
+          description:
+            "getData keeps answers in one server's memory, and a message only reaches one server. Keep the 10 seconds, or save your answers somewhere shared, such as Redis.",
+        },
+        {
+          title: "Replace a leaked secret",
+          description:
+            'Open the webhook and select "Replace Secret", then update your env file. The old secret keeps working for 24 hours.',
         },
       ],
     },

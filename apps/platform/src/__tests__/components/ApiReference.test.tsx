@@ -25,7 +25,7 @@ describe("ApiReference", () => {
   ])("side menu (%s)", (_, businessId) => {
     beforeEach(() => renderReference(businessId));
 
-    it("links to Getting started, every endpoint, then Errors", () => {
+    it("links to Getting started, every endpoint, Webhooks, then Errors", () => {
       const sidebar = screen.getByRole("navigation", { name: "On this page" });
       const hrefs = within(sidebar)
         .getAllByRole("link")
@@ -34,6 +34,7 @@ describe("ApiReference", () => {
       expect(hrefs).toEqual([
         "#getting-started",
         ...PUBLIC_API_ENDPOINTS.map((endpoint) => `#${endpoint.id}`),
+        "#webhooks",
         "#errors",
       ]);
     });

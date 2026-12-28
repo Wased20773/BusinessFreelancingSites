@@ -4,11 +4,13 @@ code-path:
   - packages/database/prisma/schema.prisma
   - platform/src/lib/redis/clearsCache.ts
   - platform/src/lib/billing/plans.ts
-  - platform/src/app/api/businesses/[businessId]/webhooks (new)
+  - platform/src/lib/webhooks
+  - platform/src/app/api/businesses/[businessId]/webhooks
+  - platform/src/components/ui/webhooks
   - platform/src/data/guides.ts
 
 last-verified: 2026-12-27
-status: ready to build
+status: built
 ---
 
 # Webhooks Plan
@@ -19,7 +21,12 @@ When someone saves a change in the dashboard, it should show on the client websi
 
 Our API already sends the new data right after a save (see the [Caching Plan](caching-plan.md)). But a client site that keeps its own copy doesn't ask us again until that copy expires, after 10 seconds or more, depending on the site. A **webhook** fixes that: we send the site a short message saying "the menu changed", and the site drops its copy.
 
-Nothing here is built yet.
+This is built, in plain JavaScript and Next.js for the client site's side.
+
+## Setting it up
+
+1. Run the `20261227120000_webhooks` migration.
+2. Add `WEBHOOK_SIGNING_KEY` to the platform's env file: a random value of at least 32 characters, different for the live site. Changing it later replaces every webhook's secret, with no 24 hours of overlap.
 
 ## How it works
 
@@ -93,6 +100,7 @@ Anyone can send a request to a public address, so every message is **signed**.
 The address is typed in by a user, and our server calls it. Without checks, someone could point it at our own private systems.
 
 - Only `https://` addresses. `http://localhost` is allowed in development only.
+- Only the normal `https` port. Usernames and passwords in the address are refused.
 - The address must lead to a public server. Private and internal IP addresses are refused, checked **every time we send**, because an address can be changed later.
 - Redirects are not followed.
 - We stop waiting after 10 seconds, and never show the site's answer to the user, only its status code.
@@ -116,13 +124,13 @@ A **Webhooks** section on the API Keys page, since the same people set up both.
 - **Create:** a name and an address. The secret is shown once, with a copy button.
 - **Edit:** name, address, and an Active checkbox.
 - **Send test:** sends a real signed message with `"type": "test"` and shows the result.
-- **Replace secret** and **Delete.**
+- **Replace secret** and **Delete.** Replacing twice within 24 hours stops the first secret right away.
 
 It uses the same access levels as API keys.
 
 ## Database
 
-**Webhook** (new)
+**Webhook**
 
 | Field                    | Type        | Notes                                              |
 | ------------------------ | ----------- | -------------------------------------------------- |
@@ -262,6 +270,8 @@ From Donal Tobin's webhook article (Integrate.io, February 6, 2026). Most of it 
 | Allow only known IP addresses                  | No. Our address can change, and the signature already proves it's us |
 
 ## Build steps
+
+All done. Step 7 was tried on December 27, 2026: an edit showed on both sites within about 0.2 seconds of the save. The sample message from step 2 is in `src/__tests__/lib/webhooks/sample-message.json`.
 
 1. Database: the `Webhook` model and its migration. Bryan runs it.
 2. Signing: make the secret, sign a message, and test both against the client code above. Save one sample message for testing other languages.
