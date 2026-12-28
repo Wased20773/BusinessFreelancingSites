@@ -2,7 +2,7 @@
 
 import ActionItem from "@/components/ui/ActionItem";
 import { useParams } from "next/navigation";
-import { KeyRound, Plus } from "lucide-react";
+import { KeyRound, Plus, Webhook } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import axios from "axios";
@@ -13,6 +13,7 @@ import "../page.css";
 import { formatDateTime } from "@/lib/time/formatDateTime";
 import { useSession } from "next-auth/react";
 import PageState from "@/components/ui/PageState";
+import WebhooksSection from "@/components/ui/webhooks/WebhooksSection";
 import Skeleton, { SkeletonRows } from "@/components/ui/Skeleton";
 import { motion } from "motion/react";
 import { listRowMotion } from "@/components/motion/listMotion";
@@ -127,12 +128,18 @@ export default function ApiKeysPage() {
         {canManageApiKeys && (
           <nav
             aria-label="API key actions"
-            className="overflow-hidden rounded-2xl border border-panel-border bg-panel p-3 shadow-sm"
+            className="divide-y divide-panel-border overflow-hidden rounded-2xl border border-panel-border bg-panel px-3 shadow-sm [&>*]:py-3"
           >
             <ActionItem
               href={`/businesses/${businessId}/api-keys/create`}
               icon={Plus}
               label="Create API Key"
+              setIsLoading={setIsLoading}
+            />
+            <ActionItem
+              href={`/businesses/${businessId}/api-keys/webhooks/create`}
+              icon={Webhook}
+              label="Create Webhook"
               setIsLoading={setIsLoading}
             />
           </nav>
@@ -263,6 +270,12 @@ export default function ApiKeysPage() {
             )}
           </div>
         </section>
+
+        <WebhooksSection
+          businessId={businessId}
+          canManage={canManageApiKeys}
+          setIsLoading={setIsLoading}
+        />
       </div>
     </section>
   );
