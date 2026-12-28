@@ -24,7 +24,7 @@ The homepage is the public face of the platform. Today it is a single page with 
 | For Developers | `/for-developers` | Planned |
 | Documentation  | `/documentation`  | Planned |
 | Guides         | `/guides`         | Planned |
-| About Us       | `/about-us`       | On hold |
+| About Us       | `/about-us`       | Started |
 
 Most of what these pages need already exists in the app: the in-app API Reference and its data, the public API docs in `docs/api_routes`, and the tour text that explains the workspace and dashboard.
 
@@ -133,7 +133,7 @@ A starter set, written from the tour text and what each page already does:
 
 ## About Us
 
-On hold. Bryan wants to lead its design and its content (the story behind the platform), so it waits until he is ready.
+Started: clicking a worker's image lights it up and shows their story below it (`src/components/ui/WorkerGallery.tsx`). The workers are in `src/data/aboutUs.ts`. The photos are still to come, and Arsh still has to approve being on it.
 
 ## Build order
 
