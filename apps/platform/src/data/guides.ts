@@ -1,4 +1,5 @@
-import type { BackendSlot, FrontendSlot } from "./frameworks";
+import type { BackendSlot } from "./backends";
+import type { FrontendSlot } from "./frontends";
 
 export const BP_API_KEY_NAME = "BUSINESS_PLATFORM_API_KEY";
 
@@ -7,13 +8,13 @@ export type GuideAudience = "owner" | "developer";
 export type GuideStep = {
   title: string;
   description: string;
-  // Gets the platform's address, so URLs are real in every environment.
-  code?: (baseUrl: string) => string;
+  // Gets the platform's address, so URLs are real in every environment, and the backend's port.
+  code?: (baseUrl: string, port?: number) => string;
   // Shown above the code, e.g. ".env".
   codeLabel?: string;
 };
 
-// A step the picked framework fills in, from frameworks.ts.
+// Steps the picked framework fills in, from frontends.ts and backends.ts.
 export type FrameworkStep =
   { frontend: FrontendSlot } | { backend: BackendSlot };
 
@@ -350,6 +351,8 @@ export const guides: Record<GuideAudience, Guide[]> = {
             "If you call from your server, you can skip this. Otherwise, add the websites allowed to call the API, such as http://localhost:5173.",
         },
         { backend: "server" },
+        { frontend: "connect" },
+        { backend: "servePage" },
       ],
     },
     {

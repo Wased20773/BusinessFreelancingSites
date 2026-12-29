@@ -3,7 +3,8 @@ import Link from "next/link";
 import { Check, Code, Store } from "lucide-react";
 import ApiReferenceSidebar from "@/components/ui/api-reference/ApiReferenceSidebar";
 import { CopyCodeButton } from "@/components/ui/guides/CopyCodeButton";
-import { backends, frontends, type FrameworkIcon } from "@/data/frameworks";
+import { backends } from "@/data/backends";
+import { frontends, type FrameworkIcon } from "@/data/frontends";
 import { guides } from "@/data/guides";
 import { getRequestBaseUrl } from "@/lib/api-reference/fetchSnippet";
 
@@ -47,13 +48,13 @@ function FrameworkCard({
       aria-current={isActive ? "true" : undefined}
       scroll={false}
       className={[
-        "relative flex size-35 items-center justify-center rounded-md border p-3 transition-colors",
+        "relative flex size-28 sm:size-35 items-center justify-center rounded-md border p-3 transition-colors",
         isActive
           ? "border-foreground bg-guide-card-active"
           : "border-panel-border bg-guide-card hover:border-foreground/50",
       ].join(" ")}
     >
-      <Icon className="size-16" aria-hidden="true" />
+      <Icon className="size-12 sm:size-16" aria-hidden="true" />
       {isActive && (
         <Check
           size={14}
@@ -95,12 +96,22 @@ export default async function GuidesPage({
     ids: frontend.backends.filter((id) => backends[id].language === language),
   }));
 
+  // Next.js runs with the site, and plain HTML is served by the backend.
+  const needsConnect =
+    Boolean(backend.port) && frontend.steps.connect.length > 0;
+
   // Swaps the framework steps in, shared steps stay as they are.
   const shownGuides = guides[audience].map((guide) => ({
     ...guide,
     steps: guide.steps.flatMap((step) => {
-      if ("frontend" in step) return frontend.steps[step.frontend];
-      if ("backend" in step) return backend.steps[step.backend];
+      if ("frontend" in step) {
+        if (step.frontend === "connect" && !needsConnect) return [];
+        return frontend.steps[step.frontend];
+      }
+      if ("backend" in step) {
+        if (step.backend === "servePage" && needsConnect) return [];
+        return backend.steps[step.backend];
+      }
       return [step];
     }),
   }));
@@ -237,7 +248,7 @@ export default async function GuidesPage({
 
                 <ol>
                   {guide.steps.map((step, stepIdx) => {
-                    const code = step.code?.(baseUrl);
+                    const code = step.code?.(baseUrl, backend.port);
 
                     return (
                       <li
