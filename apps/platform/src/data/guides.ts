@@ -1,3 +1,5 @@
+import type { BackendSlot, FrontendSlot } from "./frameworks";
+
 export const BP_API_KEY_NAME = "BUSINESS_PLATFORM_API_KEY";
 
 export type GuideAudience = "owner" | "developer";
@@ -11,11 +13,15 @@ export type GuideStep = {
   codeLabel?: string;
 };
 
+// A step the picked framework fills in, from frameworks.ts.
+export type FrameworkStep =
+  { frontend: FrontendSlot } | { backend: BackendSlot };
+
 export type Guide = {
   // Also the anchor id for the sidebar.
   id: string;
   title: string;
-  steps: GuideStep[];
+  steps: (GuideStep | FrameworkStep)[];
 };
 
 export const guides: Record<GuideAudience, Guide[]> = {
@@ -343,95 +349,14 @@ export const guides: Record<GuideAudience, Guide[]> = {
           description:
             "If you call from your server, you can skip this. Otherwise, add the websites allowed to call the API, such as http://localhost:5173.",
         },
-        {
-          title: "Set up your server",
-          description:
-            "Create a proxy: a route on your own server that calls our API with your key. Your site calls the proxy, so visitors never see the key.",
-          codeLabel: "app/api/locations/route.js",
-          code: (baseUrl) => `export async function GET() {
-  const response = await fetch("${baseUrl}/api/business/locations", {
-    headers: {
-      Authorization: \`Bearer \${process.env.${BP_API_KEY_NAME}}\`,
-    },
-  });
-
-  return Response.json(await response.json(), { status: response.status });
-}`,
-        },
+        { backend: "server" },
       ],
     },
     {
       id: "developer-locations",
       title: "Working with Locations",
       steps: [
-        {
-          title: "Let visitors pick a location",
-          description:
-            "For a business with several locations, list them in a select, else you can skip this step and just add your location ID to the env file. When a visitor picks one, its ID is saved in your page.",
-          codeLabel: "app/components/ui/LocationPicker.jsx",
-          code: () => `"use client";
-
-import { useEffect, useState } from "react";
-
-export default function LocationPicker({
-  selectedLocationId,
-  setSelectedLocationId
-}) {
-  const [locations, setLocations] = useState([]);
-
-  async function loadLocations() {
-    try {
-      const response = await fetch("/api/locations"); // calls your server
-      if (!response.ok) throw new Error("Could not load locations");
-
-      setLocations(await response.json());
-    } catch (error) {
-      // Your error message
-    }
-  }
-
-  useEffect(() => {
-    loadLocations();
-  }, []);
-
-  return (
-    <select
-      value={selectedLocationId}
-      onChange={(e) => setSelectedLocationId(e.target.value)}
-    >
-      <option value="" disabled>Choose a location</option>
-      {locations.map((location) => (
-        <option key={location.id} value={location.id}>{location.address}</option>
-      ))}
-    </select>
-  );
-}`,
-        },
-        {
-          title: "Use it in your page",
-          description:
-            "Keep the picked ID in the page that shows LocationPicker. Everything else on that page can then use it too.",
-          codeLabel: "app/page.jsx",
-          code: () => `"use client";
-
-import { useState } from "react";
-import LocationPicker from "./components/ui/LocationPicker";
-
-export default function Page() {
-  const [selectedLocationId, setSelectedLocationId] = useState("");
-
-  return (
-    <main>
-      <LocationPicker
-        selectedLocationId={selectedLocationId}
-        setSelectedLocationId={setSelectedLocationId}
-      />
-      
-      {/* The rest of your application */}
-    </main>
-  );
-}`,
-        },
+        { frontend: "locationPicker" },
         {
           title: "Send x-location-id",
           description: `The menu, categories, items, schedule, contacts and socials belong to one location. Send the location ID in the x-location-id header. You can view "Showing the Menu" guide to see how to build with that.`,
@@ -452,59 +377,8 @@ export default function Page() {
           description:
             "/api/business/menu returns top-level categories with their items and subcategories, and each subcategory with its own items. It also includes the items options, if any, and its add-ons, unless it varies by options. Everything is already sorted by order, and anything the business hides is left out.",
         },
-        {
-          title: "Get the menu from your server",
-          description:
-            "Create a second proxy for the menu. It takes the picked location's ID and sends it to our API as x-location-id.",
-          codeLabel: "app/api/menu/route.js",
-          code: (baseUrl) => `export async function GET(request) {
-  const locationId = new URL(request.url).searchParams.get("locationId");
-
-  const response = await fetch("${baseUrl}/api/business/menu", {
-    headers: {
-      Authorization: \`Bearer \${process.env.${BP_API_KEY_NAME}}\`,
-      "x-location-id": locationId,
-    },
-  });
-
-  return Response.json(await response.json(), { status: response.status });
-}`,
-        },
-        {
-          title: "Load the menu",
-          description:
-            "This gets the menu each time the picked location changes. Add it to your page below LocationPicker: {selectedLocationId && <Menu selectedLocationId={selectedLocationId} />}",
-          codeLabel: "app/components/ui/Menu.jsx",
-          code: () => `"use client";
-
-import { useEffect, useState } from "react";
-
-export default function Menu({ selectedLocationId }) {
-  const [menu, setMenu] = useState({ categories: [] });
-
-  async function loadMenu() {
-    try {
-      const response = await fetch("/api/menu?locationId=" + selectedLocationId); // calls your server
-      if (!response.ok) throw new Error("Could not load the menu");
-
-      setMenu(await response.json());
-    } catch (error) {
-      // Your error message
-    }
-  }
-
-  useEffect(() => {
-    loadMenu();
-  }, [selectedLocationId]);
-
-  return (
-    <section>
-      {/* Access the categories list, item list for each category, and each item's name and price. */}
-      {/* Look at the endpoints in the Documentation to view the full menu structure and fields */}
-    </section>
-  );
-}`,
-        },
+        { backend: "menuProxy" },
+        { frontend: "loadMenu" },
         {
           title: "Items vs Options",
           description:
@@ -570,39 +444,17 @@ export default function Menu({ selectedLocationId }) {
       id: "developer-caching",
       title: "Caching (Recommended)",
       steps: [
+        { backend: "caching" },
         {
-          title: "Save the menu for 10 seconds",
-          description:
-            "Add revalidate to the fetch in your menu proxy. Next.js keeps the answer for that many seconds and reuses it for every visitor, so your site loads faster and makes fewer calls. You can add the same line to your other proxies.",
-          codeLabel: "app/api/menu/route.js",
-          code: (baseUrl) => `export async function GET(request) {
-  const locationId = new URL(request.url).searchParams.get("locationId");
-
-  const response = await fetch("${baseUrl}/api/business/menu", {
-    headers: {
-      Authorization: \`Bearer \${process.env.${BP_API_KEY_NAME}}\`,
-      "x-location-id": locationId,
-    },
-    next: { revalidate: 10 }, // keep the answer for 10 seconds
-  });
-
-  return Response.json(await response.json(), { status: response.status });
-}`,
-        },
-        {
-          title: "Choose how long to keep it",
+          title: "Choose how long to cache it",
           description:
             "Use a higher number to make fewer calls, or a lower one to show changes sooner. Keep it at 30 minutes or less, because image links stop working after 1 hour.",
         },
-        {
-          title: "When changes show up",
-          description:
-            "A change made in the dashboard shows on your site after your saved answer expires. If you don't see it right away, wait a few seconds and refresh. You may need to refresh twice.",
-        },
+        { backend: "cacheUpdates" },
         {
           title: "We cache too!",
           description:
-            "We keep a copy on our side and update it when the business saves a change. Every call still counts toward the rate limit, so keeping your own copy helps you stay under it.",
+            "We keep a copy on our side and update it when the business saves a change. Every call still counts toward the rate limit, so having your own cache helps you stay under it.",
         },
       ],
     },

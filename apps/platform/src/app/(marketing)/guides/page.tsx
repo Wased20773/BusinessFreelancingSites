@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Code, Store } from "lucide-react";
+import { Check, Code, Store } from "lucide-react";
 import ApiReferenceSidebar from "@/components/ui/api-reference/ApiReferenceSidebar";
 import { CopyCodeButton } from "@/components/ui/guides/CopyCodeButton";
+import { backends, frontends, type FrameworkIcon } from "@/data/frameworks";
 import { guides } from "@/data/guides";
 import { getRequestBaseUrl } from "@/lib/api-reference/fetchSnippet";
 
@@ -27,14 +28,83 @@ const AUDIENCES = [
   },
 ] as const;
 
+function FrameworkCard({
+  href,
+  label,
+  icon: Icon,
+  isActive,
+}: {
+  href: string;
+  label: string;
+  icon: FrameworkIcon;
+  isActive: boolean;
+}) {
+  return (
+    <Link
+      href={href}
+      aria-label={label}
+      title={label}
+      aria-current={isActive ? "true" : undefined}
+      scroll={false}
+      className={[
+        "relative flex size-35 items-center justify-center rounded-md border p-3 transition-colors",
+        isActive
+          ? "border-foreground bg-guide-card-active"
+          : "border-panel-border bg-guide-card hover:border-foreground/50",
+      ].join(" ")}
+    >
+      <Icon className="size-16" aria-hidden="true" />
+      {isActive && (
+        <Check
+          size={14}
+          aria-hidden="true"
+          className="absolute top-2 right-2"
+        />
+      )}
+    </Link>
+  );
+}
+
 export default async function GuidesPage({
   searchParams,
 }: {
-  searchParams: Promise<{ audience?: string }>;
+  searchParams: Promise<{
+    audience?: string;
+    frontend?: string;
+    backend?: string;
+  }>;
 }) {
   // Anything other than "developer" falls back to owner.
-  const audience =
-    (await searchParams).audience === "developer" ? "developer" : "owner";
+  const params = await searchParams;
+  const audience = params.audience === "developer" ? "developer" : "owner";
+
+  // An unknown framework falls back to the first one.
+  const frontendId =
+    Object.keys(frontends).find((id) => id === params.frontend) ?? "react";
+  const frontend = frontends[frontendId];
+  const backendId =
+    frontend.backends.find((id) => id === params.backend) ??
+    frontend.backends[0];
+  const backend = backends[backendId];
+
+  // The backend cards, grouped by language.
+  const languages = [
+    ...new Set(frontend.backends.map((id) => backends[id].language)),
+  ].map((language) => ({
+    language,
+    ids: frontend.backends.filter((id) => backends[id].language === language),
+  }));
+
+  // Swaps the framework steps in, shared steps stay as they are.
+  const shownGuides = guides[audience].map((guide) => ({
+    ...guide,
+    steps: guide.steps.flatMap((step) => {
+      if ("frontend" in step) return frontend.steps[step.frontend];
+      if ("backend" in step) return backend.steps[step.backend];
+      return [step];
+    }),
+  }));
+
   const baseUrl = await getRequestBaseUrl();
   const selected = AUDIENCES.find(({ value }) => value === audience)!;
 
@@ -97,11 +167,54 @@ export default async function GuidesPage({
           />
 
           <div className="flex min-w-0 flex-col gap-6">
-            {/* Selector (cards) for dev audience only*/}
-            {/* Frontend Frameworks */}
+            {/* Framework cards, developers only */}
+            {audience === "developer" && (
+              <nav
+                aria-label="Framework"
+                className="flex flex-col gap-6 rounded-2xl border border-panel-border bg-guide p-5 sm:p-6"
+              >
+                <div>
+                  <h2 className="!text-base">Frontend</h2>
+                  <ul className="mt-3 flex flex-wrap gap-3">
+                    {Object.entries(frontends).map(([id, { label, icon }]) => (
+                      <li key={id}>
+                        <FrameworkCard
+                          href={`/guides?audience=developer&frontend=${id}&backend=${backendId}`}
+                          label={label}
+                          icon={icon}
+                          isActive={id === frontendId}
+                        />
+                      </li>
+                    ))}
+                  </ul>
+                </div>
 
-            {/* Load possible Backend Frameworks (cards) organized by languages (JS/TS, Java, C#, Python, etc) */}
-            {guides[audience].map((guide, guideIdx) => (
+                <div>
+                  <h2 className="!text-base">Backend</h2>
+                  {languages.map(({ language, ids }) => (
+                    <div key={language} className="mt-3">
+                      <h3 className="!text-sm text-muted-foreground">
+                        {language}
+                      </h3>
+                      <ul className="mt-2 flex flex-wrap gap-3">
+                        {ids.map((id) => (
+                          <li key={id}>
+                            <FrameworkCard
+                              href={`/guides?audience=developer&frontend=${frontendId}&backend=${id}`}
+                              label={backends[id].label}
+                              icon={backends[id].icon}
+                              isActive={id === backendId}
+                            />
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              </nav>
+            )}
+
+            {shownGuides.map((guide, guideIdx) => (
               <article
                 key={guide.id}
                 id={guide.id}
