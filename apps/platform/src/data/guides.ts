@@ -571,9 +571,9 @@ export default function Menu({ selectedLocationId }) {
       title: "Caching (Recommended)",
       steps: [
         {
-          title: "Save the menu for 10 seconds",
+          title: "Cache the menu for 10 seconds",
           description:
-            "Add revalidate to the fetch in your menu proxy. Next.js keeps the answer for that many seconds and reuses it for every visitor, so your site loads faster and makes fewer calls. You can add the same line to your other proxies.",
+            "Add revalidate to the fetch in your menu proxy. Next.js caches the response for that many seconds and reuses it for every visitor, so your site loads faster and makes fewer calls. You can add the same line to your other proxies.",
           codeLabel: "app/api/menu/route.js",
           code: (baseUrl) => `export async function GET(request) {
   const locationId = new URL(request.url).searchParams.get("locationId");
@@ -583,26 +583,26 @@ export default function Menu({ selectedLocationId }) {
       Authorization: \`Bearer \${process.env.${BP_API_KEY_NAME}}\`,
       "x-location-id": locationId,
     },
-    next: { revalidate: 10 }, // keep the answer for 10 seconds
+    next: { revalidate: 10 }, // cache the response for 10 seconds
   });
 
   return Response.json(await response.json(), { status: response.status });
 }`,
         },
         {
-          title: "Choose how long to keep it",
+          title: "Choose how long to cache it",
           description:
             "Use a higher number to make fewer calls, or a lower one to show changes sooner. Keep it at 30 minutes or less, because image links stop working after 1 hour.",
         },
         {
           title: "When changes show up",
           description:
-            "A change made in the dashboard shows on your site after your saved answer expires. If you don't see it right away, wait a few seconds and refresh. You may need to refresh twice. To show changes right away, see the Webhooks guide.",
+            "A change made in the dashboard shows on your site after your cached response expires. If you don't see it right away, wait a few seconds and refresh. You may need to refresh twice. To show changes right away, see the Webhooks guide.",
         },
         {
           title: "We cache too!",
           description:
-            "We keep a copy on our side and update it when the business saves a change. Every call still counts toward the rate limit, so keeping your own copy helps you stay under it.",
+            "We keep a copy on our side and update it when the business saves a change. Every call still counts toward the rate limit, so having your own cache helps you stay under it.",
         },
       ],
     },
@@ -613,7 +613,7 @@ export default function Menu({ selectedLocationId }) {
         {
           title: "What a webhook does",
           description:
-            "When the business saves a change, we send your site a short message. Your site clears its saved answers, so the next visitor sees the change right away. It's optional, and works with any server.",
+            "If your site caches our responses to load faster, a change can take a while to show. With a webhook, we send your site a short message when the business saves a change. Your site clears its cache, so the next visitor sees the change right away. If your site doesn't cache anything, you don't need one.",
         },
         {
           title: "Does your site have a server?",
@@ -635,8 +635,8 @@ export default function Menu({ selectedLocationId }) {
         {
           title: "Add the check",
           description:
-            "Copy this into your project. It refuses messages that aren't from us, were changed, or are older than 5 minutes. It works in any JavaScript framework.",
-          codeLabel: "webhook-check.js",
+            "Copy this into your project. It refuses messages that aren't from us, were changed, or are older than 5 minutes.",
+          codeLabel: "app/lib/webhookCheck.js",
           code: () => `import { createHmac, timingSafeEqual } from "node:crypto";
 
 export function isFromPlatform(body, timestamp, signatures) {
@@ -658,42 +658,27 @@ export function isFromPlatform(body, timestamp, signatures) {
 }`,
         },
         {
-          title: "Clear your saved answers",
+          title: "Cache and tag the responses",
           description:
-            "If you use getData from the Caching guide, add this function next to it, in the same file.",
-          codeLabel: "JavaScript",
-          code: () => `export function clearSaved() {
-  for (const key in saved) delete saved[key];
-}`,
+            "Add the next line to the fetch in each proxy. If you followed the Caching guide, replace your revalidate line with it. It caches each response for 5 minutes and gives it a tag, which is a name your site uses to clear them all at once. Don't remove the time limit: it covers a message that never arrives.",
+          codeLabel: "app/api/menu/route.js",
+          code: (
+            baseUrl,
+          ) => `const response = await fetch("${baseUrl}/api/business/menu", {
+  headers: {
+    Authorization: \`Bearer \${process.env.${BP_API_KEY_NAME}}\`,
+    "x-location-id": locationId,
+  },
+  next: { revalidate: 300, tags: ["business-platform"] },
+});`,
         },
         {
           title: "Receive the message",
           description:
-            "Add a route at the address you entered. This example uses Express. In another framework, only the lines that read the request change. Pass the body to the check exactly as it arrived, before turning it into JSON.",
-          codeLabel: "Express",
-          code: () => `app.post(
-  "/api/webhook",
-  express.text({ type: "application/json" }),
-  (req, res) => {
-    const timestamp = req.get("x-webhook-timestamp");
-    const signatures = req.get("x-webhook-signature");
-
-    if (!isFromPlatform(req.body, timestamp, signatures)) {
-      return res.status(401).send("Invalid signature");
-    }
-
-    clearSaved();
-    res.send("OK");
-  },
-);`,
-        },
-        {
-          title: "Using Next.js?",
-          description:
-            'If you use revalidate instead of getData, add the same tag to every fetch: next: { revalidate: 300, tags: ["business-platform"] }. Then add this route, which clears everything with that tag.',
+            "Add a route at the address you entered. It checks the message, then clears every cached response with that tag.",
           codeLabel: "app/api/webhook/route.js",
           code: () => `import { revalidateTag } from "next/cache";
-import { isFromPlatform } from "@/webhook-check"; // where you saved the check
+import { isFromPlatform } from "../../lib/webhookCheck";
 
 export async function POST(request) {
   const body = await request.text();
@@ -704,7 +689,7 @@ export async function POST(request) {
     return new Response("Invalid signature", { status: 401 });
   }
 
-  revalidateTag("business-platform", { expire: 0 });
+  revalidateTag("business-platform", { expire: 0 }); // clears the cache
 
   return new Response("OK");
 }`,
@@ -715,14 +700,9 @@ export async function POST(request) {
             'Put your site online, open the webhook in API Keys, and select "Send Test". If it fails with 401, check that the secret in your env file is correct.',
         },
         {
-          title: "Keep answers longer",
-          description:
-            "With a webhook, you can keep your saved answers for 5 minutes instead of 10 seconds. Don't remove the time limit: it covers a message that never arrives.",
-        },
-        {
           title: "Is your site on several servers?",
           description:
-            "getData keeps answers in one server's memory, and a message only reaches one server. Keep the 10 seconds, or save your answers somewhere shared, such as Redis.",
+            "If you host Next.js on several servers yourself, each one keeps its own cache, and a message only reaches one. Set revalidate to 10, or set up a shared cache.",
         },
         {
           title: "Replace a leaked secret",
