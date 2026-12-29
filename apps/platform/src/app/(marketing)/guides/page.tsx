@@ -97,6 +97,10 @@ export default async function GuidesPage({
           />
 
           <div className="flex min-w-0 flex-col gap-6">
+            {/* Selector (cards) for dev audience only*/}
+            {/* Frontend Frameworks */}
+
+            {/* Load possible Backend Frameworks (cards) organized by languages (JS/TS, Java, C#, Python, etc) */}
             {guides[audience].map((guide, guideIdx) => (
               <article
                 key={guide.id}
