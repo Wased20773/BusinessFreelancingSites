@@ -150,14 +150,14 @@ It uses the same access levels as API keys.
 
 ## The client site's side
 
-This has to be as little work as possible, and work in any framework. The developer copies two things: a check, and a route that uses it.
+This has to be as little work as possible, and work in any framework. The developer copies two things, a check and a route that uses it, and adds a tag to each fetch.
 
 ### 1. The check (every JavaScript framework)
 
 Plain JavaScript, the same everywhere:
 
 ```js
-// webhook-check.js
+// app/lib/webhookCheck.js
 import { createHmac, timingSafeEqual } from "node:crypto";
 
 export function isFromPlatform(body, timestamp, signatures) {
@@ -181,45 +181,20 @@ export function isFromPlatform(body, timestamp, signatures) {
 
 `body` must be the message exactly as it arrived, before it is turned into JSON.
 
-### 2. The route
+### 2. The tag and the route
 
-**Any framework, with `getData` from the Caching guide.** Add one function next to `getData`:
-
-```js
-export function clearSaved() {
-  for (const key in saved) delete saved[key];
-}
-```
-
-Then call it when a message arrives. Only the lines around it change per framework. In Express:
-
-```js
-app.post(
-  "/api/webhook",
-  express.text({ type: "application/json" }),
-  (req, res) => {
-    const timestamp = req.get("x-webhook-timestamp");
-    const signatures = req.get("x-webhook-signature");
-
-    if (!isFromPlatform(req.body, timestamp, signatures)) {
-      return res.status(401).send("Invalid signature");
-    }
-
-    clearSaved();
-    res.send("OK");
-  },
-);
-```
-
-**Next.js, with a tag.** Next.js keeps its own saved answers, so it needs its own way to drop them. Put the same tag on every fetch:
+The guide is written for Next.js only for now. Next.js keeps the saved answers, so the site needs a way to drop them. Put the same tag on every fetch:
 
 ```js
 next: { revalidate: 300, tags: ["business-platform"] },
 ```
 
+Then drop everything with that tag when a message arrives:
+
 ```js
 // app/api/webhook/route.js
 import { revalidateTag } from "next/cache";
+import { isFromPlatform } from "../../lib/webhookCheck";
 
 export async function POST(request) {
   const body = await request.text();
@@ -230,7 +205,7 @@ export async function POST(request) {
     return new Response("Invalid signature", { status: 401 });
   }
 
-  revalidateTag("business-platform", { expire: 0 });
+  revalidateTag("business-platform", { expire: 0 }); // clears the saved answers
 
   return new Response("OK");
 }
@@ -238,16 +213,16 @@ export async function POST(request) {
 
 ### Good to know
 
-- **Drop everything, not just what changed.** Both versions drop every saved answer, so there are no area names to match or mistype. It costs a few extra calls after a save, and our own cache answers most of them. A site that wants to be exact can still use `areas`.
+- **Drop everything, not just what changed.** The route drops every saved answer, so there are no area names to match or mistype. It costs a few extra calls after a save, and our own cache answers most of them. A site that wants to be exact can still use `areas`.
 - **Keep the timer on.** It covers a lost message. With a webhook, a site can keep answers longer, such as 5 minutes, and make fewer calls. The limit is 30 minutes, because image links stop working after 1 hour.
-- **Sites on several servers.** `getData` saves in one server's memory, and a message only reaches one server. Those sites should keep the 10-second timer, or save answers somewhere shared, such as Redis.
+- **Sites on several servers.** When Next.js runs on several servers without a shared cache, each one keeps its own saved answers, and a message only reaches one. Those sites should keep the 10-second timer, or set up a shared cache.
 - **Sites with no server** (only browser code) can't receive messages. They call our API on each visit.
 
-### Other languages
+### Other frameworks and languages
 
-Planned, after the JavaScript version is built and working. Python and Java come first, then others such as PHP and Go.
+These come last, after `feature/webhooks` is tested and approved and the guides have a framework selector. Other JavaScript frameworks come first, then Python and Java, then others such as PHP and Go.
 
-Each language needs the same three pieces: `getData`, the check, and a route. The message and signature don't change, so nothing on our side does either. To keep every version correct, all of them must pass the same test: one sample secret, timestamp, body and signature that they have to accept, and a few changed ones they have to refuse.
+Each one needs the same three pieces: a way to save and clear answers, the check, and a route. The message and signature don't change, so nothing on our side does either. To keep every version correct, all of them must pass the same test: one sample secret, timestamp, body and signature that they have to accept, and a few changed ones they have to refuse.
 
 ## Best practices we checked
 
