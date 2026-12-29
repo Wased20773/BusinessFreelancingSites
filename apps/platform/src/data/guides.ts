@@ -334,35 +334,29 @@ export const guides: Record<GuideAudience, Guide[]> = {
         {
           title: "Create an API key",
           description:
-            "In the business's workspace, open API Keys and create a key. Give it a name to identify it. The key is only shown once, so copy it into your env file immediately.",
-        },
-        {
-          title: "Add the key to your env file",
-          description: `Save the key in your project's env file. You can name it anything; ${BP_API_KEY_NAME} is what's used in these guides.`,
+            "In the business's workspace, open API Keys and create a key. Give it a name to identify it. The key is only shown once, so copy it into your env file immediately. You can name it anything; BUSINESS_PLATFORM_API_KEY is what's used in these guides.",
           codeLabel: ".env",
           code: () => `${BP_API_KEY_NAME}=bp_your_api_key`,
         },
         {
           title: "Add allowed origins",
           description:
-            "If you call from your server, you can skip this. Otherwise, add the websites allowed to call the API, such as https://example.com or http://localhost:5173.",
+            "If you call from your server, you can skip this. Otherwise, add the websites allowed to call the API, such as http://localhost:5173.",
         },
         {
-          title: "Call the endpoints",
+          title: "Set up your server",
           description:
-            "Get your location IDs first, then send x-location-id on the endpoints that need it. See the Documentation for every endpoint and its response.",
-          codeLabel: "JavaScript",
-          code: (baseUrl) => `const headers = {
-  Authorization: \`Bearer \${process.env.${BP_API_KEY_NAME}}\`,
-};
+            "Create a proxy: a route on your own server that calls our API with your key. Your site calls the proxy, so visitors never see the key.",
+          codeLabel: "app/api/locations/route.js",
+          code: (baseUrl) => `export async function GET() {
+  const response = await fetch("${baseUrl}/api/business/locations", {
+    headers: {
+      Authorization: \`Bearer \${process.env.${BP_API_KEY_NAME}}\`,
+    },
+  });
 
-const locations = await fetch("${baseUrl}/api/business/locations", {
-  headers,
-}).then((response) => response.json());
-
-const menu = await fetch("${baseUrl}/api/business/menu", {
-  headers: { ...headers, "x-location-id": locations[0].id },
-}).then((response) => response.json());`,
+  return Response.json(await response.json(), { status: response.status });
+}`,
         },
       ],
     },
@@ -371,97 +365,229 @@ const menu = await fetch("${baseUrl}/api/business/menu", {
       title: "Working with Locations",
       steps: [
         {
-          title: "List the locations",
+          title: "Let visitors pick a location",
           description:
-            "/api/business/locations returns every active location of the business. It doesn't need x-location-id.",
-          codeLabel: "JavaScript",
-          code: (
-            baseUrl,
-          ) => `const locations = await fetch("${baseUrl}/api/business/locations", {
-  headers: {
-    Authorization: \`Bearer \${process.env.${BP_API_KEY_NAME}}\`,
-  },
-}).then((response) => response.json());`,
+            "For a business with several locations, list them in a select, else you can skip this step and just add your location ID to the env file. When a visitor picks one, its ID is saved in your page.",
+          codeLabel: "app/components/ui/LocationPicker.jsx",
+          code: () => `"use client";
+
+import { useEffect, useState } from "react";
+
+export default function LocationPicker({
+  selectedLocationId,
+  setSelectedLocationId
+}) {
+  const [locations, setLocations] = useState([]);
+
+  async function loadLocations() {
+    try {
+      const response = await fetch("/api/locations"); // calls your server
+      if (!response.ok) throw new Error("Could not load locations");
+
+      setLocations(await response.json());
+    } catch (error) {
+      // Your error message
+    }
+  }
+
+  useEffect(() => {
+    loadLocations();
+  }, []);
+
+  return (
+    <select
+      value={selectedLocationId}
+      onChange={(e) => setSelectedLocationId(e.target.value)}
+    >
+      <option value="" disabled>Choose a location</option>
+      {locations.map((location) => (
+        <option key={location.id} value={location.id}>{location.address}</option>
+      ))}
+    </select>
+  );
+}`,
+        },
+        {
+          title: "Use it in your page",
+          description:
+            "Keep the picked ID in the page that shows LocationPicker. Everything else on that page can then use it too.",
+          codeLabel: "app/page.jsx",
+          code: () => `"use client";
+
+import { useState } from "react";
+import LocationPicker from "./components/ui/LocationPicker";
+
+export default function Page() {
+  const [selectedLocationId, setSelectedLocationId] = useState("");
+
+  return (
+    <main>
+      <LocationPicker
+        selectedLocationId={selectedLocationId}
+        setSelectedLocationId={setSelectedLocationId}
+      />
+      
+      {/* The rest of your application */}
+    </main>
+  );
+}`,
         },
         {
           title: "Send x-location-id",
-          description:
-            "The menu, categories, items, schedule, contacts and socials belong to one location. Send the location ID in the x-location-id header.",
+          description: `The menu, categories, items, schedule, contacts and socials belong to one location. Send the location ID in the x-location-id header. You can view "Showing the Menu" guide to see how to build with that.`,
         },
         {
           title: "Handle inactive locations",
           description:
             'Each location has an "isActive" field. When the business disables it, the location is left out of the locations list, and any call using its ID returns a 404. Make sure your site handles that.',
         },
-        {
-          title: "Build multi-location sites",
-          description:
-            "For a business with several locations, list them first, then let visitors pick one, or give each location its own page.",
-        },
-        {
-          title: "What about single-location sites?",
-          description:
-            "For businesses that only have one location, we recommend you query the location ID first and save it into your env file to avoid repeated calls to our database.",
-        },
       ],
     },
     {
-      id: "developer-caching",
-      title: "Caching",
+      id: "developer-menu",
+      title: "Showing the Menu",
       steps: [
         {
-          title: "Save each answer (recommended)",
+          title: "Know the shape",
           description:
-            "Keep each answer on your server for 10 seconds and reuse it for every visitor. Your site loads faster, and you make far fewer calls. This is plain JavaScript, so it works on any JavaScript server.",
-          codeLabel: "JavaScript",
-          code: (baseUrl) => `const saved = {};
+            "/api/business/menu returns top-level categories with their items and subcategories, and each subcategory with its own items. It also includes the items options, if any, and its add-ons, unless it varies by options. Everything is already sorted by order, and anything the business hides is left out.",
+        },
+        {
+          title: "Get the menu from your server",
+          description:
+            "Create a second proxy for the menu. It takes the picked location's ID and sends it to our API as x-location-id.",
+          codeLabel: "app/api/menu/route.js",
+          code: (baseUrl) => `export async function GET(request) {
+  const locationId = new URL(request.url).searchParams.get("locationId");
 
-export async function getData(
-  path,
-  locationId = process.env.BUSINESS_PLATFORM_LOCATION_ID,
-) {
-  const key = \`\${locationId} \${path}\`;
-  const copy = saved[key];
-
-  if (copy && Date.now() < copy.expiresAt) return copy.data;
-
-  const response = await fetch("${baseUrl}" + path, {
+  const response = await fetch("${baseUrl}/api/business/menu", {
     headers: {
       Authorization: \`Bearer \${process.env.${BP_API_KEY_NAME}}\`,
       "x-location-id": locationId,
     },
   });
 
-  if (!response.ok) throw new Error(\`Could not load \${path}\`);
-
-  const data = await response.json();
-  saved[key] = { data, expiresAt: Date.now() + 10_000 }; // 10 seconds
-
-  return data;
+  return Response.json(await response.json(), { status: response.status });
 }`,
         },
         {
-          title: "Use it for every call",
+          title: "Load the menu",
           description:
-            "Call getData on your server with the endpoint you need. For a site with several locations, pass the location ID too.",
-          codeLabel: "JavaScript",
-          code: () => `const menu = await getData("/api/business/menu");
-const contacts = await getData("/api/business/contacts", locationId);`,
+            "This gets the menu each time the picked location changes. Add it to your page below LocationPicker: {selectedLocationId && <Menu selectedLocationId={selectedLocationId} />}",
+          codeLabel: "app/components/ui/Menu.jsx",
+          code: () => `"use client";
+
+import { useEffect, useState } from "react";
+
+export default function Menu({ selectedLocationId }) {
+  const [menu, setMenu] = useState({ categories: [] });
+
+  async function loadMenu() {
+    try {
+      const response = await fetch("/api/menu?locationId=" + selectedLocationId); // calls your server
+      if (!response.ok) throw new Error("Could not load the menu");
+
+      setMenu(await response.json());
+    } catch (error) {
+      // Your error message
+    }
+  }
+
+  useEffect(() => {
+    loadMenu();
+  }, [selectedLocationId]);
+
+  return (
+    <section>
+      {/* Access the categories list, item list for each category, and each item's name and price. */}
+      {/* Look at the endpoints in the Documentation to view the full menu structure and fields */}
+    </section>
+  );
+}`,
         },
         {
-          title: "Using Next.js?",
+          title: "Items vs Options",
           description:
-            "Next.js can save answers for you, so you don't need getData. Add revalidate to your fetch, with the number of seconds to keep the answer.",
-          codeLabel: "Next.js",
-          code: (
-            baseUrl,
-          ) => `const menu = await fetch("${baseUrl}/api/business/menu", {
-  headers: {
-    Authorization: \`Bearer \${process.env.${BP_API_KEY_NAME}}\`,
-    "x-location-id": process.env.BUSINESS_PLATFORM_LOCATION_ID,
-  },
-  next: { revalidate: 10 },
-}).then((response) => response.json());`,
+            "If an item has options, such as sizes or variants, the chosen option's price is used and the item's own price is null. If it has none, use the item's price. Prices are sent as text, so turn them into numbers before adding them up.",
+        },
+        {
+          title: "How Add-ons Work",
+          description:
+            "Add-ons are extras, like toppings, sorted into addOnGroups. Their prices are added on top of the item's or option's price. If add-ons vary by option, the item's add-ons list is empty and each option has its own.",
+        },
+        {
+          title: "Show what's sold out",
+          description: `Items, options and add-ons have an "isAvailable" field. They still show up in the response when it's false, so you can show them as sold out or currently unavailable.`,
+        },
+        {
+          title: "Don't store image links to storage",
+          description:
+            "Image fields are signed links that expire 1 hour after the response. Use them directly in <img src> and fetch the data again instead of saving them.",
+        },
+        {
+          title: "Downloading Business JSON",
+          description: `You can download the business data into a JSON file ready to use inside of "API References" from the workspace. This is only for testing local developement. As stated before, doing this will also provide image fields which will expire in 1 hour.`,
+        },
+        {
+          title: "Fetch one category or item",
+          description:
+            "Use /api/business/categories/{id} or /api/business/menu/items/{id} when a page only needs part of the menu.",
+        },
+        {
+          title: "Fetching other data",
+          description:
+            "Check out the documentation page where we list out all the public endpoints, their response fields, and an example response. You can also find what each error response means to us at the very bottom of the list.",
+        },
+      ],
+    },
+    {
+      id: "developer-api-keys",
+      title: "Managing API Keys",
+      steps: [
+        {
+          title: "Edit a key",
+          description:
+            "Open API Keys and select a key to change its name, enable or disable it, or edit its allowed origins.",
+        },
+        {
+          title: "Disable a key",
+          description:
+            'Disable "API Key Active" in its settings to stop a key from working without deleting it.',
+        },
+        {
+          title: "Replace a leaked key",
+          description:
+            "Create a new key, put it in your env file, then delete the old one.",
+        },
+        {
+          title: "Delete a key",
+          description:
+            "Deleting a key can't be undone, and any site still using it stops working right away. Add a new key to your site first.",
+        },
+      ],
+    },
+    {
+      id: "developer-caching",
+      title: "Caching (Recommended)",
+      steps: [
+        {
+          title: "Save the menu for 10 seconds",
+          description:
+            "Add revalidate to the fetch in your menu proxy. Next.js keeps the answer for that many seconds and reuses it for every visitor, so your site loads faster and makes fewer calls. You can add the same line to your other proxies.",
+          codeLabel: "app/api/menu/route.js",
+          code: (baseUrl) => `export async function GET(request) {
+  const locationId = new URL(request.url).searchParams.get("locationId");
+
+  const response = await fetch("${baseUrl}/api/business/menu", {
+    headers: {
+      Authorization: \`Bearer \${process.env.${BP_API_KEY_NAME}}\`,
+      "x-location-id": locationId,
+    },
+    next: { revalidate: 10 }, // keep the answer for 10 seconds
+  });
+
+  return Response.json(await response.json(), { status: response.status });
+}`,
         },
         {
           title: "Choose how long to keep it",
@@ -602,79 +728,6 @@ export async function POST(request) {
           title: "Replace a leaked secret",
           description:
             'Open the webhook and select "Replace Secret", then update your env file. The old secret keeps working for 24 hours.',
-        },
-      ],
-    },
-    {
-      id: "developer-menu",
-      title: "Showing the Menu",
-      steps: [
-        {
-          title: "Know the shape",
-          description:
-            "/api/business/menu returns top-level categories with their items and subcategories, and each subcategory with its own items. Everything is already sorted by order, and anything the business hides is left out.",
-        },
-        {
-          title: "Use the right price",
-          description:
-            "If an item has options, such as sizes, the customer picks one and pays that option's price (the item's own price is null). If it has none, they pay the item's price.",
-        },
-        {
-          title: "Show add-ons",
-          description:
-            "Add-ons are extras that add to the price, sorted into addOnGroups. Use the item's addOnGroups. If add-ons vary by option, the item's add-ons list is empty and each option has its own add-on list.",
-        },
-        {
-          title: "Work out the total",
-          description:
-            "Add the chosen option's price, or the item's price if it has no options, to every add-on picked. Prices are sent as text, so turn them into numbers first.",
-          codeLabel: "JavaScript",
-          code: () => `function getTotal(item, option, addOns) {
-  const base = Number(option ? option.price : item.price);
-  const extras = addOns.reduce((sum, addOn) => sum + Number(addOn.price), 0);
-
-  return (base + extras).toFixed(2);
-}`,
-        },
-        {
-          title: "Show what's sold out",
-          description: `Items, options and add-ons have an "isAvailable" field. They still show up in the response when it's false, so you can show them as sold out or currently unavailable.`,
-        },
-        {
-          title: "Don't store image links",
-          description:
-            "Image fields are signed links that expire 1 hour after the response. Use them directly in <img src> and fetch the data again instead of saving them.",
-        },
-        {
-          title: "Fetch one category or item",
-          description:
-            "Use /api/business/categories/{id} or /api/business/menu/items/{id} when a page only needs part of the menu.",
-        },
-      ],
-    },
-    {
-      id: "developer-api-keys",
-      title: "Managing API Keys",
-      steps: [
-        {
-          title: "Edit a key",
-          description:
-            "Open API Keys and select a key to change its name, enable or disable it, or edit its allowed origins.",
-        },
-        {
-          title: "Disable a key",
-          description:
-            'Disable "API Key Active" in its settings to stop a key from working without deleting it.',
-        },
-        {
-          title: "Replace a leaked key",
-          description:
-            "Create a new key, put it in your env file, then delete the old one.",
-        },
-        {
-          title: "Delete a key",
-          description:
-            "Deleting a key can't be undone, and any site still using it stops working right away. Add a new key to your site first.",
         },
       ],
     },
