@@ -1,6 +1,5 @@
 import type { StaticImageData } from "next/image";
 import {
-  Braces,
   CodeXml,
   File,
   Globe,
@@ -13,6 +12,7 @@ import DotenvIcon from "@/components/icons/dotenv.svg";
 import HtmlIcon from "@/components/icons/html5.svg";
 import JavaIcon from "@/components/icons/java.svg";
 import JavaScriptIcon from "@/components/icons/javascript.svg";
+import JsonIcon from "@/components/icons/json.svg";
 import PhpIcon from "@/components/icons/php.svg";
 import PythonIcon from "@/components/icons/python.svg";
 import ReactIcon from "@/components/icons/react.svg";
@@ -34,7 +34,7 @@ const ICONS_BY_EXTENSION: Record<string, StaticImageData | LucideIcon> = {
   cs: CSharpIcon,
   php: PhpIcon,
   env: DotenvIcon,
-  json: Braces,
+  json: JsonIcon,
   xml: CodeXml,
   properties: Settings,
 };

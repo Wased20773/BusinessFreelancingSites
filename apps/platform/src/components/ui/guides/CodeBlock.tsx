@@ -99,7 +99,7 @@ export function CodeBlock({
           <CopyCodeButton code={shownCode} />
         </div>
       </div>
-      <pre className="overflow-x-auto p-4 text-sm">
+      <pre className="max-h-[480px] overflow-auto p-4 text-sm">
         <code>{shownCode}</code>
       </pre>
     </div>

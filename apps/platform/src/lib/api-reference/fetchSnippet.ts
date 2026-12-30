@@ -16,8 +16,7 @@ export async function getRequestBaseUrl() {
 }
 
 /*
- *   The example request shown on the API Reference, Documentation and
- *   For Developers pages.
+ *   The example request shown on the For Developers page.
  **/
 export function buildFetchSnippet(baseUrl: string) {
   return `const response = await fetch("${baseUrl}/api/business/menu", {

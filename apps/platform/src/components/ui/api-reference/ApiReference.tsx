@@ -3,14 +3,12 @@ import DownloadBusinessJsonButton from "@/components/ui/api-reference/DownloadBu
 import DownloadJsonButton from "@/components/ui/api-reference/DownloadJsonButton";
 import FieldTree from "@/components/ui/api-reference/FieldTree";
 import ApiReferenceSidebar from "@/components/ui/api-reference/ApiReferenceSidebar";
+import { CodeBlock } from "@/components/ui/guides/CodeBlock";
 import {
   PUBLIC_API_ENDPOINTS,
   PUBLIC_API_ERRORS,
 } from "@/data/apiReference";
-import {
-  buildFetchSnippet,
-  getRequestBaseUrl,
-} from "@/lib/api-reference/fetchSnippet";
+import { getRequestBaseUrl } from "@/lib/api-reference/fetchSnippet";
 
 type ApiReferenceProps = {
   /*
@@ -36,7 +34,6 @@ export default async function ApiReference({ businessId }: ApiReferenceProps) {
   const isPublic = !businessId;
 
   const baseUrl = await getRequestBaseUrl();
-  const fetchSnippet = buildFetchSnippet(baseUrl);
 
   // The public page has the sticky homepage header above it.
   const scrollMargin = isPublic ? "scroll-mt-28" : "scroll-mt-5";
@@ -120,10 +117,6 @@ export default async function ApiReference({ businessId }: ApiReferenceProps) {
                 </p>
               </div>
             </div>
-
-            <pre className="mt-5 overflow-x-auto rounded-lg bg-code-block p-4 text-sm text-code-block-foreground">
-              <code>{fetchSnippet}</code>
-            </pre>
 
             <ul className="mt-5 list-disc space-y-1.5 pl-5 text-sm">
               <li>
@@ -241,17 +234,18 @@ export default async function ApiReference({ businessId }: ApiReferenceProps) {
                   </summary>
 
                   <div className="border-t border-panel-border p-3">
-                    <div className="mb-3 flex justify-end">
+                    <div className="flex justify-end">
                       <DownloadJsonButton
-                        fileName={`${endpoint.id}.example.json`}
+                        fileName={`example-${endpoint.id}.json`}
                         data={endpoint.example}
                         label="Download JSON"
                       />
                     </div>
 
-                    <pre className="max-h-[480px] overflow-auto rounded-lg bg-code-block p-4 text-xs text-code-block-foreground">
-                      <code>{JSON.stringify(endpoint.example, null, 2)}</code>
-                    </pre>
+                    <CodeBlock
+                      label={`example-${endpoint.id}.json`}
+                      code={JSON.stringify(endpoint.example, null, 2)}
+                    />
                   </div>
                 </details>
               </div>
