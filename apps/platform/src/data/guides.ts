@@ -1,21 +1,51 @@
+import type { BackendSlot } from "./backends";
+import type { FrontendSlot } from "./frontends";
+
 export const BP_API_KEY_NAME = "BUSINESS_PLATFORM_API_KEY";
+export const WEBHOOK_SECRET_NAME = "WEBHOOK_SECRET";
 
 export type GuideAudience = "owner" | "developer";
+
+export const PACKAGE_MANAGERS = ["npm", "pnpm", "yarn", "bun"] as const;
+export type PackageManager = (typeof PACKAGE_MANAGERS)[number];
+
+export const CODE_LANGUAGES = ["JavaScript", "TypeScript"] as const;
+
+export type GuideCode = {
+  // Shown above the code, e.g. ".env" or "Terminal" for commands. A function when it depends on the backend.
+  label: string | ((port?: number) => string);
+  // Gets the platform's address, so URLs are real in every environment, and the backend's port.
+  // JavaScript commands give one version per package manager, shown as a switch.
+  code: (
+    baseUrl: string,
+    port?: number,
+  ) => string | Record<PackageManager, string>;
+  // Adds a JavaScript / TypeScript switch.
+  typescript?: {
+    label: string;
+    code: (baseUrl: string, port?: number) => string;
+  };
+  // Hidden while JavaScript is picked.
+  typescriptOnly?: boolean;
+};
 
 export type GuideStep = {
   title: string;
   description: string;
-  // Gets the platform's address, so URLs are real in every environment.
-  code?: (baseUrl: string) => string;
-  // Shown above the code, e.g. ".env".
-  codeLabel?: string;
+  // Each one is its own block with a copy button.
+  codes?: GuideCode[];
 };
+
+// Steps the picked framework fills in, from frontends.ts and backends.ts.
+export type FrameworkStep =
+  | { frontend: FrontendSlot }
+  | { backend: BackendSlot };
 
 export type Guide = {
   // Also the anchor id for the sidebar.
   id: string;
   title: string;
-  steps: GuideStep[];
+  steps: (GuideStep | FrameworkStep)[];
 };
 
 export const guides: Record<GuideAudience, Guide[]> = {
@@ -120,13 +150,12 @@ export const guides: Record<GuideAudience, Guide[]> = {
       steps: [
         {
           title: "Edit the location's information",
-          description:
-            "In the dashboard, open Location and edit the Location Information: address, country, state, city and ZIP / postal code.",
+          description: `In the dashboard, you can edit the locations information by entering "Location". There you can edit the location info or the location settings`,
         },
         {
-          title: "Choose the location settings",
+          title: "Location settings",
           description:
-            'Enable "Parking Available" if customers can park there. Disable "Location Active" to hide the location and everything in it from your website.',
+            'Enable "Parking Available" if customers can park there. Disable "Location Active" to hide the location and everything in it from your website. Activate "Enable Working Hours" to show location working hours',
         },
         {
           title: "Activate business days",
@@ -138,16 +167,11 @@ export const guides: Record<GuideAudience, Guide[]> = {
         },
         {
           title: "Add regular hours",
-          description:
-            "For each open day, set the normal opening and closing time under Regular Hours.",
+          description: `For each open day, set the normal opening and closing time under "Regular Hours".`,
         },
         {
           title: "Add special hours",
-          description: `Click "Add Another" under Special Hours for times that differ from the usual, such as a happy hour. You can give each one a title and a note.`,
-        },
-        {
-          title: "Show the hours",
-          description: `Go back to the Location Information and check "Enable Working Hours", so your website shows its location's hours.`,
+          description: `Click "Add Another" from "Special Hours" for times that differ from the usual, such as a happy hour or breakfast only time. You can give each one a title and a note.`,
         },
       ],
     },
@@ -220,12 +244,12 @@ export const guides: Record<GuideAudience, Guide[]> = {
         {
           title: "Pick an access level",
           description:
-            "Staff can view business information. Admin can add, update and delete content. Developer handles the website and API keys. Owner has full access.",
+            "Staff can view business information. Admin can add, update and delete content. Developer handles the website and API keys. Owner has full access but cant manage API Keys.",
         },
         {
           title: "Change or remove access",
           description:
-            "Open a member to change their access level or remove them. Removed members lose access right away.",
+            "Click a member to change their access level or remove them. Removed members lose access right away.",
         },
         {
           title: "Removing the member who pays",
@@ -323,6 +347,11 @@ export const guides: Record<GuideAudience, Guide[]> = {
   ],
   developer: [
     {
+      id: "developer-create-app",
+      title: "Create Your App",
+      steps: [{ frontend: "create" }, { backend: "create" }],
+    },
+    {
       id: "developer-getting-started",
       title: "Getting Started",
       steps: [
@@ -335,103 +364,25 @@ export const guides: Record<GuideAudience, Guide[]> = {
           title: "Create an API key",
           description:
             "In the business's workspace, open API Keys and create a key. Give it a name to identify it. The key is only shown once, so copy it into your env file immediately. You can name it anything; BUSINESS_PLATFORM_API_KEY is what's used in these guides.",
-          codeLabel: ".env",
-          code: () => `${BP_API_KEY_NAME}=bp_your_api_key`,
+          codes: [
+            { label: ".env", code: () => `${BP_API_KEY_NAME}=bp_your_api_key` },
+          ],
         },
         {
           title: "Add allowed origins",
           description:
             "If you call from your server, you can skip this. Otherwise, add the websites allowed to call the API, such as http://localhost:5173.",
         },
-        {
-          title: "Set up your server",
-          description:
-            "Create a proxy: a route on your own server that calls our API with your key. Your site calls the proxy, so visitors never see the key.",
-          codeLabel: "app/api/locations/route.js",
-          code: (baseUrl) => `export async function GET() {
-  const response = await fetch("${baseUrl}/api/business/locations", {
-    headers: {
-      Authorization: \`Bearer \${process.env.${BP_API_KEY_NAME}}\`,
-    },
-  });
-
-  return Response.json(await response.json(), { status: response.status });
-}`,
-        },
+        { backend: "server" },
+        { frontend: "connect" },
+        { backend: "servePage" },
       ],
     },
     {
       id: "developer-locations",
       title: "Working with Locations",
       steps: [
-        {
-          title: "Let visitors pick a location",
-          description:
-            "For a business with several locations, list them in a select, else you can skip this step and just add your location ID to the env file. When a visitor picks one, its ID is saved in your page.",
-          codeLabel: "app/components/ui/LocationPicker.jsx",
-          code: () => `"use client";
-
-import { useEffect, useState } from "react";
-
-export default function LocationPicker({
-  selectedLocationId,
-  setSelectedLocationId
-}) {
-  const [locations, setLocations] = useState([]);
-
-  async function loadLocations() {
-    try {
-      const response = await fetch("/api/locations"); // calls your server
-      if (!response.ok) throw new Error("Could not load locations");
-
-      setLocations(await response.json());
-    } catch (error) {
-      // Your error message
-    }
-  }
-
-  useEffect(() => {
-    loadLocations();
-  }, []);
-
-  return (
-    <select
-      value={selectedLocationId}
-      onChange={(e) => setSelectedLocationId(e.target.value)}
-    >
-      <option value="" disabled>Choose a location</option>
-      {locations.map((location) => (
-        <option key={location.id} value={location.id}>{location.address}</option>
-      ))}
-    </select>
-  );
-}`,
-        },
-        {
-          title: "Use it in your page",
-          description:
-            "Keep the picked ID in the page that shows LocationPicker. Everything else on that page can then use it too.",
-          codeLabel: "app/page.jsx",
-          code: () => `"use client";
-
-import { useState } from "react";
-import LocationPicker from "./components/ui/LocationPicker";
-
-export default function Page() {
-  const [selectedLocationId, setSelectedLocationId] = useState("");
-
-  return (
-    <main>
-      <LocationPicker
-        selectedLocationId={selectedLocationId}
-        setSelectedLocationId={setSelectedLocationId}
-      />
-      
-      {/* The rest of your application */}
-    </main>
-  );
-}`,
-        },
+        { frontend: "locationPicker" },
         {
           title: "Send x-location-id",
           description: `The menu, categories, items, schedule, contacts and socials belong to one location. Send the location ID in the x-location-id header. You can view "Showing the Menu" guide to see how to build with that.`,
@@ -452,59 +403,8 @@ export default function Page() {
           description:
             "/api/business/menu returns top-level categories with their items and subcategories, and each subcategory with its own items. It also includes the items options, if any, and its add-ons, unless it varies by options. Everything is already sorted by order, and anything the business hides is left out.",
         },
-        {
-          title: "Get the menu from your server",
-          description:
-            "Create a second proxy for the menu. It takes the picked location's ID and sends it to our API as x-location-id.",
-          codeLabel: "app/api/menu/route.js",
-          code: (baseUrl) => `export async function GET(request) {
-  const locationId = new URL(request.url).searchParams.get("locationId");
-
-  const response = await fetch("${baseUrl}/api/business/menu", {
-    headers: {
-      Authorization: \`Bearer \${process.env.${BP_API_KEY_NAME}}\`,
-      "x-location-id": locationId,
-    },
-  });
-
-  return Response.json(await response.json(), { status: response.status });
-}`,
-        },
-        {
-          title: "Load the menu",
-          description:
-            "This gets the menu each time the picked location changes. Add it to your page below LocationPicker: {selectedLocationId && <Menu selectedLocationId={selectedLocationId} />}",
-          codeLabel: "app/components/ui/Menu.jsx",
-          code: () => `"use client";
-
-import { useEffect, useState } from "react";
-
-export default function Menu({ selectedLocationId }) {
-  const [menu, setMenu] = useState({ categories: [] });
-
-  async function loadMenu() {
-    try {
-      const response = await fetch("/api/menu?locationId=" + selectedLocationId); // calls your server
-      if (!response.ok) throw new Error("Could not load the menu");
-
-      setMenu(await response.json());
-    } catch (error) {
-      // Your error message
-    }
-  }
-
-  useEffect(() => {
-    loadMenu();
-  }, [selectedLocationId]);
-
-  return (
-    <section>
-      {/* Access the categories list, item list for each category, and each item's name and price. */}
-      {/* Look at the endpoints in the Documentation to view the full menu structure and fields */}
-    </section>
-  );
-}`,
-        },
+        { backend: "menuProxy" },
+        { frontend: "loadMenu" },
         {
           title: "Items vs Options",
           description:
@@ -570,35 +470,13 @@ export default function Menu({ selectedLocationId }) {
       id: "developer-caching",
       title: "Caching (Recommended)",
       steps: [
-        {
-          title: "Cache the menu for 10 seconds",
-          description:
-            "Add revalidate to the fetch in your menu proxy. Next.js caches the response for that many seconds and reuses it for every visitor, so your site loads faster and makes fewer calls. You can add the same line to your other proxies.",
-          codeLabel: "app/api/menu/route.js",
-          code: (baseUrl) => `export async function GET(request) {
-  const locationId = new URL(request.url).searchParams.get("locationId");
-
-  const response = await fetch("${baseUrl}/api/business/menu", {
-    headers: {
-      Authorization: \`Bearer \${process.env.${BP_API_KEY_NAME}}\`,
-      "x-location-id": locationId,
-    },
-    next: { revalidate: 10 }, // cache the response for 10 seconds
-  });
-
-  return Response.json(await response.json(), { status: response.status });
-}`,
-        },
+        { backend: "caching" },
         {
           title: "Choose how long to cache it",
           description:
             "Use a higher number to make fewer calls, or a lower one to show changes sooner. Keep it at 30 minutes or less, because image links stop working after 1 hour.",
         },
-        {
-          title: "When changes show up",
-          description:
-            "A change made in the dashboard shows on your site after your cached response expires. If you don't see it right away, wait a few seconds and refresh. You may need to refresh twice. To show changes right away, see the Webhooks guide.",
-        },
+        { backend: "cacheUpdates" },
         {
           title: "We cache too!",
           description:
@@ -628,72 +506,16 @@ export default function Menu({ selectedLocationId }) {
         {
           title: "Save the secret",
           description:
-            "Copy the secret and save it in your project's env file. It's only shown once. Your site uses it to check that a message is really from us.",
-          codeLabel: ".env.local",
-          code: () => `WEBHOOK_SECRET=whsec_your_secret`,
+            "Copy the secret and save it in your env file, below your API key. It's only shown once. Your site uses it to check that a message is really from us.",
+          codes: [
+            {
+              label: ".env",
+              code: () => `${WEBHOOK_SECRET_NAME}=whsec_your_secret`,
+            },
+          ],
         },
-        {
-          title: "Add the check",
-          description:
-            "Copy this into your project. It refuses messages that aren't from us, were changed, or are older than 5 minutes.",
-          codeLabel: "app/lib/webhookCheck.js",
-          code: () => `import { createHmac, timingSafeEqual } from "node:crypto";
-
-export function isFromPlatform(body, timestamp, signatures) {
-  const isRecent = Math.abs(Date.now() / 1000 - Number(timestamp)) < 300;
-  if (!isRecent || !signatures) return false;
-
-  const expected = createHmac("sha256", process.env.WEBHOOK_SECRET)
-    .update(\`\${timestamp}.\${body}\`)
-    .digest();
-
-  // There are two signatures for a day after the secret is replaced.
-  return signatures.split(",").some((signature) => {
-    const received = Buffer.from(signature, "hex");
-
-    return (
-      received.length === expected.length && timingSafeEqual(received, expected)
-    );
-  });
-}`,
-        },
-        {
-          title: "Cache and tag the responses",
-          description:
-            "Add the next line to the fetch in each proxy. If you followed the Caching guide, replace your revalidate line with it. It caches each response for 5 minutes and gives it a tag, which is a name your site uses to clear them all at once. Don't remove the time limit: it covers a message that never arrives.",
-          codeLabel: "app/api/menu/route.js",
-          code: (
-            baseUrl,
-          ) => `const response = await fetch("${baseUrl}/api/business/menu", {
-  headers: {
-    Authorization: \`Bearer \${process.env.${BP_API_KEY_NAME}}\`,
-    "x-location-id": locationId,
-  },
-  next: { revalidate: 300, tags: ["business-platform"] },
-});`,
-        },
-        {
-          title: "Receive the message",
-          description:
-            "Add a route at the address you entered. It checks the message, then clears every cached response with that tag.",
-          codeLabel: "app/api/webhook/route.js",
-          code: () => `import { revalidateTag } from "next/cache";
-import { isFromPlatform } from "../../lib/webhookCheck";
-
-export async function POST(request) {
-  const body = await request.text();
-  const timestamp = request.headers.get("x-webhook-timestamp");
-  const signatures = request.headers.get("x-webhook-signature");
-
-  if (!isFromPlatform(body, timestamp, signatures)) {
-    return new Response("Invalid signature", { status: 401 });
-  }
-
-  revalidateTag("business-platform", { expire: 0 }); // clears the cache
-
-  return new Response("OK");
-}`,
-        },
+        { backend: "webhookCache" },
+        { backend: "webhookRoute" },
         {
           title: "Send a test",
           description:
@@ -702,7 +524,7 @@ export async function POST(request) {
         {
           title: "Is your site on several servers?",
           description:
-            "If you host Next.js on several servers yourself, each one keeps its own cache, and a message only reaches one. Set revalidate to 10, or set up a shared cache.",
+            "If you run your site on several servers yourself, each one can keep its own cache, and a message only reaches one. Cache for 10 seconds instead of 5 minutes, or set up a shared cache.",
         },
         {
           title: "Replace a leaked secret",

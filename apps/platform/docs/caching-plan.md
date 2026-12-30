@@ -51,6 +51,7 @@ A visitor opens the menu on a client's website:
 Visitor opens the menu page on the client's website
   → The client site's server calls the API with its key
       → Check the API key            → database (small lookup)
+      → Look up the plan's limits    → database (small lookup)
       → Rate limit                   → Redis #1 (rate limits)
       → Look in the cache            → Redis #2 (cache)
           ├─ found:     use the cached answer
@@ -63,7 +64,7 @@ Visitor opens the menu page on the client's website
 - Only successful answers are saved, never errors.
 - The API key check and the rate limit run first, on every call. An invalid key or a business over its limit never reaches the cache or the database.
 - Caching does not give customers extra calls under their rate limit. It protects the database and lowers server cost.
-- The API key lookup still reads the database on every call. It is a small, indexed lookup, so it stays as is at first (see [Later improvements](#later-improvements)).
+- The API key and plan lookups still read the database on every call. Both are small, indexed lookups, so they stay as is at first (see [Later improvements](#later-improvements)).
 
 ## Edit flow
 
@@ -161,7 +162,7 @@ The Guides and Documentation should tell developers to:
 ## Later improvements
 
 - **Webhooks, so client sites update right away** (see [Webhooks](#webhooks)). The goal is for a dashboard change to show on the client site almost instantly.
-- **Cache the API key lookup** in Redis, refreshed when a key is changed, turned off or deleted. That removes the last database read from cached calls.
+- **Cache the API key and plan lookups** in Redis. The key is refreshed when it is changed, turned off or deleted, and the plan when the subscription changes. Together they are the last two database reads on cached calls, so both have to be cached to remove them.
 - **The short lock** (see [Cache stampede](#cache-stampede)) if one key gets very busy.
 - **A separate API address** (`api.` subdomain), so the API can move to its own servers later without client sites changing their code.
 - **A CDN in front of S3** (for AWS, CloudFront). Images don't go through the API or Redis: signed links send browsers straight to S3, which charges for each download and the data sent. A CDN keeps copies close to visitors, so S3 is asked far less often.

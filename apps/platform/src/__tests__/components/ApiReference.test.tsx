@@ -1,6 +1,9 @@
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import ApiReference from "@/components/ui/api-reference/ApiReference";
 import { PUBLIC_API_ENDPOINTS } from "@/data/apiReference";
+import { saveFile } from "@/lib/saveFile";
+
+jest.mock("@/lib/saveFile", () => ({ saveFile: jest.fn() }));
 
 jest.mock("next/headers", () => ({
   headers: async () => new Headers({ host: "localhost:3000" }),
@@ -55,6 +58,19 @@ describe("ApiReference", () => {
         "aria-current",
         "location",
       );
+    });
+  });
+
+  it("labels each example with the name of the file it downloads", async () => {
+    await renderReference();
+    const buttons = screen.getAllByText("Download JSON");
+
+    PUBLIC_API_ENDPOINTS.forEach((endpoint, index) => {
+      const fileName = `example-${endpoint.id}.json`;
+
+      expect(screen.getByText(fileName)).toBeInTheDocument();
+      fireEvent.click(buttons[index]);
+      expect(saveFile).toHaveBeenLastCalledWith(expect.any(Blob), fileName);
     });
   });
 

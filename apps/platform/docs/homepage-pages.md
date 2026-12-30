@@ -76,12 +76,12 @@ A page built like the homepage, but in a "developer" style. Its job is to sell, 
 
 - **Hero:** one line on what developers get, such as "Your client's menu, hours and contacts as JSON. They edit it, your site updates."
 - **How it works, in three steps:** get added to the business as a Developer, create an API key, fetch from your site.
-- **One code example:** the same fetch snippet shown on the API Reference.
+- **One code example:** a short fetch snippet.
 - **What's included:** the read-only public API, API keys, sample data to build against, and the rate limits.
 - **Endpoints at a glance:** every endpoint's method and path, each linking to its section in Documentation.
 - **Calls to action:** "Read the docs" (Documentation) and "Get started" (login).
 
-The page is `app/(marketing)/for-developers/page.tsx`, and its text lives in `data/forDevelopers.ts`. The three steps reuse the homepage's How It Works cards, and the code example comes from the same helper as the API Reference (`lib/api-reference/fetchSnippet.ts`), so they always match.
+The page is `app/(marketing)/for-developers/page.tsx`, and its text lives in `data/forDevelopers.ts`. The three steps reuse the homepage's How It Works cards, and the code example comes from `lib/api-reference/fetchSnippet.ts`.
 
 ## Step 4: Guides
 
