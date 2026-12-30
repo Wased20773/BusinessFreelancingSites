@@ -80,7 +80,7 @@ function connectVite(plugin: string, importLine: string): GuideStep {
   return {
     title: "Connect your site to your server",
     description:
-      "Keep your site and your server in two separate folders, and run each one in its own terminal. They use two different ports while you build, so add server to your Vite config to send every /api call to your server. Once it's online, keep both on the same domain.",
+      "Keep your site and your server in two separate folders, and run each one in its own terminal. They use two different ports while you build, so replace your Vite config with this. It sends every /api call to your server. Once it's online, keep both on the same domain.",
     codes: [
       {
         label: "vite.config.js",
@@ -150,7 +150,7 @@ export default function LocationPicker({
     {
       title: "Use it in your page",
       description:
-        "Keep the picked ID in the page that shows LocationPicker. Everything else on that page can then use it too.",
+        "Replace everything in this file with the code below. It keeps the picked ID in the page that shows LocationPicker. Everything else on that page can then use it too.",
       codes: [
         {
           label: reactFile("App.jsx", "page.js"),
@@ -348,7 +348,7 @@ onMounted(loadLocations);
         {
           title: "Use it in your page",
           description:
-            "Keep the picked ID in the page that shows LocationPicker. Everything else on that page can then use it too.",
+            "Replace everything in this file with the code below. It keeps the picked ID in the page that shows LocationPicker. Everything else on that page can then use it too.",
           codes: [
             {
               label: "src/App.vue",
@@ -467,7 +467,7 @@ watch(() => props.selectedLocationId, loadMenu, { immediate: true });
         {
           title: "Connect your site to your server",
           description:
-            "Keep your site and your server in two separate folders, and run each one in its own terminal. They use two different ports while you build, so add this file and run the command below instead of ng serve. It sends every /api call to your server. Once it's online, keep both on the same domain.",
+            "Keep your site and your server in two separate folders, and run each one in its own terminal. They use two different ports while you build, so add this file to your site's folder. Then stop your site and start it with the command below from now on. It sends every /api call to your server. Once it's online, keep both on the same domain.",
           codes: [
             {
               label: "proxy.conf.json",
@@ -537,7 +537,7 @@ export class LocationPicker implements OnInit {
         {
           title: "Use it in your page",
           description:
-            "Keep the picked ID in the page that shows LocationPicker. Everything else on that page can then use it too.",
+            "Replace everything in this file with the code below. It keeps the picked ID in the page that shows LocationPicker. Everything else on that page can then use it too.",
           codes: [
             {
               label: "src/app/app.ts",
@@ -685,7 +685,7 @@ imports: [LocationPicker, Menu],
         {
           title: "Use it in your page",
           description:
-            "Keep the picked ID in the page that shows LocationPicker. Everything else on that page can then use it too.",
+            "Replace everything in this file with the code below. It keeps the picked ID in the page that shows LocationPicker. Everything else on that page can then use it too.",
           codes: [
             {
               label: "src/App.svelte",

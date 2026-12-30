@@ -7,7 +7,7 @@ import FlaskLogo from "@/components/icons/flask.svg";
 import LaravelLogo from "@/components/icons/laravel.svg";
 import NextLogo from "@/components/icons/nextdotjs.svg";
 import SpringLogo from "@/components/icons/springboot.svg";
-import { BP_API_KEY_NAME, type GuideStep } from "./guides";
+import { BP_API_KEY_NAME, type GuideCode, type GuideStep } from "./guides";
 
 // The spots every backend fills in the guides.
 export type BackendSlot =
@@ -23,6 +23,20 @@ export type Backend = {
   steps: Record<BackendSlot, GuideStep[]>;
 };
 
+// Plain HTML has no create command, so its first page is given.
+const STARTER_PAGE: GuideCode = {
+  label: "index.html",
+  code: () => `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>My site</title>
+  </head>
+  <body>
+    <!-- Your page goes here -->
+  </body>
+</html>`,
+};
 const SKIP_SERVER = "Skip this step if you already have one.";
 const PROXY =
   "Create a proxy: a route on your own server that calls our API with your key. Your site calls the proxy, so visitors never see the key.";
@@ -44,7 +58,7 @@ const CACHE_UPDATES: GuideStep = {
 function createPythonServer(version: string): GuideStep {
   return {
     title: "Create your server",
-    description: `You need Python ${version} or newer. This makes a folder named server with a virtual environment, which keeps its packages apart from your other projects. Your .env file goes in this folder. ${SKIP_SERVER}`,
+    description: `You need Python ${version} or newer. This makes a folder named server with a virtual environment, which keeps its packages apart from your other projects. Your .env file goes in this folder. If Windows blocks the last line, run Set-ExecutionPolicy RemoteSigned -Scope CurrentUser and try it again. ${SKIP_SERVER}`,
     codes: [
       {
         label: "Terminal (Windows)",
@@ -317,6 +331,7 @@ app.listen(${port}, (error?: Error) => {
           description:
             "Put your HTML and JavaScript files in a folder named public, then add this line below const app. Your page is then at http://localhost:4000.",
           codes: [
+            STARTER_PAGE,
             {
               label: "server.mjs",
               code: () => `app.use(express.static("public"));`,
@@ -502,7 +517,7 @@ app.get("/api/menu", async (req: Request, res: Response) => {
     label: "Flask",
     icon: FlaskLogo,
     language: "Python",
-    port: 5000,
+    port: 5001,
     steps: {
       create: [
         createPythonServer("3.10"),
@@ -542,7 +557,7 @@ def get_locations():
 
     return response.json(), response.status_code`,
             },
-            { label: "Terminal", code: () => `flask run` },
+            { label: "Terminal", code: () => `flask run --port 5001` },
           ],
         },
       ],
@@ -550,8 +565,9 @@ def get_locations():
         {
           title: "Serve your page",
           description:
-            "Put your HTML and JavaScript files in a folder named public, then change the app line to this and add the route below it. Your page is then at http://localhost:5000.",
+            "Put your HTML and JavaScript files in a folder named public, then change the app line to this and add the route below it. Your page is then at http://localhost:5001.",
           codes: [
+            STARTER_PAGE,
             {
               label: "app.py",
               code: () => `app = Flask(__name__, static_folder="public", static_url_path="")
@@ -649,6 +665,7 @@ def get_locations():
           description:
             "Put your HTML and JavaScript files in a folder named public, then add this at the very bottom of the file, below every proxy. Your page is then at http://localhost:8000.",
           codes: [
+            STARTER_PAGE,
             {
               label: "main.py",
               code: () => `from fastapi.staticfiles import StaticFiles
@@ -765,6 +782,7 @@ urlpatterns = [
           description:
             "Install whitenoise, then put your HTML and JavaScript files in a folder named public and add the settings below at the bottom of your file. Your page is then at http://localhost:8000.",
           codes: [
+            STARTER_PAGE,
             { label: "Terminal", code: () => `pip install whitenoise` },
             {
               label: "mysite/settings.py",
@@ -887,6 +905,7 @@ public class BusinessController {
           title: "Serve your page",
           description:
             "Put your HTML and JavaScript files in src/main/resources/static. Spring Boot serves that folder by itself, so your page is at http://localhost:8080.",
+          codes: [STARTER_PAGE],
         },
       ],
       menuProxy: [
@@ -975,7 +994,7 @@ public ResponseEntity<String> getMenu(@RequestParam String locationId) {`,
     label: "ASP.NET Core",
     icon: CSharpLogo,
     language: "C#",
-    port: 5000,
+    port: 5001,
     steps: {
       create: [
         {
@@ -1030,7 +1049,7 @@ app.Run();`,
             },
             {
               label: "Terminal",
-              code: () => `dotnet run --urls http://localhost:5000`,
+              code: () => `dotnet run --urls http://localhost:5001`,
             },
           ],
         },
@@ -1039,8 +1058,11 @@ app.Run();`,
         {
           title: "Serve your page",
           description:
-            "Put your HTML and JavaScript files in a folder named wwwroot, then add this line below var app. Your page is then at http://localhost:5000.",
-          codes: [{ label: "Program.cs", code: () => `app.UseFileServer();` }],
+            "Put your HTML and JavaScript files in a folder named wwwroot, then add this line below var app. Your page is then at http://localhost:5001.",
+          codes: [
+            STARTER_PAGE,
+            { label: "Program.cs", code: () => `app.UseFileServer();` },
+          ],
         },
       ],
       menuProxy: [
@@ -1158,6 +1180,7 @@ Route::get('/api/locations', function () {
           description:
             "Put your HTML and JavaScript files in the public folder, then add this route for the home page. Your page is then at http://localhost:8000.",
           codes: [
+            STARTER_PAGE,
             {
               label: "routes/web.php",
               code: () =>
