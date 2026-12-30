@@ -37,7 +37,8 @@ export type GuideStep = {
 
 // Steps the picked framework fills in, from frontends.ts and backends.ts.
 export type FrameworkStep =
-  { frontend: FrontendSlot } | { backend: BackendSlot };
+  | { frontend: FrontendSlot }
+  | { backend: BackendSlot };
 
 export type Guide = {
   // Also the anchor id for the sidebar.
@@ -148,13 +149,12 @@ export const guides: Record<GuideAudience, Guide[]> = {
       steps: [
         {
           title: "Edit the location's information",
-          description:
-            "In the dashboard, open Location and edit the Location Information: address, country, state, city and ZIP / postal code.",
+          description: `In the dashboard, you can edit the locations information by entering "Location". There you can edit the location info or the location settings`,
         },
         {
-          title: "Choose the location settings",
+          title: "Location settings",
           description:
-            'Enable "Parking Available" if customers can park there. Disable "Location Active" to hide the location and everything in it from your website.',
+            'Enable "Parking Available" if customers can park there. Disable "Location Active" to hide the location and everything in it from your website. Activate "Enable Working Hours" to show location working hours',
         },
         {
           title: "Activate business days",
@@ -166,16 +166,11 @@ export const guides: Record<GuideAudience, Guide[]> = {
         },
         {
           title: "Add regular hours",
-          description:
-            "For each open day, set the normal opening and closing time under Regular Hours.",
+          description: `For each open day, set the normal opening and closing time under "Regular Hours".`,
         },
         {
           title: "Add special hours",
-          description: `Click "Add Another" under Special Hours for times that differ from the usual, such as a happy hour. You can give each one a title and a note.`,
-        },
-        {
-          title: "Show the hours",
-          description: `Go back to the Location Information and check "Enable Working Hours", so your website shows its location's hours.`,
+          description: `Click "Add Another" from "Special Hours" for times that differ from the usual, such as a happy hour or breakfast only time. You can give each one a title and a note.`,
         },
       ],
     },
@@ -248,12 +243,12 @@ export const guides: Record<GuideAudience, Guide[]> = {
         {
           title: "Pick an access level",
           description:
-            "Staff can view business information. Admin can add, update and delete content. Developer handles the website and API keys. Owner has full access.",
+            "Staff can view business information. Admin can add, update and delete content. Developer handles the website and API keys. Owner has full access but cant manage API Keys.",
         },
         {
           title: "Change or remove access",
           description:
-            "Open a member to change their access level or remove them. Removed members lose access right away.",
+            "Click a member to change their access level or remove them. Removed members lose access right away.",
         },
         {
           title: "Removing the member who pays",
