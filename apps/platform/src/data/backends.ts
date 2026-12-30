@@ -52,6 +52,7 @@ const STARTER_PAGE: GuideCode = {
 const SKIP_SERVER = "Skip this step if you already have one.";
 const PROXY =
   "Create a proxy: a route on your own server that calls our API with your key. Your site calls the proxy, so visitors never see the key.";
+const REPLACE_FILE = "Replace everything in this file with the code below.";
 const RUN = "Then run the command below in your server's folder.";
 const LOGS =
   "The terminal tells you when it's running, then prints a line for each call to our API.";
@@ -1067,17 +1068,13 @@ def get_locations(request):
         },
         {
           title: "Give the proxy an address",
-          description: `Add the proxy to your URLs. ${RUN}`,
+          description: `Add these two lines to the file and keep everything else in it. ${RUN}`,
           codes: [
             {
               label: "mysite/urls.py",
-              code: () => `from django.urls import path
+              code: () => `from . import views  # at the top of the file
 
-from . import views
-
-urlpatterns = [
-    path("api/locations", views.get_locations),
-]`,
+path("api/locations", views.get_locations),  # inside urlpatterns`,
             },
             { label: "Terminal", code: () => `python manage.py runserver` },
           ],
@@ -1441,7 +1438,7 @@ public class WebhookController {
       server: [
         {
           title: "Set up your server",
-          description: `${PROXY} ${RUN}`,
+          description: `${PROXY} ${REPLACE_FILE} ${RUN}`,
           codes: [
             {
               label: "Program.cs",
@@ -1554,12 +1551,13 @@ app.UseOutputCache();`,
         {
           title: "Add the check",
           description:
-            "Add the first two lines at the top of the file, and the rest above app.Run(). It refuses messages that aren't from us, were changed, or are older than 5 minutes.",
+            "Add the first three lines at the top of the file, and the rest above app.Run(). It refuses messages that aren't from us, were changed, or are older than 5 minutes.",
           codes: [
             {
               label: "Program.cs",
               code: () => `using System.Security.Cryptography;
 using System.Text;
+using Microsoft.AspNetCore.OutputCaching;
 
 bool IsFromPlatform(string body, string timestamp, string signatures)
 {
@@ -1641,7 +1639,7 @@ bool IsFromPlatform(string body, string timestamp, string signatures)
         },
         {
           title: "Set up your server",
-          description: `${PROXY} ${RUN}`,
+          description: `${PROXY} ${REPLACE_FILE} ${RUN}`,
           codes: [
             {
               label: "routes/web.php",
