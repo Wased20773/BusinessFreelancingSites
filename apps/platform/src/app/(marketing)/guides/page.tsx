@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import type { StaticImageData } from "next/image";
 import Link from "next/link";
 import { Check, Code, Store } from "lucide-react";
 import ApiReferenceSidebar from "@/components/ui/api-reference/ApiReferenceSidebar";
-import { CopyCodeButton } from "@/components/ui/guides/CopyCodeButton";
+import { CodeBlock } from "@/components/ui/guides/CodeBlock";
+import { GuideIcon } from "@/components/ui/guides/GuideIcon";
 import { backends } from "@/data/backends";
-import { frontends, type FrameworkIcon } from "@/data/frontends";
+import { frontends } from "@/data/frontends";
 import { guides } from "@/data/guides";
 import { getRequestBaseUrl } from "@/lib/api-reference/fetchSnippet";
 
@@ -32,29 +34,28 @@ const AUDIENCES = [
 function FrameworkCard({
   href,
   label,
-  icon: Icon,
+  icon,
   isActive,
 }: {
   href: string;
   label: string;
-  icon: FrameworkIcon;
+  icon: StaticImageData;
   isActive: boolean;
 }) {
   return (
     <Link
       href={href}
-      aria-label={label}
-      title={label}
       aria-current={isActive ? "true" : undefined}
       scroll={false}
       className={[
-        "relative flex size-28 sm:size-35 items-center justify-center rounded-md border p-3 transition-colors",
+        "relative flex size-28 sm:size-35 flex-col items-center justify-center gap-2 rounded-md border p-3 transition-colors",
         isActive
           ? "border-foreground bg-guide-card-active"
           : "border-panel-border bg-guide-card hover:border-foreground/50",
       ].join(" ")}
     >
-      <Icon className="size-12 sm:size-16" aria-hidden="true" />
+      <GuideIcon icon={icon} className="size-10 sm:size-12" />
+      <span className="text-center text-xs sm:text-sm">{label}</span>
       {isActive && (
         <Check
           size={14}
@@ -81,7 +82,7 @@ export default async function GuidesPage({
 
   // An unknown framework falls back to the first one.
   const frontendId =
-    Object.keys(frontends).find((id) => id === params.frontend) ?? "react";
+    Object.keys(frontends).find((id) => id === params.frontend) ?? "nextjs";
   const frontend = frontends[frontendId];
   const backendId =
     frontend.backends.find((id) => id === params.backend) ??
@@ -200,28 +201,31 @@ export default async function GuidesPage({
                   </ul>
                 </div>
 
-                <div>
-                  <h2 className="!text-base">Backend</h2>
-                  {languages.map(({ language, ids }) => (
-                    <div key={language} className="mt-3">
-                      <h3 className="!text-sm text-muted-foreground">
-                        {language}
-                      </h3>
-                      <ul className="mt-2 flex flex-wrap gap-3">
-                        {ids.map((id) => (
-                          <li key={id}>
-                            <FrameworkCard
-                              href={`/guides?audience=developer&frontend=${frontendId}&backend=${id}`}
-                              label={backends[id].label}
-                              icon={backends[id].icon}
-                              isActive={id === backendId}
-                            />
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  ))}
-                </div>
+                {/* Next.js is already the server */}
+                {frontend.backends.length > 1 && (
+                  <div>
+                    <h2 className="!text-base">Backend</h2>
+                    {languages.map(({ language, ids }) => (
+                      <div key={language} className="mt-3">
+                        <h3 className="!text-sm text-muted-foreground">
+                          {language}
+                        </h3>
+                        <ul className="mt-2 flex flex-wrap gap-3">
+                          {ids.map((id) => (
+                            <li key={id}>
+                              <FrameworkCard
+                                href={`/guides?audience=developer&frontend=${frontendId}&backend=${id}`}
+                                label={backends[id].label}
+                                icon={backends[id].icon}
+                                isActive={id === backendId}
+                              />
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </nav>
             )}
 
@@ -242,14 +246,13 @@ export default async function GuidesPage({
                     </h2>
                   </div>
                   <p className="shrink-0 text-sm text-muted-foreground">
-                    {guide.steps.length} steps
+                    {guide.steps.length}{" "}
+                    {guide.steps.length === 1 ? "step" : "steps"}
                   </p>
                 </header>
 
                 <ol>
                   {guide.steps.map((step, stepIdx) => {
-                    const code = step.code?.(baseUrl, backend.port);
-
                     return (
                       <li
                         key={step.title}
@@ -273,19 +276,30 @@ export default async function GuidesPage({
                             {step.description}
                           </p>
 
-                          {code && (
-                            <div className="mt-3 overflow-hidden rounded-xl bg-code-block text-code-block-foreground shadow-sm">
-                              <div className="flex items-center justify-between border-b border-code-block-foreground/15 px-4 py-2">
-                                <span className="font-mono text-xs">
-                                  {step.codeLabel}
-                                </span>
-                                <CopyCodeButton code={code} />
-                              </div>
-                              <pre className="overflow-x-auto p-4 text-sm">
-                                <code>{code}</code>
-                              </pre>
-                            </div>
-                          )}
+                          {step.codes?.map((block, blockIdx) => {
+                            const label =
+                              typeof block.label === "function"
+                                ? block.label(backend.port)
+                                : block.label;
+
+                            return (
+                              <CodeBlock
+                                key={blockIdx}
+                                label={label}
+                                code={block.code(baseUrl, backend.port)}
+                                typescript={
+                                  block.typescript && {
+                                    label: block.typescript.label,
+                                    code: block.typescript.code(
+                                      baseUrl,
+                                      backend.port,
+                                    ),
+                                  }
+                                }
+                                typescriptOnly={block.typescriptOnly}
+                              />
+                            );
+                          })}
                         </div>
                       </li>
                     );

@@ -377,6 +377,7 @@
   /* The framework cards */
   --guide-card: var(--gray-200);
   --guide-card-active: var(--white);
+  --guide-code: var(--slate-600);
 
   /* ### Status (banners, loading) ### */
   /* Warning Banner Set: e.g. the payer-left banner in the workspace */
@@ -726,6 +727,7 @@
   --guide-step-foreground: var(--slate-900);
   --guide-card: var(--slate-900);
   --guide-card-active: var(--slate-700);
+  --guide-code: var(--slate-900);
 
   /* ### Status (banners, loading) ### */
   /* Warning Banner Set */
@@ -1028,6 +1030,7 @@
   --color-guide-step-foreground: var(--guide-step-foreground);
   --color-guide-card: var(--guide-card);
   --color-guide-card-active: var(--guide-card-active);
+  --color-guide-code: var(--guide-code);
   --color-download-json-button: var(--download-json-button);
   --color-download-json-button-border: var(--download-json-button-border);
   --color-download-json-button-foreground: var(

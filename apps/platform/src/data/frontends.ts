@@ -1,15 +1,18 @@
-import type { ComponentType, SVGProps } from "react";
-import { Atom, ChevronDown, CodeXml, Flame, Shield } from "lucide-react";
+import type { StaticImageData } from "next/image";
+import AngularLogo from "@/components/icons/angular.svg";
+import HtmlLogo from "@/components/icons/html5.svg";
+import NextLogo from "@/components/icons/nextdotjs.svg";
+import SvelteLogo from "@/components/icons/svelte.svg";
+import ViteLogo from "@/components/icons/vite.svg";
+import VueLogo from "@/components/icons/vuedotjs.svg";
 import type { GuideStep } from "./guides";
 
 // The spots every frontend fills in the guides.
-export type FrontendSlot = "connect" | "locationPicker" | "loadMenu";
-
-export type FrameworkIcon = ComponentType<SVGProps<SVGSVGElement>>;
+export type FrontendSlot = "create" | "connect" | "locationPicker" | "loadMenu";
 
 export type Frontend = {
   label: string;
-  icon: FrameworkIcon;
+  icon: StaticImageData;
   // Keys of the backends it works with, the first is the default.
   backends: string[];
   steps: Record<FrontendSlot, GuideStep[]>;
@@ -28,14 +31,60 @@ const SEPARATE_BACKENDS = [
 const PICK_LOCATION =
   "For a business with several locations, list them in a select, else you can skip this step and just add your location ID to the env file.";
 
+// Next.js keeps its files in app, other React projects in src.
+function reactFile(file: string, nextFile = file) {
+  return (port?: number) => (port ? `src/${file}` : `app/${nextFile}`);
+}
+
+const SKIP_SITE = 'If you already have one, skip to "Create your server".';
+const NEXT_TERMINAL =
+  "Leave it running, and open a second terminal in the folder that has site in it for the next steps.";
+
 // React, Vue and Svelte projects all run on Vite.
+function createVite(name: string, template: string): GuideStep[] {
+  return [
+    {
+      title: "Create your app",
+      description: `You need Node 22.12 or newer. This makes a ${name} app in a folder named site. It uses Vite, the tool that runs ${name} on your computer. ${SKIP_SITE}`,
+      codes: [
+        {
+          label: "Terminal",
+          code: () => ({
+            npm: `npm create vite@latest site -- --template ${template} --no-interactive`,
+            pnpm: `pnpm create vite@latest site --template ${template} --no-interactive`,
+            yarn: `yarn create vite site --template ${template} --no-interactive`,
+            bun: `bun create vite@latest site --template ${template} --no-interactive`,
+          }),
+        },
+      ],
+    },
+    {
+      title: "Start your app",
+      description: `Your site is then at http://localhost:5173. ${NEXT_TERMINAL}`,
+      codes: [
+        {
+          label: "Terminal",
+          code: () => ({
+            npm: `cd site\nnpm install\nnpm run dev`,
+            pnpm: `cd site\npnpm install\npnpm dev`,
+            yarn: `cd site\nyarn install\nyarn dev`,
+            bun: `cd site\nbun install\nbun run dev`,
+          }),
+        },
+      ],
+    },
+  ];
+}
+
 function connectVite(plugin: string, importLine: string): GuideStep {
   return {
     title: "Connect your site to your server",
     description:
-      "While you build, your site and your server run on two different ports. Add server to your Vite config, so a call to /api/locations reaches your server. Once it's online, keep both on the same domain.",
-    codeLabel: "vite.config.js",
-    code: (_baseUrl, port) => `${importLine}
+      "Keep your site and your server in two separate folders, and run each one in its own terminal. They use two different ports while you build, so add server to your Vite config to send every /api call to your server. Once it's online, keep both on the same domain.",
+    codes: [
+      {
+        label: "vite.config.js",
+        code: (_baseUrl, port) => `${importLine}
 import { defineConfig } from "vite";
 
 export default defineConfig({
@@ -44,23 +93,20 @@ export default defineConfig({
     proxy: { "/api": "http://localhost:${port}" }, // your server
   },
 });`,
+      },
+    ],
   };
 }
 
-export const frontends: Record<string, Frontend> = {
-  react: {
-    label: "React",
-    icon: Atom,
-    backends: ["nextjs", ...SEPARATE_BACKENDS],
-    steps: {
-      connect: [
-        connectVite("react", 'import react from "@vitejs/plugin-react";'),
-      ],
-      locationPicker: [
+// Next.js and Vite + React show the same components.
+const reactPages: Pick<Frontend["steps"], "locationPicker" | "loadMenu"> = {
+  locationPicker: [
+    {
+      title: "Let visitors pick a location",
+      description: `${PICK_LOCATION} When a visitor picks one, its ID is saved in your page.`,
+      codes: [
         {
-          title: "Let visitors pick a location",
-          description: `${PICK_LOCATION} When a visitor picks one, its ID is saved in your page.`,
-          codeLabel: "components/ui/LocationPicker.jsx",
+          label: reactFile("components/ui/LocationPicker.jsx"),
           code: () => `"use client";
 
 import { useEffect, useState } from "react";
@@ -71,18 +117,18 @@ export default function LocationPicker({
 }) {
   const [locations, setLocations] = useState([]);
 
-  async function loadLocations() {
-    try {
-      const response = await fetch("/api/locations"); // calls your server
-      if (!response.ok) throw new Error("Could not load locations");
-
-      setLocations(await response.json());
-    } catch (error) {
-      // Your error message
-    }
-  }
-
   useEffect(() => {
+    async function loadLocations() {
+      try {
+        const response = await fetch("/api/locations"); // calls your server
+        if (!response.ok) throw new Error("Could not load locations");
+
+        setLocations(await response.json());
+      } catch (error) {
+        console.error(error); // Your error message
+      }
+    }
+
     loadLocations();
   }, []);
 
@@ -99,11 +145,15 @@ export default function LocationPicker({
   );
 }`,
         },
+      ],
+    },
+    {
+      title: "Use it in your page",
+      description:
+        "Keep the picked ID in the page that shows LocationPicker. Everything else on that page can then use it too.",
+      codes: [
         {
-          title: "Use it in your page",
-          description:
-            "Keep the picked ID in the page that shows LocationPicker. Everything else on that page can then use it too.",
-          codeLabel: "Your page",
+          label: reactFile("App.jsx", "page.js"),
           code: () => `"use client";
 
 import { useState } from "react";
@@ -125,12 +175,16 @@ export default function Page() {
 }`,
         },
       ],
-      loadMenu: [
+    },
+  ],
+  loadMenu: [
+    {
+      title: "Load the menu",
+      description:
+        "This gets the menu each time the picked location changes, and shows the name of every category and item. Import it in your page and add the line below under LocationPicker.",
+      codes: [
         {
-          title: "Load the menu",
-          description:
-            "This gets the menu each time the picked location changes. Add it to your page below LocationPicker: {selectedLocationId && <Menu selectedLocationId={selectedLocationId} />}",
-          codeLabel: "components/ui/Menu.jsx",
+          label: reactFile("components/ui/Menu.jsx"),
           code: () => `"use client";
 
 import { useEffect, useState } from "react";
@@ -138,45 +192,129 @@ import { useEffect, useState } from "react";
 export default function Menu({ selectedLocationId }) {
   const [menu, setMenu] = useState({ categories: [] });
 
-  async function loadMenu() {
-    try {
-      const response = await fetch("/api/menu?locationId=" + selectedLocationId); // calls your server
-      if (!response.ok) throw new Error("Could not load the menu");
-
-      setMenu(await response.json());
-    } catch (error) {
-      // Your error message
-    }
-  }
-
   useEffect(() => {
+    async function loadMenu() {
+      try {
+        const response = await fetch("/api/menu?locationId=" + selectedLocationId); // calls your server
+        if (!response.ok) throw new Error("Could not load the menu");
+
+        setMenu(await response.json());
+      } catch (error) {
+        console.error(error); // Your error message
+      }
+    }
+
     loadMenu();
   }, [selectedLocationId]);
 
   return (
     <section>
-      {/* Access the categories list, item list for each category, and each item's name and price. */}
+      {menu.categories.map((category) => (
+        <div key={category.id}>
+          <h2>{category.name}</h2>
+          {category.items.map((item) => (
+            <div key={item.id}>{item.name}</div>
+          ))}
+
+          {category.subcategories.map((subcategory) => (
+            <div key={subcategory.id}>
+              <h3>{subcategory.name}</h3>
+              {subcategory.items.map((item) => (
+                <div key={item.id}>{item.name}</div>
+              ))}
+            </div>
+          ))}
+        </div>
+      ))}
+
       {/* Look at the endpoints in the Documentation to view the full menu structure and fields */}
     </section>
   );
 }`,
         },
+        {
+          label: reactFile("App.jsx", "page.js"),
+          code: () => `import Menu from "./components/ui/Menu";
+
+{selectedLocationId && <Menu selectedLocationId={selectedLocationId} />}`,
+        },
       ],
+    },
+  ],
+};
+
+export const frontends: Record<string, Frontend> = {
+  nextjs: {
+    label: "Next.js",
+    icon: NextLogo,
+    backends: ["nextjs"],
+    steps: {
+      create: [
+        {
+          title: "Create your app",
+          description:
+            "You need Node 20.9 or newer. This makes a Next.js app in a folder named site. It's also your server, so this is the only project you need, and your .env file goes in here. Skip this guide if you already have one.",
+          codes: [
+            {
+              label: "Terminal",
+              code: () => ({
+                npm: `npx create-next-app@latest site --js --app --no-src-dir --yes`,
+                pnpm: `pnpm create next-app@latest site --js --app --no-src-dir --yes`,
+                yarn: `yarn create next-app site --js --app --no-src-dir --yes`,
+                bun: `bun create next-app@latest site --js --app --no-src-dir --yes`,
+              }),
+            },
+          ],
+        },
+        {
+          title: "Start your app",
+          description: "Your site is then at http://localhost:3000.",
+          codes: [
+            {
+              label: "Terminal",
+              code: () => ({
+                npm: `cd site\nnpm run dev`,
+                pnpm: `cd site\npnpm dev`,
+                yarn: `cd site\nyarn dev`,
+                bun: `cd site\nbun run dev`,
+              }),
+            },
+          ],
+        },
+      ],
+      connect: [],
+      ...reactPages,
+    },
+  },
+
+  react: {
+    label: "Vite + React",
+    icon: ViteLogo,
+    backends: SEPARATE_BACKENDS,
+    steps: {
+      create: createVite("React", "react"),
+      connect: [
+        connectVite("react", 'import react from "@vitejs/plugin-react";'),
+      ],
+      ...reactPages,
     },
   },
 
   vue: {
-    label: "Vue",
-    icon: ChevronDown, // stand-in until we have the logo
+    label: "Vite + Vue",
+    icon: VueLogo,
     backends: SEPARATE_BACKENDS,
     steps: {
+      create: createVite("Vue", "vue"),
       connect: [connectVite("vue", 'import vue from "@vitejs/plugin-vue";')],
       locationPicker: [
         {
           title: "Let visitors pick a location",
           description: `${PICK_LOCATION} When a visitor picks one, v-model saves its ID in your page.`,
-          codeLabel: "src/components/LocationPicker.vue",
-          code: () => `<script setup>
+          codes: [
+            {
+              label: "src/components/LocationPicker.vue",
+              code: () => `<script setup>
 import { onMounted, ref } from "vue";
 
 const selectedLocationId = defineModel();
@@ -189,7 +327,7 @@ async function loadLocations() {
 
     locations.value = await response.json();
   } catch (error) {
-    // Your error message
+    console.error(error); // Your error message
   }
 }
 
@@ -204,13 +342,17 @@ onMounted(loadLocations);
     </option>
   </select>
 </template>`,
+            },
+          ],
         },
         {
           title: "Use it in your page",
           description:
             "Keep the picked ID in the page that shows LocationPicker. Everything else on that page can then use it too.",
-          codeLabel: "src/App.vue",
-          code: () => `<script setup>
+          codes: [
+            {
+              label: "src/App.vue",
+              code: () => `<script setup>
 import { ref } from "vue";
 import LocationPicker from "./components/LocationPicker.vue";
 
@@ -224,15 +366,19 @@ const selectedLocationId = ref("");
     <!-- The rest of your application -->
   </main>
 </template>`,
+            },
+          ],
         },
       ],
       loadMenu: [
         {
           title: "Load the menu",
           description:
-            'This gets the menu each time the picked location changes. Import it in your page and add it below LocationPicker: <Menu v-if="selectedLocationId" :selectedLocationId="selectedLocationId" />',
-          codeLabel: "src/components/Menu.vue",
-          code: () => `<script setup>
+            "This gets the menu each time the picked location changes, and shows the name of every category and item. Import it in your page and add the line below under LocationPicker.",
+          codes: [
+            {
+              label: "src/components/Menu.vue",
+              code: () => `<script setup>
 import { ref, watch } from "vue";
 
 const props = defineProps(["selectedLocationId"]);
@@ -245,7 +391,7 @@ async function loadMenu() {
 
     menu.value = await response.json();
   } catch (error) {
-    // Your error message
+    console.error(error); // Your error message
   }
 }
 
@@ -254,10 +400,27 @@ watch(() => props.selectedLocationId, loadMenu, { immediate: true });
 
 <template>
   <section>
-    <!-- Access the categories list, item list for each category, and each item's name and price. -->
+    <div v-for="category in menu.categories" :key="category.id">
+      <h2>{{ category.name }}</h2>
+      <div v-for="item in category.items" :key="item.id">{{ item.name }}</div>
+
+      <div v-for="subcategory in category.subcategories" :key="subcategory.id">
+        <h3>{{ subcategory.name }}</h3>
+        <div v-for="item in subcategory.items" :key="item.id">{{ item.name }}</div>
+      </div>
+    </div>
+
     <!-- Look at the endpoints in the Documentation to view the full menu structure and fields -->
   </section>
 </template>`,
+            },
+            {
+              label: "src/App.vue",
+              code: () => `import Menu from "./components/Menu.vue";
+
+<Menu v-if="selectedLocationId" :selectedLocationId="selectedLocationId" />`,
+            },
+          ],
         },
       ],
     },
@@ -265,28 +428,75 @@ watch(() => props.selectedLocationId, loadMenu, { immediate: true });
 
   angular: {
     label: "Angular",
-    icon: Shield, // stand-in until we have the logo
+    icon: AngularLogo,
     backends: SEPARATE_BACKENDS,
     steps: {
+      create: [
+        {
+          title: "Create your app",
+          description: `You need Node 24.15 or newer. This makes an Angular app in a folder named site. ${SKIP_SITE}`,
+          codes: [
+            {
+              label: "Terminal",
+              code: () => ({
+                npm: `npx @angular/cli@latest new site --defaults`,
+                pnpm: `pnpm dlx @angular/cli@latest new site --defaults --package-manager pnpm`,
+                yarn: `npx @angular/cli@latest new site --defaults --package-manager yarn`,
+                bun: `bunx @angular/cli@latest new site --defaults --package-manager bun`,
+              }),
+            },
+          ],
+        },
+        {
+          title: "Start your app",
+          description: `Your site is then at http://localhost:4200. ${NEXT_TERMINAL}`,
+          codes: [
+            {
+              label: "Terminal",
+              code: () => ({
+                npm: `cd site\nnpm start`,
+                pnpm: `cd site\npnpm start`,
+                yarn: `cd site\nyarn start`,
+                bun: `cd site\nbun run start`,
+              }),
+            },
+          ],
+        },
+      ],
       connect: [
         {
           title: "Connect your site to your server",
           description:
-            "While you build, your site and your server run on two different ports. Add this file, then start your site with ng serve --proxy-config proxy.conf.json, so a call to /api/locations reaches your server. Once it's online, keep both on the same domain.",
-          codeLabel: "proxy.conf.json",
-          code: (_baseUrl, port) => `{
+            "Keep your site and your server in two separate folders, and run each one in its own terminal. They use two different ports while you build, so add this file and run the command below instead of ng serve. It sends every /api call to your server. Once it's online, keep both on the same domain.",
+          codes: [
+            {
+              label: "proxy.conf.json",
+              code: (_baseUrl, port) => `{
   "/api": {
     "target": "http://localhost:${port}"
   }
 }`,
+            },
+            {
+              label: "Terminal",
+              code: () => ({
+                npm: `npx ng serve --proxy-config proxy.conf.json`,
+                pnpm: `pnpm ng serve --proxy-config proxy.conf.json`,
+                yarn: `yarn ng serve --proxy-config proxy.conf.json`,
+                bun: `bunx ng serve --proxy-config proxy.conf.json`,
+              }),
+            },
+          ],
         },
       ],
       locationPicker: [
         {
           title: "Let visitors pick a location",
           description: `${PICK_LOCATION} When a visitor picks one, model saves its ID in your page.`,
-          codeLabel: "src/app/location-picker.ts",
-          code: () => `import { Component, model, OnInit, signal } from "@angular/core";
+          codes: [
+            {
+              label: "src/app/location-picker.ts",
+              code: () => `import { Component, model, OnInit, signal } from "@angular/core";
 
 @Component({
   selector: "app-location-picker",
@@ -317,17 +527,21 @@ export class LocationPicker implements OnInit {
 
       this.locations.set(await response.json());
     } catch (error) {
-      // Your error message
+      console.error(error); // Your error message
     }
   }
 }`,
+            },
+          ],
         },
         {
           title: "Use it in your page",
           description:
             "Keep the picked ID in the page that shows LocationPicker. Everything else on that page can then use it too.",
-          codeLabel: "src/app/app.ts",
-          code: () => `import { Component, signal } from "@angular/core";
+          codes: [
+            {
+              label: "src/app/app.ts",
+              code: () => `import { Component, signal } from "@angular/core";
 import { LocationPicker } from "./location-picker";
 
 @Component({
@@ -344,21 +558,38 @@ import { LocationPicker } from "./location-picker";
 export class App {
   selectedLocationId = signal("");
 }`,
+            },
+          ],
         },
       ],
       loadMenu: [
         {
           title: "Load the menu",
           description:
-            'This gets the menu each time the picked location changes. Add Menu to your page\'s imports, then add it below the picker: @if (selectedLocationId()) { <app-menu [selectedLocationId]="selectedLocationId()" /> }',
-          codeLabel: "src/app/menu.ts",
-          code: () => `import { Component, effect, input, signal } from "@angular/core";
+            "This gets the menu each time the picked location changes, and shows the name of every category and item. Import it in your page, add Menu to its imports, and add the lines below under the picker.",
+          codes: [
+            {
+              label: "src/app/menu.ts",
+              code: () => `import { Component, effect, input, signal } from "@angular/core";
 
 @Component({
   selector: "app-menu",
   template: \`
     <section>
-      <!-- Access the categories list, item list for each category, and each item's name and price. -->
+      @for (category of menu().categories; track category.id) {
+        <h2>{{ category.name }}</h2>
+        @for (item of category.items; track item.id) {
+          <div>{{ item.name }}</div>
+        }
+
+        @for (subcategory of category.subcategories; track subcategory.id) {
+          <h3>{{ subcategory.name }}</h3>
+          @for (item of subcategory.items; track item.id) {
+            <div>{{ item.name }}</div>
+          }
+        }
+      }
+
       <!-- Look at the endpoints in the Documentation to view the full menu structure and fields -->
     </section>
   \`,
@@ -380,20 +611,33 @@ export class Menu {
 
       this.menu.set(await response.json());
     } catch (error) {
-      // Your error message
+      console.error(error); // Your error message
     }
   }
 }`,
+            },
+            {
+              label: "src/app/app.ts",
+              code: () => `import { Menu } from "./menu";
+
+imports: [LocationPicker, Menu],
+
+@if (selectedLocationId()) {
+  <app-menu [selectedLocationId]="selectedLocationId()" />
+}`,
+            },
+          ],
         },
       ],
     },
   },
 
   svelte: {
-    label: "Svelte",
-    icon: Flame, // stand-in until we have the logo
+    label: "Vite + Svelte",
+    icon: SvelteLogo,
     backends: SEPARATE_BACKENDS,
     steps: {
+      create: createVite("Svelte", "svelte"),
       connect: [
         connectVite(
           "svelte",
@@ -404,8 +648,10 @@ export class Menu {
         {
           title: "Let visitors pick a location",
           description: `${PICK_LOCATION} When a visitor picks one, $bindable lets it save the ID in your page.`,
-          codeLabel: "src/lib/LocationPicker.svelte",
-          code: () => `<script>
+          codes: [
+            {
+              label: "src/lib/LocationPicker.svelte",
+              code: () => `<script>
   import { onMount } from "svelte";
 
   let { selectedLocationId = $bindable() } = $props();
@@ -418,7 +664,7 @@ export class Menu {
 
       locations = await response.json();
     } catch (error) {
-      // Your error message
+      console.error(error); // Your error message
     }
   }
 
@@ -433,13 +679,17 @@ export class Menu {
     <option value={location.id}>{location.address}</option>
   {/each}
 </select>`,
+            },
+          ],
         },
         {
           title: "Use it in your page",
           description:
             "Keep the picked ID in the page that shows LocationPicker. Everything else on that page can then use it too.",
-          codeLabel: "src/App.svelte",
-          code: () => `<script>
+          codes: [
+            {
+              label: "src/App.svelte",
+              code: () => `<script>
   import LocationPicker from "./lib/LocationPicker.svelte";
 
   let selectedLocationId = $state("");
@@ -450,15 +700,19 @@ export class Menu {
 
   <!-- The rest of your application -->
 </main>`,
+            },
+          ],
         },
       ],
       loadMenu: [
         {
           title: "Load the menu",
           description:
-            "This gets the menu each time the picked location changes. Import it in your page and add it below LocationPicker: {#if selectedLocationId}<Menu {selectedLocationId} />{/if}",
-          codeLabel: "src/lib/Menu.svelte",
-          code: () => `<script>
+            "This gets the menu each time the picked location changes, and shows the name of every category and item. Import it in your page and add the lines below under LocationPicker.",
+          codes: [
+            {
+              label: "src/lib/Menu.svelte",
+              code: () => `<script>
   let { selectedLocationId } = $props();
   let menu = $state({ categories: [] });
 
@@ -469,7 +723,7 @@ export class Menu {
 
       menu = await response.json();
     } catch (error) {
-      // Your error message
+      console.error(error); // Your error message
     }
   }
 
@@ -479,9 +733,32 @@ export class Menu {
 </script>
 
 <section>
-  <!-- Access the categories list, item list for each category, and each item's name and price. -->
+  {#each menu.categories as category (category.id)}
+    <h2>{category.name}</h2>
+    {#each category.items as item (item.id)}
+      <div>{item.name}</div>
+    {/each}
+
+    {#each category.subcategories as subcategory (subcategory.id)}
+      <h3>{subcategory.name}</h3>
+      {#each subcategory.items as item (item.id)}
+        <div>{item.name}</div>
+      {/each}
+    {/each}
+  {/each}
+
   <!-- Look at the endpoints in the Documentation to view the full menu structure and fields -->
 </section>`,
+            },
+            {
+              label: "src/App.svelte",
+              code: () => `import Menu from "./lib/Menu.svelte";
+
+{#if selectedLocationId}
+  <Menu {selectedLocationId} />
+{/if}`,
+            },
+          ],
         },
       ],
     },
@@ -489,9 +766,11 @@ export class Menu {
 
   html: {
     label: "HTML",
-    icon: CodeXml, // stand-in until we have the logo
+    icon: HtmlLogo,
     backends: SEPARATE_BACKENDS,
     steps: {
+      // Its files go in the server's folder, so there is no app to create.
+      create: [],
       // The backend serves the page, so there is nothing to connect.
       connect: [],
       locationPicker: [
@@ -499,19 +778,25 @@ export class Menu {
           title: "Add the location picker",
           description:
             "For a business with several locations, add a select to your page, then load your script below it. If there's only one location, skip this step and just add your location ID to the env file.",
-          codeLabel: "index.html",
-          code: () => `<select id="location-picker">
+          codes: [
+            {
+              label: "index.html",
+              code: () => `<select id="location-picker">
   <option value="" disabled selected>Choose a location</option>
 </select>
 
 <script src="locations.js"></script>`,
+            },
+          ],
         },
         {
           title: "Load the locations",
           description:
             "This gets the locations from your server and adds each one to the select.",
-          codeLabel: "locations.js",
-          code: () => `const locationPicker = document.getElementById("location-picker");
+          codes: [
+            {
+              label: "locations.js",
+              code: () => `const locationPicker = document.getElementById("location-picker");
 
 async function loadLocations() {
   try {
@@ -523,11 +808,13 @@ async function loadLocations() {
       locationPicker.add(new Option(location.address, location.id));
     }
   } catch (error) {
-    // Your error message
+    console.error(error); // Your error message
   }
 }
 
 loadLocations();`,
+            },
+          ],
         },
       ],
       loadMenu: [
@@ -535,17 +822,29 @@ loadLocations();`,
           title: "Add a place for the menu",
           description:
             "Add an empty section below the location picker, then load your script after locations.js.",
-          codeLabel: "index.html",
-          code: () => `<section id="menu"></section>
+          codes: [
+            {
+              label: "index.html",
+              code: () => `<section id="menu"></section>
 
 <script src="menu.js"></script>`,
+            },
+          ],
         },
         {
           title: "Load the menu",
           description:
-            "This gets the menu each time a visitor picks a location.",
-          codeLabel: "menu.js",
-          code: () => `const menuSection = document.getElementById("menu");
+            "This gets the menu each time a visitor picks a location, and shows the name of every category and item.",
+          codes: [
+            {
+              label: "menu.js",
+              code: () => `const menuSection = document.getElementById("menu");
+
+function addToMenu(tag, text) {
+  const element = document.createElement(tag);
+  element.textContent = text;
+  menuSection.append(element);
+}
 
 async function loadMenu(selectedLocationId) {
   try {
@@ -554,14 +853,27 @@ async function loadMenu(selectedLocationId) {
 
     const menu = await response.json();
 
-    // Add each category in menu.categories to menuSection, with its items' names and prices.
+    menuSection.replaceChildren(); // removes the last location's menu
+
+    for (const category of menu.categories) {
+      addToMenu("h2", category.name);
+      for (const item of category.items) addToMenu("div", item.name);
+
+      for (const subcategory of category.subcategories) {
+        addToMenu("h3", subcategory.name);
+        for (const item of subcategory.items) addToMenu("div", item.name);
+      }
+    }
+
     // Look at the endpoints in the Documentation to view the full menu structure and fields
   } catch (error) {
-    // Your error message
+    console.error(error); // Your error message
   }
 }
 
 locationPicker.addEventListener("change", () => loadMenu(locationPicker.value));`,
+            },
+          ],
         },
       ],
     },

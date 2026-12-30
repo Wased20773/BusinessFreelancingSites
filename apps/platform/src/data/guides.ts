@@ -5,13 +5,34 @@ export const BP_API_KEY_NAME = "BUSINESS_PLATFORM_API_KEY";
 
 export type GuideAudience = "owner" | "developer";
 
+export const PACKAGE_MANAGERS = ["npm", "pnpm", "yarn", "bun"] as const;
+export type PackageManager = (typeof PACKAGE_MANAGERS)[number];
+
+export const CODE_LANGUAGES = ["JavaScript", "TypeScript"] as const;
+
+export type GuideCode = {
+  // Shown above the code, e.g. ".env" or "Terminal" for commands. A function when it depends on the backend.
+  label: string | ((port?: number) => string);
+  // Gets the platform's address, so URLs are real in every environment, and the backend's port.
+  // JavaScript commands give one version per package manager, shown as a switch.
+  code: (
+    baseUrl: string,
+    port?: number,
+  ) => string | Record<PackageManager, string>;
+  // Adds a JavaScript / TypeScript switch.
+  typescript?: {
+    label: string;
+    code: (baseUrl: string, port?: number) => string;
+  };
+  // Hidden while JavaScript is picked.
+  typescriptOnly?: boolean;
+};
+
 export type GuideStep = {
   title: string;
   description: string;
-  // Gets the platform's address, so URLs are real in every environment, and the backend's port.
-  code?: (baseUrl: string, port?: number) => string;
-  // Shown above the code, e.g. ".env".
-  codeLabel?: string;
+  // Each one is its own block with a copy button.
+  codes?: GuideCode[];
 };
 
 // Steps the picked framework fills in, from frontends.ts and backends.ts.
@@ -330,6 +351,11 @@ export const guides: Record<GuideAudience, Guide[]> = {
   ],
   developer: [
     {
+      id: "developer-create-app",
+      title: "Create Your App",
+      steps: [{ frontend: "create" }, { backend: "create" }],
+    },
+    {
       id: "developer-getting-started",
       title: "Getting Started",
       steps: [
@@ -342,8 +368,9 @@ export const guides: Record<GuideAudience, Guide[]> = {
           title: "Create an API key",
           description:
             "In the business's workspace, open API Keys and create a key. Give it a name to identify it. The key is only shown once, so copy it into your env file immediately. You can name it anything; BUSINESS_PLATFORM_API_KEY is what's used in these guides.",
-          codeLabel: ".env",
-          code: () => `${BP_API_KEY_NAME}=bp_your_api_key`,
+          codes: [
+            { label: ".env", code: () => `${BP_API_KEY_NAME}=bp_your_api_key` },
+          ],
         },
         {
           title: "Add allowed origins",

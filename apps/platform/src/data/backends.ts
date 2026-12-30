@@ -1,23 +1,21 @@
-import {
-  Box,
-  FlaskConical,
-  Guitar,
-  Hash,
-  Leaf,
-  TrainFront,
-  Triangle,
-  Zap,
-} from "lucide-react";
-import type { FrameworkIcon } from "./frontends";
+import type { StaticImageData } from "next/image";
+import CSharpLogo from "@/components/icons/csharp.svg";
+import DjangoLogo from "@/components/icons/django.svg";
+import ExpressLogo from "@/components/icons/express.svg";
+import FastApiLogo from "@/components/icons/fastapi.svg";
+import FlaskLogo from "@/components/icons/flask.svg";
+import LaravelLogo from "@/components/icons/laravel.svg";
+import NextLogo from "@/components/icons/nextdotjs.svg";
+import SpringLogo from "@/components/icons/springboot.svg";
 import { BP_API_KEY_NAME, type GuideStep } from "./guides";
 
 // The spots every backend fills in the guides.
 export type BackendSlot =
-  "server" | "servePage" | "menuProxy" | "caching" | "cacheUpdates";
+  "create" | "server" | "servePage" | "menuProxy" | "caching" | "cacheUpdates";
 
 export type Backend = {
   label: string;
-  icon: FrameworkIcon;
+  icon: StaticImageData;
   // Groups the backend cards.
   language: string;
   // Empty when it runs together with the frontend, like Next.js.
@@ -25,8 +23,12 @@ export type Backend = {
   steps: Record<BackendSlot, GuideStep[]>;
 };
 
+const SKIP_SERVER = "Skip this step if you already have one.";
 const PROXY =
   "Create a proxy: a route on your own server that calls our API with your key. Your site calls the proxy, so visitors never see the key.";
+const RUN = "Then run the command below in your server's folder.";
+const LOGS =
+  "The terminal tells you when it's running, then prints a line for each call to our API.";
 const MENU_PROXY =
   "Create a second proxy for the menu. It takes the picked location's ID and sends it to our API as x-location-id.";
 const CACHE =
@@ -38,6 +40,30 @@ const CACHE_UPDATES: GuideStep = {
     "A change made in the dashboard shows on your site after your cached response expires. If you don't see it right away, wait a few seconds and refresh.",
 };
 
+// Flask, FastAPI and Django start from the same folder.
+function createPythonServer(version: string): GuideStep {
+  return {
+    title: "Create your server",
+    description: `You need Python ${version} or newer. This makes a folder named server with a virtual environment, which keeps its packages apart from your other projects. Your .env file goes in this folder. ${SKIP_SERVER}`,
+    codes: [
+      {
+        label: "Terminal (Windows)",
+        code: () => `mkdir server
+cd server
+python -m venv venv
+venv\\Scripts\\activate`,
+      },
+      {
+        label: "Terminal (macOS / Linux)",
+        code: () => `mkdir server
+cd server
+python3 -m venv venv
+source venv/bin/activate`,
+      },
+    ],
+  };
+}
+
 // Flask, FastAPI and Django all call our API with requests, so they cache the same way.
 function cacheRequests(file: string, locationId: string): GuideStep[] {
   return [
@@ -45,33 +71,40 @@ function cacheRequests(file: string, locationId: string): GuideStep[] {
       title: "Install requests-cache",
       description:
         "The requests package doesn't cache the calls you make to our API, so add one that does.",
-      codeLabel: "Terminal",
-      code: () => `pip install requests-cache`,
+      codes: [{ label: "Terminal", code: () => `pip install requests-cache` }],
     },
     {
       title: "Create a cached session",
       description: `Add this above your proxies. ${CACHE} Keep match_headers, or every location would show the same menu.`,
-      codeLabel: file,
-      code: () => `from requests_cache import CachedSession
+      codes: [
+        {
+          label: file,
+          code: () => `from requests_cache import CachedSession
 
 session = CachedSession(
     backend="memory",
     expire_after=10,  # seconds
     match_headers=["x-location-id"],  # one copy per location
 )`,
+        },
+      ],
     },
     {
       title: "Use it in your proxies",
       description:
         "In each proxy, change requests.get to session.get. Nothing else changes.",
-      codeLabel: file,
-      code: (baseUrl) => `response = session.get(
+      codes: [
+        {
+          label: file,
+          code: (baseUrl) => `response = session.get(
     "${baseUrl}/api/business/menu",
     headers={
         "Authorization": f"Bearer {os.environ['${BP_API_KEY_NAME}']}",
         "x-location-id": ${locationId},
     },
 )`,
+        },
+      ],
     },
   ];
 }
@@ -79,15 +112,18 @@ session = CachedSession(
 export const backends: Record<string, Backend> = {
   nextjs: {
     label: "Next.js",
-    icon: Triangle, // stand-in until we have the logo
+    icon: NextLogo,
     language: "JavaScript / TypeScript",
     steps: {
+      create: [],
       server: [
         {
           title: "Set up your server",
           description: PROXY,
-          codeLabel: "app/api/locations/route.js",
-          code: (baseUrl) => `export async function GET() {
+          codes: [
+            {
+              label: "app/api/locations/route.js",
+              code: (baseUrl) => `export async function GET() {
   const response = await fetch("${baseUrl}/api/business/locations", {
     headers: {
       Authorization: \`Bearer \${process.env.${BP_API_KEY_NAME}}\`,
@@ -96,6 +132,8 @@ export const backends: Record<string, Backend> = {
 
   return Response.json(await response.json(), { status: response.status });
 }`,
+            },
+          ],
         },
       ],
       servePage: [],
@@ -103,8 +141,10 @@ export const backends: Record<string, Backend> = {
         {
           title: "Get the menu from your server",
           description: MENU_PROXY,
-          codeLabel: "app/api/menu/route.js",
-          code: (baseUrl) => `export async function GET(request) {
+          codes: [
+            {
+              label: "app/api/menu/route.js",
+              code: (baseUrl) => `export async function GET(request) {
   const locationId = new URL(request.url).searchParams.get("locationId");
 
   const response = await fetch("${baseUrl}/api/business/menu", {
@@ -116,6 +156,8 @@ export const backends: Record<string, Backend> = {
 
   return Response.json(await response.json(), { status: response.status });
 }`,
+            },
+          ],
         },
       ],
       caching: [
@@ -123,8 +165,10 @@ export const backends: Record<string, Backend> = {
           title: "Cache the menu for 10 seconds",
           description:
             "Add revalidate to the fetch in your menu proxy. Next.js caches the response for that many seconds and reuses it for every visitor, so your site loads faster and makes fewer calls. You can add the same line to your other proxies.",
-          codeLabel: "app/api/menu/route.js",
-          code: (baseUrl) => `export async function GET(request) {
+          codes: [
+            {
+              label: "app/api/menu/route.js",
+              code: (baseUrl) => `export async function GET(request) {
   const locationId = new URL(request.url).searchParams.get("locationId");
 
   const response = await fetch("${baseUrl}/api/business/menu", {
@@ -137,13 +181,15 @@ export const backends: Record<string, Backend> = {
 
   return Response.json(await response.json(), { status: response.status });
 }`,
+            },
+          ],
         },
       ],
       cacheUpdates: [
         {
           title: "When changes show up",
           description:
-            "A change made in the dashboard shows on your site after your cached response expires. If you don't see it right away, wait a few seconds and refresh. You may need to refresh twice.",
+            "A change made in the dashboard shows on your site after your cached response expires. The first refresh can still show the old menu. Refresh once more to see the change.",
         },
       ],
     },
@@ -151,26 +197,50 @@ export const backends: Record<string, Backend> = {
 
   express: {
     label: "Express",
-    icon: TrainFront, // stand-in until we have the logo
+    icon: ExpressLogo,
     language: "JavaScript / TypeScript",
     port: 4000,
     steps: {
-      server: [
+      create: [
         {
-          title: "Install Express",
-          description: "Run this in your server's folder.",
-          codeLabel: "Terminal",
-          code: () => `npm install express`,
+          title: "Create your server",
+          description: `You need Node 20 or newer, or 22.18 or newer for TypeScript. This makes a folder named server. Your .env file goes in this folder. ${SKIP_SERVER}`,
+          codes: [{ label: "Terminal", code: () => `mkdir server\ncd server` }],
         },
         {
+          title: "Install the packages",
+          description:
+            "Express runs your server, and dotenv reads your .env file.",
+          codes: [
+            {
+              label: "Terminal",
+              code: () => ({
+                npm: `npm install express dotenv`,
+                pnpm: `pnpm add express dotenv`,
+                yarn: `yarn add express dotenv`,
+                bun: `bun add express dotenv`,
+              }),
+            },
+          ],
+        },
+      ],
+      server: [
+        {
           title: "Set up your server",
-          description: `${PROXY} Start it with node --env-file=.env server.mjs, so it can read your .env file.`,
-          codeLabel: "server.mjs",
-          code: (baseUrl, port) => `import express from "express";
+          description: `${PROXY} ${RUN} ${LOGS} Keep the dotenv line at the top: it reads your key from .env, and without it every call gives a 401.`,
+          codes: [
+            {
+              label: "server.mjs",
+              code: (
+                baseUrl,
+                port,
+              ) => `import "dotenv/config"; // reads your .env file
+import express from "express";
 
 const app = express();
 
 app.get("/api/locations", async (req, res) => {
+  console.log("GET /api/business/locations"); // each call to our API
   const response = await fetch("${baseUrl}/api/business/locations", {
     headers: { Authorization: \`Bearer \${process.env.${BP_API_KEY_NAME}}\` },
   });
@@ -178,7 +248,67 @@ app.get("/api/locations", async (req, res) => {
   res.status(response.status).json(await response.json());
 });
 
-app.listen(${port});`,
+app.listen(${port}, (error) => {
+  if (error) throw error;
+  console.log("Server running at http://localhost:${port}");
+});`,
+              typescript: {
+                label: "server.mts",
+                code: (
+                  baseUrl,
+                  port,
+                ) => `import "dotenv/config"; // reads your .env file
+import express, { type Request, type Response } from "express";
+
+const app = express();
+
+app.get("/api/locations", async (req: Request, res: Response) => {
+  console.log("GET /api/business/locations"); // each call to our API
+  const response = await fetch("${baseUrl}/api/business/locations", {
+    headers: { Authorization: \`Bearer \${process.env.${BP_API_KEY_NAME}}\` },
+  });
+
+  res.status(response.status).json(await response.json());
+});
+
+app.listen(${port}, (error?: Error) => {
+  if (error) throw error;
+  console.log("Server running at http://localhost:${port}");
+});`,
+              },
+            },
+            {
+              label: "Terminal",
+              typescriptOnly: true,
+              code: () => ({
+                npm: `npm install -D typescript @types/express @types/node`,
+                pnpm: `pnpm add -D typescript @types/express @types/node`,
+                yarn: `yarn add -D typescript @types/express @types/node`,
+                bun: `bun add -d typescript @types/express @types/node`,
+              }),
+            },
+            {
+              label: "tsconfig.json",
+              typescriptOnly: true,
+              code: () => `{
+  // Run npx tsc to check your types
+  "compilerOptions": {
+    "strict": true,
+    "module": "nodenext",
+    "types": ["node"],
+    "noEmit": true
+  }
+}`,
+            },
+            {
+              label: "Terminal",
+              code: () => `node server.mjs`,
+              typescript: {
+                label: "Terminal",
+                code: () => `node server.mts`,
+              },
+            },
+          ],
         },
       ],
       servePage: [
@@ -186,18 +316,29 @@ app.listen(${port});`,
           title: "Serve your page",
           description:
             "Put your HTML and JavaScript files in a folder named public, then add this line below const app. Your page is then at http://localhost:4000.",
-          codeLabel: "server.mjs",
-          code: () => `app.use(express.static("public"));`,
+          codes: [
+            {
+              label: "server.mjs",
+              code: () => `app.use(express.static("public"));`,
+              typescript: {
+                label: "server.mts",
+                code: () => `app.use(express.static("public"));`,
+              },
+            },
+          ],
         },
       ],
       menuProxy: [
         {
           title: "Get the menu from your server",
-          description: MENU_PROXY,
-          codeLabel: "server.mjs",
-          code: (baseUrl) => `app.get("/api/menu", async (req, res) => {
+          description: `${MENU_PROXY} Add it above app.listen.`,
+          codes: [
+            {
+              label: "server.mjs",
+              code: (baseUrl) => `app.get("/api/menu", async (req, res) => {
   const { locationId = "" } = req.query;
 
+  console.log("GET /api/business/menu");
   const response = await fetch("${baseUrl}/api/business/menu", {
     headers: {
       Authorization: \`Bearer \${process.env.${BP_API_KEY_NAME}}\`,
@@ -207,6 +348,26 @@ app.listen(${port});`,
 
   res.status(response.status).json(await response.json());
 });`,
+              typescript: {
+                label: "server.mts",
+                code: (
+                  baseUrl,
+                ) => `app.get("/api/menu", async (req: Request, res: Response) => {
+  const locationId = String(req.query.locationId ?? "");
+
+  console.log("GET /api/business/menu");
+  const response = await fetch("${baseUrl}/api/business/menu", {
+    headers: {
+      Authorization: \`Bearer \${process.env.${BP_API_KEY_NAME}}\`,
+      "x-location-id": locationId,
+    },
+  });
+
+  res.status(response.status).json(await response.json());
+});`,
+              },
+            },
+          ],
         },
       ],
       caching: [
@@ -214,29 +375,69 @@ app.listen(${port});`,
           title: "Install lru-cache",
           description:
             "Express doesn't cache the calls you make to our API, so add a package that does.",
-          codeLabel: "Terminal",
-          code: () => `npm install lru-cache`,
+          codes: [
+            {
+              label: "Terminal",
+              code: () => ({
+                npm: `npm install lru-cache`,
+                pnpm: `pnpm add lru-cache`,
+                yarn: `yarn add lru-cache`,
+                bun: `bun add lru-cache`,
+              }),
+            },
+          ],
         },
         {
           title: "Create a cache",
           description:
             "Add this above your proxies. It keeps each response for 10 seconds, and never more than 100 of them.",
-          codeLabel: "server.mjs",
-          code: () => `import { LRUCache } from "lru-cache";
+          codes: [
+            {
+              label: "server.mjs",
+              code: () => `import { LRUCache } from "lru-cache";
 
 const cache = new LRUCache({ max: 100, ttl: 10_000 }); // 10 seconds`,
+              typescript: {
+                label: "server.mts",
+                code: () => `import { LRUCache } from "lru-cache";
+
+const cache = new LRUCache<string, object>({ max: 100, ttl: 10_000 }); // 10 seconds`,
+              },
+            },
+          ],
         },
         {
-          title: "Use it in your menu proxy",
+          title: "Use it in your proxies",
           description:
-            "This answers from the cache when it can, so your site loads faster and makes fewer calls. The location ID is part of the key, so every location keeps its own menu. You can do the same in your other proxies.",
-          codeLabel: "server.mjs",
-          code: (baseUrl) => `app.get("/api/menu", async (req, res) => {
+            "Replace both proxies with these. They answer from the cache when they can, so your site loads faster and makes fewer calls. Refresh your page a few times: the terminal only prints a line when the cache is empty. Each response has its own key, and the menu's key has the location ID, so every location keeps its own menu.",
+          codes: [
+            {
+              label: "server.mjs",
+              code: (
+                baseUrl,
+              ) => `app.get("/api/locations", async (req, res) => {
+  const key = "locations";
+
+  if (cache.has(key)) return res.json(cache.get(key));
+
+  console.log("GET /api/business/locations");
+  const response = await fetch("${baseUrl}/api/business/locations", {
+    headers: { Authorization: \`Bearer \${process.env.${BP_API_KEY_NAME}}\` },
+  });
+
+  const locations = await response.json();
+  if (response.ok) cache.set(key, locations); // errors are not cached
+
+  res.status(response.status).json(locations);
+});
+
+app.get("/api/menu", async (req, res) => {
   const { locationId = "" } = req.query;
   const key = \`menu \${locationId}\`;
 
   if (cache.has(key)) return res.json(cache.get(key));
 
+  console.log("GET /api/business/menu");
   const response = await fetch("${baseUrl}/api/business/menu", {
     headers: {
       Authorization: \`Bearer \${process.env.${BP_API_KEY_NAME}}\`,
@@ -249,6 +450,48 @@ const cache = new LRUCache({ max: 100, ttl: 10_000 }); // 10 seconds`,
 
   res.status(response.status).json(menu);
 });`,
+              typescript: {
+                label: "server.mts",
+                code: (
+                  baseUrl,
+                ) => `app.get("/api/locations", async (req: Request, res: Response) => {
+  const key = "locations";
+
+  if (cache.has(key)) return res.json(cache.get(key));
+
+  console.log("GET /api/business/locations");
+  const response = await fetch("${baseUrl}/api/business/locations", {
+    headers: { Authorization: \`Bearer \${process.env.${BP_API_KEY_NAME}}\` },
+  });
+
+  const locations: object = await response.json();
+  if (response.ok) cache.set(key, locations); // errors are not cached
+
+  res.status(response.status).json(locations);
+});
+
+app.get("/api/menu", async (req: Request, res: Response) => {
+  const locationId = String(req.query.locationId ?? "");
+  const key = \`menu \${locationId}\`;
+
+  if (cache.has(key)) return res.json(cache.get(key));
+
+  console.log("GET /api/business/menu");
+  const response = await fetch("${baseUrl}/api/business/menu", {
+    headers: {
+      Authorization: \`Bearer \${process.env.${BP_API_KEY_NAME}}\`,
+      "x-location-id": locationId,
+    },
+  });
+
+  const menu: object = await response.json();
+  if (response.ok) cache.set(key, menu); // errors are not cached
+
+  res.status(response.status).json(menu);
+});`,
+              },
+            },
+          ],
         },
       ],
       cacheUpdates: [CACHE_UPDATES],
@@ -257,23 +500,32 @@ const cache = new LRUCache({ max: 100, ttl: 10_000 }); // 10 seconds`,
 
   flask: {
     label: "Flask",
-    icon: FlaskConical, // stand-in until we have the logo
+    icon: FlaskLogo,
     language: "Python",
     port: 5000,
     steps: {
-      server: [
+      create: [
+        createPythonServer("3.10"),
         {
           title: "Install the packages",
           description:
             "Flask runs your server, requests calls our API, and python-dotenv lets Flask read your .env file.",
-          codeLabel: "Terminal",
-          code: () => `pip install flask requests python-dotenv`,
+          codes: [
+            {
+              label: "Terminal",
+              code: () => `pip install flask requests python-dotenv`,
+            },
+          ],
         },
+      ],
+      server: [
         {
           title: "Set up your server",
-          description: `${PROXY} Start it with flask run.`,
-          codeLabel: "app.py",
-          code: (baseUrl) => `import os
+          description: `${PROXY} ${RUN}`,
+          codes: [
+            {
+              label: "app.py",
+              code: (baseUrl) => `import os
 
 import requests
 from flask import Flask, request
@@ -289,6 +541,9 @@ def get_locations():
     )
 
     return response.json(), response.status_code`,
+            },
+            { label: "Terminal", code: () => `flask run` },
+          ],
         },
       ],
       servePage: [
@@ -296,21 +551,27 @@ def get_locations():
           title: "Serve your page",
           description:
             "Put your HTML and JavaScript files in a folder named public, then change the app line to this and add the route below it. Your page is then at http://localhost:5000.",
-          codeLabel: "app.py",
-          code: () => `app = Flask(__name__, static_folder="public", static_url_path="")
+          codes: [
+            {
+              label: "app.py",
+              code: () => `app = Flask(__name__, static_folder="public", static_url_path="")
 
 
 @app.get("/")
 def get_page():
     return app.send_static_file("index.html")`,
+            },
+          ],
         },
       ],
       menuProxy: [
         {
           title: "Get the menu from your server",
           description: MENU_PROXY,
-          codeLabel: "app.py",
-          code: (baseUrl) => `@app.get("/api/menu")
+          codes: [
+            {
+              label: "app.py",
+              code: (baseUrl) => `@app.get("/api/menu")
 def get_menu():
     response = requests.get(
         "${baseUrl}/api/business/menu",
@@ -321,6 +582,8 @@ def get_menu():
     )
 
     return response.json(), response.status_code`,
+            },
+          ],
         },
       ],
       caching: cacheRequests("app.py", 'request.args.get("locationId")'),
@@ -330,23 +593,33 @@ def get_menu():
 
   fastapi: {
     label: "FastAPI",
-    icon: Zap, // stand-in until we have the logo
+    icon: FastApiLogo,
     language: "Python",
     port: 8000,
     steps: {
-      server: [
+      create: [
+        createPythonServer("3.11"),
         {
           title: "Install the packages",
           description:
             "FastAPI runs your server, requests calls our API, and python-dotenv reads your .env file.",
-          codeLabel: "Terminal",
-          code: () => `pip install "fastapi[standard]" requests python-dotenv`,
+          codes: [
+            {
+              label: "Terminal",
+              code: () =>
+                `pip install "fastapi[standard]" requests python-dotenv`,
+            },
+          ],
         },
+      ],
+      server: [
         {
           title: "Set up your server",
-          description: `${PROXY} Start it with fastapi dev main.py.`,
-          codeLabel: "main.py",
-          code: (baseUrl) => `import os
+          description: `${PROXY} ${RUN}`,
+          codes: [
+            {
+              label: "main.py",
+              code: (baseUrl) => `import os
 
 import requests
 from dotenv import load_dotenv
@@ -365,6 +638,9 @@ def get_locations():
     )
 
     return JSONResponse(response.json(), response.status_code)`,
+            },
+            { label: "Terminal", code: () => `fastapi dev main.py` },
+          ],
         },
       ],
       servePage: [
@@ -372,18 +648,24 @@ def get_locations():
           title: "Serve your page",
           description:
             "Put your HTML and JavaScript files in a folder named public, then add this at the very bottom of the file, below every proxy. Your page is then at http://localhost:8000.",
-          codeLabel: "main.py",
-          code: () => `from fastapi.staticfiles import StaticFiles
+          codes: [
+            {
+              label: "main.py",
+              code: () => `from fastapi.staticfiles import StaticFiles
 
 app.mount("/", StaticFiles(directory="public", html=True))`,
+            },
+          ],
         },
       ],
       menuProxy: [
         {
           title: "Get the menu from your server",
           description: MENU_PROXY,
-          codeLabel: "main.py",
-          code: (baseUrl) => `@app.get("/api/menu")
+          codes: [
+            {
+              label: "main.py",
+              code: (baseUrl) => `@app.get("/api/menu")
 def get_menu(locationId: str):
     response = requests.get(
         "${baseUrl}/api/business/menu",
@@ -394,6 +676,8 @@ def get_menu(locationId: str):
     )
 
     return JSONResponse(response.json(), response.status_code)`,
+            },
+          ],
         },
       ],
       caching: cacheRequests("main.py", "locationId"),
@@ -403,32 +687,45 @@ def get_menu(locationId: str):
 
   django: {
     label: "Django",
-    icon: Guitar, // stand-in until we have the logo
+    icon: DjangoLogo,
     language: "Python",
     port: 8000,
     steps: {
-      server: [
+      create: [
+        createPythonServer("3.12"),
         {
           title: "Install the packages",
           description:
             "Django runs your server, requests calls our API, and python-dotenv reads your .env file. The last line creates a project named mysite. Skip it if you already have one, and use its name in the next steps.",
-          codeLabel: "Terminal",
-          code: () => `pip install django requests python-dotenv
+          codes: [
+            {
+              label: "Terminal",
+              code: () => `pip install django requests python-dotenv
 django-admin startproject mysite .`,
+            },
+          ],
         },
+      ],
+      server: [
         {
           title: "Load your env file",
           description: "Add this at the top of your settings.",
-          codeLabel: "mysite/settings.py",
-          code: () => `from dotenv import load_dotenv
+          codes: [
+            {
+              label: "mysite/settings.py",
+              code: () => `from dotenv import load_dotenv
 
 load_dotenv()`,
+            },
+          ],
         },
         {
           title: "Set up your server",
           description: PROXY,
-          codeLabel: "mysite/views.py",
-          code: (baseUrl) => `import os
+          codes: [
+            {
+              label: "mysite/views.py",
+              code: (baseUrl) => `import os
 
 import requests
 from django.http import JsonResponse
@@ -441,38 +738,51 @@ def get_locations(request):
     )
 
     return JsonResponse(response.json(), status=response.status_code, safe=False)`,
+            },
+          ],
         },
         {
           title: "Give the proxy an address",
-          description:
-            "Add the proxy to your URLs, then start your server with python manage.py runserver.",
-          codeLabel: "mysite/urls.py",
-          code: () => `from django.urls import path
+          description: `Add the proxy to your URLs. ${RUN}`,
+          codes: [
+            {
+              label: "mysite/urls.py",
+              code: () => `from django.urls import path
 
 from . import views
 
 urlpatterns = [
     path("api/locations", views.get_locations),
 ]`,
+            },
+            { label: "Terminal", code: () => `python manage.py runserver` },
+          ],
         },
       ],
       servePage: [
         {
           title: "Serve your page",
           description:
-            "Run pip install whitenoise and put your HTML and JavaScript files in a folder named public. Then add this at the bottom of your settings. Your page is then at http://localhost:8000.",
-          codeLabel: "mysite/settings.py",
-          code: () => `MIDDLEWARE.insert(1, "whitenoise.middleware.WhiteNoiseMiddleware")
+            "Install whitenoise, then put your HTML and JavaScript files in a folder named public and add the settings below at the bottom of your file. Your page is then at http://localhost:8000.",
+          codes: [
+            { label: "Terminal", code: () => `pip install whitenoise` },
+            {
+              label: "mysite/settings.py",
+              code: () => `MIDDLEWARE.insert(1, "whitenoise.middleware.WhiteNoiseMiddleware")
 WHITENOISE_ROOT = BASE_DIR / "public"
 WHITENOISE_INDEX_FILE = True`,
+            },
+          ],
         },
       ],
       menuProxy: [
         {
           title: "Get the menu from your server",
-          description: `${MENU_PROXY} Then add path("api/menu", views.get_menu) to urlpatterns.`,
-          codeLabel: "mysite/views.py",
-          code: (baseUrl) => `def get_menu(request):
+          description: `${MENU_PROXY} Then add its address to urlpatterns.`,
+          codes: [
+            {
+              label: "mysite/views.py",
+              code: (baseUrl) => `def get_menu(request):
     response = requests.get(
         "${baseUrl}/api/business/menu",
         headers={
@@ -482,6 +792,12 @@ WHITENOISE_INDEX_FILE = True`,
     )
 
     return JsonResponse(response.json(), status=response.status_code, safe=False)`,
+            },
+            {
+              label: "mysite/urls.py",
+              code: () => `path("api/menu", views.get_menu),`,
+            },
+          ],
         },
       ],
       caching: cacheRequests(
@@ -494,25 +810,44 @@ WHITENOISE_INDEX_FILE = True`,
 
   spring: {
     label: "Spring Boot",
-    icon: Leaf, // stand-in until we have the logo
+    icon: SpringLogo,
     language: "Java",
     port: 8080,
     steps: {
+      create: [
+        {
+          title: "Create your server",
+          description: `You need Java 17 or newer. Open this link, select Generate, and unzip the file. You get a folder named server, and your .env file goes in it. ${SKIP_SERVER}`,
+          codes: [
+            {
+              label: "Browser",
+              code: () =>
+                `https://start.spring.io/#!type=maven-project&language=java&javaVersion=17&groupId=com.example&artifactId=server&name=server&packageName=com.example.server&dependencies=web`,
+            },
+          ],
+        },
+      ],
       server: [
         {
           title: "Load your env file",
-          description:
-            "If you don't have a project yet, create one at start.spring.io with Maven and Spring Web. Then add this line, so Spring Boot reads your .env file.",
-          codeLabel: "src/main/resources/application.properties",
-          code: () => `spring.config.import=optional:file:.env[.properties]`,
+          description: "Add this line, so Spring Boot reads your .env file.",
+          codes: [
+            {
+              label: "src/main/resources/application.properties",
+              code: () =>
+                `spring.config.import=optional:file:.env[.properties]`,
+            },
+          ],
         },
         {
           title: "Set up your server",
-          description: `${PROXY} Put this file next to your Application class and keep that file's package line at the top. Start it with ./mvnw spring-boot:run.`,
-          codeLabel: "BusinessController.java",
-          code: (
-            baseUrl,
-          ) => `import org.springframework.beans.factory.annotation.Value;
+          description: `${PROXY} Put this file next to your Application class and keep that file's package line at the top. ${RUN} ${LOGS}`,
+          codes: [
+            {
+              label: "BusinessController.java",
+              code: (
+                baseUrl,
+              ) => `import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -533,6 +868,7 @@ public class BusinessController {
 
   @GetMapping("/api/locations")
   public ResponseEntity<String> getLocations() {
+    System.out.println("GET /api/business/locations"); // each call to our API
     return api.get()
         .uri("/api/business/locations")
         .exchange((request, response) -> ResponseEntity
@@ -541,6 +877,9 @@ public class BusinessController {
             .body(response.bodyTo(String.class)));
   }
 }`,
+            },
+            { label: "Terminal", code: () => `./mvnw spring-boot:run` },
+          ],
         },
       ],
       servePage: [
@@ -554,9 +893,12 @@ public class BusinessController {
         {
           title: "Get the menu from your server",
           description: `${MENU_PROXY} Add it inside BusinessController, below getLocations.`,
-          codeLabel: "BusinessController.java",
-          code: () => `@GetMapping("/api/menu")
+          codes: [
+            {
+              label: "BusinessController.java",
+              code: () => `@GetMapping("/api/menu")
 public ResponseEntity<String> getMenu(@RequestParam String locationId) {
+  System.out.println("GET /api/business/menu");
   return api.get()
       .uri("/api/business/menu")
       .header("x-location-id", locationId)
@@ -565,6 +907,8 @@ public ResponseEntity<String> getMenu(@RequestParam String locationId) {
           .contentType(MediaType.APPLICATION_JSON)
           .body(response.bodyTo(String.class)));
 }`,
+            },
+          ],
         },
       ],
       caching: [
@@ -572,8 +916,10 @@ public ResponseEntity<String> getMenu(@RequestParam String locationId) {
           title: "Add the cache packages",
           description:
             "Add these inside dependencies. Spring Boot does the caching, and Caffeine makes each response expire.",
-          codeLabel: "pom.xml",
-          code: () => `<dependency>
+          codes: [
+            {
+              label: "pom.xml",
+              code: () => `<dependency>
   <groupId>org.springframework.boot</groupId>
   <artifactId>spring-boot-starter-cache</artifactId>
 </dependency>
@@ -581,27 +927,44 @@ public ResponseEntity<String> getMenu(@RequestParam String locationId) {
   <groupId>com.github.ben-manes.caffeine</groupId>
   <artifactId>caffeine</artifactId>
 </dependency>`,
+            },
+          ],
         },
         {
           title: "Set how long to cache",
           description:
             "This keeps each response for 10 seconds, and never more than 100 of them.",
-          codeLabel: "src/main/resources/application.properties",
-          code: () =>
-            `spring.cache.caffeine.spec=maximumSize=100,expireAfterWrite=10s`,
+          codes: [
+            {
+              label: "src/main/resources/application.properties",
+              code: () =>
+                `spring.cache.caffeine.spec=maximumSize=100,expireAfterWrite=10s`,
+            },
+          ],
         },
         {
           title: "Cache the menu",
           description:
-            "Replace the first two lines of getMenu with these, and add @EnableCaching above your Application class. Every location keeps its own menu, and errors are not cached. You can add @Cacheable to your other proxies too, each with its own name.",
-          codeLabel: "BusinessController.java",
-          code: () => `// At the top of the file
+            "Replace the first two lines of getMenu with these, then turn caching on in your Application class. Every location keeps its own menu, and errors are not cached. Refresh your page a few times: the terminal only prints a line when the cache is empty. You can add @Cacheable to your other proxies too, each with its own name.",
+          codes: [
+            {
+              label: "BusinessController.java",
+              code: () => `// At the top of the file
 import org.springframework.cache.annotation.Cacheable;
 
 // Above getMenu
 @Cacheable(cacheNames = "menu", unless = "#result.statusCode.isError()")
 @GetMapping("/api/menu")
 public ResponseEntity<String> getMenu(@RequestParam String locationId) {`,
+            },
+            {
+              label: "Your Application class",
+              code: () => `import org.springframework.cache.annotation.EnableCaching;
+
+@EnableCaching
+@SpringBootApplication`,
+            },
+          ],
         },
       ],
       cacheUpdates: [CACHE_UPDATES],
@@ -610,24 +973,40 @@ public ResponseEntity<String> getMenu(@RequestParam String locationId) {`,
 
   aspnet: {
     label: "ASP.NET Core",
-    icon: Hash, // stand-in until we have the logo
+    icon: CSharpLogo,
     language: "C#",
     port: 5000,
     steps: {
-      server: [
+      create: [
         {
-          title: "Create your project",
-          description:
-            "The first line creates an empty project in the folder you're in, so skip it if you already have one. DotNetEnv reads your .env file.",
-          codeLabel: "Terminal",
-          code: () => `dotnet new web
-dotnet add package DotNetEnv`,
+          title: "Create your server",
+          description: `You need the .NET 10 SDK or newer. This makes an empty project in a folder named server. Your .env file goes in this folder. ${SKIP_SERVER}`,
+          codes: [
+            {
+              label: "Terminal",
+              code: () => `dotnet new web -o server\ncd server`,
+            },
+          ],
         },
         {
+          title: "Install the package",
+          description: "DotNetEnv reads your .env file.",
+          codes: [
+            {
+              label: "Terminal",
+              code: () => `dotnet add package DotNetEnv`,
+            },
+          ],
+        },
+      ],
+      server: [
+        {
           title: "Set up your server",
-          description: `${PROXY} Start it with dotnet run --urls http://localhost:5000.`,
-          codeLabel: "Program.cs",
-          code: (baseUrl) => `DotNetEnv.Env.Load();
+          description: `${PROXY} ${RUN}`,
+          codes: [
+            {
+              label: "Program.cs",
+              code: (baseUrl) => `DotNetEnv.Env.Load();
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddHttpClient("platform", client =>
@@ -648,6 +1027,12 @@ app.MapGet("/api/locations", async (IHttpClientFactory clients) =>
 });
 
 app.Run();`,
+            },
+            {
+              label: "Terminal",
+              code: () => `dotnet run --urls http://localhost:5000`,
+            },
+          ],
         },
       ],
       servePage: [
@@ -655,16 +1040,17 @@ app.Run();`,
           title: "Serve your page",
           description:
             "Put your HTML and JavaScript files in a folder named wwwroot, then add this line below var app. Your page is then at http://localhost:5000.",
-          codeLabel: "Program.cs",
-          code: () => `app.UseFileServer();`,
+          codes: [{ label: "Program.cs", code: () => `app.UseFileServer();` }],
         },
       ],
       menuProxy: [
         {
           title: "Get the menu from your server",
           description: `${MENU_PROXY} Add it above app.Run().`,
-          codeLabel: "Program.cs",
-          code: () => `app.MapGet("/api/menu", async (string locationId, IHttpClientFactory clients) =>
+          codes: [
+            {
+              label: "Program.cs",
+              code: () => `app.MapGet("/api/menu", async (string locationId, IHttpClientFactory clients) =>
 {
     var request = new HttpRequestMessage(HttpMethod.Get, "/api/business/menu");
     request.Headers.TryAddWithoutValidation("x-location-id", locationId);
@@ -674,6 +1060,8 @@ app.Run();`,
 
     return Results.Content(body, "application/json", statusCode: (int)response.StatusCode);
 });`,
+            },
+          ],
         },
       ],
       caching: [
@@ -681,18 +1069,26 @@ app.Run();`,
           title: "Turn on the output cache",
           description:
             "ASP.NET Core has a cache built in. Add the first line above var app, and the second one below it.",
-          codeLabel: "Program.cs",
-          code: () => `builder.Services.AddOutputCache();
+          codes: [
+            {
+              label: "Program.cs",
+              code: () => `builder.Services.AddOutputCache();
 
 app.UseOutputCache();`,
+            },
+          ],
         },
         {
           title: "Cache the menu",
           description: `Replace the }); at the end of your menu proxy with this. ${CACHE} Every location keeps its own menu, and errors are not cached. You can do the same with your other proxies.`,
-          codeLabel: "Program.cs",
-          code: () => `}).CacheOutput(policy => policy
+          codes: [
+            {
+              label: "Program.cs",
+              code: () => `}).CacheOutput(policy => policy
     .Expire(TimeSpan.FromSeconds(10))
     .SetVaryByQuery("locationId"));`,
+            },
+          ],
         },
       ],
       cacheUpdates: [CACHE_UPDATES],
@@ -701,25 +1097,44 @@ app.UseOutputCache();`,
 
   laravel: {
     label: "Laravel",
-    icon: Box, // stand-in until we have the logo
+    icon: LaravelLogo,
     language: "PHP",
     port: 8000,
     steps: {
+      create: [
+        {
+          title: "Create your server",
+          description: `You need PHP 8.3 or newer and Composer. This makes a Laravel project in a folder named server. It comes with a .env file, so add your key there. ${SKIP_SERVER}`,
+          codes: [
+            {
+              label: "Terminal",
+              code: () =>
+                `composer create-project laravel/laravel server\ncd server`,
+            },
+          ],
+        },
+      ],
       server: [
         {
           title: "Add your key to the config",
           description:
-            "If you don't have a project yet, create one with composer create-project laravel/laravel my-site. Laravel reads your .env file by itself. Add this inside the list in your services config.",
-          codeLabel: "config/services.php",
-          code: () => `'business_platform' => [
+            "Laravel reads your .env file by itself. Add your key inside the list in your services config.",
+          codes: [
+            {
+              label: "config/services.php",
+              code: () => `'business_platform' => [
     'key' => env('${BP_API_KEY_NAME}'),
 ],`,
+            },
+          ],
         },
         {
           title: "Set up your server",
-          description: `${PROXY} Start it with php artisan serve.`,
-          codeLabel: "routes/web.php",
-          code: (baseUrl) => `<?php
+          description: `${PROXY} ${RUN}`,
+          codes: [
+            {
+              label: "routes/web.php",
+              code: (baseUrl) => `<?php
 
 use Illuminate\\Http\\Request;
 use Illuminate\\Support\\Facades\\Http;
@@ -732,6 +1147,9 @@ Route::get('/api/locations', function () {
     return response($response->body(), $response->status())
         ->header('Content-Type', 'application/json');
 });`,
+            },
+            { label: "Terminal", code: () => `php artisan serve` },
+          ],
         },
       ],
       servePage: [
@@ -739,19 +1157,25 @@ Route::get('/api/locations', function () {
           title: "Serve your page",
           description:
             "Put your HTML and JavaScript files in the public folder, then add this route for the home page. Your page is then at http://localhost:8000.",
-          codeLabel: "routes/web.php",
-          code: () =>
-            `Route::get('/', fn () => response()->file(public_path('index.html')));`,
+          codes: [
+            {
+              label: "routes/web.php",
+              code: () =>
+                `Route::get('/', fn () => response()->file(public_path('index.html')));`,
+            },
+          ],
         },
       ],
       menuProxy: [
         {
           title: "Get the menu from your server",
           description: MENU_PROXY,
-          codeLabel: "routes/web.php",
-          code: (
-            baseUrl,
-          ) => `Route::get('/api/menu', function (Request $request) {
+          codes: [
+            {
+              label: "routes/web.php",
+              code: (
+                baseUrl,
+              ) => `Route::get('/api/menu', function (Request $request) {
     $response = Http::withToken(config('services.business_platform.key'))
         ->withHeaders(['x-location-id' => $request->query('locationId', '')])
         ->get('${baseUrl}/api/business/menu');
@@ -759,17 +1183,21 @@ Route::get('/api/locations', function () {
     return response($response->body(), $response->status())
         ->header('Content-Type', 'application/json');
 });`,
+            },
+          ],
         },
       ],
       caching: [
         {
           title: "Cache the menu for 10 seconds",
           description:
-            "Laravel has a cache built in. Replace your menu proxy with this one. It answers from the cache when it can, so your site loads faster and makes fewer calls. The location ID is part of the key, so every location keeps its own menu. You can do the same in your other proxies.",
-          codeLabel: "routes/web.php",
-          code: (
-            baseUrl,
-          ) => `use Illuminate\\Support\\Facades\\Cache; // at the top of the file
+            "Laravel has a cache built in. Replace your menu proxy with this one. It answers from the cache when it can, so your site loads faster and makes fewer calls. The location ID is part of the key, so every location keeps its own menu. You can do the same in your other proxies. Give each one its own key, like socials.",
+          codes: [
+            {
+              label: "routes/web.php",
+              code: (
+                baseUrl,
+              ) => `use Illuminate\\Support\\Facades\\Cache; // at the top of the file
 
 Route::get('/api/menu', function (Request $request) {
     $locationId = $request->query('locationId', '');
@@ -791,6 +1219,8 @@ Route::get('/api/menu', function (Request $request) {
 
     return response($menu, $status)->header('Content-Type', 'application/json');
 });`,
+            },
+          ],
         },
       ],
       cacheUpdates: [CACHE_UPDATES],
