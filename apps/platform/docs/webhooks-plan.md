@@ -8,8 +8,9 @@ code-path:
   - platform/src/app/api/businesses/[businessId]/webhooks
   - platform/src/components/ui/webhooks
   - platform/src/data/guides.ts
+  - platform/src/data/backends.ts
 
-last-verified: 2026-12-27
+last-verified: 2026-12-30
 status: built
 ---
 
@@ -21,7 +22,7 @@ When someone saves a change in the dashboard, it should show on the client websi
 
 Our API already sends the new data right after a save (see the [Caching Plan](caching-plan.md)). But a client site that keeps its own copy doesn't ask us again until that copy expires, after 10 seconds or more, depending on the site. A **webhook** fixes that: we send the site a short message saying "the menu changed", and the site drops its copy.
 
-This is built, in plain JavaScript and Next.js for the client site's side.
+This is built, and the Webhooks guide has the client site's code for every backend in the framework selector.
 
 ## Setting it up
 
@@ -183,7 +184,7 @@ export function isFromPlatform(body, timestamp, signatures) {
 
 ### 2. The tag and the route
 
-The guide is written for Next.js only for now. Next.js keeps the saved answers, so the site needs a way to drop them. Put the same tag on every fetch:
+This is the Next.js version. Next.js keeps the saved answers, so the site needs a way to drop them. Put the same tag on every fetch:
 
 ```js
 next: { revalidate: 300, tags: ["business-platform"] },
@@ -220,9 +221,18 @@ export async function POST(request) {
 
 ### Other frameworks and languages
 
-These come last, after `feature/webhooks` is tested and approved and the guides have a framework selector. Other JavaScript frameworks come first, then Python and Java, then others such as PHP and Go.
+The steps for each backend are the `webhookCache` and `webhookRoute` slots in `data/backends.ts`. The message and signature are the same for all of them. What differs:
 
-Each one needs the same three pieces: a way to save and clear answers, the check, and a route. The message and signature don't change, so nothing on our side does either. To keep every version correct, all of them must pass the same test: one sample secret, timestamp, body and signature that they have to accept, and a few changed ones they have to refuse.
+| Backend                | How it clears the cache              | Good to know                                                                                                                                          |
+| ---------------------- | ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Express                | `cache.clear()`                      | `express.text()` keeps the message exactly as we sent it. The route goes above `express.json()`.                                                      |
+| Flask, FastAPI, Django | `session.cache.clear()`              | The cache moves from memory to a file (`backend="sqlite"`), because a live server often runs several copies of itself and a message only reaches one. |
+| Django                 | Same                                 | `csrf_exempt` lets our message in.                                                                                                                    |
+| Spring Boot            | Clears every cache in `CacheManager` |                                                                                                                                                       |
+| ASP.NET Core           | `EvictByTagAsync` with a tag         |                                                                                                                                                       |
+| Laravel                | `Cache::flush()`                     | Clears the whole Laravel cache. `withoutMiddleware('web')` lets our message in.                                                                       |
+
+**Spring Boot and a local platform:** Java asks a plain `http://` address to switch to HTTP/2, and `next dev` closes the connection. A Spring site can't call `http://localhost:3000`. It works with an `https://` address, such as the live site or a tunnel.
 
 ## Best practices we checked
 
@@ -277,7 +287,6 @@ All done. Step 7 was tried on December 27, 2026: an edit showed on both sites wi
 
 ## Later improvements
 
-- The client code in other languages (see [Other languages](#other-languages)).
 - A queue, so retries survive a restart and can go on for hours.
 - A history of sent messages, instead of only the last one.
 - Joining many quick edits into one message.
