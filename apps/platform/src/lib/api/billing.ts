@@ -5,6 +5,7 @@ import type {
 } from "@/types/types";
 import type { PlanTier } from "@business-freelancer/database/generated/prisma/enums";
 import axios from "axios";
+// import { fakeAccountBilling } from "./fakeAccountBilling"; // fake data, for design checks
 
 export async function getBilling(businessId: string) {
   return axios
@@ -14,6 +15,7 @@ export async function getBilling(businessId: string) {
 
 // Everything the signed-in user pays for, across all their businesses.
 export async function getAccountBilling() {
+  // return fakeAccountBilling(); // fake data: uncomment this and its import
   return axios
     .get<AccountBillingJson>("/api/account/billing")
     .then((response) => response.data);
