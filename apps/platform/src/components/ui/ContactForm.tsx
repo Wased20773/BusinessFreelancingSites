@@ -12,8 +12,7 @@ import {
 
 type Status = "idle" | "sending" | "sent" | "error";
 
-const INPUT_CLASS =
-  "w-full rounded-lg form-input px-3 py-2";
+const INPUT_CLASS = "w-full rounded-lg form-input px-3 py-2";
 
 /*
  *   The homepage contact form. Checks the fields with the same rules as
