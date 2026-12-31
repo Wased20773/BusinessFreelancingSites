@@ -85,29 +85,33 @@ export default async function ForDevelopersPage() {
         aria-labelledby="included-heading"
         className="mx-auto w-full max-w-[1200px] px-5"
       >
-        <h2 id="included-heading" className="mx-auto w-fit">
+        <h2 id="included-heading" className="mx-auto w-fit mb-5">
           What&apos;s Included
         </h2>
 
-        <ul className="grid gap-4 sm:grid-cols-2">
+        <ul className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {developerFeatures.map(
             ({ title, description, icon: Icon, link }, idx) => (
               <FadeIn
                 key={title}
                 as="li"
-                direction={idx % 2 === 0 ? "right" : "left"}
-                offset={60}
-                className="flex flex-col gap-2 rounded-2xl border border-panel-border bg-panel p-5 shadow-sm"
+                delay={idx * 0.1}
+                className="flex flex-col gap-2"
               >
-                <span className="flex items-center gap-3">
-                  <Icon size={24} aria-hidden="true" className="shrink-0" />
-                  <h3 className="font-semibold">{title}</h3>
-                </span>
-                <p className="text-sm text-muted-foreground">{description}</p>
+                <Icon
+                  aria-hidden="true"
+                  className="size-6 text-api-ref-method"
+                />
+                <h3 className="mt-1 !text-lg text-developer-page-foreground">
+                  {title}
+                </h3>
+                <p className="text-developer-page-muted-foreground">
+                  {description}
+                </p>
                 {link && (
                   <Link
                     href={link.href}
-                    className="mt-auto inline-flex w-fit items-center gap-1 text-sm font-medium text-api-ref-link opacity-75 transition-opacity hover:opacity-100"
+                    className="inline-flex w-fit items-center gap-1 text-sm font-medium text-api-ref-link opacity-75 transition-opacity hover:opacity-100"
                   >
                     {link.label}
                     <ArrowRight size={14} aria-hidden="true" />
@@ -124,32 +128,37 @@ export default async function ForDevelopersPage() {
       {/* Endpoints at a glance */}
       <section
         aria-labelledby="endpoints-heading"
-        className="mx-auto w-full max-w-[1000px] px-5"
+        className="mx-auto w-full max-w-[1200px] px-5"
       >
         <h2 id="endpoints-heading" className="mx-auto w-fit">
           Endpoints
         </h2>
+        <p className="mb-5 text-center text-muted-foreground">
+          Every endpoint is a GET request. Pick one to see its response.
+        </p>
 
-        <ul className="divide-y divide-panel-border overflow-hidden rounded-2xl border border-panel-border bg-panel shadow-sm">
-          {PUBLIC_API_ENDPOINTS.map((endpoint) => (
-            <li key={endpoint.id}>
-              <Link
-                href={`/documentation#${endpoint.id}`}
-                className="flex min-w-0 items-center gap-3 px-5 py-3 transition-colors hover:bg-muted"
+        <FadeIn>
+          <ul className="grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
+            {PUBLIC_API_ENDPOINTS.map((endpoint) => (
+              <li
+                key={endpoint.id}
+                className="min-w-0 border-t border-developer-page-border"
               >
-                <span className="rounded-md bg-api-ref-method-badge px-1.5 py-0.5 text-xs font-semibold text-api-ref-method">
-                  {endpoint.method}
-                </span>
-                <code className="min-w-0 truncate font-mono text-sm">
-                  {endpoint.path}
-                </code>
-                <span className="ml-auto hidden shrink-0 text-sm text-muted-foreground sm:inline">
-                  {endpoint.title}
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+                <Link
+                  href={`/documentation#${endpoint.id}`}
+                  className="group flex flex-col gap-1 py-4"
+                >
+                  <span className="font-semibold text-developer-page-foreground group-hover:text-api-ref-link">
+                    {endpoint.title}
+                  </span>
+                  <code className="truncate font-mono text-sm text-developer-page-muted-foreground">
+                    {endpoint.path}
+                  </code>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </FadeIn>
       </section>
 
       <SectionDivider />

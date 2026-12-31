@@ -175,6 +175,11 @@
   --how-it-works-heading-foreground: var(--slate-900);
   --how-it-works-foreground: var(--slate-600);
 
+  /* ### Developer Page Set (For Developers) ### */
+  /* What's Included and Endpoints: no cards, only text and thin lines */
+  --developer-page-border: var(--slate-200);
+  --developer-page-foreground: var(--slate-900);
+  --developer-page-muted-foreground: var(--slate-600);
 
   /* ### Plan Card Set (Homepage + Workspace billing) ### */
   /* One look for every plan (PlanCard.tsx). Only the hover tilt differs, in lib/billing/plans.ts */
@@ -519,6 +524,10 @@
   --how-it-works-heading-foreground: var(--slate-100);
   --how-it-works-foreground: var(--slate-400);
 
+  /* ### Developer Page Set (For Developers) ### */
+  --developer-page-border: var(--slate-800);
+  --developer-page-foreground: var(--slate-100);
+  --developer-page-muted-foreground: var(--slate-400);
 
   /* ### Plan Card Set (Homepage + Workspace billing) ### */
   /* Black & white, flipped: dark cards, white buttons */
@@ -835,6 +844,13 @@
     --how-it-works-heading-foreground
   );
   --color-how-it-works-foreground: var(--how-it-works-foreground);
+
+  /* Developer Page Set */
+  --color-developer-page-border: var(--developer-page-border);
+  --color-developer-page-foreground: var(--developer-page-foreground);
+  --color-developer-page-muted-foreground: var(
+    --developer-page-muted-foreground
+  );
 
   /* Plan Card Set */
   --color-plan-card: var(--plan-card);

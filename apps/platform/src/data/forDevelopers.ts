@@ -1,4 +1,10 @@
-import { Braces, FileJson, Gauge, KeyRound, type LucideIcon } from "lucide-react";
+import {
+  Braces,
+  FileJson,
+  Gauge,
+  KeyRound,
+  type LucideIcon,
+} from "lucide-react";
 import type { HowItWorksStep } from "@/data/howItWorks";
 
 /*
@@ -35,28 +41,26 @@ export type DeveloperFeature = {
 export const developerFeatures: DeveloperFeature[] = [
   {
     title: "Read-only JSON API",
-    description:
-      "Every endpoint returns plain JSON and never changes the business's data, so your site can't break anything.",
+    description: "Your site reads the data and can never change it.",
     icon: Braces,
     link: { label: "See the endpoints", href: "/documentation" },
   },
   {
     title: "API keys",
     description:
-      "Each business creates its own keys. Limit browser calls to your site's origins; server-side calls work anywhere.",
+      "Call from your server, or from the browser on origins you allow.",
     icon: KeyRound,
   },
   {
     title: "Sample data",
     description:
-      "Every endpoint has a sample response you can download, so you can build and test a template before the real data exists.",
+      "Download sample responses and build before the real data exists.",
     icon: FileJson,
     link: { label: "Browse sample responses", href: "/documentation" },
   },
   {
     title: "Rate limits by plan",
-    description:
-      "Requests are rate limited per business, shared by all of its keys. Higher plans allow more requests.",
+    description: "Shared by all of a business's keys. Higher plans allow more.",
     icon: Gauge,
     link: { label: "Compare plans", href: "/#pricing" },
   },
