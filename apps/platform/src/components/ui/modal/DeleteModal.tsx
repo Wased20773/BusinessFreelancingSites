@@ -28,7 +28,7 @@ export default function DeleteModal({
       aria-modal="true"
       aria-labelledby="delete-modal-heading"
     >
-      <div className="w-full max-w-md rounded-2xl border border-panel-border bg-panel p-5 shadow-xl">
+      <div className="w-full max-w-md rounded-2xl border border-panel-border bg-panel-solid p-5 shadow-xl">
         <h2 id="delete-modal-heading" className="text-xl font-semibold">
           {title}
         </h2>

@@ -1234,7 +1234,7 @@ label:has(input) {
   --driver-popover-font-family: var(--font-geist-sans);
 
   color: var(--foreground);
-  background-color: var(--panel);
+  background-color: var(--panel-solid);
   border: 1px solid var(--panel-border);
   border-radius: 0.75rem;
 }
@@ -1307,17 +1307,17 @@ label:has(input) {
 
 /* The little arrow pointing at the highlighted element. */
 .driver-popover.tour-popover .driver-popover-arrow-side-left {
-  border-left-color: var(--panel);
+  border-left-color: var(--panel-solid);
 }
 
 .driver-popover.tour-popover .driver-popover-arrow-side-right {
-  border-right-color: var(--panel);
+  border-right-color: var(--panel-solid);
 }
 
 .driver-popover.tour-popover .driver-popover-arrow-side-top {
-  border-top-color: var(--panel);
+  border-top-color: var(--panel-solid);
 }
 
 .driver-popover.tour-popover .driver-popover-arrow-side-bottom {
-  border-bottom-color: var(--panel);
+  border-bottom-color: var(--panel-solid);
 }

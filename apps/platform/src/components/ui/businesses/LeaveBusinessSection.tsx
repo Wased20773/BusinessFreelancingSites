@@ -110,7 +110,7 @@ export default function LeaveBusinessSection({
             role="dialog"
             aria-modal="true"
             aria-labelledby="leave-business-modal-heading"
-            className="max-h-[90vh] w-full max-w-[520px] overflow-y-auto rounded-xl border border-panel-divider bg-panel p-5"
+            className="max-h-[90vh] w-full max-w-[520px] overflow-y-auto rounded-xl border border-panel-divider bg-panel-solid p-5"
           >
             <div className="flex items-start justify-between gap-5">
               <div>
