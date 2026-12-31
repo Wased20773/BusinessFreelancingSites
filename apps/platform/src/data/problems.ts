@@ -1,18 +1,17 @@
 import { DoorClosed, Hourglass, Wallet, type LucideIcon } from "lucide-react";
 
-// "The standard": the loop most businesses are stuck in.
+// The loop most businesses are stuck in.
 export const standardSteps = [
-  "You change a price, your hours, or a menu item",
-  "You contact your developer and ask them to update the website",
-  "You wait, because they're busy with other clients",
-  "Your website shows the old info for days",
+  "You ask your developer to change it",
+  "You wait, because they're busy",
+  "Your customers see the old info",
 ];
 
-// The same moment with Business Platform.
+// The same change with Business Platform.
 export const newWaySteps = [
-  "You change it yourself in your dashboard",
-  "Your website shows the new info on its own instantly",
-  "Your developer keeps building, without the interruption",
+  "You change it in your dashboard",
+  "Your website shows it on its own",
+  "Your developer keeps building",
 ];
 
 export type ProblemCost = {
@@ -25,20 +24,17 @@ export type ProblemCost = {
 export const problemCosts: ProblemCost[] = [
   {
     title: "Wrong info loses customers",
-    description:
-      "Old hours on your website mean someone shows up to a closed door, and may not come back.",
+    description: "Old hours send people to a closed door.",
     icon: DoorClosed,
   },
   {
     title: "Every small edit costs money",
-    description:
-      "You pay for your developer's time just to change one line on your website.",
+    description: "You pay a developer to change one line.",
     icon: Wallet,
   },
   {
     title: "You're stuck waiting",
-    description:
-      "Your website is only as current as your developer's schedule.",
+    description: "Your website depends on your developer's schedule.",
     icon: Hourglass,
   },
 ];

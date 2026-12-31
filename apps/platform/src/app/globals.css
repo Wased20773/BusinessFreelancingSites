@@ -158,32 +158,14 @@
   --accent-foreground: oklch(0.205 0 0);
 
   /* ### Problem Card Set (Homepage) ### */
-  --problem-card: var(--white);
-  --problem-card-border: var(--gray-200);
+  /* The old way and new way cards, and what the old way costs */
+  --problem-card: color-mix(in oklab, var(--slate-200) 15%, transparent);
+  --problem-card-border: color-mix(in oklab, var(--slate-300) 30%, transparent);
+  --problem-card-old: var(--slate-400);
+  --problem-card-new: var(--cyan-600);
   --problem-card-icon: var(--red-400);
-  --problem-card-foreground: var(--gray-900);
-  --problem-card-muted-foreground: var(--gray-600);
-
-  /* ### Old Way Card Set (Homepage) ### */
-  --old-way-card: var(--slate-50);
-  --old-way-card-border: var(--slate-300);
-  --old-way-label: var(--slate-500);
-  --old-way-step: var(--white);
-  --old-way-step-foreground: var(--slate-600);
-  --old-way-arrow: var(--slate-400);
-
-  /* ### New Way Card Set (Homepage) ### */
-  --new-way-card: var(--cyan-50);
-  --new-way-card-border: var(--cyan-300);
-  --new-way-label: var(--cyan-700);
-  --new-way-step: var(--white);
-  --new-way-step-foreground: var(--cyan-950);
-  --new-way-arrow: var(--cyan-500);
-
-  /* ### Developer Card Set (Homepage) ### */
-  --developer-card: var(--slate-600);
-  --developer-card-title: var(--white);
-  --developer-card-foreground: var(--slate-300);
+  --problem-card-foreground: var(--slate-900);
+  --problem-card-muted-foreground: var(--slate-600);
 
   /* ### How It Works Card Set (Homepage) ### */
   /* ONLY the numbered "How It Works" cards (big number, quiet text) */
@@ -522,38 +504,20 @@
   --accent-foreground: var(--slate-900);
 
   /* ### Problem Card Set (Homepage) ### */
-  --problem-card: var(--slate-700);
-  --problem-card-border: var(--slate-500);
+  --problem-card: color-mix(in oklab, var(--slate-800) 15%, transparent);
+  --problem-card-border: color-mix(in oklab, var(--slate-700) 30%, transparent);
+  --problem-card-old: var(--slate-500);
+  --problem-card-new: var(--cyan-400);
   --problem-card-icon: var(--red-400);
-  --problem-card-foreground: var(--slate-200);
+  --problem-card-foreground: var(--slate-100);
   --problem-card-muted-foreground: var(--slate-400);
 
-  /* ### Old Way Card Set (Homepage) ### */
-  --old-way-card: var(--slate-800);
-  --old-way-card-border: var(--slate-700);
-  --old-way-label: var(--slate-200);
-  --old-way-step: var(--slate-700);
-  --old-way-step-foreground: var(--slate-200);
-  --old-way-arrow: var(--slate-400);
   /* ### How It Works Card Set (Homepage) ### */
   --how-it-works-card: color-mix(in oklab, var(--slate-800) 15%, transparent);
   --how-it-works-border: color-mix(in oklab, var(--slate-700) 30%, transparent);
   --how-it-works-number: var(--slate-500);
   --how-it-works-heading-foreground: var(--slate-100);
   --how-it-works-foreground: var(--slate-400);
-
-  /* ### New Way Card Set (Homepage) ### */
-  --new-way-card: var(--cyan-700);
-  --new-way-card-border: var(--cyan-600);
-  --new-way-label: var(--cyan-400);
-  --new-way-step: var(--cyan-600);
-  --new-way-step-foreground: var(--cyan-100);
-  --new-way-arrow: var(--cyan-500);
-
-  /* ### Developer Card Set (Homepage) ### */
-  --developer-card: var(--slate-800);
-  --developer-card-title: var(--slate-200);
-  --developer-card-foreground: var(--slate-300);
 
 
   /* ### Plan Card Set (Homepage + Workspace billing) ### */
@@ -857,24 +821,11 @@
   --color-accent-foreground: var(--accent-foreground);
   --color-problem-card: var(--problem-card);
   --color-problem-card-border: var(--problem-card-border);
+  --color-problem-card-old: var(--problem-card-old);
+  --color-problem-card-new: var(--problem-card-new);
   --color-problem-card-icon: var(--problem-card-icon);
   --color-problem-card-foreground: var(--problem-card-foreground);
   --color-problem-card-muted-foreground: var(--problem-card-muted-foreground);
-  --color-old-way-card: var(--old-way-card);
-  --color-old-way-card-border: var(--old-way-card-border);
-  --color-old-way-label: var(--old-way-label);
-  --color-old-way-step: var(--old-way-step);
-  --color-old-way-step-foreground: var(--old-way-step-foreground);
-  --color-old-way-arrow: var(--old-way-arrow);
-  --color-new-way-card: var(--new-way-card);
-  --color-new-way-card-border: var(--new-way-card-border);
-  --color-new-way-label: var(--new-way-label);
-  --color-new-way-step: var(--new-way-step);
-  --color-new-way-step-foreground: var(--new-way-step-foreground);
-  --color-new-way-arrow: var(--new-way-arrow);
-  --color-developer-card: var(--developer-card);
-  --color-developer-card-title: var(--developer-card-title);
-  --color-developer-card-foreground: var(--developer-card-foreground);
 
   /* How It Works Card Set */
   --color-how-it-works-card: var(--how-it-works-card);
