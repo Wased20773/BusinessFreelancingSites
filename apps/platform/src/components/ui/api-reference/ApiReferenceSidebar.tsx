@@ -91,12 +91,16 @@ export default function ApiReferenceSidebar({
           !entry.isIntersecting && entry.boundingClientRect.top < stickyLine,
         );
       },
-      { rootMargin: `-${placement.stickyTopPx}px 0px 0px 0px` },
+      {
+        // The workspace scrolls inside <main>, public pages scroll the window.
+        root: variant === "workspace" ? sentinel.closest("main") : null,
+        rootMargin: `-${placement.stickyTopPx}px 0px 0px 0px`,
+      },
     );
 
     observer.observe(sentinel);
     return () => observer.disconnect();
-  }, [placement.stickyTopPx]);
+  }, [placement.stickyTopPx, variant]);
 
   // Keep a clicked link highlighted until its jump stops scrolling.
   useEffect(() => {
