@@ -1091,6 +1091,11 @@
        Header doesn't cover the heading they jump to. */
     scroll-padding-top: 120px;
   }
+  /* The Header is inside those 120px, so without this the page jumps up
+     whenever something in it gets the focus. */
+  nav[aria-label="Main"] :is(a, button) {
+    scroll-margin-top: -120px;
+  }
 }
 
 html {
