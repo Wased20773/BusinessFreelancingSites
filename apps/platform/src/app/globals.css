@@ -206,6 +206,8 @@
   /* ### Panel Set (Workspace + Dashboard pages) ### */
   /* The white boxes on workspace + dashboard pages (list sections, action lists) */
   --panel: var(--white);
+  /* Same color, not see-through: for panels that float over the page */
+  --panel-solid: var(--white);
   --panel-border: var(--gray-200);
   /* Inside a panel: header line, avatar ring, empty box, Load More border */
   --panel-divider: var(--gray-300);
@@ -543,6 +545,7 @@
 
   /* ### Panel Set (Workspace + Dashboard pages) ### */
   --panel: color-mix(in oklab, var(--slate-700) 20%, transparent);
+  --panel-solid: color-mix(in oklab, var(--slate-700) 20%, var(--background));
   --panel-border: var(--slate-700);
   --panel-divider: var(--slate-500);
 
@@ -857,6 +860,7 @@
 
   /* Panel Set */
   --color-panel: var(--panel);
+  --color-panel-solid: var(--panel-solid);
   --color-panel-border: var(--panel-border);
   --color-panel-divider: var(--panel-divider);
 

@@ -223,7 +223,7 @@ export default function ApiReferenceSidebar({
           aria-controls={panelId}
           onClick={() => setIsOpen(true)}
           className={[
-            "pointer-events-auto flex h-12 items-center justify-center overflow-hidden border border-panel-border bg-panel font-semibold shadow-sm transition-[width,border-radius,box-shadow] duration-300 ease-out",
+            "pointer-events-auto flex h-12 items-center justify-center overflow-hidden border border-panel-border bg-panel-solid font-semibold shadow-sm transition-[width,border-radius,box-shadow] duration-300 ease-out",
             isCompact ? "w-12 rounded-full shadow-lg" : "w-full rounded-2xl",
           ].join(" ")}
         >
@@ -260,7 +260,7 @@ export default function ApiReferenceSidebar({
               role="dialog"
               aria-modal="true"
               aria-label={label}
-              className="fixed inset-y-0 left-0 z-[61] flex w-[min(20rem,85vw)] flex-col border-r border-panel-border bg-panel shadow-xl lg:hidden"
+              className="fixed inset-y-0 left-0 z-[61] flex w-[min(20rem,85vw)] flex-col border-r border-panel-border bg-panel-solid shadow-xl lg:hidden"
               initial={{ x: "-100%" }}
               animate={{ x: 0 }}
               exit={{ x: "-100%" }}
