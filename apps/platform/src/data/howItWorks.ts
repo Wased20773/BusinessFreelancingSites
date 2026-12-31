@@ -6,26 +6,22 @@ export type HowItWorksStep = {
 export const howItWorks: HowItWorksStep[] = [
   {
     heading: "Create",
-    description: "Create your business by registering its first location.",
+    description: "Create your business and add its first location.",
   },
   {
     heading: "Build",
-    description:
-      "Add the data that is important to your business such as menu items, contacts, and socials.",
+    description: "Add your menu, hours, contacts, and socials.",
   },
   {
     heading: "Collaborate",
-    description:
-      "Add others to your business and build together. Give each member a role to decide what they can do for you (staff, administrator, developer).",
+    description: "Invite your team and choose what each person can do.",
   },
   {
     heading: "Connect",
-    description:
-      "A developer builds your website and connects it to your business using the businesses generated API key.",
+    description: "A developer connects your website using your API key.",
   },
   {
     heading: "Modify",
-    description:
-      "Change your menu, hours, location info, contacts, or socials anytime and see it on your site instantly.",
+    description: "Change anything, anytime, and see it on your site instantly.",
   },
 ];

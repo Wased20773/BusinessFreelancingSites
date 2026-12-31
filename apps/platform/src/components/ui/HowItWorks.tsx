@@ -16,9 +16,10 @@ export function HowItWorks({
 }) {
   return (
     <section className="max-w-[1200px] mx-auto px-3" id={id}>
-      <h2 className="w-fit mx-auto">{heading}</h2>
+      <h2 className="w-fit mx-auto mb-5">{heading}</h2>
 
-      <ol className="flex flex-col gap-4 md:grid md:grid-cols-[1fr_1fr]">
+      {/* One row on wide screens, however many steps there are */}
+      <ol className="grid gap-4 md:grid-cols-2 lg:grid-flow-col lg:grid-cols-none lg:auto-cols-fr">
         {steps.map((work, idx) => {
           // A last card that's alone on its row spans both columns.
           const isLoneLast = idx === steps.length - 1 && idx % 2 === 0;
@@ -27,22 +28,16 @@ export function HowItWorks({
             <FadeIn
               key={work.heading}
               as="li"
-              direction={(idx + 1) % 2 === 0 ? "left" : "right"}
-              offset={100}
-              className={`overflow-hidden grid grid-rows-[auto_1fr] bg-how-it-works-card rounded-xl ${isLoneLast ? "md:col-span-2" : ""}`}
+              delay={idx * 0.1}
+              className={`flex flex-col gap-2 rounded-lg border border-how-it-works-border bg-how-it-works-card p-5 ${isLoneLast ? "md:max-lg:col-span-2" : ""}`}
             >
-              {/* Heading */}
-              <div className="text-how-it-works-heading-foreground flex items-center gap-2 bg-how-it-works-heading px-2 py-3">
-                <div className="size-8 flex items-center justify-center border border-how-it-works-circle-border border-[0.2rem] rounded-full text-lg font-semibold">
-                  {idx + 1}
-                </div>
-                <h3>{work.heading}</h3>
-              </div>
-
-              {/* Body */}
-              <div className="text-how-it-works-foreground px-5 py-2">
-                <p>{work.description}</p>
-              </div>
+              <span className="text-5xl text-how-it-works-number">
+                {idx + 1}
+              </span>
+              <h3 className="mt-3 !text-lg text-how-it-works-heading-foreground">
+                {work.heading}
+              </h3>
+              <p className="text-how-it-works-foreground">{work.description}</p>
             </FadeIn>
           );
         })}

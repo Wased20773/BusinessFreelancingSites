@@ -186,12 +186,13 @@
   --developer-card-foreground: var(--slate-300);
 
   /* ### How It Works Card Set (Homepage) ### */
-  /* ONLY the numbered "How It Works" cards (dark heading, lighter body) */
-  --how-it-works-card: var(--slate-300);
-  --how-it-works-heading: var(--slate-600);
-  --how-it-works-heading-foreground: var(--slate-300);
-  --how-it-works-circle-border: var(--slate-300);
-  --how-it-works-foreground: var(--slate-700);
+  /* ONLY the numbered "How It Works" cards (big number, quiet text) */
+  --how-it-works-card: color-mix(in oklab, var(--slate-200) 15%, transparent);
+  --how-it-works-border: color-mix(in oklab, var(--slate-300) 30%, transparent);
+  --how-it-works-number: var(--slate-400);
+  --how-it-works-heading-foreground: var(--slate-900);
+  --how-it-works-foreground: var(--slate-600);
+
 
   /* ### Plan Card Set (Homepage + Workspace billing) ### */
   /* One look for every plan (PlanCard.tsx). Only the hover tilt differs, in lib/billing/plans.ts */
@@ -534,6 +535,12 @@
   --old-way-step: var(--slate-700);
   --old-way-step-foreground: var(--slate-200);
   --old-way-arrow: var(--slate-400);
+  /* ### How It Works Card Set (Homepage) ### */
+  --how-it-works-card: color-mix(in oklab, var(--slate-800) 15%, transparent);
+  --how-it-works-border: color-mix(in oklab, var(--slate-700) 30%, transparent);
+  --how-it-works-number: var(--slate-500);
+  --how-it-works-heading-foreground: var(--slate-100);
+  --how-it-works-foreground: var(--slate-400);
 
   /* ### New Way Card Set (Homepage) ### */
   --new-way-card: var(--cyan-700);
@@ -548,12 +555,6 @@
   --developer-card-title: var(--slate-200);
   --developer-card-foreground: var(--slate-300);
 
-  /* ### How It Works Card Set (Homepage) ### */
-  --how-it-works-card: var(--slate-500);
-  --how-it-works-heading: var(--slate-700);
-  --how-it-works-heading-foreground: var(--slate-200);
-  --how-it-works-circle-border: var(--slate-200);
-  --how-it-works-foreground: var(--slate-200);
 
   /* ### Plan Card Set (Homepage + Workspace billing) ### */
   /* Black & white, flipped: dark cards, white buttons */
@@ -877,11 +878,11 @@
 
   /* How It Works Card Set */
   --color-how-it-works-card: var(--how-it-works-card);
-  --color-how-it-works-heading: var(--how-it-works-heading);
+  --color-how-it-works-border: var(--how-it-works-border);
+  --color-how-it-works-number: var(--how-it-works-number);
   --color-how-it-works-heading-foreground: var(
     --how-it-works-heading-foreground
   );
-  --color-how-it-works-circle-border: var(--how-it-works-circle-border);
   --color-how-it-works-foreground: var(--how-it-works-foreground);
 
   /* Plan Card Set */
