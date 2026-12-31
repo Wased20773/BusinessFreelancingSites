@@ -31,7 +31,7 @@ export function FaqItem({
   return (
     <div
       // Colors: the FAQ Item Set in app/globals.css
-      className={`rounded-xl border bg-faq-item shadow-sm transition-colors ${isOpen ? "border-faq-item-border-open" : "border-faq-item-border"}`}
+      className={`rounded-xl border-b-[0.15rem] bg-faq-item shadow-sm transition-colors ${isOpen ? "border-faq-item-border-open" : "border-faq-item-border"}`}
     >
       <h3>
         <button

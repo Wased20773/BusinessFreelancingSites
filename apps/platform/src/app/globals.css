@@ -521,7 +521,7 @@
 
   /* ### Plan Card Set (Homepage + Workspace billing) ### */
   /* Black & white, flipped: dark cards, white buttons */
-  --plan-card: var(--slate-800);
+  --plan-card: color-mix(in oklab, var(--slate-800) 30%, transparent);
   --plan-card-border: var(--slate-700);
   --plan-card-title: var(--slate-100);
   --plan-card-muted-foreground: var(--slate-400);
@@ -535,15 +535,15 @@
   --check-icon: var(--white);
 
   /* ### FAQ Item Set (Homepage) ### */
-  --faq-item: var(--gray-900);
-  --faq-item-border: var(--gray-700);
+  --faq-item: color-mix(in oklab, var(--slate-950) 20%, transparent);
+  --faq-item-border: var(--slate-800);
   --faq-item-border-open: var(--cyan-700);
   --faq-item-icon: var(--gray-400);
   --faq-item-icon-open: var(--cyan-600);
 
   /* ### Panel Set (Workspace + Dashboard pages) ### */
-  --panel: var(--slate-700);
-  --panel-border: var(--slate-600);
+  --panel: color-mix(in oklab, var(--slate-700) 20%, transparent);
+  --panel-border: var(--slate-700);
   --panel-divider: var(--slate-500);
 
   /* ### Member Set (Members page) ### */
@@ -552,7 +552,7 @@
   --access-change-note: var(--amber-400);
 
   /* ### Overview Set (Workspace overview page) ### */
-  --summary-tile: var(--slate-600);
+  --summary-tile: color-mix(in oklab, var(--slate-700) 40%, transparent);
   --summary-tile-border: var(--slate-500);
   --business-link: var(--blue-400);
 
