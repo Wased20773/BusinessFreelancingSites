@@ -50,8 +50,8 @@ function FrameworkCard({
       className={[
         "relative flex size-28 sm:size-35 flex-col items-center justify-center gap-2 rounded-md border p-3 transition-colors",
         isActive
-          ? "border-foreground bg-guide-card-active"
-          : "border-panel-border bg-guide-card hover:border-foreground/50",
+          ? "border-foreground bg-muted"
+          : "border-panel-border bg-panel hover:border-foreground/50",
       ].join(" ")}
     >
       <GuideIcon icon={icon} className="size-10 sm:size-12" />
@@ -183,7 +183,7 @@ export default async function GuidesPage({
             {audience === "developer" && (
               <nav
                 aria-label="Framework"
-                className="flex flex-col gap-6 rounded-2xl border border-panel-border bg-guide p-5 sm:p-6"
+                className="flex flex-col gap-6 rounded-2xl border border-panel-border bg-panel p-5 sm:p-6"
               >
                 <div>
                   <h2 className="!text-base">Frontend</h2>
@@ -234,7 +234,7 @@ export default async function GuidesPage({
                 key={guide.id}
                 id={guide.id}
                 aria-labelledby={`${guide.id}-heading`}
-                className="scroll-mt-28 rounded-2xl border border-panel-border bg-guide p-5 sm:p-6"
+                className="scroll-mt-28 rounded-2xl border border-panel-border bg-panel p-5 sm:p-6"
               >
                 <header className="mb-6 flex items-end justify-between gap-4 border-b border-panel-border pb-4">
                   <div>
@@ -265,7 +265,7 @@ export default async function GuidesPage({
                         />
                         <span
                           aria-hidden="true"
-                          className="relative flex size-8 shrink-0 items-center justify-center rounded-full bg-guide-step text-sm font-semibold text-guide-step-foreground"
+                          className="relative flex size-8 shrink-0 items-center justify-center rounded-full bg-foreground text-sm font-semibold text-background"
                         >
                           {stepIdx + 1}
                         </span>

@@ -71,7 +71,7 @@ export function CodeBlock({
     typeof block.code === "string" ? block.code : block.code[packageManager];
 
   return (
-    <div className="mt-3 overflow-hidden rounded-xl bg-guide-code text-code-block-foreground shadow-sm">
+    <div className="mt-3 overflow-hidden rounded-xl bg-code-block text-code-block-foreground shadow-sm">
       <div className="flex items-center justify-between gap-3 border-b border-code-block-foreground/15 px-4 py-2">
         <div className="flex min-w-0 items-center gap-3 overflow-x-auto font-mono text-xs">
           <span className="flex shrink-0 items-center gap-1.5">
