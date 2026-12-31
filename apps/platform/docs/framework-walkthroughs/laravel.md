@@ -1,0 +1,399 @@
+---
+title: Laravel Walkthrough
+code-path:
+  - /platform/src/data/guides.ts
+  - /platform/src/data/backends.ts
+  - /platform/docs/framework-walkthroughs/containers
+
+last-verified: 2026-12-30
+status: in-progress
+---
+
+# Laravel Walkthrough
+
+Laravel is the most used PHP framework. It makes a project with many folders, but you only touch three places:
+
+- `.env`: your key and secret. Laravel makes this file for you.
+- `config/services.php`: a list that passes values from `.env` to your code.
+- `routes/web.php`: the addresses your server answers, and what each one does.
+
+**Composer** is PHP's version of npm, and `php artisan` is Laravel's own command.
+
+Follow this next to the website's guides: open http://localhost:3000/guides?audience=developer&backend=laravel and pick your site's framework. The guide has the code to copy. This page says where it goes, how to run it and what you should see.
+
+**What you end up with:**
+
+```text
+laravel/
+  site/                  your site (not needed for Plain HTML)
+  server/
+    .env                 your key and secret (already there)
+    artisan              Laravel's command (never edit this)
+    composer.json        the list of packages
+    vendor/              the packages (never edit this)
+    config/services.php
+    routes/web.php
+    database/            Laravel's own small database, which holds the cache
+    public/              your page, only for Plain HTML
+```
+
+## Set up your workspace
+
+Pick one of the two.
+
+### In a container
+
+You don't install anything except Docker. The [README](README.md#containers) explains how this works.
+
+1. On your computer, open a terminal in the repo's folder and start the containers:
+
+   ```bash
+   cd apps/platform/docs/framework-walkthroughs/containers
+   docker compose up -d node php
+   ```
+
+2. Go inside the `php` container:
+
+   ```bash
+   docker compose exec php bash
+   ```
+
+   The start of the line changes, which means your commands now run in the container.
+
+3. Make a folder for this test and go into it:
+
+   ```bash
+   mkdir laravel
+   cd laravel
+   ```
+
+4. Open the same folder in VS Code: press `F1`, pick **Dev Containers: Attach to Running Container**, pick `guide-tests-node-1`, then open the folder `/work/laravel`.
+
+The `node` container is there for editing files, and for your site if it's React, Vue, Svelte or Angular.
+
+A container runs Linux. If the guide shows two terminal blocks, use the **macOS / Linux** one.
+
+### On your computer
+
+You need **PHP 8.3 or newer, and Composer**. Check it:
+
+```bash
+php --version
+composer --version
+```
+
+If the command isn't found or the number is too low, install it from [laravel.com](https://laravel.com/docs/installation), which installs both, or use the container.
+
+Make an empty folder for this test **outside** the platform's repo, open it in VS Code, and open a terminal there. Stop the containers first (`docker compose down`), because both use the same ports.
+
+## 1. Create Your App
+
+> **Site steps:** the guide starts with **Create your app** and **Start your app**. Do them in your [site's walkthrough](README.md#pick-a-pair), then come back. If your site is Plain HTML, there's nothing to create.
+
+### Create your server
+
+**Where:** a terminal in your `laravel` folder
+
+Run the guide's commands. It downloads many packages and takes a minute or two. At the end it sets up a small database file inside the project. That's Laravel's own and has nothing to do with the platform's database.
+
+**Check:** `ls` shows `artisan`, `config`, `public` and `routes`. `ls -a` also shows `.env`.
+
+## 2. Getting Started
+
+### Get added to a business
+
+**Where:** the platform, http://localhost:3000
+
+Sign in. If you own the test business, you already have access and can skip this. Otherwise the owner opens **Members** and adds you with the **Developer** access level.
+
+**Check:** the business shows in your list at http://localhost:3000/businesses.
+
+### Create an API key
+
+**Where:** the platform, then `server/.env`
+
+1. Open the business, then **API Keys**, then **Create API Key**.
+2. Give it a name, such as `laravel test`, and create it.
+3. Copy the key right away. It's only shown once.
+4. Laravel already made `.env` in the `server` folder. Open it and add this line at the bottom. Keep everything else:
+
+   ```bash
+   BUSINESS_PLATFORM_API_KEY=bp_your_api_key
+   ```
+
+5. Replace `bp_your_api_key` with your key. Don't add spaces around the `=`.
+
+`.env` is a plain text file for secrets. The name starts with a dot and has nothing after it, so `.env.txt` won't work. Never commit it.
+
+### Add allowed origins
+
+Skip this. It's only for sites that call our API straight from the browser, and yours calls it from your server.
+
+### Add your key to the config
+
+**Where:** `server/config/services.php`
+
+The file ends with `];`. Paste the guide's lines right **above** that last line, so the end looks like this:
+
+```php
+    'business_platform' => [
+        'key' => env('BUSINESS_PLATFORM_API_KEY'),
+    ],
+
+];
+```
+
+### Set up your server
+
+**Where:** `server/routes/web.php`
+
+1. Delete everything in the file and paste the guide's code. `<?php` must be the very first line, with nothing above it.
+2. In the terminal, in `server`, run:
+
+   ```bash
+   php artisan serve
+   ```
+
+**Check:** the terminal says `Server running on [http://127.0.0.1:8000]`. Open http://localhost:8000/api/locations and you see your locations as text.
+
+Leave this terminal open. To stop the server, select its terminal and press `Ctrl+C`.
+
+You don't need to restart after a change to a PHP file, because PHP reads your files again on every request. **After a change to `.env`,** stop it and run the command again.
+
+### Serve your page
+
+Only for Plain HTML. **Where:** `server/public`, and `routes/web.php`
+
+1. The folder `public` is already there. Make `index.html` inside it and paste the guide's page. Leave the other files alone, above all `index.php`.
+2. Paste the guide's route at the bottom of `routes/web.php`.
+
+**Check:** http://localhost:8000 shows an empty page with the tab title "My site".
+
+> **Site step:** if your site is React, Vue, Svelte or Angular, the guide shows **Connect your site to your server** instead of "Serve your page". Do it in your site's walkthrough, then come back.
+
+## 3. Working with Locations
+
+> **Site steps:** add the location picker with your [site's walkthrough](README.md#pick-a-pair), then come back.
+
+### Send x-location-id
+
+Nothing to do yet. It explains that a menu belongs to one location, so our API needs to know which one. You send it in "Get the menu from your server" below.
+
+### Handle inactive locations
+
+**Try it:** open one of the test business's locations in the dashboard and turn it off in its settings. Refresh your site (wait 10 seconds first if you already added caching), and the location is gone from the list. Turn it back on when you're done.
+
+## 4. Showing the Menu
+
+### Know the shape
+
+Nothing to do. It describes the menu you're about to get: categories, each with items and subcategories.
+
+### Get the menu from your server
+
+**Where:** `server/routes/web.php`
+
+Paste it at the bottom of the file.
+
+**Check:** open `http://localhost:8000/api/menu?locationId=YOUR_LOCATION_ID`, with an ID from `/api/locations`. You see the menu as text.
+
+> **Site steps:** show the menu with your site's walkthrough, then come back.
+
+**Check:** pick a location on your site. Its categories and items show below the picker.
+
+### Items vs Options
+
+Nothing to do. These next steps explain the data, for when you build a real menu page. To see the data itself, open `http://localhost:8000/api/menu?locationId=YOUR_LOCATION_ID` in your browser. The location IDs are in `http://localhost:8000/api/locations`.
+
+### How Add-ons Work
+
+Nothing to do. In the data, look for `addOnGroups` on an item that has add-ons.
+
+### Show what's sold out
+
+Nothing to do. In the data, look for `isAvailable`. It's `false` when something is sold out.
+
+### Don't store image links to storage
+
+Nothing to do. Image links in the data stop working after 1 hour.
+
+### Downloading Business JSON
+
+Optional. It's a button in the workspace's **API Reference** page that downloads the same data as a file.
+
+### Fetch one category or item
+
+Nothing to do. It names two more addresses our API has.
+
+### Fetching other data
+
+Nothing to do. The Documentation page lists every address our API has.
+
+## 5. Managing API Keys
+
+All of this is in the dashboard, not in your code.
+
+### Edit a key
+
+**Try it:** open **API Keys**, select your key, change its name and save. Your site keeps working.
+
+### Disable a key
+
+**Try it:** turn off **API Key Active** and save. Refresh your site: the locations stop loading, and `http://localhost:8000/api/locations` shows an error. Turn it back on.
+
+### Replace a leaked key
+
+**Try it:** create a second key, put it in `.env` in place of the old one, then restart the server. Your site still works.
+
+### Delete a key
+
+**Try it:** delete the old key. Your site still works, because it uses the new one.
+
+## 6. Caching (Recommended)
+
+### Cache the menu for 10 seconds
+
+**Where:** `server/routes/web.php`
+
+- Put the `use ...Cache;` line at the top, with the other `use` lines.
+- Delete your whole `/api/menu` route, from `Route::get('/api/menu'` to its `});`, and paste the new one in its place.
+
+### Choose how long to cache it
+
+Nothing to do. Keep 10 seconds for now.
+
+### When changes show up
+
+**Try it.** 10 seconds is short, so get ready first:
+
+1. In one tab, open an item in the dashboard and type a new name. Don't save yet.
+2. In another tab, open your site and pick the location. The menu is now in your cache.
+3. Save the item, go straight back to your site, refresh and pick the location again.
+
+**Check:** you still see the **old** name. Wait 10 seconds and do it again: now you see the **new** name. That's the cache working.
+
+### We cache too!
+
+Nothing to do. Every call your server makes to us counts toward the plan's limit, even when we answer from our own cache. Your cache is what lowers the number of calls. If you see a `429` error, you made too many calls in a minute, so wait a minute.
+
+## 7. Webhooks
+
+Until now a change takes up to 10 seconds to show. Here you raise the cache to 5 minutes, and our platform tells your server when to clear it.
+
+### What a webhook does
+
+Nothing to do. In short: the owner saves a change, we send your server a message, and your server empties its cache.
+
+### Does your site have a server?
+
+Yes, Laravel is your server.
+
+### Create a webhook
+
+**Where:** the platform
+
+1. Open **API Keys**, then **Create Webhook**. The free plan allows one webhook, so delete the one from your last test first.
+2. Name it `laravel test`.
+3. Enter this address: `http://localhost:8000/api/webhook`
+
+An `http://localhost` address only works while the platform runs on your own computer. A live site needs a public `https://` address.
+
+### Save the secret
+
+**Where:** `server/.env`
+
+Copy the secret and add it on its own line below your API key. It's only shown once.
+
+```bash
+WEBHOOK_SECRET=whsec_your_secret
+```
+
+### Cache for longer
+
+**Where:** `server/routes/web.php`
+
+In the line with `Cache::put`, change `10` to `300`.
+
+### Add the secret to the config
+
+**Where:** `server/config/services.php`
+
+Replace your `'business_platform' => [...]` lines with the guide's. Don't keep both.
+
+### Receive the message
+
+**Where:** `server/routes/web.php`
+
+Paste it at the bottom of the file. Keep `->withoutMiddleware('web')` at the end: without it, Laravel refuses our messages.
+
+It checks the message and clears the cache in one route, so the guide has no "Add the check" step for Laravel.
+
+### Send a test
+
+The guide says to put your site online first. On your own computer you don't need to.
+
+1. Restart the server, so it reads the new secret and code.
+2. In the dashboard, open the webhook and select **Send Test**.
+
+**Check:** you see **Test delivered**.
+
+Now the real test:
+
+1. Open your site and pick the location.
+2. Rename an item in the dashboard and save.
+3. Refresh your site and pick the location again.
+
+**Check:** the **new** name shows right away, although the cache now lasts 5 minutes.
+
+To be sure the webhook did that, turn the webhook off in its settings and save. Pick the location on your site, rename the item again, and refresh. This time the **old** name stays. Turn the webhook back on when you're done.
+
+Last, check that it refuses strangers. Change one letter of `WEBHOOK_SECRET` in `.env`, restart the server, and select **Send Test** again. It must fail with **401**. Put the right secret back and restart the server.
+
+### Is your site on several servers?
+
+Nothing to do. It only matters once a live site runs on more than one server.
+
+### Replace a leaked secret
+
+**Try it:** open the webhook and select **Replace Secret**. Select **Send Test** before you change anything: it still works, because the old secret is good for 24 hours. Then put the new secret in `.env`, restart the server, and test again.
+
+## What the finished file looks like
+
+From top to bottom, `routes/web.php` has:
+
+```text
+<?php                             always first
+use ...                           four lines
+Route::get('/api/locations', ...)
+Route::get('/', ...)              only for Plain HTML
+Route::get('/api/menu', ...)      cached for 300 seconds
+Route::post('/api/webhook', ...)->withoutMiddleware('web')
+```
+
+## Running it again later
+
+```bash
+cd apps/platform/docs/framework-walkthroughs/containers
+docker compose up -d node php
+docker compose exec php bash
+cd laravel/server
+php artisan serve
+```
+
+On your computer, only the last line is needed, in the `server` folder.
+
+## If something goes wrong
+
+| What you see | Why, and what to do |
+| --- | --- |
+| The code shows as plain text on the page | `<?php` isn't the first line of `routes/web.php`. |
+| `syntax error, unexpected ...` | A `,` or `;` is missing. The error gives the file and line number. |
+| `Class "Cache" not found` | The `use ...Cache;` line is missing at the top. |
+| `no such table: cache` | Laravel's own small database wasn't set up. Run `php artisan migrate` in `server`. It only touches that file, not the platform's database. |
+| Send Test fails with 419 | `->withoutMiddleware('web')` is missing at the end of the webhook route. |
+| `{"error":"Unauthorized"}` with a 401 | Your API key is missing, wrong or turned off. Check `.env`, then restart your server. |
+| The port is already in use | Another server still has it. In a container, run `docker compose restart php` to stop everything in it. On your computer, find the terminal it runs in and press `Ctrl+C`. |
+| `502 Bad Gateway` in the browser | Your app isn't running in the container, or it's on another port. Start it again and read its terminal. |
+| The server can't reach `localhost:3000` | The platform isn't running on your computer. Start it with `npm run dev:platform`. |
+| Send Test fails with 401 | The secret in `.env` is wrong, or you didn't restart after saving it. In a container, also check the clock: see [the README](README.md#if-something-goes-wrong). |
+| A 429 error | Too many calls in a minute. Wait a minute. |

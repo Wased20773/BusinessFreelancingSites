@@ -1,0 +1,410 @@
+---
+title: Flask Walkthrough
+code-path:
+  - /platform/src/data/guides.ts
+  - /platform/src/data/backends.ts
+  - /platform/docs/framework-walkthroughs/containers
+
+last-verified: 2026-12-30
+status: in-progress
+---
+
+# Flask Walkthrough
+
+Flask is a small Python package for web servers. The whole server is one file, `app.py`. A line starting with `@app.get(...)` is an address, and the function under it is what happens when someone opens it.
+
+Follow this next to the website's guides: open http://localhost:3000/guides?audience=developer&backend=flask and pick your site's framework. The guide has the code to copy. This page says where it goes, how to run it and what you should see.
+
+**What you end up with:**
+
+```text
+flask/
+  site/              your site (not needed for Plain HTML)
+  server/
+    .env             your key and secret
+    venv/            Python's packages (never edit this)
+    app.py           your whole server
+    public/          your page, only for Plain HTML
+    http_cache.sqlite  the cache, made by the Webhooks guide's code
+```
+
+## Set up your workspace
+
+Pick one of the two.
+
+### In a container
+
+You don't install anything except Docker. The [README](README.md#containers) explains how this works.
+
+1. On your computer, open a terminal in the repo's folder and start the containers:
+
+   ```bash
+   cd apps/platform/docs/framework-walkthroughs/containers
+   docker compose up -d node python
+   ```
+
+2. Go inside the `python` container:
+
+   ```bash
+   docker compose exec python bash
+   ```
+
+   The start of the line changes, which means your commands now run in the container.
+
+3. Make a folder for this test and go into it:
+
+   ```bash
+   mkdir flask
+   cd flask
+   ```
+
+4. Open the same folder in VS Code: press `F1`, pick **Dev Containers: Attach to Running Container**, pick `guide-tests-node-1`, then open the folder `/work/flask`.
+
+The `node` container is there for editing files, and for your site if it's React, Vue, Svelte or Angular.
+
+A container runs Linux. If the guide shows two terminal blocks, use the **macOS / Linux** one.
+
+### On your computer
+
+You need **Python 3.10 or newer**. Check it:
+
+```bash
+python --version    # Windows
+python3 --version   # macOS and Linux
+```
+
+If the command isn't found or the number is too low, install it from [python.org](https://www.python.org/downloads/), or use the container.
+
+Make an empty folder for this test **outside** the platform's repo, open it in VS Code, and open a terminal there. Stop the containers first (`docker compose down`), because both use the same ports.
+
+## 1. Create Your App
+
+> **Site steps:** the guide starts with **Create your app** and **Start your app**. Do them in your [site's walkthrough](README.md#pick-a-pair), then come back. If your site is Plain HTML, there's nothing to create.
+
+### Create your server
+
+**Where:** a terminal in your `flask` folder
+
+Run the guide's block for your system. In a container that's **macOS / Linux**, even on a Windows laptop.
+
+The commands make a folder named `server` and, inside it, a **virtual environment** named `venv`. That's a private copy of Python for this project, so its packages don't mix with others. The last line, "activate", switches it on.
+
+**Check:** the start of the line now shows `(venv)`.
+
+**Every new terminal needs this again.** In `server`, run `source venv/bin/activate` (containers, macOS, Linux) or `venv\Scripts\activate` (Windows). Without it, Python can't find your packages.
+
+### Install the packages
+
+**Where:** the same terminal, with `(venv)` showing
+
+Run the guide's command. `pip` is Python's version of npm.
+
+**Check:** the last lines say `Successfully installed` and list flask.
+
+## 2. Getting Started
+
+### Get added to a business
+
+**Where:** the platform, http://localhost:3000
+
+Sign in. If you own the test business, you already have access and can skip this. Otherwise the owner opens **Members** and adds you with the **Developer** access level.
+
+**Check:** the business shows in your list at http://localhost:3000/businesses.
+
+### Create an API key
+
+**Where:** the platform, then `server/.env`
+
+1. Open the business, then **API Keys**, then **Create API Key**.
+2. Give it a name, such as `flask test`, and create it.
+3. Copy the key right away. It's only shown once.
+4. Make a file named `.env` in the `server` folder and add this line:
+
+   ```bash
+   BUSINESS_PLATFORM_API_KEY=bp_your_api_key
+   ```
+
+5. Replace `bp_your_api_key` with your key. Don't add spaces around the `=`.
+
+`.env` is a plain text file for secrets. The name starts with a dot and has nothing after it, so `.env.txt` won't work. Never commit it.
+
+### Add allowed origins
+
+Skip this. It's only for sites that call our API straight from the browser, and yours calls it from your server.
+
+### Set up your server
+
+**Where:** a new file, `server/app.py`
+
+1. Make the file and paste the guide's code. Keep the name `app.py`, because Flask looks for it.
+2. In the terminal, in `server`, run:
+
+   ```bash
+   flask run --port 5001
+   ```
+
+**Check:** the terminal says `Running on http://127.0.0.1:5001`. The red warning about a development server is normal. Open http://localhost:5001/api/locations and you see your locations as text.
+
+Leave this terminal open. To stop the server, select its terminal and press `Ctrl+C`.
+
+**After every change to `app.py` or `.env`,** stop the server and run the command again. Flask doesn't notice changes by itself.
+
+### Serve your page
+
+Only for Plain HTML. **Where:** a new folder `server/public`, and `app.py`
+
+1. Make the folder `public` inside `server`, and `index.html` inside `public`. Paste the guide's page.
+2. In `app.py`, replace the line `app = Flask(__name__)` with the guide's `app` line.
+3. Paste the `@app.get("/")` part below it.
+4. Restart the server.
+
+**Check:** http://localhost:5001 shows an empty page with the tab title "My site".
+
+> **Site step:** if your site is React, Vue, Svelte or Angular, the guide shows **Connect your site to your server** instead of "Serve your page". Do it in your site's walkthrough, then come back.
+
+## 3. Working with Locations
+
+> **Site steps:** add the location picker with your [site's walkthrough](README.md#pick-a-pair), then come back.
+
+### Send x-location-id
+
+Nothing to do yet. It explains that a menu belongs to one location, so our API needs to know which one. You send it in "Get the menu from your server" below.
+
+### Handle inactive locations
+
+**Try it:** open one of the test business's locations in the dashboard and turn it off in its settings. Refresh your site (wait 10 seconds first if you already added caching), and the location is gone from the list. Turn it back on when you're done.
+
+## 4. Showing the Menu
+
+### Know the shape
+
+Nothing to do. It describes the menu you're about to get: categories, each with items and subcategories.
+
+### Get the menu from your server
+
+**Where:** `server/app.py`
+
+Paste it at the bottom of the file, with two empty lines above it. Restart the server.
+
+**Check:** open `http://localhost:5001/api/menu?locationId=YOUR_LOCATION_ID`, with an ID from `/api/locations`. You see the menu as text.
+
+> **Site steps:** show the menu with your site's walkthrough, then come back.
+
+**Check:** pick a location on your site. Its categories and items show below the picker.
+
+### Items vs Options
+
+Nothing to do. These next steps explain the data, for when you build a real menu page. To see the data itself, open `http://localhost:5001/api/menu?locationId=YOUR_LOCATION_ID` in your browser. The location IDs are in `http://localhost:5001/api/locations`.
+
+### How Add-ons Work
+
+Nothing to do. In the data, look for `addOnGroups` on an item that has add-ons.
+
+### Show what's sold out
+
+Nothing to do. In the data, look for `isAvailable`. It's `false` when something is sold out.
+
+### Don't store image links to storage
+
+Nothing to do. Image links in the data stop working after 1 hour.
+
+### Downloading Business JSON
+
+Optional. It's a button in the workspace's **API Reference** page that downloads the same data as a file.
+
+### Fetch one category or item
+
+Nothing to do. It names two more addresses our API has.
+
+### Fetching other data
+
+Nothing to do. The Documentation page lists every address our API has.
+
+## 5. Managing API Keys
+
+All of this is in the dashboard, not in your code.
+
+### Edit a key
+
+**Try it:** open **API Keys**, select your key, change its name and save. Your site keeps working.
+
+### Disable a key
+
+**Try it:** turn off **API Key Active** and save. Refresh your site: the locations stop loading, and `http://localhost:5001/api/locations` shows an error. Turn it back on.
+
+### Replace a leaked key
+
+**Try it:** create a second key, put it in `.env` in place of the old one, then restart the server. Your site still works.
+
+### Delete a key
+
+**Try it:** delete the old key. Your site still works, because it uses the new one.
+
+## 6. Caching (Recommended)
+
+### Install requests-cache
+
+**Where:** the terminal, in `server`, with `(venv)` showing
+
+Stop the server first with `Ctrl+C`, then run the guide's command.
+
+### Create a cached session
+
+**Where:** `server/app.py`
+
+- Put the `import` line at the top, with the other imports.
+- Put the `session = ...` part above your first `def get_locations`'s `@app.get` line.
+
+### Use it in your proxies
+
+**Where:** `server/app.py`
+
+There are two places with `requests.get(`. Change both to `session.get(`. The guide only shows the menu one, but change the locations one too. Leave everything else.
+
+Start the server again.
+
+### Choose how long to cache it
+
+Nothing to do. Keep 10 seconds for now.
+
+### When changes show up
+
+**Try it.** 10 seconds is short, so get ready first:
+
+1. In one tab, open an item in the dashboard and type a new name. Don't save yet.
+2. In another tab, open your site and pick the location. The menu is now in your cache.
+3. Save the item, go straight back to your site, refresh and pick the location again.
+
+**Check:** you still see the **old** name. Wait 10 seconds and do it again: now you see the **new** name. That's the cache working.
+
+### We cache too!
+
+Nothing to do. Every call your server makes to us counts toward the plan's limit, even when we answer from our own cache. Your cache is what lowers the number of calls. If you see a `429` error, you made too many calls in a minute, so wait a minute.
+
+## 7. Webhooks
+
+Until now a change takes up to 10 seconds to show. Here you raise the cache to 5 minutes, and our platform tells your server when to clear it.
+
+### What a webhook does
+
+Nothing to do. In short: the owner saves a change, we send your server a message, and your server empties its cache.
+
+### Does your site have a server?
+
+Yes, Flask is your server.
+
+### Create a webhook
+
+**Where:** the platform
+
+1. Open **API Keys**, then **Create Webhook**. The free plan allows one webhook, so delete the one from your last test first.
+2. Name it `flask test`.
+3. Enter this address: `http://localhost:5001/api/webhook`
+
+An `http://localhost` address only works while the platform runs on your own computer. A live site needs a public `https://` address.
+
+### Save the secret
+
+**Where:** `server/.env`
+
+Copy the secret and add it on its own line below your API key. It's only shown once.
+
+```bash
+WEBHOOK_SECRET=whsec_your_secret
+```
+
+### Cache for longer
+
+**Where:** `server/app.py`
+
+Replace the whole `session = CachedSession(...)` part, up to its closing `)`. The cache now lives in a file, `http_cache.sqlite`, which shows up in `server` by itself.
+
+The guide also says to add `http_cache.sqlite` to `.gitignore`. That's a file listing what git must skip. This test project isn't in git, so you can leave it out here.
+
+### Add the check
+
+**Where:** `server/app.py`
+
+- Put the three `import` lines at the top.
+- Put the function above your proxies.
+
+### Receive the message
+
+**Where:** `server/app.py`
+
+Paste it at the bottom of the file.
+
+### Send a test
+
+The guide says to put your site online first. On your own computer you don't need to.
+
+1. Restart the server, so it reads the new secret and code.
+2. In the dashboard, open the webhook and select **Send Test**.
+
+**Check:** you see **Test delivered**.
+
+Now the real test:
+
+1. Open your site and pick the location.
+2. Rename an item in the dashboard and save.
+3. Refresh your site and pick the location again.
+
+**Check:** the **new** name shows right away, although the cache now lasts 5 minutes.
+
+To be sure the webhook did that, turn the webhook off in its settings and save. Pick the location on your site, rename the item again, and refresh. This time the **old** name stays. Turn the webhook back on when you're done.
+
+Last, check that it refuses strangers. Change one letter of `WEBHOOK_SECRET` in `.env`, restart the server, and select **Send Test** again. It must fail with **401**. Put the right secret back and restart the server.
+
+### Is your site on several servers?
+
+Nothing to do. It only matters once a live site runs on more than one server.
+
+### Replace a leaked secret
+
+**Try it:** open the webhook and select **Replace Secret**. Select **Send Test** before you change anything: it still works, because the old secret is good for 24 hours. Then put the new secret in `.env`, restart the server, and test again.
+
+## What the finished file looks like
+
+From top to bottom, `app.py` has:
+
+```text
+import hashlib, hmac, os, time
+import requests
+from flask import Flask, request
+from requests_cache import CachedSession
+app = Flask(...)
+session = CachedSession(...)      5 minutes
+def is_from_platform
+@app.get("/")                     only for Plain HTML
+@app.get("/api/locations")
+@app.get("/api/menu")
+@app.post("/api/webhook")
+```
+
+## Running it again later
+
+```bash
+cd apps/platform/docs/framework-walkthroughs/containers
+docker compose up -d node python
+docker compose exec python bash
+cd flask/server
+source venv/bin/activate
+flask run --port 5001
+```
+
+On your computer, only the last three lines are needed. On Windows the "activate" line is `venv\Scripts\activate`.
+
+## If something goes wrong
+
+| What you see | Why, and what to do |
+| --- | --- |
+| `Could not locate a Flask application` | You're not in the `server` folder, or the file isn't named `app.py`. |
+| `ModuleNotFoundError` | The virtual environment is off, or you skipped a `pip install`. Look for `(venv)` at the start of the line. |
+| `KeyError: 'BUSINESS_PLATFORM_API_KEY'` | Python didn't find your key. Check that `.env` is in `server` and that you started the server from there. |
+| `IndentationError` | Python uses the spaces at the start of a line. Paste the block again without changing them. |
+| `{"error":"Unauthorized"}` with a 401 | Your API key is missing, wrong or turned off. Check `.env`, then restart your server. |
+| The port is already in use | Another server still has it. In a container, run `docker compose restart python` to stop everything in it. On your computer, find the terminal it runs in and press `Ctrl+C`. |
+| `502 Bad Gateway` in the browser | Your app isn't running in the container, or it's on another port. Start it again and read its terminal. |
+| The server can't reach `localhost:3000` | The platform isn't running on your computer. Start it with `npm run dev:platform`. |
+| Send Test fails with 401 | The secret in `.env` is wrong, or you didn't restart after saving it. In a container, also check the clock: see [the README](README.md#if-something-goes-wrong). |
+| A 429 error | Too many calls in a minute. Wait a minute. |
