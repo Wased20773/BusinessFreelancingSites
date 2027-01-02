@@ -494,6 +494,154 @@ const selectedLocationId = ref("");
     },
   },
 
+  svelte: {
+    label: "Vite + Svelte",
+    icon: SvelteLogo,
+    backends: SEPARATE_BACKENDS,
+    steps: {
+      create: createVite("Svelte", "svelte"),
+      connect: [
+        connectVite(
+          "svelte",
+          'import { svelte } from "@sveltejs/vite-plugin-svelte";',
+        ),
+      ],
+      locationPicker: [
+        {
+          title: "Let visitors pick a location",
+          description: `${PICK_LOCATION} When a visitor picks one, $bindable lets it save the ID in your page.`,
+          codes: [
+            withTypes(
+              "src/lib/LocationPicker.svelte",
+              "src/lib/LocationPicker.svelte",
+              (types) => `<script${types(' lang="ts"')}>
+  import { onMount } from "svelte";
+
+  let { selectedLocationId = $bindable() }${types(": { selectedLocationId: string }")} = $props();
+  let locations = $state${types(LOCATION_TYPE)}([]);
+
+  async function loadLocations() {
+    try {
+      const response = await fetch("/api/locations"); // calls your server
+      if (!response.ok) throw new Error("Could not load locations");
+
+      locations = await response.json();
+    } catch (error) {
+      console.error(error); // Your error message
+    }
+  }
+
+  onMount(() => {
+    loadLocations();
+  });
+</script>
+
+<select bind:value={selectedLocationId}>
+  <option value="" disabled>Choose a location</option>
+  {#each locations as location (location.id)}
+    <option value={location.id}>{location.address}</option>
+  {/each}
+</select>`,
+            ),
+          ],
+        },
+        {
+          title: "Use it in your page",
+          description:
+            "Replace everything in this file with the code below. It keeps the picked ID in the page that shows LocationPicker. Everything else on that page can then use it too.",
+          codes: [
+            withTypes(
+              "src/App.svelte",
+              "src/App.svelte",
+              (types) => `<script${types(' lang="ts"')}>
+  import LocationPicker from "./lib/LocationPicker.svelte";
+
+  let selectedLocationId = $state("");
+</script>
+
+<main>
+  <LocationPicker bind:selectedLocationId />
+
+  <!-- The rest of your application -->
+</main>`,
+            ),
+          ],
+        },
+      ],
+      loadMenu: [
+        {
+          title: "Load the menu",
+          description:
+            "This gets the menu each time the picked location changes, and shows the name of every category and item. Then add it to your page in the two places marked below.",
+          codes: [
+            withTypes(
+              "src/lib/Menu.svelte",
+              "src/lib/Menu.svelte",
+              (types) => `<script${types(' lang="ts"')}>
+${types(`${MENU_TYPES.replace(/^/gm, "  ")}\n\n`)}  let { selectedLocationId }${types(": { selectedLocationId: string }")} = $props();
+  let menu = $state${types("<{ categories: Category[] }>")}({ categories: [] });
+
+  async function loadMenu(locationId${types(": string")}) {
+    try {
+      const response = await fetch("/api/menu?locationId=" + locationId); // calls your server
+      if (!response.ok) throw new Error("Could not load the menu");
+
+      menu = await response.json();
+    } catch (error) {
+      console.error(error); // Your error message
+    }
+  }
+
+  $effect(() => {
+    loadMenu(selectedLocationId);
+  });
+</script>
+
+<section>
+  {#each menu.categories as category (category.id)}
+    <h2>{category.name}</h2>
+    {#each category.items as item (item.id)}
+      <div>{item.name}</div>
+    {/each}
+
+    {#each category.subcategories as subcategory (subcategory.id)}
+      <h3>{subcategory.name}</h3>
+      {#each subcategory.items as item (item.id)}
+        <div>{item.name}</div>
+      {/each}
+    {/each}
+  {/each}
+
+  <!-- Look at the endpoints in the Documentation to view the full menu structure and fields -->
+</section>`,
+            ),
+            withTypes(
+              "src/App.svelte",
+              "src/App.svelte",
+              (types) => `<script${types(' lang="ts"')}>
+  import LocationPicker from "./lib/LocationPicker.svelte";
+  import Menu from "./lib/Menu.svelte"; // 1. import it
+
+  let selectedLocationId = $state("");
+</script>
+
+<main>
+  <LocationPicker bind:selectedLocationId />
+
+  <!-- 2. show it under the picker -->
+  {#if selectedLocationId}
+    <Menu {selectedLocationId} />
+  {/if}
+
+  <!-- The rest of your application -->
+</main>`,
+            ),
+          ],
+        },
+      ],
+    },
+  },
+
   angular: {
     label: "Angular",
     icon: AngularLogo,
@@ -712,154 +860,6 @@ export class App {
   selectedLocationId = signal("");
 }`,
             },
-          ],
-        },
-      ],
-    },
-  },
-
-  svelte: {
-    label: "Vite + Svelte",
-    icon: SvelteLogo,
-    backends: SEPARATE_BACKENDS,
-    steps: {
-      create: createVite("Svelte", "svelte"),
-      connect: [
-        connectVite(
-          "svelte",
-          'import { svelte } from "@sveltejs/vite-plugin-svelte";',
-        ),
-      ],
-      locationPicker: [
-        {
-          title: "Let visitors pick a location",
-          description: `${PICK_LOCATION} When a visitor picks one, $bindable lets it save the ID in your page.`,
-          codes: [
-            withTypes(
-              "src/lib/LocationPicker.svelte",
-              "src/lib/LocationPicker.svelte",
-              (types) => `<script${types(' lang="ts"')}>
-  import { onMount } from "svelte";
-
-  let { selectedLocationId = $bindable() }${types(": { selectedLocationId: string }")} = $props();
-  let locations = $state${types(LOCATION_TYPE)}([]);
-
-  async function loadLocations() {
-    try {
-      const response = await fetch("/api/locations"); // calls your server
-      if (!response.ok) throw new Error("Could not load locations");
-
-      locations = await response.json();
-    } catch (error) {
-      console.error(error); // Your error message
-    }
-  }
-
-  onMount(() => {
-    loadLocations();
-  });
-</script>
-
-<select bind:value={selectedLocationId}>
-  <option value="" disabled>Choose a location</option>
-  {#each locations as location (location.id)}
-    <option value={location.id}>{location.address}</option>
-  {/each}
-</select>`,
-            ),
-          ],
-        },
-        {
-          title: "Use it in your page",
-          description:
-            "Replace everything in this file with the code below. It keeps the picked ID in the page that shows LocationPicker. Everything else on that page can then use it too.",
-          codes: [
-            withTypes(
-              "src/App.svelte",
-              "src/App.svelte",
-              (types) => `<script${types(' lang="ts"')}>
-  import LocationPicker from "./lib/LocationPicker.svelte";
-
-  let selectedLocationId = $state("");
-</script>
-
-<main>
-  <LocationPicker bind:selectedLocationId />
-
-  <!-- The rest of your application -->
-</main>`,
-            ),
-          ],
-        },
-      ],
-      loadMenu: [
-        {
-          title: "Load the menu",
-          description:
-            "This gets the menu each time the picked location changes, and shows the name of every category and item. Then add it to your page in the two places marked below.",
-          codes: [
-            withTypes(
-              "src/lib/Menu.svelte",
-              "src/lib/Menu.svelte",
-              (types) => `<script${types(' lang="ts"')}>
-${types(`${MENU_TYPES.replace(/^/gm, "  ")}\n\n`)}  let { selectedLocationId }${types(": { selectedLocationId: string }")} = $props();
-  let menu = $state${types("<{ categories: Category[] }>")}({ categories: [] });
-
-  async function loadMenu(locationId${types(": string")}) {
-    try {
-      const response = await fetch("/api/menu?locationId=" + locationId); // calls your server
-      if (!response.ok) throw new Error("Could not load the menu");
-
-      menu = await response.json();
-    } catch (error) {
-      console.error(error); // Your error message
-    }
-  }
-
-  $effect(() => {
-    loadMenu(selectedLocationId);
-  });
-</script>
-
-<section>
-  {#each menu.categories as category (category.id)}
-    <h2>{category.name}</h2>
-    {#each category.items as item (item.id)}
-      <div>{item.name}</div>
-    {/each}
-
-    {#each category.subcategories as subcategory (subcategory.id)}
-      <h3>{subcategory.name}</h3>
-      {#each subcategory.items as item (item.id)}
-        <div>{item.name}</div>
-      {/each}
-    {/each}
-  {/each}
-
-  <!-- Look at the endpoints in the Documentation to view the full menu structure and fields -->
-</section>`,
-            ),
-            withTypes(
-              "src/App.svelte",
-              "src/App.svelte",
-              (types) => `<script${types(' lang="ts"')}>
-  import LocationPicker from "./lib/LocationPicker.svelte";
-  import Menu from "./lib/Menu.svelte"; // 1. import it
-
-  let selectedLocationId = $state("");
-</script>
-
-<main>
-  <LocationPicker bind:selectedLocationId />
-
-  <!-- 2. show it under the picker -->
-  {#if selectedLocationId}
-    <Menu {selectedLocationId} />
-  {/if}
-
-  <!-- The rest of your application -->
-</main>`,
-            ),
           ],
         },
       ],
