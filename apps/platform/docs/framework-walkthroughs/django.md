@@ -73,7 +73,7 @@ You don't install anything except Docker. The [README](README.md#containers) exp
 
 The `node` container is there for editing files, and for your site if it's React, Vue, Svelte or Angular.
 
-A container runs Linux. If the guide shows two terminal blocks, use the **macOS / Linux** one.
+A container runs Linux. If the guide lets you pick your system, pick **macOS / Linux**.
 
 ### On your computer
 
@@ -96,7 +96,7 @@ Make an empty folder for this test **outside** the platform's repo, open it in V
 
 **Where:** a terminal in your `django` folder
 
-Run the guide's block for your system. In a container that's **macOS / Linux**, even on a Windows laptop.
+Pick your system above the guide's commands, then run them. In a container that's **macOS / Linux**, even on a Windows laptop.
 
 The commands make a folder named `server` and, inside it, a **virtual environment** named `venv`. That's a private copy of Python for this project, so its packages don't mix with others. The last line, "activate", switches it on.
 
@@ -143,6 +143,17 @@ Sign in. If you own the test business, you already have access and can skip this
 
 Skip this. It's only for sites that call our API straight from the browser, and yours calls it from your server.
 
+### Serve your page
+
+Only for Plain HTML. **Where:** a new folder `server/public`, and `server/mysite/settings.py`
+
+1. In the terminal, in `server`, run the guide's `pip install whitenoise`. It's the package that serves your files.
+2. Make the folder `public` inside `server`, next to `manage.py`, not inside `mysite`.
+3. Make `index.html` inside `public` and paste the guide's page.
+4. Paste the three settings at the very bottom of `settings.py`.
+
+Nothing to run yet. You start the server in "Give the proxy an address". After that, http://localhost:8000 shows an empty page with the tab title "My site".
+
 ### Load your env file
 
 **Where:** `server/mysite/settings.py`
@@ -150,6 +161,8 @@ Skip this. It's only for sites that call our API straight from the browser, and 
 Paste the guide's lines at the very top, above everything else. Keep the rest of the file.
 
 ### Set up your server
+
+For Plain HTML, the guide calls this step **Get the locations from your server**.
 
 **Where:** a new file, `server/mysite/views.py`
 
@@ -186,19 +199,7 @@ Leave this terminal open. To stop the server, select its terminal and press `Ctr
 
 Django restarts by itself when you save a Python file. **After a change to `.env`,** stop it and run the command again.
 
-### Serve your page
-
-Only for Plain HTML. **Where:** a new folder `server/public`, and `mysite/settings.py`
-
-1. Stop the server and run the guide's `pip install whitenoise`. It's the package that serves your files.
-2. Make the folder `public` inside `server`, next to `manage.py`, not inside `mysite`.
-3. Make `index.html` inside `public` and paste the guide's page.
-4. Paste the three settings at the very bottom of `settings.py`.
-5. Start the server again.
-
-**Check:** http://localhost:8000 shows an empty page with the tab title "My site".
-
-> **Site step:** if your site is React, Vue, Svelte or Angular, the guide shows **Connect your site to your server** instead of "Serve your page". Do it in your site's walkthrough, then come back.
+> **Site step:** if your site is React, Vue, Svelte or Angular, the guide shows **Connect your site to your server** here. Do it in your site's walkthrough, then come back.
 
 ## 3. Working with Locations
 
@@ -346,7 +347,7 @@ An `http://localhost` address only works while the platform runs on your own com
 
 **Where:** `server/.env`
 
-Copy the secret and add it on its own line below your API key. It's only shown once.
+Copy the secret and add it on its own line below your API key. Copy all of it, including the `whsec_` at the start. It's only shown once.
 
 ```bash
 WEBHOOK_SECRET=whsec_your_secret
@@ -375,6 +376,8 @@ The guide also says to add `http_cache.sqlite` to `.gitignore`. That's a file li
 2. Paste the function at the bottom, together with the two lines above it that start with `@`. They belong to the function.
 3. Add the `path("api/webhook", ...)` line inside `urlpatterns`.
 
+The path must be `api/webhook`, because the address you entered in step 3 of [Create a webhook](#create-a-webhook) ends in it: `http://localhost:8000/api/webhook`. Django leaves out the first `/`.
+
 ### Send a test
 
 The guide says to put your site online first. On your own computer you don't need to.
@@ -395,10 +398,6 @@ Now the real test:
 To be sure the webhook did that, turn the webhook off in its settings and save. Pick the location on your site, rename the item again, and refresh. This time the **old** name stays. Turn the webhook back on when you're done.
 
 Last, check that it refuses strangers. Change one letter of `WEBHOOK_SECRET` in `.env`, restart the server, and select **Send Test** again. It must fail with **401**. Put the right secret back and restart the server.
-
-### Is your site on several servers?
-
-Nothing to do. It only matters once a live site runs on more than one server.
 
 ### Replace a leaked secret
 

@@ -24,9 +24,24 @@ express/
     .env           your key and secret
     package.json   the list of packages (npm makes it)
     node_modules/  the packages (never edit this)
-    server.mjs     your whole server
+    server.mjs     your whole server (server.mts in TypeScript)
+    tsconfig.json  only for TypeScript
     public/        your page, only for Plain HTML
 ```
+
+## JavaScript or TypeScript
+
+The guide has both. Pick **TypeScript** on any code block that has the switch, and the others follow. Use one language for the whole test.
+
+These pages are written for JavaScript. With TypeScript, three things are different:
+
+| | JavaScript | TypeScript |
+| --- | --- | --- |
+| Your server's file | `server.mjs` | `server.mts` |
+| Start it | `node server.mjs` | `node server.mts` |
+| Extra step | none | [Set up TypeScript](#set-up-typescript) |
+
+So wherever a step says `server.mjs`, use `server.mts`. Everything else is the same.
 
 ## Set up your workspace
 
@@ -60,7 +75,7 @@ You don't install anything except Docker. The [README](README.md#containers) exp
 
 4. Open the same folder in VS Code: press `F1`, pick **Dev Containers: Attach to Running Container**, pick `guide-tests-node-1`, then open the folder `/work/express`.
 
-A container runs Linux. If the guide shows two terminal blocks, use the **macOS / Linux** one.
+A container runs Linux. If the guide lets you pick your system, pick **macOS / Linux**.
 
 ### On your computer
 
@@ -123,9 +138,37 @@ Sign in. If you own the test business, you already have access and can skip this
 
 Skip this. It's only for sites that call our API straight from the browser, and yours calls it from your server.
 
+> **Plain HTML:** the guide shows **Serve your page** first, then **Get the locations from your server**. Do those two below and skip the steps marked "not for Plain HTML".
+
+### Serve your page
+
+Only for Plain HTML. **Where:** a new folder `server/public`, and a new file, `server/server.mjs`
+
+1. Make the folder `public` inside `server`, and `index.html` inside `public`. Paste the guide's page.
+2. Make `server.mjs` in `server` and paste the guide's code. The ending `.mjs` matters: it lets Node use `import`.
+
+Nothing to run yet. You start the server in the next step.
+
+### Get the locations from your server
+
+Only for Plain HTML. **Where:** `server/server.mjs`
+
+1. Paste the guide's code right above `app.listen`.
+2. In the terminal, in `server`, run:
+
+   ```bash
+   node server.mjs
+   ```
+
+**Check:** the terminal says `Server running at http://localhost:4000`. http://localhost:4000 shows an empty page with the tab title "My site", and http://localhost:4000/api/locations shows your locations as text.
+
+Leave this terminal open. To stop the server, select its terminal and press `Ctrl+C`.
+
+**After every change to `server.mjs` or `.env`,** stop the server and run `node server.mjs` again. Express doesn't notice changes by itself.
+
 ### Set up your server
 
-**Where:** a new file, `server/server.mjs`
+Not for Plain HTML. **Where:** a new file, `server/server.mjs`
 
 1. Make the file and paste the guide's code. The ending `.mjs` matters: it lets Node use `import`.
 2. In the terminal, in `server`, run:
@@ -140,17 +183,27 @@ Leave this terminal open. To stop the server, select its terminal and press `Ctr
 
 **After every change to `server.mjs` or `.env`,** stop the server and run `node server.mjs` again. Express doesn't notice changes by itself.
 
-### Serve your page
+### Set up TypeScript
 
-Only for Plain HTML. **Where:** a new folder `server/public`, and `server.mjs`
+Only for TypeScript. In the guide, this is part of the step that starts your server: two extra blocks that show when you pick TypeScript.
 
-1. Make the folder `public` inside `server`, and `index.html` inside `public`. Paste the guide's page.
-2. In `server.mjs`, add the `express.static` line right below `const app = express();`.
-3. Restart the server.
+**Where:** the terminal, in `server`, then a new file, `server/tsconfig.json`
 
-**Check:** http://localhost:4000 shows an empty page with the tab title "My site".
+1. Stop the server, then run the guide's `npm install -D` command. It adds TypeScript and the types for Express and Node.
+2. Make `tsconfig.json` in the `server` folder, next to `server.mts`, and paste the guide's code. Your site may have its own `tsconfig.json`. Leave that one alone.
+3. Check your types:
 
-> **Site step:** if your site is React, Vue, Svelte or Angular, the guide shows **Connect your site to your server** instead of "Serve your page". Do it in your site's walkthrough, then come back.
+   ```bash
+   npx tsc
+   ```
+
+4. Start the server again with `node server.mts`.
+
+**Check:** `npx tsc` prints nothing, which means there are no type errors.
+
+Node runs `server.mts` without checking the types, so the server can start even when a type is wrong. Run `npx tsc` again at the end of each guide that changes `server.mts`: **Showing the Menu**, **Caching** and **Webhooks**. It must print nothing each time.
+
+> **Site step:** if your site is React, Vue, Svelte or Angular, the guide shows **Connect your site to your server** here. Do it in your site's walkthrough, then come back.
 
 ## 3. Working with Locations
 
@@ -297,7 +350,7 @@ An `http://localhost` address only works while the platform runs on your own com
 
 **Where:** `server/.env`
 
-Copy the secret and add it on its own line below your API key. It's only shown once.
+Copy the secret and add it on its own line below your API key. Copy all of it, including the `whsec_` at the start. It's only shown once.
 
 ```bash
 WEBHOOK_SECRET=whsec_your_secret
@@ -322,6 +375,8 @@ Replace the `const cache` line. Don't keep both, or Node says `cache` was alread
 
 Paste it right above `app.listen`.
 
+The route must be `/api/webhook`, because that's the end of the address you entered in step 3 of [Create a webhook](#create-a-webhook): `http://localhost:4000/api/webhook`.
+
 ### Send a test
 
 The guide says to put your site online first. On your own computer you don't need to.
@@ -343,17 +398,13 @@ To be sure the webhook did that, turn the webhook off in its settings and save. 
 
 Last, check that it refuses strangers. Change one letter of `WEBHOOK_SECRET` in `.env`, restart the server, and select **Send Test** again. It must fail with **401**. Put the right secret back and restart the server.
 
-### Is your site on several servers?
-
-Nothing to do. It only matters once a live site runs on more than one server.
-
 ### Replace a leaked secret
 
 **Try it:** open the webhook and select **Replace Secret**. Select **Send Test** before you change anything: it still works, because the old secret is good for 24 hours. Then put the new secret in `.env`, restart the server, and test again.
 
 ## What the finished file looks like
 
-From top to bottom, `server.mjs` has:
+From top to bottom, `server.mjs` (or `server.mts`) has:
 
 ```text
 import "dotenv/config"            always first
@@ -378,6 +429,8 @@ cd express/server
 node server.mjs
 ```
 
+With TypeScript, the last line is `node server.mts`.
+
 On your computer, only the last two lines are needed.
 
 ## If something goes wrong
@@ -387,6 +440,10 @@ On your computer, only the last two lines are needed.
 | `{"error":"Unauthorized"}` with a 401 | Your API key is missing, wrong or turned off. Check `.env`, then restart your server. |
 | `Cannot find package` | You skipped an `npm install`, or ran it in another folder. Run it in `server`. |
 | `Cannot use import statement outside a module` | The file is named `server.js`. Rename it to `server.mjs`. |
+| `Unknown file extension ".mts"` | Your Node is too old to run TypeScript. You need 22.18 or newer. |
+| `npx tsc` says `This is not the tsc command you are looking for` | TypeScript isn't installed in this folder. Run the guide's `npm install -D` command in `server`. |
+| `npx tsc` prints a long help text | It can't find `tsconfig.json`. Put the file in `server`, and run the command there. |
+| `npx tsc` shows errors about `req`, `res` or `cache` | You may have pasted the JavaScript version. Pick TypeScript in the guide and copy that block again. |
 | `Cannot GET /api/menu` | The server is still running the old code. Restart it. |
 | The port is already in use | Another server still has it. In a container, run `docker compose restart node` to stop everything in it. On your computer, find the terminal it runs in and press `Ctrl+C`. |
 | `502 Bad Gateway` in the browser | Your app isn't running in the container, or it's on another port. Start it again and read its terminal. |

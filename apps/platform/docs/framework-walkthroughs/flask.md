@@ -62,7 +62,7 @@ You don't install anything except Docker. The [README](README.md#containers) exp
 
 The `node` container is there for editing files, and for your site if it's React, Vue, Svelte or Angular.
 
-A container runs Linux. If the guide shows two terminal blocks, use the **macOS / Linux** one.
+A container runs Linux. If the guide lets you pick your system, pick **macOS / Linux**.
 
 ### On your computer
 
@@ -85,7 +85,7 @@ Make an empty folder for this test **outside** the platform's repo, open it in V
 
 **Where:** a terminal in your `flask` folder
 
-Run the guide's block for your system. In a container that's **macOS / Linux**, even on a Windows laptop.
+Pick your system above the guide's commands, then run them. In a container that's **macOS / Linux**, even on a Windows laptop.
 
 The commands make a folder named `server` and, inside it, a **virtual environment** named `venv`. That's a private copy of Python for this project, so its packages don't mix with others. The last line, "activate", switches it on.
 
@@ -132,9 +132,37 @@ Sign in. If you own the test business, you already have access and can skip this
 
 Skip this. It's only for sites that call our API straight from the browser, and yours calls it from your server.
 
+> **Plain HTML:** the guide shows **Serve your page** first, then **Get the locations from your server**. Do those two below and skip the steps marked "not for Plain HTML".
+
+### Serve your page
+
+Only for Plain HTML. **Where:** a new folder `server/public`, and a new file, `server/app.py`
+
+1. Make the folder `public` inside `server`, and `index.html` inside `public`. Paste the guide's page.
+2. Make `app.py` in `server` and paste the guide's code. Keep the name `app.py`, because Flask looks for it.
+
+Nothing to run yet. You start the server in the next step.
+
+### Get the locations from your server
+
+Only for Plain HTML. **Where:** `server/app.py`
+
+1. Paste the guide's code at the bottom of the file, with two empty lines above it.
+2. In the terminal, in `server`, run:
+
+   ```bash
+   flask run --port 5001
+   ```
+
+**Check:** the terminal says `Running on http://127.0.0.1:5001`. http://localhost:5001 shows an empty page with the tab title "My site", and http://localhost:5001/api/locations shows your locations as text.
+
+Leave this terminal open. To stop the server, select its terminal and press `Ctrl+C`.
+
+**After every change to `app.py` or `.env`,** stop the server and run the command again. Flask doesn't notice changes by itself.
+
 ### Set up your server
 
-**Where:** a new file, `server/app.py`
+Not for Plain HTML. **Where:** a new file, `server/app.py`
 
 1. Make the file and paste the guide's code. Keep the name `app.py`, because Flask looks for it.
 2. In the terminal, in `server`, run:
@@ -149,18 +177,7 @@ Leave this terminal open. To stop the server, select its terminal and press `Ctr
 
 **After every change to `app.py` or `.env`,** stop the server and run the command again. Flask doesn't notice changes by itself.
 
-### Serve your page
-
-Only for Plain HTML. **Where:** a new folder `server/public`, and `app.py`
-
-1. Make the folder `public` inside `server`, and `index.html` inside `public`. Paste the guide's page.
-2. In `app.py`, replace the line `app = Flask(__name__)` with the guide's `app` line.
-3. Paste the `@app.get("/")` part below it.
-4. Restart the server.
-
-**Check:** http://localhost:5001 shows an empty page with the tab title "My site".
-
-> **Site step:** if your site is React, Vue, Svelte or Angular, the guide shows **Connect your site to your server** instead of "Serve your page". Do it in your site's walkthrough, then come back.
+> **Site step:** if your site is React, Vue, Svelte or Angular, the guide shows **Connect your site to your server** here. Do it in your site's walkthrough, then come back.
 
 ## 3. Working with Locations
 
@@ -307,7 +324,7 @@ An `http://localhost` address only works while the platform runs on your own com
 
 **Where:** `server/.env`
 
-Copy the secret and add it on its own line below your API key. It's only shown once.
+Copy the secret and add it on its own line below your API key. Copy all of it, including the `whsec_` at the start. It's only shown once.
 
 ```bash
 WEBHOOK_SECRET=whsec_your_secret
@@ -334,6 +351,8 @@ The guide also says to add `http_cache.sqlite` to `.gitignore`. That's a file li
 
 Paste it at the bottom of the file.
 
+The route must be `/api/webhook`, because that's the end of the address you entered in step 3 of [Create a webhook](#create-a-webhook): `http://localhost:5001/api/webhook`.
+
 ### Send a test
 
 The guide says to put your site online first. On your own computer you don't need to.
@@ -354,10 +373,6 @@ Now the real test:
 To be sure the webhook did that, turn the webhook off in its settings and save. Pick the location on your site, rename the item again, and refresh. This time the **old** name stays. Turn the webhook back on when you're done.
 
 Last, check that it refuses strangers. Change one letter of `WEBHOOK_SECRET` in `.env`, restart the server, and select **Send Test** again. It must fail with **401**. Put the right secret back and restart the server.
-
-### Is your site on several servers?
-
-Nothing to do. It only matters once a live site runs on more than one server.
 
 ### Replace a leaked secret
 

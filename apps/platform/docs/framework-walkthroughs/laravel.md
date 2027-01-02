@@ -71,7 +71,7 @@ You don't install anything except Docker. The [README](README.md#containers) exp
 
 The `node` container is there for editing files, and for your site if it's React, Vue, Svelte or Angular.
 
-A container runs Linux. If the guide shows two terminal blocks, use the **macOS / Linux** one.
+A container runs Linux. If the guide lets you pick your system, pick **macOS / Linux**.
 
 ### On your computer
 
@@ -129,6 +129,15 @@ Sign in. If you own the test business, you already have access and can skip this
 
 Skip this. It's only for sites that call our API straight from the browser, and yours calls it from your server.
 
+### Serve your page
+
+Only for Plain HTML. **Where:** `server/public`, and `server/routes/web.php`
+
+1. The folder `public` is already there. Make `index.html` inside it and paste the guide's page. Leave the other files alone, above all `index.php`.
+2. In `routes/web.php`, delete everything and paste the guide's code. `<?php` must be the very first line, with nothing above it.
+
+Nothing to run yet. You start the server two steps below.
+
 ### Add your key to the config
 
 **Where:** `server/config/services.php`
@@ -143,9 +152,26 @@ The file ends with `];`. Paste the guide's lines right **above** that last line,
 ];
 ```
 
+### Get the locations from your server
+
+Only for Plain HTML. **Where:** `server/routes/web.php`
+
+1. Paste the guide's code at the bottom of the file.
+2. In the terminal, in `server`, run:
+
+   ```bash
+   php artisan serve
+   ```
+
+**Check:** the terminal says `Server running on [http://127.0.0.1:8000]`. http://localhost:8000 shows an empty page with the tab title "My site", and http://localhost:8000/api/locations shows your locations as text.
+
+Leave this terminal open. To stop the server, select its terminal and press `Ctrl+C`.
+
+You don't need to restart after a change to a PHP file, because PHP reads your files again on every request. **After a change to `.env`,** stop it and run the command again.
+
 ### Set up your server
 
-**Where:** `server/routes/web.php`
+Not for Plain HTML. **Where:** `server/routes/web.php`
 
 1. Delete everything in the file and paste the guide's code. `<?php` must be the very first line, with nothing above it.
 2. In the terminal, in `server`, run:
@@ -160,16 +186,7 @@ Leave this terminal open. To stop the server, select its terminal and press `Ctr
 
 You don't need to restart after a change to a PHP file, because PHP reads your files again on every request. **After a change to `.env`,** stop it and run the command again.
 
-### Serve your page
-
-Only for Plain HTML. **Where:** `server/public`, and `routes/web.php`
-
-1. The folder `public` is already there. Make `index.html` inside it and paste the guide's page. Leave the other files alone, above all `index.php`.
-2. Paste the guide's route at the bottom of `routes/web.php`.
-
-**Check:** http://localhost:8000 shows an empty page with the tab title "My site".
-
-> **Site step:** if your site is React, Vue, Svelte or Angular, the guide shows **Connect your site to your server** instead of "Serve your page". Do it in your site's walkthrough, then come back.
+> **Site step:** if your site is React, Vue, Svelte or Angular, the guide shows **Connect your site to your server** here. Do it in your site's walkthrough, then come back.
 
 ## 3. Working with Locations
 
@@ -302,7 +319,7 @@ An `http://localhost` address only works while the platform runs on your own com
 
 **Where:** `server/.env`
 
-Copy the secret and add it on its own line below your API key. It's only shown once.
+Copy the secret and add it on its own line below your API key. Copy all of it, including the `whsec_` at the start. It's only shown once.
 
 ```bash
 WEBHOOK_SECRET=whsec_your_secret
@@ -328,6 +345,8 @@ Paste it at the bottom of the file. Keep `->withoutMiddleware('web')` at the end
 
 It checks the message and clears the cache in one route, so the guide has no "Add the check" step for Laravel.
 
+The route must be `/api/webhook`, because that's the end of the address you entered in step 3 of [Create a webhook](#create-a-webhook): `http://localhost:8000/api/webhook`.
+
 ### Send a test
 
 The guide says to put your site online first. On your own computer you don't need to.
@@ -349,10 +368,6 @@ To be sure the webhook did that, turn the webhook off in its settings and save. 
 
 Last, check that it refuses strangers. Change one letter of `WEBHOOK_SECRET` in `.env`, restart the server, and select **Send Test** again. It must fail with **401**. Put the right secret back and restart the server.
 
-### Is your site on several servers?
-
-Nothing to do. It only matters once a live site runs on more than one server.
-
 ### Replace a leaked secret
 
 **Try it:** open the webhook and select **Replace Secret**. Select **Send Test** before you change anything: it still works, because the old secret is good for 24 hours. Then put the new secret in `.env`, restart the server, and test again.
@@ -364,8 +379,8 @@ From top to bottom, `routes/web.php` has:
 ```text
 <?php                             always first
 use ...                           four lines
-Route::get('/api/locations', ...)
 Route::get('/', ...)              only for Plain HTML
+Route::get('/api/locations', ...)
 Route::get('/api/menu', ...)      cached for 300 seconds
 Route::post('/api/webhook', ...)->withoutMiddleware('web')
 ```

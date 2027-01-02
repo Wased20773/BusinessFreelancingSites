@@ -74,7 +74,7 @@ You don't install anything except Docker. The [README](README.md#containers) exp
 
 The `node` container is there for editing files, and for your site if it's React, Vue, Svelte or Angular.
 
-A container runs Linux. If the guide shows two terminal blocks, use the **macOS / Linux** one.
+A container runs Linux. If the guide lets you pick your system, pick **macOS / Linux**.
 
 **Use the container for this one.** On your own computer, Java's requests to `http://localhost:3000` fail, because Next.js in development closes the connection when Java asks for HTTP/2. The container takes that request out on the way. A live site isn't affected, because it calls an `https://` address.
 
@@ -144,6 +144,15 @@ Sign in. If you own the test business, you already have access and can skip this
 
 Skip this. It's only for sites that call our API straight from the browser, and yours calls it from your server.
 
+### Serve your page
+
+Only for Plain HTML. **Where:** `server/src/main/resources/static`
+
+1. If the folder `static` isn't there, make it.
+2. Make `index.html` inside it and paste the guide's page.
+
+Nothing to run yet. You start the server two steps below. After that, http://localhost:8080 shows an empty page with the tab title "My site".
+
 ### Load your env file
 
 **Where:** `server/src/main/resources/application.properties`
@@ -152,10 +161,12 @@ The file has one line. Keep it, and add the guide's line below it.
 
 ### Set up your server
 
+For Plain HTML, the guide calls this step **Get the locations from your server**.
+
 **Where:** a new file, `server/src/main/java/com/example/server/BusinessController.java`
 
 1. Make the file next to `ServerApplication.java`.
-2. Write this as its first line, then paste the guide's code below it:
+2. Paste the guide's code. Its first line must match the first line of `ServerApplication.java`:
 
    ```java
    package com.example.server;
@@ -175,17 +186,7 @@ Leave this terminal open. To stop the server, select its terminal and press `Ctr
 
 **After every change,** even to an HTML file or `.env`, stop the server and run the command again. Java has to build your code first, so it doesn't notice changes by itself.
 
-### Serve your page
-
-Only for Plain HTML. **Where:** `server/src/main/resources/static`
-
-1. If the folder `static` isn't there, make it.
-2. Make `index.html` inside it and paste the guide's page.
-3. Restart the server.
-
-**Check:** http://localhost:8080 shows an empty page with the tab title "My site".
-
-> **Site step:** if your site is React, Vue, Svelte or Angular, the guide shows **Connect your site to your server** instead of "Serve your page". Do it in your site's walkthrough, then come back.
+> **Site step:** if your site is React, Vue, Svelte or Angular, the guide shows **Connect your site to your server** here. Do it in your site's walkthrough, then come back.
 
 ## 3. Working with Locations
 
@@ -353,7 +354,7 @@ An `http://localhost` address only works while the platform runs on your own com
 
 **Where:** `server/.env`
 
-Copy the secret and add it on its own line below your API key. It's only shown once.
+Copy the secret and add it on its own line below your API key. Copy all of it, including the `whsec_` at the start. It's only shown once.
 
 ```bash
 WEBHOOK_SECRET=whsec_your_secret
@@ -369,9 +370,11 @@ Replace the `spring.cache.caffeine.spec` line. The only change is `10s` to `5m`.
 
 **Where:** a new file, `WebhookController.java`, next to `BusinessController.java`
 
-Write `package com.example.server;` as the first line, then paste the guide's code below it.
+Paste the guide's code. Its first line, `package com.example.server;`, must be the same as in `BusinessController.java`.
 
 This file has the check and the route together, so the guide has no "Add the check" step for Spring Boot.
+
+The route must be `/api/webhook`, because that's the end of the address you entered in step 3 of [Create a webhook](#create-a-webhook): `http://localhost:8080/api/webhook`.
 
 ### Send a test
 
@@ -393,10 +396,6 @@ Now the real test:
 To be sure the webhook did that, turn the webhook off in its settings and save. Pick the location on your site, rename the item again, and refresh. This time the **old** name stays. Turn the webhook back on when you're done.
 
 Last, check that it refuses strangers. Change one letter of `WEBHOOK_SECRET` in `.env`, restart the server, and select **Send Test** again. It must fail with **401**. Put the right secret back and restart the server.
-
-### Is your site on several servers?
-
-Nothing to do. It only matters once a live site runs on more than one server.
 
 ### Replace a leaked secret
 
