@@ -37,6 +37,21 @@ express/                (or your server's name)
         Menu.svelte
 ```
 
+## JavaScript or TypeScript
+
+The guide has both. Pick **TypeScript** on any code block that has the switch, and the others follow. Use one language for the whole test, and start with a new project, because the command that makes it is different too.
+
+This page is written for JavaScript. With TypeScript, these names are different:
+
+| JavaScript | TypeScript |
+| --- | --- |
+| `vite.config.js` | `vite.config.ts` |
+| `main.js` | `main.ts` |
+
+The `.svelte` files keep their names, and their first line gets `lang="ts"`. Leave the `tsconfig` files as they are. Everything else is the same.
+
+To check your types, run `npm run check` in `site`. It should finish without errors.
+
 ## Set up your workspace
 
 Do **Set up your workspace** in your server's walkthrough first. Your site goes in the same folder, next to `server`.
@@ -130,7 +145,9 @@ Delete everything in the file and paste the guide's code. The starter page is go
 **Where:** a new file, `site/src/lib/Menu.svelte`, then `site/src/App.svelte`
 
 1. Make `Menu.svelte` next to `LocationPicker.svelte` and paste the first block.
-2. The second block goes in two parts of `App.svelte`. The `import` goes inside `<script>`, with the other import. The `{#if}` lines go inside `<main>`, right below `<LocationPicker ... />`.
+2. The second block shows the whole `App.svelte` with two numbered changes. Add those two, or replace the whole file with the block:
+   - **1:** the `import` line goes inside `<script>`, with the other import.
+   - **2:** the `{#if}` lines go inside `<main>`, right below `<LocationPicker ... />`.
 
 
 **Check:** pick a location. Its categories and items show below the list. Pick another one, and the menu changes.

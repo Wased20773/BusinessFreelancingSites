@@ -42,6 +42,25 @@ nextjs/
         webhookCheck.js
 ```
 
+## JavaScript or TypeScript
+
+The guide has both. Pick **TypeScript** on any code block that has the switch, and the others follow. Use one language for the whole test, and start with a new project, because the command that makes it is different too.
+
+This page is written for JavaScript. With TypeScript, these names are different:
+
+| JavaScript | TypeScript |
+| --- | --- |
+| `page.js` | `page.tsx` |
+| `layout.js` | `layout.tsx` |
+| `LocationPicker.jsx` | `LocationPicker.tsx` |
+| `Menu.jsx` | `Menu.tsx` |
+| `route.js` | `route.ts` |
+| `webhookCheck.js` | `webhookCheck.ts` |
+
+Leave `tsconfig.json` as it is. Everything else is the same.
+
+To check your types, run `npm run build` in `site`. It should finish without errors.
+
 ## Set up your workspace
 
 Pick one of the two.
@@ -74,7 +93,7 @@ You don't install anything except Docker. The [README](README.md#containers) exp
 
 4. Open the same folder in VS Code: press `F1`, pick **Dev Containers: Attach to Running Container**, pick `guide-tests-node-1`, then open the folder `/work/nextjs`.
 
-A container runs Linux. If the guide shows two terminal blocks, use the **macOS / Linux** one.
+A container runs Linux. If the guide lets you pick your system, pick **macOS / Linux**.
 
 ### On your computer
 
@@ -190,7 +209,9 @@ Make the folder `menu` inside `app/api`, then the file, and paste the guide's co
 **Where:** a new file, `site/app/components/ui/Menu.jsx`, then `site/app/page.js`
 
 1. Make `Menu.jsx` next to `LocationPicker.jsx` and paste the first block.
-2. The second block has two lines for `page.js`. The `import` goes at the top with the other imports. The other line goes right below `<LocationPicker ... />`.
+2. The second block shows the whole `page.js` with two numbered changes. Add those two, or replace the whole file with the block:
+   - **1:** the `import` line goes at the top, with the other imports.
+   - **2:** the `<Menu ... />` line goes right below `<LocationPicker ... />`.
 
 **Check:** pick a location. Its categories and items show below the list.
 
@@ -294,7 +315,7 @@ An `http://localhost` address only works while the platform runs on your own com
 
 **Where:** `site/.env`
 
-Copy the secret and add it on its own line below your API key. It's only shown once.
+Copy the secret and add it on its own line below your API key. Copy all of it, including the `whsec_` at the start. It's only shown once.
 
 ```bash
 WEBHOOK_SECRET=whsec_your_secret
@@ -316,7 +337,9 @@ Make the folder `lib` inside `app`, then the file, and paste the guide's code.
 
 **Where:** a new file, `site/app/api/webhook/route.js`
 
-Make the folder `webhook` inside `app/api`, then the file, and paste the guide's code. The folder's name must match the address you entered in the dashboard.
+Make the folder `webhook` inside `app/api`, then the file, and paste the guide's code.
+
+The folder must be named `webhook`, because the address you entered in step 3 of [Create a webhook](#create-a-webhook) ends in `/api/webhook`: `http://localhost:3001/api/webhook`.
 
 ### Send a test
 
@@ -338,10 +361,6 @@ Now the real test:
 To be sure the webhook did that, turn the webhook off in its settings and save. Pick the location on your site, rename the item again, and refresh. This time the **old** name stays. Turn the webhook back on when you're done.
 
 Last, check that it refuses strangers. Change one letter of `WEBHOOK_SECRET` in `.env`, wait for the terminal to say it reloaded, and select **Send Test** again. It must fail with **401**. Put the right secret back and wait for the terminal to say it reloaded.
-
-### Is your site on several servers?
-
-Nothing to do. It only matters once a live site runs on more than one server.
 
 ### Replace a leaked secret
 

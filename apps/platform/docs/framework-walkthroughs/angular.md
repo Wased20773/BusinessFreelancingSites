@@ -36,7 +36,8 @@ express/                    (or your server's name)
       main.ts               starts Angular (leave it)
       app/
         app.ts              the page
-        app.html, app.css   from the starter, not used after step 3
+        app.css             the page's styles
+        app.html            from the starter, not used after step 3
         app.spec.ts         a starter test, not used here
         location-picker.ts  you make this one
         menu.ts             you make this one
@@ -132,7 +133,7 @@ Make the file next to `app.ts` and paste the guide's code. `ngOnInit` runs the l
 
 **Where:** `site/src/app/app.ts`
 
-Delete everything in the file and paste the guide's code. The starter page is gone after this, which is right. `app.html` and `app.css` are still there, but nothing uses them now.
+Delete everything in the file and paste the guide's code. The starter page is gone after this, which is right. `app.html` is still there, but nothing uses it now. `app.css` is for the page's styles.
 
 
 **Check:** http://localhost:4200 shows a list named "Choose a location" with your locations.
@@ -146,10 +147,10 @@ Delete everything in the file and paste the guide's code. The starter page is go
 **Where:** a new file, `site/src/app/menu.ts`, then `site/src/app/app.ts`
 
 1. Make `menu.ts` next to `app.ts` and paste the first block.
-2. The second block has three parts for `app.ts`:
-   - The `import` line goes at the top, with the other imports.
-   - `imports: [LocationPicker, Menu],` replaces the line that starts with `imports:`.
-   - The `@if` lines go inside the `template`, right below `<app-location-picker ... />`.
+2. The second block shows the whole `app.ts` with three numbered changes. Add those three, or replace the whole file with the block:
+   - **1:** the `import` line goes at the top, with the other imports.
+   - **2:** add `Menu` to the line that starts with `imports:`.
+   - **3:** the `@if` lines go inside the `template`, right below `<app-location-picker ... />`.
 
 
 **Check:** pick a location. Its categories and items show below the list. Pick another one, and the menu changes.
@@ -168,6 +169,7 @@ import { Menu } from "./menu";
 @Component({
   selector: "app-root",
   imports: [LocationPicker, Menu],
+  styleUrl: "./app.css",
   template: `
     <main>
       <app-location-picker [(selectedLocationId)]="selectedLocationId" />

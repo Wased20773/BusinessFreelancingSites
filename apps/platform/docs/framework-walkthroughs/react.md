@@ -11,7 +11,7 @@ status: in-progress
 
 # React Walkthrough
 
-React is a JavaScript library for building pages out of **components**: functions that return what looks like HTML. Vite is the tool that runs it while you build. Files with components end in `.jsx`.
+React is a JavaScript library for building pages out of **components**: functions that return what looks like HTML. Vite is the tool that runs it while you build. Files with components end in `.jsx`, or `.tsx` in TypeScript.
 
 This is only the site. It needs a server, so follow it together with one [server walkthrough](README.md#pick-a-pair). For your first try, pick [Express](express.md).
 
@@ -33,6 +33,24 @@ express/                (or your server's name)
         LocationPicker.jsx
         Menu.jsx
 ```
+
+## JavaScript or TypeScript
+
+The guide has both. Pick **TypeScript** on any code block that has the switch, and the others follow. Use one language for the whole test, and start with a new project, because the command that makes it is different too.
+
+This page is written for JavaScript. With TypeScript, these names are different:
+
+| JavaScript | TypeScript |
+| --- | --- |
+| `vite.config.js` | `vite.config.ts` |
+| `main.jsx` | `main.tsx` |
+| `App.jsx` | `App.tsx` |
+| `LocationPicker.jsx` | `LocationPicker.tsx` |
+| `Menu.jsx` | `Menu.tsx` |
+
+Leave the `tsconfig` files as they are. Everything else is the same.
+
+To check your types, run `npm run build` in `site`. It should finish without errors.
 
 ## Set up your workspace
 
@@ -127,7 +145,9 @@ Delete everything in the file and paste the guide's code. The starter page is go
 **Where:** a new file, `site/src/components/ui/Menu.jsx`, then `site/src/App.jsx`
 
 1. Make `Menu.jsx` next to `LocationPicker.jsx` and paste the first block.
-2. The second block has two lines for `App.jsx`. The `import` goes at the top with the other imports. The other line goes right below `<LocationPicker ... />`.
+2. The second block shows the whole `App.jsx` with two numbered changes. Add those two, or replace the whole file with the block:
+   - **1:** the `import` line goes at the top, with the other imports.
+   - **2:** the `<Menu ... />` line goes right below `<LocationPicker ... />`.
 
 
 **Check:** pick a location. Its categories and items show below the list. Pick another one, and the menu changes.
