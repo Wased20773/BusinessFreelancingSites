@@ -7,7 +7,7 @@ import { CodeBlock } from "@/components/ui/guides/CodeBlock";
 import { GuideIcon } from "@/components/ui/guides/GuideIcon";
 import { backends } from "@/data/backends";
 import { frontends } from "@/data/frontends";
-import { guides } from "@/data/guides";
+import { guides, type GuideCode } from "@/data/guides";
 import { getRequestBaseUrl } from "@/lib/api-reference/fetchSnippet";
 
 export const metadata: Metadata = {
@@ -100,6 +100,7 @@ export default async function GuidesPage({
   // Next.js runs with the site, and plain HTML is served by the backend.
   const needsConnect =
     Boolean(backend.port) && frontend.steps.connect.length > 0;
+  const servesPage = !needsConnect && backend.steps.servePage.length > 0;
 
   // Swaps the framework steps in, shared steps stay as they are.
   const shownGuides = guides[audience].map((guide) => ({
@@ -110,7 +111,8 @@ export default async function GuidesPage({
         return frontend.steps[step.frontend];
       }
       if ("backend" in step) {
-        if (step.backend === "servePage" && needsConnect) return [];
+        if (step.backend === "server" && servesPage) return [];
+        if (step.backend === "servePage" && !servesPage) return [];
         return backend.steps[step.backend];
       }
       return [step];
@@ -118,6 +120,11 @@ export default async function GuidesPage({
   }));
 
   const baseUrl = await getRequestBaseUrl();
+  // Puts the platform's address and the backend's port into a code block.
+  const fillIn = ({ label, code }: Pick<GuideCode, "label" | "code">) => ({
+    label: typeof label === "function" ? label(backend.port) : label,
+    code: code(baseUrl, backend.port),
+  });
   const selected = AUDIENCES.find(({ value }) => value === audience)!;
 
   return (
@@ -276,30 +283,17 @@ export default async function GuidesPage({
                             {step.description}
                           </p>
 
-                          {step.codes?.map((block, blockIdx) => {
-                            const label =
-                              typeof block.label === "function"
-                                ? block.label(backend.port)
-                                : block.label;
-
-                            return (
-                              <CodeBlock
-                                key={blockIdx}
-                                label={label}
-                                code={block.code(baseUrl, backend.port)}
-                                typescript={
-                                  block.typescript && {
-                                    label: block.typescript.label,
-                                    code: block.typescript.code(
-                                      baseUrl,
-                                      backend.port,
-                                    ),
-                                  }
-                                }
-                                typescriptOnly={block.typescriptOnly}
-                              />
-                            );
-                          })}
+                          {step.codes?.map((block, blockIdx) => (
+                            <CodeBlock
+                              key={blockIdx}
+                              {...fillIn(block)}
+                              typescript={
+                                block.typescript && fillIn(block.typescript)
+                              }
+                              typescriptOnly={block.typescriptOnly}
+                              windowsOnly={block.windowsOnly}
+                            />
+                          ))}
                         </div>
                       </li>
                     );

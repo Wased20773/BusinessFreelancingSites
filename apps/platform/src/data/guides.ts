@@ -9,25 +9,49 @@ export type GuideAudience = "owner" | "developer";
 export const PACKAGE_MANAGERS = ["npm", "pnpm", "yarn", "bun"] as const;
 export type PackageManager = (typeof PACKAGE_MANAGERS)[number];
 
+export const SYSTEMS = ["Windows", "macOS / Linux"] as const;
+export type System = (typeof SYSTEMS)[number];
+
 export const CODE_LANGUAGES = ["JavaScript", "TypeScript"] as const;
+
+// Depends on the package manager or system for some commands, shown as a switch.
+export type CodeText =
+  | string
+  | Record<PackageManager, string>
+  | Record<System, string>;
 
 export type GuideCode = {
   // Shown above the code, e.g. ".env" or "Terminal" for commands. A function when it depends on the backend.
   label: string | ((port?: number) => string);
   // Gets the platform's address, so URLs are real in every environment, and the backend's port.
-  // JavaScript commands give one version per package manager, shown as a switch.
-  code: (
-    baseUrl: string,
-    port?: number,
-  ) => string | Record<PackageManager, string>;
+  code: (baseUrl: string, port?: number) => CodeText;
   // Adds a JavaScript / TypeScript switch.
-  typescript?: {
-    label: string;
-    code: (baseUrl: string, port?: number) => string;
-  };
+  typescript?: Pick<GuideCode, "label" | "code">;
   // Hidden while JavaScript is picked.
   typescriptOnly?: boolean;
+  // Hidden while another system is picked.
+  windowsOnly?: boolean;
 };
+
+/** One block for both languages. Text inside types() only shows in TypeScript. */
+export function withTypes(
+  label: GuideCode["label"],
+  typescriptLabel: GuideCode["label"],
+  write: (
+    types: (text: string) => string,
+    baseUrl: string,
+    port?: number,
+  ) => string,
+): GuideCode {
+  return {
+    label,
+    code: (baseUrl, port) => write(() => "", baseUrl, port),
+    typescript: {
+      label: typescriptLabel,
+      code: (baseUrl, port) => write((text) => text, baseUrl, port),
+    },
+  };
+}
 
 export type GuideStep = {
   title: string;
@@ -506,7 +530,7 @@ export const guides: Record<GuideAudience, Guide[]> = {
         {
           title: "Save the secret",
           description:
-            "Copy the secret and save it in your env file, below your API key. It's only shown once. Your site uses it to check that a message is really from us.",
+            "Copy the secret and save it in your env file, below your API key. Copy all of it, including the whsec_ at the start. It's only shown once. Your site uses it to check that a message is really from us.",
           codes: [
             {
               label: ".env",
@@ -520,11 +544,6 @@ export const guides: Record<GuideAudience, Guide[]> = {
           title: "Send a test",
           description:
             'Put your site online, open the webhook in API Keys, and select "Send Test". If it fails with 401, check that the secret in your env file is correct.',
-        },
-        {
-          title: "Is your site on several servers?",
-          description:
-            "If you run your site on several servers yourself, each one can keep its own cache, and a message only reaches one. Cache for 10 seconds instead of 5 minutes, or set up a shared cache.",
         },
         {
           title: "Replace a leaked secret",

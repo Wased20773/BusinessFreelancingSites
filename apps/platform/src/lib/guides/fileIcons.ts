@@ -24,6 +24,7 @@ const ICONS_BY_EXTENSION: Record<string, StaticImageData | LucideIcon> = {
   js: JavaScriptIcon,
   mjs: JavaScriptIcon,
   jsx: ReactIcon,
+  tsx: ReactIcon,
   ts: TypeScriptIcon,
   mts: TypeScriptIcon,
   vue: VueIcon,

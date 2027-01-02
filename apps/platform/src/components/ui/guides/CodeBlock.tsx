@@ -3,7 +3,8 @@
 import {
   CODE_LANGUAGES,
   PACKAGE_MANAGERS,
-  type PackageManager,
+  SYSTEMS,
+  type CodeText,
 } from "@/data/guides";
 import { getFileIcon } from "@/lib/guides/fileIcons";
 import { usePickedOption } from "@/lib/guides/usePickedOption";
@@ -48,11 +49,13 @@ export function CodeBlock({
   code,
   typescript,
   typescriptOnly = false,
+  windowsOnly = false,
 }: {
   label: string;
-  code: string | Record<PackageManager, string>;
-  typescript?: { label: string; code: string };
+  code: CodeText;
+  typescript?: { label: string; code: CodeText };
   typescriptOnly?: boolean;
+  windowsOnly?: boolean;
 }) {
   const [packageManager, pickPackageManager] = usePickedOption(
     "package-manager",
@@ -62,13 +65,18 @@ export function CodeBlock({
     "code-language",
     CODE_LANGUAGES,
   );
+  const [system, pickSystem] = usePickedOption("system", SYSTEMS);
 
   const isTypeScript = language === "TypeScript";
   if (typescriptOnly && !isTypeScript) return null;
+  if (windowsOnly && system !== "Windows") return null;
 
   const block = typescript && isTypeScript ? typescript : { label, code };
-  const shownCode =
-    typeof block.code === "string" ? block.code : block.code[packageManager];
+
+  let shownCode: string;
+  if (typeof block.code === "string") shownCode = block.code;
+  else if ("npm" in block.code) shownCode = block.code[packageManager];
+  else shownCode = block.code[system];
 
   return (
     <div className="mt-3 overflow-hidden rounded-xl bg-code-block text-code-block-foreground shadow-sm">
@@ -78,7 +86,15 @@ export function CodeBlock({
             <GuideIcon icon={getFileIcon(block.label)} className="size-4" />
             {block.label}
           </span>
-          {typeof code !== "string" && (
+          {typeof code !== "string" && "Windows" in code && (
+            <OptionSwitch
+              name="System"
+              options={SYSTEMS}
+              active={system}
+              onPick={pickSystem}
+            />
+          )}
+          {typeof code !== "string" && "npm" in code && (
             <OptionSwitch
               name="Package manager"
               options={PACKAGE_MANAGERS}
